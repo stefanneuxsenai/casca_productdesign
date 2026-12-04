@@ -7,6 +7,7 @@ import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
 import { AvatarEdu, GrupoAvatares } from './avatar'
 import { CartaoNotificacao, SeloNotificacao } from './notificacao'
+import { CartaoEstudanteCotista, CartaoFichaCotista, CartaoResumoCotista, LinhaEstudanteCotista } from './cotistas'
 import { AvisoPublicacoesAgendadas, BuscaPublicacoes, CartaoMetadadosCompacto, CartaoResumoPublicacoes, CartaoWidgetPublicacao, LinhaAutorPublicacao, MetadadosPublicacao } from './publicacao-resumo'
 import { BarraNovaPublicacao, CabecalhoNovaPublicacao, CampoPublicacao, CartaoNovaPublicacao, LinhaNovaAcao } from './publicacao-criar'
 import { AvisoTarefaFeita, CabecalhoPublicacao, CartaoAprovacaoPublicacao, CartaoPublicacao, LinhaDetalhePost } from './publicacao-card'
@@ -121,6 +122,14 @@ export function VitrineChips() {
         <CartaoWidgetPublicacao categoria="geral" hora="13:30" texto="Prezados Pais/Responsáveis, gostaríamos de lembrar que a nossa reunião acontecerá na sexta-feira." />
         <CartaoMetadadosCompacto linhas={[{ identificador: 'Estudante', texto: 'Larissa Manoela' }]} interacoes={<GrupoInteracaoPost><BotaoReacaoPost tipo="curtida" contagem={2} /></GrupoInteracaoPost>} />
         <LinhaAutorPublicacao autor="Rosângela K." situacao="Em rascunho" />
+      </div>
+    </Bloco>
+    <Bloco titulo="Cotistas: linha, ficha, estudante e resumo" nota="Body_Title_Tag_Cotista, Card_Interative_Types_Cotista (2) e Card_StatusNumber_Interative_Types_Cotista">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <LinhaEstudanteCotista nome="Anahi Taina de Morais Lima" situacao="Ficha Avaliativa Disponível" />
+        <CartaoFichaCotista etiqueta="Ficha pendente" titulo="Ficha avaliativa do 1º trimestre" periodo="01/03 - 31/03" acao="Ver ficha" />
+        <CartaoEstudanteCotista nome="Anahi Taina de Morais Lima" matricula="2016590" contagem={2} />
+        <CartaoResumoCotista nome="Anahi Taina de Morais Lima" matricula="2016590" contadores={[{ rotulo: 'Ficha Avaliativa', valor: 1 }, { rotulo: 'Ocorrências', valor: 3 }]} />
       </div>
     </Bloco>
     <Bloco titulo="CartaoNotificacao (Card_Notification_Content) e SeloNotificacao (Icons_Notification)" nota="selos comentário, resposta, menção, atividade, reporte, medicamento, publicação e geral; citação, anexo e linhas de apoio; não lida, selecionada e destaque">
