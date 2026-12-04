@@ -7,6 +7,7 @@ import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
 import { AvatarEdu, GrupoAvatares } from './avatar'
 import { CartaoNotificacao, SeloNotificacao } from './notificacao'
+import { AvisoTarefaFeita, CabecalhoPublicacao, CartaoAprovacaoPublicacao, CartaoPublicacao, LinhaDetalhePost } from './publicacao-card'
 import { BotaoGerarTexto, BotaoInfoPost, BotaoReacaoPost, BotaoTituloPost, GrupoInteracaoPost, SeloFixado } from './publicacao'
 import { BotaoHorario, CartaoAlunoAcoes, CartaoHorarioTrabalho, CartaoMensagemAutomatica, CartaoRemedio, CartaoSelecionavel, CartaoTurma, GrupoOpcoesEmoji, LinhaAlunoExpansivel, PeriodoHorario } from './diario'
 
@@ -82,6 +83,15 @@ export function VitrineChips() {
         <GrupoInteracaoPost><BotaoReacaoPost tipo="curtida" contagem={12} ativo /><BotaoReacaoPost tipo="comentario" contagem={3} /><BotaoReacaoPost tipo="detalhes" contagem={48} /><BotaoReacaoPost tipo="compartilhar" /></GrupoInteracaoPost>
         <div className="flex flex-wrap items-center gap-2"><BotaoInfoPost>hoje</BotaoInfoPost><BotaoInfoPost>15:30</BotaoInfoPost><BotaoTituloPost rotulo="Agendar" ativo /><BotaoTituloPost rotulo="Privacidade" /></div>
         <div className="flex items-center gap-4"><BotaoGerarTexto /><SeloFixado /></div>
+      </div>
+    </Bloco>
+    <Bloco titulo="Publicações: CartaoPublicacao, CartaoAprovacaoPublicacao e cabeçalhos" nota="Card_Publi_User_Creator, Card_Publi_User_CompletView, Card_Publi_Approve, Publi_Header_Types, Card_Edit_Publi_Scheduled, Publi_Line_Details_Metadata e Card_Alert_Task_Feedback_Positive">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoPublicacao categoria="geral" privacidade="Toda a escola" autor="Marina" cargo="Professora" agendamento={{ texto: '13, Qua • 13:30pm' }} texto="Reunião de pais na sexta-feira, às 18h." interacoes={<GrupoInteracaoPost><BotaoReacaoPost tipo="curtida" contagem={4} /><BotaoReacaoPost tipo="comentario" contagem={1} /></GrupoInteracaoPost>} />
+        <CartaoPublicacao categoria="tarefas" contorno autor="Marina" cargo="Professora" texto="Atividade de ciências para casa." detalhes={<LinhaDetalhePost identificador="Turma" texto="Turma do Sol" />} acao={{ rotulo: 'Marcar como feita' }} feedback={<AvisoTarefaFeita />} />
+        <CartaoPublicacao categoria="sono" inativa autor="Marina" cargo="Professora" texto="Dormiu 1h30 após o almoço." />
+        <CartaoAprovacaoPublicacao><CartaoPublicacao categoria="medicamentos" autor="Marina" cargo="Professora" texto="Dipirona às 14h." /></CartaoAprovacaoPublicacao>
+        <div className="flex flex-wrap gap-2">{(['alimentacao', 'banheiro', 'acesso', 'cardapio', 'ocorrencia'] as const).map((c) => <CabecalhoPublicacao key={c} categoria={c} />)}</div>
       </div>
     </Bloco>
     <Bloco titulo="CartaoNotificacao (Card_Notification_Content) e SeloNotificacao (Icons_Notification)" nota="selos comentário, resposta, menção, atividade, reporte, medicamento, publicação e geral; citação, anexo e linhas de apoio; não lida, selecionada e destaque">
