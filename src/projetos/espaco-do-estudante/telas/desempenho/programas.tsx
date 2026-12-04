@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
@@ -43,7 +44,7 @@ export function DesempenhoRegimeAtividade() {
         <CartaoAtividade atividade={atividade} completo descricao={loremLongo} />
         {resposta !== undefined && <div className="flex h-9 items-center justify-between gap-4 rounded-xl bg-white px-4 py-2">
           <p className="text-sm leading-5 font-bold tracking-[0.3px] text-[#444655]">Histórico de Respostas (01)</p>
-          <button type="button" onClick={() => setHistorico(true)} className="text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)]">Visualizar</button>
+          <Button variant="link" onClick={() => setHistorico(true)} className="h-auto px-0 hover:no-underline">Visualizar</Button>
         </div>}
       </div>
     </TelaMobile>
@@ -87,7 +88,7 @@ export function DesempenhoAcompanhamento() {
   }
   const rodape = visualizado ? undefined : <BarraAcoes>{ciente
     ? <BotaoCheio onClick={confirmar}>Confirmar visualização</BotaoCheio>
-    : <button type="button" onClick={confirmar} className="inline-flex h-10 items-center justify-center rounded-full bg-[#1A1B23]/[0.12] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F]">Confirmar visualização</button>}</BarraAcoes>
+    : <Button onClick={confirmar} aria-disabled className="bg-[#1A1B23]/[0.12] text-[#15161F] hover:bg-[#1A1B23]/[0.12]">Confirmar visualização</Button>}</BarraAcoes>
   return <>
     {!modoMobile && <PageHeader title={`Acompanhamento · ${r.disciplina}`} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={rodape}>

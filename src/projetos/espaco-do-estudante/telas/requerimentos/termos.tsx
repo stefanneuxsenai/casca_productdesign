@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useEffect } from 'react'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
@@ -25,7 +26,7 @@ export default function TermosRequerimento() {
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
       rodape={<BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(tipoDo(r)?.servico ? `${rotasEstudante.requerimentoInformacoes}?p=${tipoDo(r)?.servico?.passos.length}` : rotasEstudante.requerimentoNovo, 'sair')} onProximo={concluir} proximoRotulo="Concluir" progresso={1} desativado={!r.aceite || !rascunhoCompleto(r)} />}>
       <div data-barra-topo className="sticky top-0 z-20 grid h-12 grid-cols-[1fr_auto_1fr] items-center bg-white shadow-[0_1px_0_#FFFFFF]">
-        <button type="button" onClick={cancelar} className="justify-self-start px-4 py-2 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)]">Cancelar</button>
+        <Button variant="ghost" onClick={cancelar} className="justify-self-start text-primary">Cancelar</Button>
         <h1 className="text-base leading-6 !font-bold !text-[#15161F]">Novo requerimento</h1><span />
       </div>
       <div className="flex flex-col gap-4 pt-4">

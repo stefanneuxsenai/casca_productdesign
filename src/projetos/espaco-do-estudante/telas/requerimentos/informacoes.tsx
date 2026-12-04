@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
@@ -53,7 +54,7 @@ export default function InformacoesRequerimento() {
         {tipo?.servico?.passos.includes('dados-cadastrais') && r.dados.length > 0 && <RodapeResumo itens={r.dados} />}
         <BarraRematricula rotuloEsquerda="Voltar" onEsquerda={voltar} onProximo={proximo} progresso={passos.length ? p / (passos.length + 1) : 0} desativado={!passo || !passoCompleto(r, passo)} /></>}>
       <div data-barra-topo className="sticky top-0 z-20 grid h-12 grid-cols-[1fr_auto_1fr] items-center bg-white shadow-[0_1px_0_#FFFFFF]">
-        <button type="button" onClick={cancelar} className="justify-self-start px-4 py-2 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)]">Cancelar</button>
+        <Button variant="ghost" onClick={cancelar} className="justify-self-start text-primary">Cancelar</Button>
         <h1 className="text-base leading-6 !font-bold !text-[#15161F]">Novo requerimento</h1><span />
       </div>
       <div className="flex flex-col gap-6 px-4 pt-3 pb-6">

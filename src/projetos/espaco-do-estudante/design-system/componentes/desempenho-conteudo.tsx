@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { cn } from '@/lib/utils'
@@ -174,10 +175,10 @@ export function BarraAcoes({ children }: { children: ReactNode }) {
   return <div className="flex gap-2 border-t border-[#E1E7F8] bg-white/70 px-2.5 py-2 backdrop-blur-[50px] [&>*]:flex-1">{children}</div>
 }
 export function BotaoContorno({ children, icone, onClick, disabled, className }: { children: ReactNode; icone?: ReactNode; onClick?: () => void; disabled?: boolean; className?: string }) {
-  return <button type="button" onClick={onClick} disabled={disabled} className={cn('inline-flex h-10 items-center justify-center gap-1 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] active:bg-[#F2F4F6] disabled:border-[#1A1B23]/[0.12] disabled:text-[#15161F]/40 [&_svg]:size-[18px]', className)}>{icone}{children}</button>
+  return <Button variant="outline" onClick={onClick} disabled={disabled} semTooltip className={cn('gap-1 [&_svg]:size-[18px]', className)}>{icone}{children}</Button>
 }
 export function BotaoCheio({ children, onClick, className }: { children: ReactNode; onClick?: () => void; className?: string }) {
-  return <button type="button" onClick={onClick} className={cn('inline-flex h-10 items-center justify-center rounded-full bg-[var(--edu-p-600)] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90', className)}>{children}</button>
+  return <Button onClick={onClick} className={className}>{children}</Button>
 }
 export { IconFiltro }
 

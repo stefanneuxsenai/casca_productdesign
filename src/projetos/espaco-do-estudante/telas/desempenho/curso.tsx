@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { EmptyState, PageHeader, TelaMobile } from '@/components/wf'
@@ -78,7 +79,7 @@ function DesempenhoCursoTela() {
         {conteudo ?? <>
           <div className="flex h-8 items-center justify-between gap-4">
             <SeletorPeriodo rotulo={periodo.periodo ?? 'Período'} onClick={periodo.abrir} />
-            {textoBaixar && <button type="button" onClick={() => setBaixar(true)} className="h-8 shrink-0 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] active:bg-[#F2F4F6]">{textoBaixar}</button>}
+            {textoBaixar && <Button variant="outline" size="sm" onClick={() => setBaixar(true)} className="shrink-0">{textoBaixar}</Button>}
           </div>
           <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-registro" tamanho={88} />} title={`${atual.rotulo}: em construção`}
             description={<>Conteúdo desta aba na fase {atual.fase} do plano, a partir do Figma: <strong>{atual.figma}</strong>.</>} />

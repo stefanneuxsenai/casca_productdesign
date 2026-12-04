@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { ItemMenuAjuda, MenuSelecaoAjuda } from '../../design-system/componentes/central-ajuda-contato'
@@ -29,7 +30,7 @@ export default function ContratoRematricula() {
         <BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(rotasEstudante.rematriculaResponsavel, 'sair')} onProximo={() => navegar(rotasEstudante.rematriculaAssinatura, 'entrar')} progresso={completo ? 0.75 : 0.6} desativado={!completo} /></>}>
       <div data-barra-topo className="sticky top-0 z-20 bg-white pt-1 pb-2 shadow-[0_1px_0_#FFFFFF]">
         <div className="relative">
-          <button type="button" onClick={() => { reiniciarWizard(); navegar(rotasEstudante.rematricula, 'sair') }} className="absolute top-0 left-4 h-8 rounded-full text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)]">Cancelar</button>
+          <Button variant="ghost" size="sm" onClick={() => { reiniciarWizard(); navegar(rotasEstudante.rematricula, 'sair') }} className="absolute top-0 left-4 text-primary">Cancelar</Button>
           <h1 className="py-1 text-center text-base leading-6 !font-normal !text-[#15161F]">Rematrícula</h1>
         </div>
         <PassosRematricula atual={3} />

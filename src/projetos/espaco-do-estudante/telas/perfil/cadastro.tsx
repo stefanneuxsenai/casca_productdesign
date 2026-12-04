@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
@@ -59,7 +60,7 @@ export function PerfilPolo() {
 
 /** Botão "Salvar" da barra ({local} Botton bar - salvar): desativado (#1A1B23 12%) até haver alteração. */
 function BotaoSalvar({ ativo, onClick }: { ativo: boolean; onClick: () => void }) {
-  return <BarraAcoes><button type="button" disabled={!ativo} onClick={onClick} className="h-10 rounded-full px-4 text-sm leading-5 font-medium tracking-[0.1px] transition-colors enabled:bg-[var(--edu-p-600)] enabled:text-white enabled:active:opacity-90 disabled:bg-[#1A1B23]/[0.12] disabled:text-[#15161F]">Salvar</button></BarraAcoes>
+  return <BarraAcoes><Button disabled={!ativo} onClick={onClick} semTooltip>Salvar</Button></BarraAcoes>
 }
 
 // Contato (7005 sem edição, padrão; estado de preview "edicao" = 7015): preferencial e tipo do telefone mudam nas duas;

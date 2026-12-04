@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
@@ -29,14 +30,13 @@ export default function AssinaturaRematricula() {
     setAviso('Contrato baixado')
   }
   const concluir = () => { concluirRematricula('2025-1', cartao?.final); navegar(rotasEstudante.rematriculaConcluida, 'entrar', { replace: true }) }
-  const botao = 'h-10 flex-1 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]'
   return <>
     {!modoMobile && <PageHeader title="Rematrícula · Assinatura do Contrato" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
       rodape={<BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(rotasEstudante.rematriculaContrato, 'sair')} onProximo={concluir} progresso={1} proximoRotulo="Concluir" desativado={!aceito} />}>
       <div data-barra-topo className="sticky top-0 z-20 bg-white pt-1 pb-2 shadow-[0_1px_0_#FFFFFF]">
         <div className="relative">
-          <button type="button" onClick={() => { reiniciarWizard(); navegar(rotasEstudante.rematricula, 'sair') }} className="absolute top-0 left-4 h-8 rounded-full text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)]">Cancelar</button>
+          <Button variant="ghost" size="sm" onClick={() => { reiniciarWizard(); navegar(rotasEstudante.rematricula, 'sair') }} className="absolute top-0 left-4 text-primary">Cancelar</Button>
           <h1 className="py-1 text-center text-base leading-6 !font-normal !text-[#15161F]">Rematrícula</h1>
         </div>
         <PassosRematricula atual={4} />
@@ -47,7 +47,7 @@ export default function AssinaturaRematricula() {
           <p className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">Após ler o contrato, aceite os termos para encaminhar a rematrícula para análise.</p>
         </div>
         <div className="-mx-4 bg-[#F2F4F6] p-4"><div className="h-[325px] overflow-hidden rounded bg-white"><img src={termo} alt="Termo de aceite da rematrícula" draggable={false} className="-mt-[144px] block w-full" /></div></div>
-        <div className="flex gap-4"><button type="button" onClick={baixar} className={botao}>Baixar</button><button type="button" onClick={() => setAviso('Contrato enviado por e-mail')} className={botao}>Enviar via e-mail</button></div>
+        <div className="flex gap-4"><Button variant="outline" onClick={baixar} className="flex-1">Baixar</Button><Button variant="outline" onClick={() => setAviso('Contrato enviado por e-mail')} className="flex-1">Enviar via e-mail</Button></div>
         <label className="flex cursor-pointer items-start gap-3 text-base leading-6 tracking-[0.5px] text-[#15161F]"><CaixaSelecao marcado={aceito} onChange={setAceito} rotulo="Aceito os termos e condições da rematrícula" /><span>Aceito os termos e condições da rematrícula aqui descritos.*</span></label>
       </div>
     </TelaMobile>

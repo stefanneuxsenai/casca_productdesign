@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
@@ -93,8 +94,8 @@ export default function DescubraSeuFuturo() {
         </section>)}
       </div>
       <div className="flex flex-col gap-2">
-        <button type="button" onClick={refazer} className="h-10 w-full rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] active:bg-[#F2F4F6]">Refazer teste</button>
-        <button type="button" className="h-10 w-full rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] active:bg-[#F2F4F6]">Entrar em contato</button>
+        <Button variant="outline" onClick={refazer} className="w-full">Refazer teste</Button>
+        <Button variant="outline" className="w-full">Entrar em contato</Button>
       </div>
     </div>
     <FolhaCurso aberto={cursoAberto} curso={curso} onFechar={() => setCursoAberto(false)} />

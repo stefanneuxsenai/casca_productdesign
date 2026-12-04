@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
@@ -37,7 +38,7 @@ export default function PendenciaDocumento() {
   return <>
     {!modoMobile && <PageHeader title={doc.titulo} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]"
-      rodape={<BarraAcoes><button type="button" disabled={!pronto} onClick={enviar} className="h-10 rounded-full px-4 text-sm leading-5 font-medium tracking-[0.1px] enabled:bg-[var(--edu-p-600)] enabled:text-white enabled:active:opacity-90 disabled:bg-[#1A1B23]/[0.12] disabled:text-[#15161F]/60">Enviar documento</button></BarraAcoes>}>
+      rodape={<BarraAcoes><Button disabled={!pronto} onClick={enviar} semTooltip>Enviar documento</Button></BarraAcoes>}>
       <BarraTopoApp titulo="Pendência de Documentação" cor="branca" onVoltar={voltar} />
       <div className="flex flex-col gap-2 bg-white px-4 py-3">
         <div className="flex flex-col gap-1"><h1 className="text-base leading-6 !font-medium tracking-[0.15px] !text-[#15161F]">{doc.titulo}</h1><Etiqueta tamanho="md" esquema={esquemaDocumento[rotulo] ?? 'neutro'}>{rotulo}</Etiqueta></div>

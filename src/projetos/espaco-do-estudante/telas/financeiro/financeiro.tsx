@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { EmptyState, PageHeader, TelaMobile } from '@/components/wf'
@@ -62,8 +63,8 @@ function Cobrancas() {
   return <>
     {/* IRPF (sem destino no Figma) e Filtrar */}
     <div className="flex items-center justify-between gap-3 bg-white px-4 py-3">
-      <button type="button" className="inline-flex h-8 w-[158px] items-center justify-center gap-1 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] active:bg-[#F2F4F6]"><IconBaixar className="size-[18px]" aria-hidden />IRPF</button>
-      <button type="button" onClick={() => setFolha(true)} className="inline-flex h-8 w-[158px] items-center justify-center gap-1 rounded-full bg-[var(--edu-p-600)] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90"><IconFiltro className="size-[18px]" aria-hidden />{n ? `Filtrar (${n})` : 'Filtrar'}</button>
+      <Button variant="outline" size="sm" className="w-[158px] gap-1"><IconBaixar className="size-[18px]" aria-hidden />IRPF</Button>
+      <Button size="sm" onClick={() => setFolha(true)} className="w-[158px] gap-1"><IconFiltro className="size-[18px]" aria-hidden />{n ? `Filtrar (${n})` : 'Filtrar'}</Button>
     </div>
     <div className="flex flex-col gap-6 p-4">
       <div className="flex h-8 items-center justify-between gap-6">
@@ -71,7 +72,7 @@ function Cobrancas() {
           <CaixaSelecao marcado={todasMarcadas} parcial={algumaMarcada} rotulo="Selecionar todos" onChange={(v) => setSelecionadas(v ? new Set(lista.map((c) => c.id)) : new Set())} />
           <span aria-hidden>Selecionar todos</span>
         </label>
-        <button type="button" onClick={() => setAviso(qtdMarcadas)} className="h-8 min-w-[160px] shrink-0 rounded-full whitespace-nowrap border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] active:bg-[#F2F4F6]">Baixar selecionados</button>
+        <Button variant="outline" size="sm" onClick={() => setAviso(qtdMarcadas)} className="min-w-[160px] shrink-0 whitespace-nowrap">Baixar selecionados</Button>
       </div>
       <ResumoCobrancas {...resumo(todas)} />
       <AvisoInfo titulo="Alterações na forma de pagamento apenas na versão web." texto="Acesse pelo navegador para continuar." />
@@ -124,7 +125,7 @@ function FolhaFiltro({ aberto, valor, onFechar, onAplicar }: { aberto: boolean; 
   </div>
   return <FolhaModal aberto={aberto} onFechar={onFechar} titulo="Filtrar" divisoria className="rounded-t-2xl"
     rodape={<BarraAcoes>
-      <button type="button" onClick={() => onAplicar(filtroPadrao)} className="inline-flex h-10 items-center justify-center rounded-full border border-[#1A1B23]/[0.16] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F] active:bg-[#F2F4F6]">Limpar filtro</button>
+      <Button variant="outline" onClick={() => onAplicar(filtroPadrao)}>Limpar filtro</Button>
       <BotaoCheio onClick={() => onAplicar(f)}>Aplicar</BotaoCheio>
     </BarraAcoes>}>
     <div className="flex flex-col gap-4 p-4">

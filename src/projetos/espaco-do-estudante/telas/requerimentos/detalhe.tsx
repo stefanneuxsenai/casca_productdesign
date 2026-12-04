@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
@@ -66,7 +67,7 @@ export default function DetalheRequerimento() {
             {r.periodos.length > 0 && <SecaoUcsSelecionadas periodos={r.periodos} />}
             {r.observacao && <SecaoObservacao texto={r.observacao} />}
             {r.anexos.length > 0 && <SecaoAnexos anexos={r.anexos} />}
-            {podeCancelarRequerimento(r) && <button type="button" onClick={() => setCancelar(true)} className="h-10 w-full rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F] active:bg-[#FFEBEB]">Cancelar</button>}
+            {podeCancelarRequerimento(r) && <Button variant="destructive-outline" onClick={() => setCancelar(true)} className="w-full">Cancelar</Button>}
           </div>
         : r.mensagens.length === 0
           ? <div className="flex flex-col items-center gap-3 px-8 pt-16"><Ilustracao nome="vazio-mensagem" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhuma mensagem</p></div>

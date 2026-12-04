@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { EmptyState } from '@/components/wf'
 import { useScreenStatus } from '@/hooks/use-screen-status'
@@ -30,7 +31,7 @@ export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixa
   const [escolher, setEscolher] = useState(false)
   const [boletim, setBoletim] = useState<string | null>(null)
   return <div className="flex flex-col gap-4">
-    <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} acao={<button type="button" onClick={() => setEscolher(true)} className="h-8 shrink-0 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] active:bg-[#F2F4F6]">{rotuloBaixar}</button>} />
+    <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} acao={<Button variant="outline" size="sm" onClick={() => setEscolher(true)} className="shrink-0">{rotuloBaixar}</Button>} />
     {comIndices && <div className="flex flex-col overflow-hidden rounded-xl border border-[#E1E7F8] bg-white [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]">
       {indices.map((i) => <div key={i.rotulo} className="flex items-center gap-4 px-4 py-3"><span className="min-w-0 flex-1 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F]">{i.rotulo}</span><Etiqueta tamanho="md">{i.valor}</Etiqueta></div>)}
     </div>}
@@ -101,7 +102,7 @@ export function AbaFrequencia({ periodo, onPeriodo, filtro, filtroNoTopo }: Prop
   const lista: Registro[] = filtro.uc === 'Mundo do Trabalho' ? registrosMundo : registros.filter((r) => (filtro.uc === 'Todos' || filtro.uc === 'Todas Unidades Curriculares' || r.uc === filtro.uc) && (filtro.mes === 'Todos' || r.mes === filtro.mes))
   const visiveis = lista.filter((r) => filtro.exibir === 'Todos' || r.tipo === filtro.exibir)
   // Graduação (10308): "Filtrar" é um link ao lado do período, em vez da barra fixa embaixo
-  const linkFiltrar = filtroNoTopo ? <button type="button" onClick={filtro.abrir} className="flex h-5 items-center gap-1 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)]"><IconFiltro className="size-[18px]" aria-hidden />Filtrar</button> : undefined
+  const linkFiltrar = filtroNoTopo ? <Button variant="link" onClick={filtro.abrir} className="h-5 gap-1 px-0 hover:no-underline"><IconFiltro className="size-[18px]" aria-hidden />Filtrar</Button> : undefined
   return <div className="flex flex-col gap-6">
     <div className="flex h-5 items-center justify-between gap-6"><SeletorPeriodo rotulo={periodo ?? 'Período'} onClick={onPeriodo} />{linkFiltrar}</div>
     {resumo}
@@ -153,7 +154,7 @@ export function AbaPlano({ periodo, onPeriodo }: PropsAba) {
     <ListaInfo>{ucsPlano.map((d) => <ItemInfo key={d.id} titulo={d.nome} onClick={() => setUc(d)} />)}</ListaInfo>
   </div>
   return <div className="flex flex-col gap-4">
-    <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} acao={<button type="button" className="h-8 shrink-0 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] active:bg-[#F2F4F6]">Baixar Plano</button>} />
+    <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} acao={<Button variant="outline" size="sm" className="shrink-0">Baixar Plano</Button>} />
     <div className="flex flex-col gap-2">
       <CartaoUcProfessor uc={uc.nome} professor={disciplinas[0].professor} />
       <ListaInfo>{itensPlano.map((i) => <ItemInfo key={i.id} titulo={i.titulo} onClick={() => navegar(detalhe(i.id, uc.id), 'entrar')} />)}</ListaInfo>

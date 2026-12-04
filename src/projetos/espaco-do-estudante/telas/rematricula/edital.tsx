@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
@@ -30,7 +31,7 @@ export default function EditalRematricula() {
         <SecaoResponsaveis responsaveis={e.responsaveis} />
         <SecaoContrato tamanho={e.contrato} />
         <SecaoFormaPagamento pagamento={e.pagamento} />
-        {podeCancelar && <button type="button" onClick={() => setExcluir(true)} className="h-10 w-full rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F] active:bg-[#FFEBEB]">Cancelar</button>}
+        {podeCancelar && <Button variant="destructive-outline" onClick={() => setExcluir(true)} className="w-full">Cancelar</Button>}
       </div>
     </TelaMobile>
     <DialogoExcluirRematricula aberto={excluir} onFechar={() => setExcluir(false)} edital={e.edital} turma={e.turma} onExcluir={() => { cancelarEdital(e.id); setExcluir(false); setAviso(true) }} />

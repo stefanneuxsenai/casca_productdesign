@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import IconMais from '~icons/material-symbols/add-rounded'
 import { PageHeader, TelaMobile } from '@/components/wf'
+import { Button } from '@/components/ui/button'
 import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { DialogoCentral } from '../../design-system/componentes/assinaturas'
@@ -34,7 +35,7 @@ export default function ResponsavelRematricula() {
         <BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(rotasEstudante.rematriculaUcs, 'sair')} onProximo={proximo} progresso={0.5} /></>}>
       <div data-barra-topo className="sticky top-0 z-20 bg-white pt-1 pb-2 shadow-[0_1px_0_#FFFFFF]">
         <div className="relative">
-          <button type="button" onClick={cancelar} className="absolute top-0 left-4 h-8 rounded-full text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)]">Cancelar</button>
+          <Button variant="ghost" size="sm" onClick={cancelar} className="absolute top-0 left-4 text-primary">Cancelar</Button>
           <h1 className="py-1 text-center text-base leading-6 !font-bold !text-[#15161F]">Rematrícula</h1>
         </div>
         <PassosRematricula atual={2} />
@@ -46,15 +47,15 @@ export default function ResponsavelRematricula() {
           {divisao.map((d) => <CartaoResponsavelFinanceiro key={d.id} nome={d.nome} cpf={d.cpf} porcentagem={d.porcentagem} total={valorDe(d.porcentagem)} editavel={d.principal} mostrarControle={divisao.length > 1}
             onChange={d.principal ? definirPercentual : undefined} onRemover={d.principal ? undefined : () => salvarResponsaveis(w.adicionais.filter((x) => x !== d.id))} />)}
         </div>
-        <button type="button" onClick={() => setFolha(true)} className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]"><IconMais className="size-5" aria-hidden />Adicionar Responsável</button>
+        <Button variant="outline" onClick={() => setFolha(true)} className="w-full gap-2"><IconMais className="size-5" aria-hidden />Adicionar Responsável</Button>
       </div>
     </TelaMobile>
     <FolhaResponsaveis aberto={folha} onFechar={() => setFolha(false)} opcoes={responsaveisCadastrados} marcados={w.adicionais} onSalvar={(ids) => { salvarResponsaveis(ids); setFolha(false) }} />
     <DialogoCentral aberto={confirmar} onFechar={() => setConfirmar(false)} titulo="A forma de pagamento deverá ser definida pelo responsável">
       <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">Somente o responsável pode concluir o processo de rematrícula.</DialogPrimitive.Description>
       <div className="flex flex-col gap-2">
-        <button type="button" onClick={() => { setConfirmar(false); marcarEmAndamento('2025-1'); navegar(`${rotasEstudante.rematriculaConcluida}?status=nao-responsavel`, 'entrar', { replace: true }) }} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Confirmar</button>
-        <button type="button" onClick={() => setConfirmar(false)} className="h-10 w-full rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F] active:bg-[#FFEBEB]">Cancelar</button>
+        <Button onClick={() => { setConfirmar(false); marcarEmAndamento('2025-1'); navegar(`${rotasEstudante.rematriculaConcluida}?status=nao-responsavel`, 'entrar', { replace: true }) }} className="w-full">Confirmar</Button>
+        <Button variant="destructive-outline" onClick={() => setConfirmar(false)} className="w-full">Cancelar</Button>
       </div>
     </DialogoCentral>
   </>

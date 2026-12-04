@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
@@ -30,7 +31,7 @@ export default function ConclusaoRequerimento() {
           <div className="flex justify-between"><dt className="text-[#8B8B97]">Solicitado em</dt><dd className="font-medium text-[#15161F]">{r.criado?.solicitadoEm ?? hoje()}</dd></div>
           {!r.imediato && <div className="flex justify-between"><dt className="text-[#8B8B97]">Previsão de Entrega</dt><dd className="font-medium text-[#15161F]">{previsaoEntrega(r.formatoCriado)}</dd></div>}
         </dl>
-        <button type="button" onClick={sair} className="h-10 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] active:bg-[#F2F4F6]">Sair</button>
+        <Button variant="outline" onClick={sair}>Sair</Button>
       </div>
     </TelaMobile>
   </>
