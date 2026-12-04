@@ -7,6 +7,7 @@ import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
 import { AvatarEdu, GrupoAvatares } from './avatar'
 import { CartaoNotificacao, SeloNotificacao } from './notificacao'
+import { CartaoCursoTurma, CartaoHistorico, CartaoRegistroSelecionavel, CartaoResponsavelPorcentagem, CartaoSolicitacao, CartaoUcColapsavel } from './desempenho-cards'
 import { AlertaIcone, CartaoLinkDestaque, CartaoLinkInterativo, CartaoNoticiaImagem, CartaoNotasWidget, GrupoAvisosHome } from './home'
 import { CartaoEstudanteCotista, CartaoFichaCotista, CartaoResumoCotista, LinhaEstudanteCotista } from './cotistas'
 import { AvisoPublicacoesAgendadas, BuscaPublicacoes, CartaoMetadadosCompacto, CartaoResumoPublicacoes, CartaoWidgetPublicacao, LinhaAutorPublicacao, MetadadosPublicacao } from './publicacao-resumo'
@@ -58,6 +59,8 @@ export function VitrineChips() {
   const [novaAberta, setNovaAberta] = useState(true)
   const [textoPost, setTextoPost] = useState('')
   const [avisoHome, setAvisoHome] = useState(0)
+  const [ucAberta, setUcAberta] = useState(false)
+  const [registroSel, setRegistroSel] = useState(true)
   return <div className="space-y-6">
     <Bloco titulo="ChipAssistivo (Assistive_Chip)" nota="contorno (padrão) ou elevado">
       <div className="flex flex-wrap gap-2 rounded-xl bg-white p-4">
@@ -124,6 +127,16 @@ export function VitrineChips() {
         <CartaoWidgetPublicacao categoria="geral" hora="13:30" texto="Prezados Pais/Responsáveis, gostaríamos de lembrar que a nossa reunião acontecerá na sexta-feira." />
         <CartaoMetadadosCompacto linhas={[{ identificador: 'Estudante', texto: 'Larissa Manoela' }]} interacoes={<GrupoInteracaoPost><BotaoReacaoPost tipo="curtida" contagem={2} /></GrupoInteracaoPost>} />
         <LinhaAutorPublicacao autor="Rosângela K." situacao="Em rascunho" />
+      </div>
+    </Bloco>
+    <Bloco titulo="Desempenho, cursos e solicitações" nota="Card_Collapsible_UC_Action_Status_Title-Desktop, Card_Status_Course_Class_Number, Card_Responsáve_Sliders (visualização), Card_History, Card_Request_Number_Status e Card_Register Info_Selectable">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoUcColapsavel titulo="Mundo do Trabalho" situacao="Em curso" aberto={ucAberta} onAlternar={() => setUcAberta(!ucAberta)}><p className="text-sm leading-5 text-[#444655]">Conteúdo da unidade curricular.</p></CartaoUcColapsavel>
+        <CartaoCursoTurma edital="2025/1" etiqueta="Matriculado" curso="Técnico em Desenvolvimento de Sistemas" turma="Turma A • Noturno" />
+        <CartaoResponsavelPorcentagem nome="André Luiz Pereira" cpf="990.061.199-38" porcentagem={50} etiqueta="Responsável principal" />
+        <CartaoHistorico titulo="Dipirona" linhas={['Manhã e tarde', '10 gotas', 'Dias: seg a sex']} />
+        <CartaoSolicitacao situacao="Em análise" numero="#12345" servico="Segunda via de boleto" linhas={[{ rotulo: 'Contato', valor: 'aluno@email.com' }, { rotulo: 'Solicitado em', valor: '18/09/2024' }]} />
+        <CartaoRegistroSelecionavel titulo="Telefone celular" selecionado={registroSel} onChange={() => setRegistroSel(!registroSel)}><p className="text-sm leading-5 text-[#15161F]">(47) 99999-0000</p></CartaoRegistroSelecionavel>
       </div>
     </Bloco>
     <Bloco titulo="Home: notas, atalhos, notícia e avisos" nota="Card_Widget_Grades_Chart, Card_Links_Interactive (Details, Label e Highlighted), Card_Body_Blog_Image, Card_Body_Alert_Icon e Group_Slider_Alert">
