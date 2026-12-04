@@ -1,3 +1,4 @@
+import { AvatarEdu } from './avatar'
 import { Alerta } from '@/components/ui/alert'
 import { useState, type ReactNode } from 'react'
 import IconLixeira from '~icons/material-symbols/delete-rounded'
@@ -75,7 +76,7 @@ export function SecaoResponsaveis({ responsaveis }: { responsaveis: ResponsavelP
   return <section className={cartao}>
     <h3 className={titulo}>Responsáveis pelo pagamento</h3>
     {responsaveis.map((r) => <div key={r.nome} className="flex items-center gap-3">
-      <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-[#FBDCEA] text-base leading-6 text-[#F86EAB]">{r.nome.charAt(0)}</span>
+      <AvatarEdu letra={r.nome} />
       <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5"><span className="text-sm leading-5 font-bold tracking-[0.25px] text-[#15161F]">{r.nome}</span><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{r.cpf}</span><Etiqueta esquema="marca">{r.papel}</Etiqueta></span>
       <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#EDEFF1] text-xs leading-4 font-medium tracking-[0.4px] text-[#15161F]">{r.porcentagem}</span>
     </div>)}
@@ -243,7 +244,7 @@ export function ControleProporcao({ valor, onChange, desabilitado, rotulo }: { v
 export function CartaoResponsavelFinanceiro({ nome, cpf, porcentagem, total, editavel, mostrarControle, onChange, onRemover }: { nome: string; cpf: string; porcentagem: number; total: string; editavel: boolean; /** Com mais de um responsável aparece o controle de porcentagem (só o principal arrasta). */ mostrarControle: boolean; onChange?: (v: number) => void; onRemover?: () => void }) {
   return <section className="flex flex-col gap-3 rounded-xl border border-[#E1E7F8] bg-white p-4">
     <div className="flex items-center gap-3">
-      <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-[#FBDCEA] text-base leading-6 text-[#F86EAB]">{nome.charAt(0)}</span>
+      <AvatarEdu letra={nome} />
       <span className="flex min-w-0 flex-1 flex-col"><span className="text-sm leading-5 font-bold tracking-[0.25px] text-[#15161F]">{nome}</span><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{cpf}</span></span>
       <button type="button" onClick={onRemover} disabled={!onRemover} aria-label={`Remover ${nome}`} className="grid size-10 shrink-0 place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] active:bg-[var(--edu-p-100)] disabled:text-[var(--edu-p-600)]/30"><IconLixeira className="size-6" aria-hidden /></button>
     </div>
@@ -259,7 +260,7 @@ export function FolhaResponsaveis({ aberto, onFechar, opcoes, marcados, onSalvar
     rodape={<div className="bg-white px-2.5 py-2"><button type="button" onClick={() => onSalvar(sel)} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Salvar</button></div>}>
     <div className="flex min-h-[240px] flex-col gap-3 px-4 py-3">
       {opcoes.map((o) => <label key={o.id} className="flex cursor-pointer items-center gap-3 text-base leading-6 tracking-[0.5px] text-[#15161F]">
-        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-[#FBDCEA] text-base text-[#F86EAB]">{o.nome.charAt(0)}</span>
+        <AvatarEdu letra={o.nome} />
         <span className="min-w-0 flex-1">{o.nome}</span>
         <input type="checkbox" checked={sel.includes(o.id)} onChange={(e) => setSel((s) => (e.target.checked ? [...s, o.id] : s.filter((x) => x !== o.id)))} className="size-5 shrink-0 accent-[var(--edu-p-600)]" />
       </label>)}
@@ -326,7 +327,7 @@ export function ResumoMetodoParcelas({ metodo, cartao }: { metodo: MetodoPagamen
 }
 export function CartaoParcelas({ nome, parcela, vencimento, total }: { nome: string; parcela: string; vencimento: string; total: string }) {
   return <section className="flex flex-col gap-3 rounded-xl bg-[#F8FAFC] p-4">
-    <div className="flex items-center gap-3"><span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[#FBDCEA] text-sm text-[#F86EAB]">{nome.charAt(0)}</span><h3 className="text-base leading-6 !font-bold !text-[#15161F]">{nome}</h3></div>
+    <div className="flex items-center gap-3"><AvatarEdu tamanho="sm" letra={nome} /><h3 className="text-base leading-6 !font-bold !text-[#15161F]">{nome}</h3></div>
     <div className="overflow-hidden rounded-lg border border-[#E1E7F8] bg-white text-xs leading-4 tracking-[0.4px] text-[#15161F]">
       <div className="grid grid-cols-3 bg-[#F2F4F6] py-2 text-center text-sm leading-5 font-bold"><span>Parcela</span><span>Vencimento</span><span>Total</span></div>
       <div className="grid grid-cols-3 border-t border-[#E1E7F8] py-2 text-center"><span>{parcela}</span><span>{vencimento}</span><span>{total}</span></div>

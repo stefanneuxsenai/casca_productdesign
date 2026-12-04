@@ -5,6 +5,7 @@ import { BotaoLinkPerfil, BotaoPolegar, FabFechar } from './acoes'
 import { ChipAssistivo, ChipFiltro, MarcadorBadge } from './chips'
 import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
+import { AvatarEdu, GrupoAvatares } from './avatar'
 
 // Seções da vitrine: botões, chips e selos, campos de texto longo e envio de arquivo. Registradas em src/projetos/vitrines.ts.
 const caixa = 'w-[360px] space-y-3 rounded-xl bg-white p-4'
@@ -45,6 +46,17 @@ export function VitrineChips() {
       <div className="flex flex-wrap gap-2 rounded-xl bg-white p-4">
         {['Pendentes', 'Concluídos', 'Cancelados'].map((f) => <ChipFiltro key={f} rotulo={f} selecionado={!!filtros[f]} onChange={(v) => setFiltros({ ...filtros, [f]: v })} />)}
         <ChipFiltro rotulo="Período" icone={<Search />} menu selecionado={false} onChange={() => {}} />
+      </div>
+    </Bloco>
+    <Bloco titulo="AvatarEdu (Generic_Avatar)" nota="tamanhos xs 24 a xlg 132; tipos letra, usuário e selecionado; estilos redondo e quadrado; borda branca; GrupoAvatares sobrepõe em -12px">
+      <div className="space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        {(['redondo', 'quadrado'] as const).map((estilo) => <div key={estilo} className="flex flex-wrap items-end gap-3">
+          {(['xs', 'sm', 'md', 'bg', 'lg', 'xlg'] as const).map((t) => <AvatarEdu key={t} tamanho={t} estilo={estilo} letra="Ana" />)}
+        </div>)}
+        <div className="flex flex-wrap items-center gap-3">
+          <AvatarEdu tipo="usuario" /><AvatarEdu tipo="selecionado" /><AvatarEdu letra="B" borda />
+          <GrupoAvatares><AvatarEdu letra="A" borda /><AvatarEdu tipo="usuario" borda /><AvatarEdu tipo="selecionado" borda /></GrupoAvatares>
+        </div>
       </div>
     </Bloco>
     <Bloco titulo="Etiqueta (Tag_Basic)" nota="esquemas info, positivo, perigo, aviso, neutro, marca e secundária; variantes primário, secundário, terciário e quaternário; sm 20, md 24 e lg 28; removível">

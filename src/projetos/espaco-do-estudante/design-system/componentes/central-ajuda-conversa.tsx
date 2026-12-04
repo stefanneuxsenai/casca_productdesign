@@ -1,3 +1,4 @@
+import { AvatarEdu } from './avatar'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Popover } from '@base-ui/react/popover'
 import IconSeta from '~icons/material-symbols/arrow-drop-down-rounded'
@@ -88,7 +89,7 @@ export function CabecalhoConversa({ avatar, titulo, apoio, onVoltar, onDetalhes 
 function AvatarRemetente({ tipo, nome }: { tipo: 'pessoa' | 'ia' | 'sistema'; nome: string }) {
   if (tipo === 'ia') return <AvatarConversa tipo="atendimento" className="size-8 [&_svg]:size-5" />
   if (tipo === 'sistema') return <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--edu-p-600)] text-base leading-6 font-bold text-white">e</span>
-  return <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[#FBDCEA] text-base leading-6 text-[#F86EAB]">{nome.charAt(0)}</span>
+  return <AvatarEdu tamanho="sm" letra={nome} />
 }
 export function BolhaMensagem({ de, nome, setor, avatar = 'pessoa', hora, children }: { de: 'eu' | 'outro'; nome?: string; setor?: string; avatar?: 'pessoa' | 'ia' | 'sistema'; hora: string; children: ReactNode }) {
   const minha = de === 'eu'
