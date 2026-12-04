@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ChevronDown, ChevronRight } from '@/components/icons'
+import { ChevronDown, ChevronRight, Clock } from '@/components/icons'
 import IconMensagem from '~icons/material-symbols/chat-bubble-outline'
 import IconRemedio from '~icons/material-symbols/pill'
 import IconAgenda from '~icons/material-symbols/event'
@@ -76,4 +76,39 @@ export function LinhaAlunoExpansivel({ nome, aberto, onAlternar, children }: { n
     </div>
     {aberto && children}
   </section>
+}
+
+/** Input_Time_Period: período em caixa de 36px (`#EAEFF3`, contorno `#E1E7F8`, raio 8): "00:00 até 00:00". */
+export function PeriodoHorario({ de = '00:00', ate = '00:00', className }: { de?: string; ate?: string; className?: string }) {
+  return <span className={cn('inline-flex h-9 items-center gap-2 rounded-lg border border-[#E1E7F8] bg-[#EAEFF3] px-4 text-sm leading-5 text-[#15161F]', className)}>{de}<span className="text-[#8B8B97]">até</span>{ate}</span>
+}
+
+/** Button_TimeIcon: botão de ícone de relógio (30px) ou, com `horario`, o horário definido em pílula de 32px (Time Set). */
+export function BotaoHorario({ horario, onClick }: { horario?: string; onClick?: () => void }) {
+  if (!horario) return <BotaoIcone rotulo="Definir horário" tamanho="pequeno" onClick={onClick} icone={<Clock aria-hidden />} />
+  return <button type="button" onClick={onClick} aria-label={`Horário ${horario}`} className="inline-flex h-8 items-center gap-1 rounded-full border border-[#E1E7F8] bg-white px-3 text-sm leading-5 font-medium text-[#1932D4] active:bg-[#444655]/[0.12]"><Clock className="size-[18px]" aria-hidden />{horario}</button>
+}
+
+/** Button_Group_Option_Emoji: dois botões de emoji de 48x32 unidos (2 opções); a opção marcada fica em `#E1E7F8` (cor derivada). */
+export function GrupoOpcoesEmoji({ opcoes, marcada, onChange }: { opcoes: [ReactNode, ReactNode]; marcada?: 0 | 1; onChange?: (i: 0 | 1) => void }) {
+  return <span role="radiogroup" className="inline-flex h-8">{opcoes.map((o, i) => <button key={i} type="button" role="radio" aria-checked={marcada === i} aria-label={`Opção ${i + 1}`} onClick={() => onChange?.(i as 0 | 1)}
+    className={cn('grid w-12 place-items-center border border-[#E1E7F8] text-lg leading-none', i === 0 ? 'rounded-l-full' : 'rounded-r-full border-l-0', marcada === i ? 'bg-[#E1E7F8]' : 'bg-white')}>{o}</button>)}</span>
+}
+
+/** Card_List_Time_Categories_Sleep e Card_List_Option_ItemAction: cartão de aluno (avatar 32px, nome e botão de ícone) com linhas de ações embaixo. */
+export function CartaoAlunoAcoes({ nome, medio, onAbrir, children, className }: { nome: string; /** Nome em 16 Medium (Card_List_Option_ItemAction); padrão 16 Bold. */ medio?: boolean; onAbrir?: () => void; children?: ReactNode; className?: string }) {
+  return <div className={cn('flex w-full flex-col rounded-2xl border border-[#E1E7F8] bg-white px-4', medio ? 'gap-3 py-3' : 'gap-2 py-2', className)}>
+    <div className="flex items-center gap-3"><AvatarEdu tamanho="sm" letra={nome} className="ring-1 ring-[#E1E7F8]" /><span className={cn('min-w-0 flex-1 truncate text-base leading-6 text-[#15161F]', medio ? 'font-medium' : 'font-bold')}>{nome}</span>
+      <BotaoIcone rotulo={`Abrir ${nome}`} tamanho="pequeno" onClick={onAbrir} icone={<ChevronDown aria-hidden />} /></div>
+    {children && <div className="flex items-center gap-2">{children}</div>}
+  </div>
+}
+
+/** Card_List_Time_Work: dia da semana (16 Bold) com ação e as linhas Manhã e Tarde, cada uma com o período em caixa `#EAEFF3`. */
+export function CartaoHorarioTrabalho({ dia, acao, manha, tarde }: { dia: string; acao?: ReactNode; manha?: { de: string; ate: string }; tarde?: { de: string; ate: string } }) {
+  const linha = (rotulo: string, p?: { de: string; ate: string }) => <div className="flex items-center gap-2"><span className="w-[110px] shrink-0 text-sm leading-5 text-[#15161F]">{rotulo}</span>{p ? <PeriodoHorario de={p.de} ate={p.ate} className="flex-1 justify-between" /> : <span className="flex-1 text-sm leading-5 text-[#8B8B97]">Sem horário</span>}</div>
+  return <div className="flex w-full flex-col gap-2 rounded-2xl border border-[#E1E7F8] bg-white px-4 py-2">
+    <div className="flex items-center gap-4"><span className="min-w-0 flex-1 text-base leading-6 font-bold text-[#15161F]">{dia}</span>{acao}</div>
+    <div className="flex flex-col gap-1.5">{linha('Manhã', manha)}{linha('Tarde', tarde)}</div>
+  </div>
 }

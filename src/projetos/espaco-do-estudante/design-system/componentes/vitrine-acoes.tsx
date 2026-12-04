@@ -7,7 +7,7 @@ import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
 import { AvatarEdu, GrupoAvatares } from './avatar'
 import { CartaoNotificacao, SeloNotificacao } from './notificacao'
-import { CartaoMensagemAutomatica, CartaoRemedio, CartaoSelecionavel, CartaoTurma, LinhaAlunoExpansivel } from './diario'
+import { BotaoHorario, CartaoAlunoAcoes, CartaoHorarioTrabalho, CartaoMensagemAutomatica, CartaoRemedio, CartaoSelecionavel, CartaoTurma, GrupoOpcoesEmoji, LinhaAlunoExpansivel, PeriodoHorario } from './diario'
 
 // Seções da vitrine: botões, chips e selos, campos de texto longo e envio de arquivo. Registradas em src/projetos/vitrines.ts.
 const caixa = 'w-[360px] space-y-3 rounded-xl bg-white p-4'
@@ -70,6 +70,9 @@ export function VitrineChips() {
         <CartaoSelecionavel titulo="Autorizados para retirada" descricao="Gerenciar pessoas" selecionado={opcao === 'b'} onChange={() => setOpcao('b')} />
         <CartaoMensagemAutomatica de="01/03" ate="31/03" horario="08:00 às 17:00" etiqueta="Período" mensagem="Em breve retornaremos o contato." />
         <CartaoRemedio nome="Dipirona" dosagem="10 gotas" frequencia="Todos os dias" horarios={['08:00', '14:00']} />
+        <CartaoAlunoAcoes nome="Ana Souza"><PeriodoHorario de="13:00" ate="15:00" /><BotaoHorario /></CartaoAlunoAcoes>
+        <CartaoAlunoAcoes nome="Pedro Lima" medio><GrupoOpcoesEmoji opcoes={['😴', '😊']} marcada={0} /><BotaoHorario horario="14:30" /></CartaoAlunoAcoes>
+        <CartaoHorarioTrabalho dia="Segunda-feira" manha={{ de: '08:00', ate: '12:00' }} tarde={{ de: '13:00', ate: '17:00' }} />
         <LinhaAlunoExpansivel nome="Ana Souza" aberto={alunoAberto} onAlternar={() => setAlunoAberto(!alunoAberto)}><p className="text-sm leading-5 text-[#444655]">Saída antecipada às 15h, com a mãe.</p></LinhaAlunoExpansivel>
       </div>
     </Bloco>
