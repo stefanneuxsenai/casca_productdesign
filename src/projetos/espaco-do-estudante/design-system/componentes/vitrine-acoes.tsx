@@ -7,6 +7,7 @@ import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
 import { AvatarEdu, GrupoAvatares } from './avatar'
 import { CartaoNotificacao, SeloNotificacao } from './notificacao'
+import { BarraNovaPublicacao, CabecalhoNovaPublicacao, CampoPublicacao, CartaoNovaPublicacao, LinhaNovaAcao } from './publicacao-criar'
 import { AvisoTarefaFeita, CabecalhoPublicacao, CartaoAprovacaoPublicacao, CartaoPublicacao, LinhaDetalhePost } from './publicacao-card'
 import { BotaoGerarTexto, BotaoInfoPost, BotaoReacaoPost, BotaoTituloPost, GrupoInteracaoPost, SeloFixado } from './publicacao'
 import { BotaoHorario, CartaoAlunoAcoes, CartaoHorarioTrabalho, CartaoMensagemAutomatica, CartaoRemedio, CartaoSelecionavel, CartaoTurma, GrupoOpcoesEmoji, LinhaAlunoExpansivel, PeriodoHorario } from './diario'
@@ -51,6 +52,8 @@ export function VitrineChips() {
   const [filtros, setFiltros] = useState<Record<string, boolean>>({ Pendentes: true })
   const [opcao, setOpcao] = useState<'a' | 'b'>('a')
   const [alunoAberto, setAlunoAberto] = useState(true)
+  const [novaAberta, setNovaAberta] = useState(true)
+  const [textoPost, setTextoPost] = useState('')
   return <div className="space-y-6">
     <Bloco titulo="ChipAssistivo (Assistive_Chip)" nota="contorno (padrão) ou elevado">
       <div className="flex flex-wrap gap-2 rounded-xl bg-white p-4">
@@ -92,6 +95,20 @@ export function VitrineChips() {
         <CartaoPublicacao categoria="sono" inativa autor="Marina" cargo="Professora" texto="Dormiu 1h30 após o almoço." />
         <CartaoAprovacaoPublicacao><CartaoPublicacao categoria="medicamentos" autor="Marina" cargo="Professora" texto="Dipirona às 14h." /></CartaoAprovacaoPublicacao>
         <div className="flex flex-wrap gap-2">{(['alimentacao', 'banheiro', 'acesso', 'cardapio', 'ocorrencia'] as const).map((c) => <CabecalhoPublicacao key={c} categoria={c} />)}</div>
+      </div>
+    </Bloco>
+    <Bloco titulo="Criar publicação: CampoPublicacao, LinhaNovaAcao, CartaoNovaPublicacao e BarraNovaPublicacao" nota="Publi_Input_Post, Group_Buttons_Attachment, List_Publi_NewAction, Header_Publi_New_Type, Card_Publi_EditPost e Publi_Botton_Bar_Post">
+      <div className="w-[375px] space-y-3 rounded-xl bg-[#F2F4F6] py-4">
+        <CartaoNovaPublicacao categoria="geral" titulo="Recado" aberto={novaAberta} onAlternar={() => setNovaAberta(!novaAberta)}>
+          <div className="space-y-2">
+            <CampoPublicacao valor={textoPost} onChange={setTextoPost} />
+            <LinhaNovaAcao rotulo="Marcar estudantes" contagem={2} />
+            <LinhaNovaAcao rotulo="Tipo de atividade" inativa />
+          </div>
+        </CartaoNovaPublicacao>
+        <CartaoNovaPublicacao categoria="sono" titulo="Sono" />
+        <CabecalhoNovaPublicacao categoria="medicamentos" titulo="Medicamento" />
+        <BarraNovaPublicacao />
       </div>
     </Bloco>
     <Bloco titulo="CartaoNotificacao (Card_Notification_Content) e SeloNotificacao (Icons_Notification)" nota="selos comentário, resposta, menção, atividade, reporte, medicamento, publicação e geral; citação, anexo e linhas de apoio; não lida, selecionada e destaque">

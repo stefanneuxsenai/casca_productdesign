@@ -32,6 +32,12 @@ const categorias = {
 } as const
 export type CategoriaPublicacao = keyof typeof categorias
 
+/** Círculo de 40px na cor da categoria com o ícone de 16px (Icons_Types_Categories_AgendaDigital; ícones derivados). */
+export function IconeCategoriaPublicacao({ categoria }: { categoria: CategoriaPublicacao }) {
+  const c = categorias[categoria]
+  return <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full [&>svg]:size-4" style={{ background: c.fundo, color: c.texto }}><c.Icone /></span>
+}
+
 /** Publi_Header_Types (Type=Normal): categoria, privacidade, autor e cargo. */
 export function CabecalhoPublicacao({ categoria, privacidade, autor, cargo, data }: { categoria: CategoriaPublicacao; privacidade?: string; autor?: string; cargo?: string; data?: string }) {
   const c = categorias[categoria]
