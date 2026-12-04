@@ -11,7 +11,7 @@ import { Etiqueta, type EsquemaEtiqueta } from './desempenho-conteudo'
 export function CartaoUcColapsavel({ titulo, situacao, esquema = 'info', aberto, onAlternar, children }: { titulo: string; situacao?: string; esquema?: EsquemaEtiqueta; aberto?: boolean; onAlternar?: () => void; children?: ReactNode }) {
   return <section className="w-full rounded-xl bg-white">
     <button type="button" onClick={onAlternar} aria-expanded={!!aberto} className="flex w-full items-center gap-4 px-6 py-4 text-left">
-      <span className="min-w-0 flex-1 truncate text-base leading-6 font-bold text-[#15161F]">{titulo}</span>
+      <span className="min-w-0 flex-1 text-base leading-6 font-bold text-[#15161F]">{titulo}</span>
       {situacao && <Etiqueta esquema={esquema} tamanho="lg">{situacao}</Etiqueta>}
       <ChevronDown className={cn('size-6 shrink-0 text-[#444655]', aberto && 'rotate-180')} aria-hidden />
     </button>

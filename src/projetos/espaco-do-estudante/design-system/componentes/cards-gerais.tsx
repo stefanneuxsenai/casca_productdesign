@@ -51,7 +51,7 @@ export function CartaoEmpilhado({ estilo = 'contorno', cabecalho, acaoCabecalho,
   return <article className={cn('flex w-full flex-col overflow-hidden rounded-xl', estilos[estilo], className)}>
     {(cabecalho || acaoCabecalho) && <header className="flex min-h-[72px] items-center gap-4 py-3 pr-1 pl-4"><div className="min-w-0 flex-1">{cabecalho}</div>{acaoCabecalho}</header>}
     {midia && <div className="h-[188px] w-full overflow-hidden bg-[#F2F4F6] [&>img]:size-full [&>img]:object-cover">{midia}</div>}
-    <div className="flex flex-col gap-8 p-4"><div className="flex flex-col gap-2"><h3 className="text-base leading-6 text-[#15161F]">{titulo}</h3>{apoio && <p className="text-sm leading-5 text-[#444655]">{apoio}</p>}</div>{acoes && <div className="flex gap-2">{acoes}</div>}</div>
+    <div className="flex flex-col gap-8 p-4"><div className="flex flex-col gap-2"><p className="text-base leading-6 text-[#15161F]">{titulo}</p>{apoio && <p className="text-sm leading-5 text-[#444655]">{apoio}</p>}</div>{acoes && <div className="flex gap-2">{acoes}</div>}</div>
   </article>
 }
 
