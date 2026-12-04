@@ -7,6 +7,7 @@ import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
 import { AvatarEdu, GrupoAvatares } from './avatar'
 import { CartaoNotificacao, SeloNotificacao } from './notificacao'
+import { AvisoPublicacoesAgendadas, BuscaPublicacoes, CartaoMetadadosCompacto, CartaoResumoPublicacoes, CartaoWidgetPublicacao, LinhaAutorPublicacao, MetadadosPublicacao } from './publicacao-resumo'
 import { BarraNovaPublicacao, CabecalhoNovaPublicacao, CampoPublicacao, CartaoNovaPublicacao, LinhaNovaAcao } from './publicacao-criar'
 import { AvisoTarefaFeita, CabecalhoPublicacao, CartaoAprovacaoPublicacao, CartaoPublicacao, LinhaDetalhePost } from './publicacao-card'
 import { BotaoGerarTexto, BotaoInfoPost, BotaoReacaoPost, BotaoTituloPost, GrupoInteracaoPost, SeloFixado } from './publicacao'
@@ -109,6 +110,17 @@ export function VitrineChips() {
         <CartaoNovaPublicacao categoria="sono" titulo="Sono" />
         <CabecalhoNovaPublicacao categoria="medicamentos" titulo="Medicamento" />
         <BarraNovaPublicacao />
+      </div>
+    </Bloco>
+    <Bloco titulo="Publicações: resumo, busca e metadados" nota="Card_Publi_Group_Resume, Card_Publi_Search, Card_Widget_Publi_Types, Publi_Metadata, Card_Publi_Compacted_Metadata, Card_Publi_Line_Scheduled, Publi_Line_Tittle_Post e Icon_Publi_Number">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <BuscaPublicacoes texto="Você já fez 1300 publicações" />
+        <AvisoPublicacoesAgendadas quantidade={2} />
+        <CartaoResumoPublicacoes categoria="banheiro" contagem={15} autor="Marina" cargo="Professora" />
+        <CartaoResumoPublicacoes categoria="alimentacao" autor="Marina" cargo="Professora"><MetadadosPublicacao linhas={[{ identificador: 'Estudante', texto: 'Larissa Manoela' }, { identificador: 'Tipo', texto: 'Café da manhã' }]} /></CartaoResumoPublicacoes>
+        <CartaoWidgetPublicacao categoria="geral" hora="13:30" texto="Prezados Pais/Responsáveis, gostaríamos de lembrar que a nossa reunião acontecerá na sexta-feira." />
+        <CartaoMetadadosCompacto linhas={[{ identificador: 'Estudante', texto: 'Larissa Manoela' }]} interacoes={<GrupoInteracaoPost><BotaoReacaoPost tipo="curtida" contagem={2} /></GrupoInteracaoPost>} />
+        <LinhaAutorPublicacao autor="Rosângela K." situacao="Em rascunho" />
       </div>
     </Bloco>
     <Bloco titulo="CartaoNotificacao (Card_Notification_Content) e SeloNotificacao (Icons_Notification)" nota="selos comentário, resposta, menção, atividade, reporte, medicamento, publicação e geral; citação, anexo e linhas de apoio; não lida, selecionada e destaque">

@@ -32,6 +32,12 @@ const categorias = {
 } as const
 export type CategoriaPublicacao = keyof typeof categorias
 
+/** Rótulo e cores de uma categoria de publicação (Publi_Header_Types). */
+export function infoCategoria(categoria: CategoriaPublicacao) {
+  const { rotulo, fundo, texto } = categorias[categoria]
+  return { rotulo, fundo, texto }
+}
+
 /** Círculo de 40px na cor da categoria com o ícone de 16px (Icons_Types_Categories_AgendaDigital; ícones derivados). */
 export function IconeCategoriaPublicacao({ categoria }: { categoria: CategoriaPublicacao }) {
   const c = categorias[categoria]
@@ -59,8 +65,8 @@ export function LinhaAgendamento({ texto, onEditar, onExcluir }: { texto: string
 }
 
 /** Publi_Line_Details_Metadata: linha de 32px com ícone, identificador 14 `#8B8B97` e texto 14 (tipo Link em cor principal). */
-export function LinhaDetalhePost({ identificador, texto, link, onClick }: { identificador: string; texto: string; link?: boolean; onClick?: () => void }) {
-  const corpo = <><span className="flex shrink-0 items-center gap-1 text-sm leading-5 text-[#8B8B97]"><IconGrupo className="size-4" aria-hidden />{identificador}</span><span className={cn('min-w-0 flex-1 truncate text-sm leading-5', link ? 'text-primary' : 'text-[#15161F]')}>{texto}</span></>
+export function LinhaDetalhePost({ identificador, texto, icone, link, onClick }: { identificador: string; texto: string; icone?: ReactNode; link?: boolean; onClick?: () => void }) {
+  const corpo = <><span className="flex shrink-0 items-center gap-1 text-sm leading-5 text-[#8B8B97]"><span className="grid [&>svg]:size-4">{icone ?? <IconGrupo aria-hidden />}</span>{identificador}</span><span className={cn('min-w-0 flex-1 truncate text-sm leading-5', link ? 'text-primary' : 'text-[#15161F]')}>{texto}</span></>
   const classes = 'flex min-h-8 w-full items-center gap-4 rounded-lg py-1.5 pr-4 pl-2 text-left'
   return link ? <button type="button" onClick={onClick} className={classes}>{corpo}</button> : <div className={classes}>{corpo}</div>
 }
