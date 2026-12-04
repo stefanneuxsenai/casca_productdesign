@@ -83,9 +83,9 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-// Alert_Action do EducaUI (Figma: pÃ¡gina Alerts). Tipos info, success, warning e destructive (Info, Sucesso, Aviso e Erro);
-// tamanho md (12/16, raio 12, texto 16/24) ou sm (8/12, raio 8, texto 12/16); hierarquia secundario (Ã­cone solto sobre o container),
-// primario (Ã­cone branco em cÃ­rculo de 40px na cor do tipo) ou terciario (sem fundo nem padding, texto na cor do tipo).
+// Alert_Action do EducaUI (Figma: página Alerts). Tipos info, success, warning e destructive (Info, Sucesso, Aviso e Erro);
+// tamanho md (12/16, raio 12, texto 16/24) ou sm (8/12, raio 8, texto 12/16); hierarquia secundario (ícone solto sobre o container),
+// primario (ícone branco em círculo de 40px na cor do tipo) ou terciario (sem fundo nem padding, texto na cor do tipo).
 type AlertaTipo = "info" | "success" | "warning" | "destructive"
 const alertaTipos: Record<AlertaTipo, { container: string; icone: string; circulo: string; acao: string; Icone: typeof IconInfo }> = {
   info: { container: "bg-info-container", icone: "text-info", circulo: "bg-info", acao: "text-on-info-container", Icone: IconInfo },
@@ -110,7 +110,7 @@ function Alerta({
   hierarquia?: "primario" | "secundario" | "terciario"
   titulo?: React.ReactNode
   children?: React.ReactNode
-  /** Troca o Ã­cone padrÃ£o do tipo (Figma: Icone). */
+  /** Troca o ícone padrão do tipo (Figma: Icone). */
   icone?: React.ReactNode
   semIcone?: boolean
   acao?: { rotulo: string; onClick?: () => void }

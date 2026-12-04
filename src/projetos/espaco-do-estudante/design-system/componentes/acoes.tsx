@@ -56,9 +56,9 @@ export function FabFechar({ onClick, rotulo = 'Fechar', className }: { onClick?:
   </button>
 }
 
-// BotaoIcone = Button_Icon (Figma Buttons): cÃ­rculo sÃ³ com Ã­cone. `estilo` preenchido, contorno, tonal ou padrÃ£o (sem fundo); `cor` primÃ¡ria
-// (#1932D4), neutra (#444655 preenchido, #8B8B97 no Ã­cone) ou clara (branco / Ã­cone #444655); `tamanho` grande 40 (Ã­cone 24), mÃ©dio 36 (20) ou
-// pequeno 30 (18). Pressionado = camada de 12%; desabilitado = 38% de opacidade. `rotulo` Ã© obrigatÃ³rio (aria-label e title).
+// BotaoIcone = Button_Icon (Figma Buttons): círculo só com ícone. `estilo` preenchido, contorno, tonal ou padrão (sem fundo); `cor` primária
+// (#1932D4), neutra (#444655 preenchido, #8B8B97 no ícone) ou clara (branco / ícone #444655); `tamanho` grande 40 (ícone 24), médio 36 (20) ou
+// pequeno 30 (18). Pressionado = camada de 12%; desabilitado = 38% de opacidade. `rotulo` é obrigatório (aria-label e title).
 const iconeCores = {
   preenchido: { primaria: 'bg-[#1932D4] text-white', neutra: 'bg-[#444655] text-white', clara: 'bg-white text-[#1932D4]' },
   contorno: { primaria: 'border border-[#E1E7F8] bg-white text-[#1932D4]', neutra: 'border border-[#E1E7F8] bg-white text-[#8B8B97]', clara: 'border border-[#E1E7F8] bg-white text-[#444655]' },
@@ -74,7 +74,7 @@ export function BotaoIcone({ icone, rotulo, onClick, estilo = 'contorno', cor = 
   cor?: 'primaria' | 'neutra' | 'clara'
   tamanho?: keyof typeof iconeTamanhos
   desativado?: boolean
-  /** aria-expanded, para botÃµes que abrem uma dica ou menu. */
+  /** aria-expanded, para botões que abrem uma dica ou menu. */
   expandido?: boolean
   submit?: boolean
   className?: string

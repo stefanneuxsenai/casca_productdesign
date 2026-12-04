@@ -31,8 +31,8 @@ import { MarcadorBadge } from './chips'
 //   SeletorMes        = Month (Modal_Date_Picker): ano com setas, 12 meses, Cancelar e OK.
 //   VisualizadorBoletim = Modal visualizar boletim (Tipo=Botão de ação): título, baixar, fechar, imagem e "Enviar por e-mail".
 
-// Tag_Basic (Figma Chips/Tags): esquema (cor) x variante x tamanho. Primario = preenchido, secundario = container suave (padrÃ£o das telas),
-// terciario = sÃ³ texto em negrito, quaternario = fundo branco com texto na cor. sm 20 (pÃ­lula), md 24 e lg 28 (raio 8).
+// Tag_Basic (Figma Chips/Tags): esquema (cor) x variante x tamanho. Primario = preenchido, secundario = container suave (padrão das telas),
+// terciario = só texto em negrito, quaternario = fundo branco com texto na cor. sm 20 (pílula), md 24 e lg 28 (raio 8).
 const esquemas = {
   info: { primario: 'bg-[#107CD1] text-white', secundario: 'bg-[#D6EDFF] text-[#003C6B]', quaternario: 'bg-white text-[#107CD1]', terciario: 'text-[#107CD1]' },
   positivo: { primario: 'bg-[#27862C] text-white', secundario: 'bg-[#D0FFD2] text-[#154617]', quaternario: 'bg-white text-[#154617]', terciario: 'text-[#27862C]' },
