@@ -7,6 +7,7 @@ import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
 import { AvatarEdu, GrupoAvatares } from './avatar'
 import { CartaoNotificacao, SeloNotificacao } from './notificacao'
+import { CartaoMensagemAutomatica, CartaoRemedio, CartaoSelecionavel, CartaoTurma, LinhaAlunoExpansivel } from './diario'
 
 // Seções da vitrine: botões, chips e selos, campos de texto longo e envio de arquivo. Registradas em src/projetos/vitrines.ts.
 const caixa = 'w-[360px] space-y-3 rounded-xl bg-white p-4'
@@ -46,6 +47,8 @@ export function VitrineBotoes() {
 
 export function VitrineChips() {
   const [filtros, setFiltros] = useState<Record<string, boolean>>({ Pendentes: true })
+  const [opcao, setOpcao] = useState<'a' | 'b'>('a')
+  const [alunoAberto, setAlunoAberto] = useState(true)
   return <div className="space-y-6">
     <Bloco titulo="ChipAssistivo (Assistive_Chip)" nota="contorno (padrão) ou elevado">
       <div className="flex flex-wrap gap-2 rounded-xl bg-white p-4">
@@ -58,6 +61,16 @@ export function VitrineChips() {
       <div className="flex flex-wrap gap-2 rounded-xl bg-white p-4">
         {['Pendentes', 'Concluídos', 'Cancelados'].map((f) => <ChipFiltro key={f} rotulo={f} selecionado={!!filtros[f]} onChange={(v) => setFiltros({ ...filtros, [f]: v })} />)}
         <ChipFiltro rotulo="Período" icone={<Search />} menu selecionado={false} onChange={() => {}} />
+      </div>
+    </Bloco>
+    <Bloco titulo="Diário escolar: CartaoTurma, CartaoSelecionavel, CartaoMensagemAutomatica, CartaoRemedio e LinhaAlunoExpansivel" nota="Card_Class_ADM_Diaries, Card_Check_Box, Card_Automatic_Message, Card_Metadata_Student_Details (Remédio) e Card_Details_EarlyDepartureResponsible">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoTurma nome="Turma do Sol" destaque="4 diários" />
+        <CartaoSelecionavel titulo="Saída antecipada" descricao="Aviso à escola" selecionado={opcao === 'a'} onChange={() => setOpcao('a')} />
+        <CartaoSelecionavel titulo="Autorizados para retirada" descricao="Gerenciar pessoas" selecionado={opcao === 'b'} onChange={() => setOpcao('b')} />
+        <CartaoMensagemAutomatica de="01/03" ate="31/03" horario="08:00 às 17:00" etiqueta="Período" mensagem="Em breve retornaremos o contato." />
+        <CartaoRemedio nome="Dipirona" dosagem="10 gotas" frequencia="Todos os dias" horarios={['08:00', '14:00']} />
+        <LinhaAlunoExpansivel nome="Ana Souza" aberto={alunoAberto} onAlternar={() => setAlunoAberto(!alunoAberto)}><p className="text-sm leading-5 text-[#444655]">Saída antecipada às 15h, com a mãe.</p></LinhaAlunoExpansivel>
       </div>
     </Bloco>
     <Bloco titulo="CartaoNotificacao (Card_Notification_Content) e SeloNotificacao (Icons_Notification)" nota="selos comentário, resposta, menção, atividade, reporte, medicamento, publicação e geral; citação, anexo e linhas de apoio; não lida, selecionada e destaque">
