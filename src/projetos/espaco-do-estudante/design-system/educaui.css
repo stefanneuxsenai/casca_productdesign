@@ -23,7 +23,7 @@ html.ds-educaui[data-tema="responsavel"] { --edu-p-100: #CEF5ED; --edu-p-200: #E
 
 /* Design System EducaUI (Figma "EducaUI - Design System", coleção M3, modo Light_Mode; docs/design-system.md) — só no protótipo (iframe ?frame=1, classe posta em main.tsx).
    A casca de jornadas não recebe a classe e mantém seu visual próprio. */
-html.ds-educaui {
+html.ds-educaui, html.ds-educaui .dark .vitrine-clara {
     --font-sans: 'Roboto Variable', sans-serif;
     --background: #FFFFFF;
     --foreground: #15161F;
