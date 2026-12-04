@@ -7,6 +7,7 @@ import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
 import { AvatarEdu, GrupoAvatares } from './avatar'
 import { CartaoNotificacao, SeloNotificacao } from './notificacao'
+import { AlertaIcone, CartaoLinkDestaque, CartaoLinkInterativo, CartaoNoticiaImagem, CartaoNotasWidget, GrupoAvisosHome } from './home'
 import { CartaoEstudanteCotista, CartaoFichaCotista, CartaoResumoCotista, LinhaEstudanteCotista } from './cotistas'
 import { AvisoPublicacoesAgendadas, BuscaPublicacoes, CartaoMetadadosCompacto, CartaoResumoPublicacoes, CartaoWidgetPublicacao, LinhaAutorPublicacao, MetadadosPublicacao } from './publicacao-resumo'
 import { BarraNovaPublicacao, CabecalhoNovaPublicacao, CampoPublicacao, CartaoNovaPublicacao, LinhaNovaAcao } from './publicacao-criar'
@@ -56,6 +57,7 @@ export function VitrineChips() {
   const [alunoAberto, setAlunoAberto] = useState(true)
   const [novaAberta, setNovaAberta] = useState(true)
   const [textoPost, setTextoPost] = useState('')
+  const [avisoHome, setAvisoHome] = useState(0)
   return <div className="space-y-6">
     <Bloco titulo="ChipAssistivo (Assistive_Chip)" nota="contorno (padrão) ou elevado">
       <div className="flex flex-wrap gap-2 rounded-xl bg-white p-4">
@@ -122,6 +124,17 @@ export function VitrineChips() {
         <CartaoWidgetPublicacao categoria="geral" hora="13:30" texto="Prezados Pais/Responsáveis, gostaríamos de lembrar que a nossa reunião acontecerá na sexta-feira." />
         <CartaoMetadadosCompacto linhas={[{ identificador: 'Estudante', texto: 'Larissa Manoela' }]} interacoes={<GrupoInteracaoPost><BotaoReacaoPost tipo="curtida" contagem={2} /></GrupoInteracaoPost>} />
         <LinhaAutorPublicacao autor="Rosângela K." situacao="Em rascunho" />
+      </div>
+    </Bloco>
+    <Bloco titulo="Home: notas, atalhos, notícia e avisos" nota="Card_Widget_Grades_Chart, Card_Links_Interactive (Details, Label e Highlighted), Card_Body_Blog_Image, Card_Body_Alert_Icon e Group_Slider_Alert">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoNotasWidget curso="Técnico em Desenvolvimento de Sistemas" modalidade="Ensino médio integrado" disciplinas={[{ disciplina: 'Mundo do Trabalho', cor: '#5C3FC7', media: '5,00', faltas: 3 }, { disciplina: 'Matemática e suas Tecnologias I', cor: '#58A04A', media: '7,50', faltas: 0 }]} />
+        <CartaoNotasWidget vazio />
+        <div className="grid grid-cols-2 gap-2"><CartaoLinkInterativo titulo="Mensagens" descricao="2 novas" /><CartaoLinkInterativo titulo="Biblioteca" horizontal /></div>
+        <CartaoLinkDestaque titulo="Ambiente Virtual de Aprendizagem (AVA)" descricao="Atividades, trabalhos, avaliações e mais" />
+        <CartaoNoticiaImagem data="Há 3 horas" titulo="Vem aí o 8º Encontro do nosso Clube de Leitura online" />
+        <AlertaIcone tipo="primario">Seu termo de rematrícula está disponível para assinatura.</AlertaIcone>
+        <GrupoAvisosHome avisos={['Seu termo de rematrícula está disponível.', 'Confira o novo quadro de horários.']} atual={avisoHome} onSelect={setAvisoHome} />
       </div>
     </Bloco>
     <Bloco titulo="Cotistas: linha, ficha, estudante e resumo" nota="Body_Title_Tag_Cotista, Card_Interative_Types_Cotista (2) e Card_StatusNumber_Interative_Types_Cotista">
