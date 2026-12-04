@@ -55,3 +55,31 @@ export function FabFechar({ onClick, rotulo = 'Fechar', className }: { onClick?:
     <span className="grid size-[30px] place-items-center rounded-full bg-[#F2F4F6] text-[#444655] shadow-sm transition-colors hover:bg-[#E1E3E5]"><X className="size-[18px]" aria-hidden /></span>
   </button>
 }
+
+// BotaoIcone = Button_Icon (Figma Buttons): cÃ­rculo sÃ³ com Ã­cone. `estilo` preenchido, contorno, tonal ou padrÃ£o (sem fundo); `cor` primÃ¡ria
+// (#1932D4), neutra (#444655 preenchido, #8B8B97 no Ã­cone) ou clara (branco / Ã­cone #444655); `tamanho` grande 40 (Ã­cone 24), mÃ©dio 36 (20) ou
+// pequeno 30 (18). Pressionado = camada de 12%; desabilitado = 38% de opacidade. `rotulo` Ã© obrigatÃ³rio (aria-label e title).
+const iconeCores = {
+  preenchido: { primaria: 'bg-[#1932D4] text-white', neutra: 'bg-[#444655] text-white', clara: 'bg-white text-[#1932D4]' },
+  contorno: { primaria: 'border border-[#E1E7F8] bg-white text-[#1932D4]', neutra: 'border border-[#E1E7F8] bg-white text-[#8B8B97]', clara: 'border border-[#E1E7F8] bg-white text-[#444655]' },
+  tonal: { primaria: 'bg-[#EDEFF1] text-[#1932D4]', neutra: 'bg-[#F2F4F6] text-[#8B8B97]', clara: 'bg-white text-[#444655]' },
+  padrao: { primaria: 'text-[#1932D4]', neutra: 'text-[#8B8B97]', clara: 'text-white' },
+} as const
+const iconeTamanhos = { grande: 'size-10 [&_svg]:size-6', medio: 'size-9 [&_svg]:size-5', pequeno: 'size-[30px] [&_svg]:size-[18px]' } as const
+export function BotaoIcone({ icone, rotulo, onClick, estilo = 'contorno', cor = 'primaria', tamanho = 'grande', desativado, expandido, submit, className }: {
+  icone: ReactNode
+  rotulo: string
+  onClick?: () => void
+  estilo?: keyof typeof iconeCores
+  cor?: 'primaria' | 'neutra' | 'clara'
+  tamanho?: keyof typeof iconeTamanhos
+  desativado?: boolean
+  /** aria-expanded, para botÃµes que abrem uma dica ou menu. */
+  expandido?: boolean
+  submit?: boolean
+  className?: string
+}) {
+  const camada = estilo === 'preenchido' ? 'active:bg-[#F8FAFC]/[0.12]' : estilo === 'tonal' ? 'active:bg-[#1A1B23]/[0.12]' : 'active:bg-[#444655]/[0.12]'
+  return <button type={submit ? 'submit' : 'button'} aria-label={rotulo} title={rotulo} onClick={onClick} disabled={desativado} aria-expanded={expandido}
+    className={cn('grid shrink-0 place-items-center rounded-full transition-colors disabled:opacity-[0.38]', iconeTamanhos[tamanho], iconeCores[estilo][cor], camada, className)}>{icone}</button>
+}

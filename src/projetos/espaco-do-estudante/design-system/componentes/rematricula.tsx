@@ -1,3 +1,4 @@
+import { BotaoIcone } from './acoes'
 import { AvatarEdu } from './avatar'
 import { Alerta } from '@/components/ui/alert'
 import { useState, type ReactNode } from 'react'
@@ -246,7 +247,7 @@ export function CartaoResponsavelFinanceiro({ nome, cpf, porcentagem, total, edi
     <div className="flex items-center gap-3">
       <AvatarEdu letra={nome} />
       <span className="flex min-w-0 flex-1 flex-col"><span className="text-sm leading-5 font-bold tracking-[0.25px] text-[#15161F]">{nome}</span><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{cpf}</span></span>
-      <button type="button" onClick={onRemover} disabled={!onRemover} aria-label={`Remover ${nome}`} className="grid size-10 shrink-0 place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] active:bg-[var(--edu-p-100)] disabled:text-[var(--edu-p-600)]/30"><IconLixeira className="size-6" aria-hidden /></button>
+      <BotaoIcone rotulo={`Remover ${nome}`} onClick={onRemover} desativado={!onRemover} icone={<IconLixeira aria-hidden />} />
     </div>
     {mostrarControle && <ControleProporcao valor={porcentagem} onChange={onChange} desabilitado={!onChange} rotulo={`Porcentagem de ${nome}`} />}
     <div className="flex items-center justify-between border-t border-[#E1E7F8] pt-3 text-sm leading-5 tracking-[0.25px] text-[#444655]"><span>Total</span><span className={cn('rounded-lg bg-[#F2F4F6] px-3 py-2 font-medium', editavel ? 'text-[#15161F]' : 'text-[#8B8B97]')}>{total}</span></div>

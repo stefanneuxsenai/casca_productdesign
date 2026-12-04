@@ -1,3 +1,4 @@
+import { BotaoIcone } from './acoes'
 import { Alerta } from '@/components/ui/alert'
 import { useState, type ReactNode } from 'react'
 import IconSeta from '~icons/material-symbols/arrow-right-rounded'
@@ -68,7 +69,7 @@ export function AvisoTipo({ children }: { children: ReactNode }) {
   return <Alerta tipo="info" titulo={children} />
 }
 export function BotaoInfoFormato({ aberto, onClick }: { aberto: boolean; onClick: () => void }) {
-  return <button type="button" onClick={onClick} aria-expanded={aberto} aria-label="Sobre o formato do documento" className="grid size-8 place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] active:bg-[var(--edu-p-100)]"><IconInfoContorno className="size-5" aria-hidden /></button>
+  return <BotaoIcone rotulo="Sobre o formato do documento" tamanho="pequeno" expandido={aberto} onClick={onClick} icone={<IconInfoContorno aria-hidden />} />
 }
 export function FolhaTiposRequerimento({ aberto, onFechar, tipos, selecionado, onEscolher }: { aberto: boolean; onFechar: () => void; tipos: { id: string; nome: string; subtitulo: string; categoria: string }[]; selecionado?: string; onEscolher: (id: string) => void }) {
   const [busca, setBusca] = useState('')

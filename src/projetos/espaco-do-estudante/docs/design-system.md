@@ -381,6 +381,7 @@ Ficam em `design-system/componentes/` e aparecem na vitrine (seções do projeto
 
 ### Botões do app (`componentes/acoes.tsx`)
 - `BotaoLinkPerfil` (Button_Link_Profile): atalho em linha com ícone em círculo de 32px (`#F2F4F6`), rótulo 14/20 e seta `#ABAAB4`; `selecionado` (cor principal a 5%), `selo` (estado Notificação) e `interruptor` (estado Switch).
+- `BotaoIcone` (Button_Icon, `componentes/acoes.tsx`): círculo só com ícone e `rotulo` obrigatório (aria-label e title). `estilo` preenchido (`#1932D4`, neutra `#444655`, clara branca), contorno (branco com borda `#E1E7F8`, o padrão), tonal (`#EDEFF1`, neutra `#F2F4F6`, clara branca) ou padrão (sem fundo); `cor` primária (ícone `#1932D4`), neutra (`#8B8B97`) ou clara (`#444655`, e branco no estilo padrão); `tamanho` grande 40 (ícone 24), médio 36 (20) ou pequeno 30 (18). Pressionado é uma camada de 12% e desabilitado fica a 38% de opacidade. Usado no voltar dos cabeçalhos, na lixeira do responsável financeiro, no (i) do formato do documento e em "Ver dependentes". Os `size="icon"` do `Button` ficam para a casca. Ainda sem troca: voltar e fechar sem contorno (`busca.tsx`, `quadro-horarios.tsx`, `central-ajuda-conversa.tsx`), baixar em `documentos.tsx` e o envio de `desempenho-ra.tsx`.
 - `BotaoPolegar` (Thumbs_Button): útil / não útil, 40px com contorno; ativo com o ícone preenchido na cor principal.
 - `FabFechar` (Small FAB_Button_Close): X em círculo de 30px `#F2F4F6`, área de toque de 46px.
 

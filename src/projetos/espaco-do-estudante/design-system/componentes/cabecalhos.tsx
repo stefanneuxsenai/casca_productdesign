@@ -1,3 +1,4 @@
+import { BotaoIcone } from './acoes'
 import type { ReactNode } from 'react'
 import { ArrowLeft, ChevronLeft, X } from '@/components/icons'
 import { Button } from '@/components/ui/button'
@@ -79,7 +80,7 @@ export function CabecalhoApp({ titulo, subtitulo, tituloGrande, tamanho = 'padra
 /** Cabeçalho de página no desktop (Header_Types "Desktop"): botão circular de voltar e título 20/28 Bold. */
 export function CabecalhoDesktop({ titulo, onVoltar, acoes, className }: { titulo: string; onVoltar?: () => void; acoes?: ReactNode; className?: string }) {
   return <header className={cn('flex min-h-10 items-center gap-3', className)}>
-    {onVoltar && <button type="button" aria-label="Voltar" title="Voltar" onClick={onVoltar} className="grid size-8 shrink-0 place-items-center rounded-full border border-[#E1E7F8] bg-white text-primary transition-colors hover:bg-[var(--edu-p-100,#E1E7F8)] [&_svg]:size-[18px]"><ArrowLeft aria-hidden /></button>}
+    {onVoltar && <BotaoIcone rotulo="Voltar" tamanho="pequeno" onClick={onVoltar} icone={<ArrowLeft aria-hidden />} />}
     <h1 className="min-w-0 flex-1 truncate text-xl leading-7 font-bold !text-[#15161F]">{titulo}</h1>
     {acoes && <div className="flex shrink-0 items-center gap-2">{acoes}</div>}
   </header>
@@ -98,7 +99,7 @@ export type CabecalhoFolhaProps = {
 export function CabecalhoFolha({ titulo, tipo = 'fechar', onFechar, onVoltar, className }: CabecalhoFolhaProps) {
   const fechar = onFechar && <button type="button" aria-label="Fechar" title="Fechar" onClick={onFechar} className="grid size-[30px] shrink-0 place-items-center rounded-full bg-[#F2F4F6] text-[#444655] transition-colors hover:bg-[#E1E3E5] active:scale-95 [&_svg]:size-[18px]"><X aria-hidden /></button>
   return <div data-cabecalho-folha className={cn('relative flex min-h-12 items-center gap-2.5 border-b border-[#E1E7F8] px-4 py-3', className)}>
-    {tipo === 'voltar' && onVoltar && <button type="button" aria-label="Voltar" title="Voltar" onClick={onVoltar} className="grid size-[30px] shrink-0 place-items-center rounded-full border border-[#E1E7F8] bg-white text-primary transition-colors hover:bg-[var(--edu-p-100,#E1E7F8)] [&_svg]:size-[18px]"><ChevronLeft aria-hidden /></button>}
+    {tipo === 'voltar' && onVoltar && <BotaoIcone rotulo="Voltar" tamanho="pequeno" onClick={onVoltar} icone={<ChevronLeft aria-hidden />} />}
     {tipo === 'duplo' && <div className="shrink-0">{onVoltar && <BotaoCabecalho rotulo="Voltar" voltar onClick={onVoltar} />}</div>}
     {titulo && <h2 className={cn('min-w-0 truncate text-base leading-6 font-medium !text-[#15161F]', tipo === 'duplo' ? 'pointer-events-none absolute inset-x-24 text-center' : 'flex-1')}>{titulo}</h2>}
     {tipo !== 'voltar' && <div className="ml-auto shrink-0">{fechar}</div>}

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Bell, CalendarDays, FileText, Moon, Search, Star, Wallet } from '@/components/icons'
 import { Bloco } from '@/pages/vitrine-ui'
-import { BotaoLinkPerfil, BotaoPolegar, FabFechar } from './acoes'
+import { BotaoIcone, BotaoLinkPerfil, BotaoPolegar, FabFechar } from './acoes'
 import { ChipAssistivo, ChipFiltro, MarcadorBadge } from './chips'
 import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
@@ -20,6 +20,17 @@ export function VitrineBotoes() {
         <BotaoLinkPerfil rotulo="Documentos" icone={<FileText />} selecionado onClick={() => {}} />
         <BotaoLinkPerfil rotulo="Notificações" icone={<Bell />} selo={<MarcadorBadge valor={3} hierarquia="alerta" />} onClick={() => {}} />
         <BotaoLinkPerfil rotulo="Modo escuro" icone={<Moon />} interruptor={{ ligado: noturno, onChange: setNoturno }} />
+      </div>
+    </Bloco>
+    <Bloco titulo="BotaoIcone (Button_Icon)" nota="estilos preenchido, contorno, tonal e padrão; cores primária, neutra e clara; tamanhos grande 40, médio 36 e pequeno 30; desabilitado a 38%">
+      <div className="space-y-3 rounded-xl bg-[#444655] p-4">
+        {(['preenchido', 'contorno', 'tonal', 'padrao'] as const).map((e) => <div key={e} className="flex flex-wrap items-center gap-3">
+          <span className="w-20 text-xs text-white">{e}</span>
+          {(['primaria', 'neutra', 'clara'] as const).map((c) => <BotaoIcone key={c} estilo={e} cor={c} rotulo={`${e} ${c}`} icone={<Star />} />)}
+          <BotaoIcone estilo={e} tamanho="medio" rotulo={`${e} médio`} icone={<Star />} />
+          <BotaoIcone estilo={e} tamanho="pequeno" rotulo={`${e} pequeno`} icone={<Star />} />
+          <BotaoIcone estilo={e} desativado rotulo={`${e} desabilitado`} icone={<Star />} />
+        </div>)}
       </div>
     </Bloco>
     <Bloco titulo="BotaoPolegar (Thumbs_Button) e FabFechar (Small FAB_Button_Close)">
