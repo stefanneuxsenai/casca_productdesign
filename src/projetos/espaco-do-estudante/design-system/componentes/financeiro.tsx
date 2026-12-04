@@ -1,3 +1,4 @@
+import { Alerta } from '@/components/ui/alert'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import IconCopiar from '~icons/material-symbols/content-copy-rounded'
@@ -50,10 +51,7 @@ export function ResumoCobrancas({ pagos, vencidos, aVencer }: { pagos: number; v
 
 /** Alert_Action: informativo (#D6EDFF, ícone #107CD1) ou aviso (#FFE8CD, ícone #BB6401); título em negrito, salvo `tituloRegular`. */
 export function AvisoInfo({ titulo, texto, esquema = 'info', tituloRegular }: { titulo: string; texto?: string; esquema?: 'info' | 'aviso'; tituloRegular?: boolean }) {
-  return <div role="note" className={cn('flex gap-3 rounded-lg px-3 py-2', esquema === 'info' ? 'bg-[#D6EDFF]' : 'bg-[#FFE8CD]')}>
-    <IconInfo className={cn('size-6 shrink-0', esquema === 'info' ? 'text-[#107CD1]' : 'text-[#BB6401]')} aria-hidden />
-    <div className="flex min-w-0 flex-1 flex-col gap-1 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><p className={tituloRegular ? undefined : 'font-bold'}>{titulo}</p>{texto && <p>{texto}</p>}</div>
-  </div>
+  return <Alerta tipo={esquema === 'info' ? 'info' : 'warning'} titulo={tituloRegular ? undefined : titulo}>{tituloRegular ? <p>{titulo}</p> : null}{texto ? <p>{texto}</p> : null}</Alerta>
 }
 
 /** Dica (Tooltip) que abre acima do botão ao tocar; fecha tocando fora. */

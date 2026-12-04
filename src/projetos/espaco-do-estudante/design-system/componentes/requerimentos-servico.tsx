@@ -1,8 +1,8 @@
+import { Alerta } from '@/components/ui/alert'
 import { useState, type ReactNode } from 'react'
 import IconSeta from '~icons/material-symbols/arrow-right-rounded'
 import IconSetaDireita from '~icons/material-symbols/arrow-forward-ios-rounded'
 import IconBaixarArquivo from '~icons/material-symbols/download-rounded'
-import IconInfo from '~icons/material-symbols/info-outline-rounded'
 import IconBaixo from '~icons/material-symbols/keyboard-arrow-down-rounded'
 import IconCima from '~icons/material-symbols/keyboard-arrow-up-rounded'
 import IconCerto from '~icons/material-symbols/check-rounded'
@@ -27,7 +27,7 @@ export function RotuloCampo({ children, obrigatorio, apoio }: { children: ReactN
   return <div className="flex flex-col gap-1"><span className="text-base leading-6 !font-bold tracking-[0.15px] text-[#15161F]">{children}{obrigatorio && <span className="text-[#D41F1F]">*</span>}</span>{apoio && <span className="text-base leading-6 tracking-[0.5px] text-[#15161F]">{apoio}</span>}</div>
 }
 export function AvisoLaranja({ children }: { children: ReactNode }) {
-  return <div role="note" className="flex items-start gap-3 rounded-lg bg-[#FFE8CD] px-3 py-2 text-xs leading-4 font-bold tracking-[0.4px] text-[#15161F]"><IconInfo className="size-6 shrink-0 text-[#BB6401]" aria-hidden /><p className="self-center">{children}</p></div>
+  return <Alerta tipo="warning" titulo={children} />
 }
 export function CampoResponsavel({ nome, cpf, onClick }: { nome?: string; cpf?: string; onClick: () => void }) {
   return <button type="button" onClick={onClick} aria-label={`Responsável Financeiro: ${nome ?? 'selecionar'}`} className="flex w-full items-center gap-4 text-left">
@@ -124,7 +124,7 @@ export function GrupoRadio({ rotulo, opcoes, valor, onChange }: { rotulo: string
     <input type="radio" name={rotulo} checked={valor === o} onChange={() => onChange(o)} className="size-5 accent-[var(--edu-p-600)]" />{o}</label>)}</div>
 }
 export function AlertaVermelho({ children }: { children: ReactNode }) {
-  return <div role="alert" className="flex items-center gap-3 rounded-lg bg-[#FFE0E0] px-3 py-3 text-xs leading-4 font-bold tracking-[0.4px] text-[#15161F]"><IconInfo className="size-6 shrink-0 text-[#D41F1F]" aria-hidden />{children}</div>
+  return <Alerta tipo="destructive" titulo={children} />
 }
 export function RodapeResumo({ itens }: { itens: string[] }) {
   const [todos, setTodos] = useState(false)

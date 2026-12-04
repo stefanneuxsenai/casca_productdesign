@@ -28,6 +28,7 @@ import { Label } from '@/components/ui/label'
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Alerta } from '@/components/ui/alert'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { toast } from 'sonner'
@@ -92,6 +93,12 @@ function UiDemo({ id }: { id: string }) {
     <Button size="icon-sm" variant="destructive-ghost" aria-label="Excluir" tooltip="Excluir"><Trash2 /></Button>
     <Badge>Badge</Badge><Badge variant="secondary" data-tone="green">Confirmado</Badge><Badge variant="outline">Neutro</Badge><Avatar><AvatarFallback>PS</AvatarFallback></Avatar>
     <div className="rounded-lg bg-white p-3"><LogoWordmark /></div>
+    <div className="grid w-full max-w-2xl gap-3">
+      <Alerta tipo="info" titulo="Informativo (sm, secundário)">Texto de apoio do alerta.</Alerta>
+      <Alerta tipo="warning" titulo="Aviso com ação" acao={{ rotulo: 'Solicitar segunda chamada' }} />
+      <Alerta tipo="success" tamanho="md" hierarquia="primario" titulo="Sucesso (md, primário)" onFechar={() => {}}>Ícone em círculo de 40px.</Alerta>
+      <Alerta tipo="destructive" hierarquia="terciario" titulo="Erro (terciário, sem fundo)">Texto na cor do tipo.</Alerta>
+    </div>
   </div>
   if (id === 'ui-formularios') return <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
     <div className="grid gap-2"><Label htmlFor="ds-input">Campo de texto</Label><Input id="ds-input" placeholder="Digite para experimentar" /></div>

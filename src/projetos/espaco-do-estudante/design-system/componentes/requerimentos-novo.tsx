@@ -1,7 +1,7 @@
+import { Alerta } from '@/components/ui/alert'
 import { useState, type ReactNode } from 'react'
 import IconSeta from '~icons/material-symbols/arrow-right-rounded'
 import IconSetaBaixo from '~icons/material-symbols/arrow-drop-down-rounded'
-import IconInfo from '~icons/material-symbols/info-rounded'
 import IconInfoContorno from '~icons/material-symbols/info-outline-rounded'
 import IconCerto from '~icons/material-symbols/check-rounded'
 import IconBusca from '~icons/material-symbols/search-rounded'
@@ -65,7 +65,7 @@ export function CaixaMarcar({ rotulo, marcada, desabilitada, onChange }: { rotul
       <span aria-hidden className={cn('grid size-[18px] place-items-center rounded-[2px]', marcada ? 'bg-[var(--edu-p-600)] text-white' : 'border-2 border-[#8B8B97]')}>{marcada && <IconCerto className="size-4" />}</span></span>{rotulo}</label>
 }
 export function AvisoTipo({ children }: { children: ReactNode }) {
-  return <div role="note" className="flex items-start gap-3 rounded-lg bg-[#D6EDFF] p-3 text-xs leading-4 font-bold tracking-[0.4px] text-[#003C6B]"><IconInfo className="size-6 shrink-0 text-[#1E88E5]" aria-hidden /><p>{children}</p></div>
+  return <Alerta tipo="info" titulo={children} />
 }
 export function BotaoInfoFormato({ aberto, onClick }: { aberto: boolean; onClick: () => void }) {
   return <button type="button" onClick={onClick} aria-expanded={aberto} aria-label="Sobre o formato do documento" className="grid size-8 place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] active:bg-[var(--edu-p-100)]"><IconInfoContorno className="size-5" aria-hidden /></button>

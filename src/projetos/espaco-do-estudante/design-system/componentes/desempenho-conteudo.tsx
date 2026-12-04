@@ -1,3 +1,4 @@
+import { Alerta } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
@@ -6,7 +7,6 @@ import IconAvancar from '~icons/material-symbols/arrow-forward-ios-rounded'
 import IconVoltar from '~icons/material-symbols/arrow-back-ios-rounded'
 import IconSeta from '~icons/material-symbols/arrow-drop-down-rounded'
 import IconCalendario from '~icons/material-symbols/calendar-month-rounded'
-import IconInfo from '~icons/material-symbols/info-rounded'
 import IconFiltro from '~icons/material-symbols/filter-list-rounded'
 import IconCracha from '~icons/material-symbols/badge-rounded'
 import IconAnterior from '~icons/material-symbols/chevron-left-rounded'
@@ -154,10 +154,7 @@ export function CartaoFrequencia({ dia, semana, titulo, apoio, tipo, prova, onCl
 
 /** Aviso com ação (Alert_Action Type=Aviso, Hierarchy=Secundária): fundo #FFE8CD, ícone, texto 12/16 Bold e link. */
 export function AlertaAcao({ texto, acao, onAcao }: { texto: string; acao: string; onAcao?: () => void }) {
-  return <div role="note" className="flex gap-3 rounded-lg bg-[#FFE8CD] px-3 py-2">
-    <IconInfo className="size-6 shrink-0 text-[#BB6401]" aria-hidden />
-    <div className="flex flex-col gap-2 text-xs leading-4 font-bold tracking-[0.4px]"><p className="text-[#15161F]">{texto}</p><button type="button" onClick={onAcao} className="w-fit text-[#773F00]">{acao}</button></div>
-  </div>
+  return <Alerta tipo="warning" titulo={texto} acao={{ rotulo: acao, onClick: onAcao }} />
 }
 
 /** Paginação (Pagination Group): anterior, páginas e próxima; página atual na cor principal forte. */

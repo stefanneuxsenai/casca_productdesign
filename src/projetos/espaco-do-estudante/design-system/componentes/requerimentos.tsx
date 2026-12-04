@@ -1,3 +1,4 @@
+import { Alerta } from '@/components/ui/alert'
 import { useState, type ReactNode } from 'react'
 import IconCodigo from '~icons/material-symbols/barcode'
 import IconDocumento from '~icons/material-symbols/description-rounded'
@@ -62,7 +63,7 @@ export function CartaoRequerimento({ id, titulo, situacao, contato, solicitadoEm
   </article>
 }
 export function AvisoBoletoVencido({ className }: { className?: string }) {
-  return <div role="note" className={cn('rounded-lg bg-[#FFE0C2] px-3 py-2 text-xs leading-4 tracking-[0.4px] text-[#15161F]', className)}><b className="block">Boleto vencido ou cancelado</b>Para dar continuidade à solicitação, realize um novo requerimento para gerar um novo boleto.</div>
+  return <Alerta tipo="warning" semIcone titulo="Boleto vencido ou cancelado" className={className}>Para dar continuidade à solicitação, realize um novo requerimento para gerar um novo boleto.</Alerta>
 }
 function LinhaCabecalho({ icone, children }: { icone: ReactNode; children: ReactNode }) {
   return <div className="flex items-center gap-3 text-sm leading-5 tracking-[0.25px] text-white"><span className="grid size-5 shrink-0 place-items-center rounded-full bg-white text-[var(--edu-p-600)] [&>svg]:size-3.5" aria-hidden>{icone}</span><span>{children}</span></div>

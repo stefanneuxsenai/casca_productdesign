@@ -1,3 +1,4 @@
+import { Alerta } from '@/components/ui/alert'
 import { useState, type ReactNode } from 'react'
 import IconLixeira from '~icons/material-symbols/delete-rounded'
 import IconInfo from '~icons/material-symbols/info-outline-rounded'
@@ -115,10 +116,7 @@ export function DialogoCargaHoraria({ aberto, onFechar, onConfirmar, horas }: { 
 }
 /** Aviso laranja de UCs pendentes ou reprovadas (Figma 12845). */
 export function AvisoUcsPendentes() {
-  return <div role="alert" className="rounded-lg border border-[#F5A524] bg-[#FFF4E0] p-3 text-sm leading-5 tracking-[0.25px] text-[#15161F]">
-    <p className="font-medium">Você possui Unidades Curriculares pendentes ou reprovadas de outros períodos.</p>
-    <p>A confirmação da rematrícula dependerá da análise da Coordenação e da definição das turmas pela Secretaria. Aguarde novas orientações.</p>
-  </div>
+  return <Alerta tipo="warning" titulo="Você possui Unidades Curriculares pendentes ou reprovadas de outros períodos.">A confirmação da rematrícula dependerá da análise da Coordenação e da definição das turmas pela Secretaria. Aguarde novas orientações.</Alerta>
 }
 // RegimePermanencia = Card_UC_Details_Price_Selectable do Figma 12925: título 16 Bold, caixa de seleção, "Turma:", horário e faixa "Valor"
 //                     (cinza #EDEFF1; azul com texto branco quando marcado). A opção Integral tem "Período Completo" e "Ver atividades".
