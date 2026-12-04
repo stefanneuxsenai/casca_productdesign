@@ -7,6 +7,7 @@ import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
 import { AvatarEdu, GrupoAvatares } from './avatar'
 import { CartaoNotificacao, SeloNotificacao } from './notificacao'
+import { BotaoGerarTexto, BotaoInfoPost, BotaoReacaoPost, BotaoTituloPost, GrupoInteracaoPost, SeloFixado } from './publicacao'
 import { BotaoHorario, CartaoAlunoAcoes, CartaoHorarioTrabalho, CartaoMensagemAutomatica, CartaoRemedio, CartaoSelecionavel, CartaoTurma, GrupoOpcoesEmoji, LinhaAlunoExpansivel, PeriodoHorario } from './diario'
 
 // Seções da vitrine: botões, chips e selos, campos de texto longo e envio de arquivo. Registradas em src/projetos/vitrines.ts.
@@ -74,6 +75,13 @@ export function VitrineChips() {
         <CartaoAlunoAcoes nome="Pedro Lima" medio><GrupoOpcoesEmoji opcoes={['😴', '😊']} marcada={0} /><BotaoHorario horario="14:30" /></CartaoAlunoAcoes>
         <CartaoHorarioTrabalho dia="Segunda-feira" manha={{ de: '08:00', ate: '12:00' }} tarde={{ de: '13:00', ate: '17:00' }} />
         <LinhaAlunoExpansivel nome="Ana Souza" aberto={alunoAberto} onAlternar={() => setAlunoAberto(!alunoAberto)}><p className="text-sm leading-5 text-[#444655]">Saída antecipada às 15h, com a mãe.</p></LinhaAlunoExpansivel>
+      </div>
+    </Bloco>
+    <Bloco titulo="Publicações: reações, chips e rótulos" nota="Button_Publi_React_Post, Group_Buttons_Interaction_Publi, Button_Info_Day_Time_Text, Button_Alternate_Title_Post, Button_Special_AI e Badge_fixed">
+      <div className="w-[360px] space-y-3 rounded-xl bg-white p-4">
+        <GrupoInteracaoPost><BotaoReacaoPost tipo="curtida" contagem={12} ativo /><BotaoReacaoPost tipo="comentario" contagem={3} /><BotaoReacaoPost tipo="detalhes" contagem={48} /><BotaoReacaoPost tipo="compartilhar" /></GrupoInteracaoPost>
+        <div className="flex flex-wrap items-center gap-2"><BotaoInfoPost>hoje</BotaoInfoPost><BotaoInfoPost>15:30</BotaoInfoPost><BotaoTituloPost rotulo="Agendar" ativo /><BotaoTituloPost rotulo="Privacidade" /></div>
+        <div className="flex items-center gap-4"><BotaoGerarTexto /><SeloFixado /></div>
       </div>
     </Bloco>
     <Bloco titulo="CartaoNotificacao (Card_Notification_Content) e SeloNotificacao (Icons_Notification)" nota="selos comentário, resposta, menção, atividade, reporte, medicamento, publicação e geral; citação, anexo e linhas de apoio; não lida, selecionada e destaque">
