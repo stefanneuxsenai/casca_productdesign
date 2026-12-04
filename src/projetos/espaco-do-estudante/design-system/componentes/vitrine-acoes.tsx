@@ -4,6 +4,7 @@ import { Bloco } from '@/pages/vitrine-ui'
 import { BotaoLinkPerfil, BotaoPolegar, FabFechar } from './acoes'
 import { ChipAssistivo, ChipFiltro, MarcadorBadge } from './chips'
 import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
+import { Etiqueta } from './desempenho-conteudo'
 
 // Seções da vitrine: botões, chips e selos, campos de texto longo e envio de arquivo. Registradas em src/projetos/vitrines.ts.
 const caixa = 'w-[360px] space-y-3 rounded-xl bg-white p-4'
@@ -44,6 +45,17 @@ export function VitrineChips() {
       <div className="flex flex-wrap gap-2 rounded-xl bg-white p-4">
         {['Pendentes', 'Concluídos', 'Cancelados'].map((f) => <ChipFiltro key={f} rotulo={f} selecionado={!!filtros[f]} onChange={(v) => setFiltros({ ...filtros, [f]: v })} />)}
         <ChipFiltro rotulo="Período" icone={<Search />} menu selecionado={false} onChange={() => {}} />
+      </div>
+    </Bloco>
+    <Bloco titulo="Etiqueta (Tag_Basic)" nota="esquemas info, positivo, perigo, aviso, neutro, marca e secundária; variantes primário, secundário, terciário e quaternário; sm 20, md 24 e lg 28; removível">
+      <div className="space-y-3 rounded-xl bg-white p-4">
+        {(['primario', 'secundario', 'quaternario', 'terciario'] as const).map((v) => <div key={v} className="flex flex-wrap items-center gap-2">
+          <span className="w-24 text-xs text-[#444655]">{v}</span>
+          {(['info', 'positivo', 'perigo', 'aviso', 'neutro', 'marca', 'secundaria'] as const).map((e) => <Etiqueta key={e} esquema={e} variante={v} tamanho="md">{e}</Etiqueta>)}
+        </div>)}
+        <div className="flex flex-wrap items-center gap-2"><span className="w-24 text-xs text-[#444655]">tamanhos</span>
+          <Etiqueta esquema="marca" tamanho="sm">sm</Etiqueta><Etiqueta esquema="marca" tamanho="md">md</Etiqueta><Etiqueta esquema="marca" tamanho="lg">lg</Etiqueta><Etiqueta esquema="marca" tamanho="md" onRemover={() => {}}>removível</Etiqueta>
+        </div>
       </div>
     </Bloco>
     <Bloco titulo="MarcadorBadge (Badge_Marker)" nota="neutra, marca, alerta, sucesso e clara; sm, md e lg">

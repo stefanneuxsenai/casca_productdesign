@@ -144,10 +144,10 @@ html.ds-educaui [data-variant="floating"] [data-slot="sidebar-inner"] { border-r
 /* Status: Tags suaves do DS (texto escuro, só o fundo muda). data-tone vem do Badge. */
 html.ds-educaui [data-tone] { border-color: transparent; color: #444655; border-radius: 9999px; font-weight: 500; }
 html.ds-educaui [data-tone="green"] { background-color: #D0FFD2; color: #154617; }
-html.ds-educaui [data-tone="blue"] { background-color: #D6EDFF; color: var(--edu-p-600); }
-html.ds-educaui [data-tone="orange"] { background-color: #FFE8CD; color: #BB6401; }
+html.ds-educaui [data-tone="blue"] { background-color: #D6EDFF; color: #003C6B; }
+html.ds-educaui [data-tone="orange"] { background-color: #FFE8CD; color: #773F00; }
 html.ds-educaui [data-tone="red"] { background-color: #FFEBEB; color: #900303; }
-html.ds-educaui [data-tone="gray"] { background-color: #EDEFF1; color: #444655; }
+html.ds-educaui [data-tone="gray"] { background-color: #D9DBDC; color: #15161F; }
 /* Demais badges (ids etc.) também em cantos de tag */
 html.ds-educaui .rounded-4xl { border-radius: 9999px; }
 /* ── Refinos de harmonia (revisão geral) ── */

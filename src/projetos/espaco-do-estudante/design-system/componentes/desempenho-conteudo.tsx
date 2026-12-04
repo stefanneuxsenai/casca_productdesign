@@ -1,3 +1,4 @@
+import { X } from '@/components/icons'
 import { Alerta } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -30,18 +31,26 @@ import { MarcadorBadge } from './chips'
 //   SeletorMes        = Month (Modal_Date_Picker): ano com setas, 12 meses, Cancelar e OK.
 //   VisualizadorBoletim = Modal visualizar boletim (Tipo=Botão de ação): título, baixar, fechar, imagem e "Enviar por e-mail".
 
+// Tag_Basic (Figma Chips/Tags): esquema (cor) x variante x tamanho. Primario = preenchido, secundario = container suave (padrÃ£o das telas),
+// terciario = sÃ³ texto em negrito, quaternario = fundo branco com texto na cor. sm 20 (pÃ­lula), md 24 e lg 28 (raio 8).
 const esquemas = {
-  info: 'bg-[#D6EDFF] text-[#003C6B]',
-  positivo: 'bg-[#D0FFD2] text-[#154617]',
-  perigo: 'bg-[#FFEBEB] text-[#900303]',
-  aviso: 'bg-[#FFE8CD] text-[#773F00]',
-  neutro: 'bg-[#D9DBDC] text-[#15161F]',
-  marca: 'bg-[#E1E7F8] text-[#001EB8]',
+  info: { primario: 'bg-[#107CD1] text-white', secundario: 'bg-[#D6EDFF] text-[#003C6B]', quaternario: 'bg-white text-[#107CD1]', terciario: 'text-[#107CD1]' },
+  positivo: { primario: 'bg-[#27862C] text-white', secundario: 'bg-[#D0FFD2] text-[#154617]', quaternario: 'bg-white text-[#154617]', terciario: 'text-[#27862C]' },
+  perigo: { primario: 'bg-[#D41F1F] text-white', secundario: 'bg-[#FFEBEB] text-[#900303]', quaternario: 'bg-white text-[#D41F1F]', terciario: 'text-[#D41F1F]' },
+  aviso: { primario: 'bg-[#BB6401] text-white', secundario: 'bg-[#FFE8CD] text-[#773F00]', quaternario: 'bg-white text-[#BB6401]', terciario: 'text-[#BB6401]' },
+  neutro: { primario: 'bg-[#EDEFF1] text-[#15161F]', secundario: 'bg-[#D9DBDC] text-[#15161F]', quaternario: 'bg-white text-[#15161F]', terciario: 'text-[#15161F]' },
+  marca: { primario: 'bg-[#1932D4] text-white', secundario: 'bg-[#E1E7F8] text-[#001EB8]', quaternario: 'bg-white text-[#001EB8]', terciario: 'text-[#1932D4]' },
+  secundaria: { primario: 'bg-[#F86EAB] text-white', secundario: 'bg-[#F9E0F1] text-[#8F0041]', quaternario: 'bg-white text-[#F86EAB]', terciario: 'text-[#F86EAB]' },
 } as const
 export type EsquemaEtiqueta = keyof typeof esquemas
-export function Etiqueta({ children, esquema = 'info', tamanho = 'sm', className }: { children: ReactNode; esquema?: EsquemaEtiqueta; tamanho?: 'sm' | 'md'; className?: string }) {
-  const forte = tamanho === 'md' && (esquema === 'marca' || esquema === 'neutro')
-  return <span className={cn('inline-flex w-fit shrink-0 items-center justify-center text-xs leading-4', tamanho === 'sm' ? 'h-5 rounded-full px-2 py-0.5' : 'h-6 rounded-lg px-2 py-1', forte ? 'font-medium tracking-[0.5px]' : 'tracking-[0.4px]', esquemas[esquema], className)}>{children}</span>
+export type VarianteEtiqueta = 'primario' | 'secundario' | 'terciario' | 'quaternario'
+export function Etiqueta({ children, esquema = 'info', variante = 'secundario', tamanho = 'sm', onRemover, className }: { children: ReactNode; esquema?: EsquemaEtiqueta; variante?: VarianteEtiqueta; tamanho?: 'sm' | 'md' | 'lg'; /** Figma: Removable. Mostra o X e chama onRemover. */ onRemover?: () => void; className?: string }) {
+  const forte = variante === 'primario' || (variante === 'secundario' && tamanho === 'md' && (esquema === 'marca' || esquema === 'neutro'))
+  const caixa = variante === 'terciario' ? 'h-4 gap-1' : cn('gap-1 px-2', tamanho === 'sm' ? 'h-5 rounded-full py-0.5' : tamanho === 'md' ? 'h-6 rounded-lg py-1' : 'h-7 rounded-lg py-1')
+  return <span className={cn('inline-flex w-fit shrink-0 items-center justify-center', tamanho === 'lg' ? 'text-sm leading-5' : 'text-xs leading-4', variante === 'terciario' ? 'font-bold tracking-[0.4px]' : forte ? 'font-medium tracking-[0.5px]' : 'tracking-[0.4px]', caixa, esquemas[esquema][variante], className)}>
+    {children}
+    {onRemover && <button type="button" onClick={onRemover} aria-label="Remover" className="grid size-4 shrink-0 place-items-center rounded-full active:opacity-70"><X className="size-3.5" aria-hidden /></button>}
+  </span>
 }
 
 const SetaItem = () => <span aria-hidden className="grid size-[30px] shrink-0 place-items-center text-[#444655]"><IconAvancar className="size-[18px]" /></span>
