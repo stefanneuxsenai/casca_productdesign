@@ -7,6 +7,7 @@ import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from './campos'
 import { Etiqueta } from './desempenho-conteudo'
 import { AvatarEdu, GrupoAvatares } from './avatar'
 import { CartaoNotificacao, SeloNotificacao } from './notificacao'
+import { CartaoEmpilhado, CartaoHorizontal, CartaoNoticiaData, CartaoPastaColapsavel, EstadoAtualizado, PerfilResponsavelStatus } from './cards-gerais'
 import { CartaoCursoTurma, CartaoHistorico, CartaoRegistroSelecionavel, CartaoResponsavelPorcentagem, CartaoSolicitacao, CartaoUcColapsavel } from './desempenho-cards'
 import { AlertaIcone, CartaoLinkDestaque, CartaoLinkInterativo, CartaoNoticiaImagem, CartaoNotasWidget, GrupoAvisosHome } from './home'
 import { CartaoEstudanteCotista, CartaoFichaCotista, CartaoResumoCotista, LinhaEstudanteCotista } from './cotistas'
@@ -60,6 +61,7 @@ export function VitrineChips() {
   const [textoPost, setTextoPost] = useState('')
   const [avisoHome, setAvisoHome] = useState(0)
   const [ucAberta, setUcAberta] = useState(false)
+  const [pastaAberta, setPastaAberta] = useState(false)
   const [registroSel, setRegistroSel] = useState(true)
   return <div className="space-y-6">
     <Bloco titulo="ChipAssistivo (Assistive_Chip)" nota="contorno (padrão) ou elevado">
@@ -127,6 +129,16 @@ export function VitrineChips() {
         <CartaoWidgetPublicacao categoria="geral" hora="13:30" texto="Prezados Pais/Responsáveis, gostaríamos de lembrar que a nossa reunião acontecerá na sexta-feira." />
         <CartaoMetadadosCompacto linhas={[{ identificador: 'Estudante', texto: 'Larissa Manoela' }]} interacoes={<GrupoInteracaoPost><BotaoReacaoPost tipo="curtida" contagem={2} /></GrupoInteracaoPost>} />
         <LinhaAutorPublicacao autor="Rosângela K." situacao="Em rascunho" />
+      </div>
+    </Bloco>
+    <Bloco titulo="Cards gerais e de notificações" nota="Card_Notification_News, Card_Alert_Feedback_Updated, Card_File_Folder_Collapsible, Card_Perfil_Responsible_Status, Stacked card e Horizontal card (contorno, elevado e preenchido)">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoNoticiaData mes="Out" dia="14" titulo="Vem aí o 8º Encontro do Clube de Leitura online" data="Há 3 horas" />
+        <EstadoAtualizado />
+        <CartaoPastaColapsavel pasta={<span className="text-base leading-6 font-bold text-[#15161F]">Documentos pessoais</span>} aberto={pastaAberta} onAlternar={() => setPastaAberta(!pastaAberta)}><span className="text-sm leading-5 text-[#444655]">RG.pdf</span></CartaoPastaColapsavel>
+        <PerfilResponsavelStatus nome="André Pereira" situacao="Pendente" />
+        {(['contorno', 'elevado', 'preenchido'] as const).map((e) => <CartaoHorizontal key={e} estilo={e} titulo={`Horizontal ${e}`} apoio="Texto de apoio do cartão" />)}
+        <CartaoEmpilhado titulo="Cartão empilhado" apoio="Texto de apoio com a descrição do conteúdo do cartão." acoes={<span className="text-sm leading-5 font-medium text-primary">Ação</span>} />
       </div>
     </Bloco>
     <Bloco titulo="Desempenho, cursos e solicitações" nota="Card_Collapsible_UC_Action_Status_Title-Desktop, Card_Status_Course_Class_Number, Card_Responsáve_Sliders (visualização), Card_History, Card_Request_Number_Status e Card_Register Info_Selectable">
