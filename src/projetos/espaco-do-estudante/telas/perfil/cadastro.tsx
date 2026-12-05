@@ -18,7 +18,7 @@ import { contato, dadosPessoais, endereco, polo, responsaveis } from './dados'
 //   Dados pessoais (6993) e Endereço (7029): campos Fill e o aviso da secretaria (Alert_Action #FFE8CD).
 //   Polo EaD (7052): nome do polo e o endereço; estado de preview "vazio" mostra "Nenhum Polo Ead cadastrado" (7080).
 // Topo branco com Voltar (sai pela direita para o Perfil), fundo branco.
-function TelaCadastro({ titulo, children, rodape }: { titulo: string; children: ReactNode; rodape?: ReactNode }) {
+export function TelaCadastro({ titulo, children, rodape }: { titulo: string; children: ReactNode; rodape?: ReactNode }) {
   const navigate = useNavigate()
   const navegar = useNavegarComTransicao()
   const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(rotasEstudante.perfil, 'sair'))
@@ -30,7 +30,7 @@ function TelaCadastro({ titulo, children, rodape }: { titulo: string; children: 
     </TelaMobile>
   </>
 }
-const Campos = ({ lista }: { lista: { rotulo: string; valor: string }[] }) => <div className="flex flex-col gap-4">{lista.map((c) => <CampoLeitura key={c.rotulo} rotulo={c.rotulo} valor={c.valor} />)}</div>
+export const Campos = ({ lista }: { lista: { rotulo: string; valor: string }[] }) => <div className="flex flex-col gap-4">{lista.map((c) => <CampoLeitura key={c.rotulo} rotulo={c.rotulo} valor={c.valor} />)}</div>
 
 export function PerfilDados() {
   return <TelaCadastro titulo="Dados pessoais">

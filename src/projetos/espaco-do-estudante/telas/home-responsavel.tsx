@@ -92,7 +92,7 @@ function HomeResponsavelTela({ inicial }: { inicial: Variacao }) {
         rodape={<RodapeEstudante ativo="inicio" variante={variacao === 'sem-agenda' ? 'estudante' : 'responsavel'} />}>
         {/* Cabeçalho (Header_Home_Mobile, User=Responsavel): Schemes/Primary, raio 16 embaixo, grafismo de círculos no canto */}
         <header className="relative space-y-4 overflow-hidden rounded-b-2xl bg-[var(--edu-p-600)] px-4 pt-1 pb-4 text-white">
-          {!aluno && <img src={grafismoResponsavel} alt="" aria-hidden draggable={false} className="pointer-events-none absolute top-[-105px] right-0 size-[206px] max-w-none" />}
+          {!aluno && <img src={grafismoResponsavel} alt="" aria-hidden draggable={false} className="pointer-events-none absolute top-[-154px] right-0 size-[206px] max-w-none" />}
           <div className="relative flex items-center gap-4">
             <div className="flex min-w-0 flex-1 items-center gap-3">
               <img src={aluno ? fotoJorge : avatarThays} alt="" className="size-10 shrink-0 rounded-full border-2 border-[#E1E7F8] object-cover" />
