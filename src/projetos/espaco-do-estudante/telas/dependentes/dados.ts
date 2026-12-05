@@ -113,3 +113,12 @@ const responsaveisPorDependente: Record<string, ResponsavelAutorizado[]> = {
 }
 export const responsaveisDe = (dependenteId: string) => responsaveisPorDependente[dependenteId] ?? []
 export const guardarResponsaveis = (dependenteId: string, lista: ResponsavelAutorizado[]) => { responsaveisPorDependente[dependenteId] = lista }
+
+// Saídas antecipadas por dependente (Figma 96910:72432). `dias` usa 0 = domingo a 6 = sábado; datas em ISO.
+export type SaidaAntecipada = { id: string; dias: number[]; tipo: 'recorrente' | 'eventual'; inicio: string; fim: string; horario: string; justificativa: string }
+const saidas: Record<string, SaidaAntecipada[]> = {
+  luiza: [{ id: 's1', dias: [1, 2, 3, 4], tipo: 'eventual', inicio: '2026-03-03', fim: '2026-03-18', horario: '11:00', justificativa: 'Solicito a saída antecipada do meu filho devido a compromisso familiar' }],
+  marcos: [], mateus: [],
+}
+export const saidasDe = (dependenteId: string) => saidas[dependenteId] ?? []
+export const guardarSaidas = (dependenteId: string, lista: SaidaAntecipada[]) => { saidas[dependenteId] = lista }

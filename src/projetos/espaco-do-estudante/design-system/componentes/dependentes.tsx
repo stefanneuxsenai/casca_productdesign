@@ -122,11 +122,12 @@ export function EstadoVazioRegistro({ imagem, texto, rotuloBotao, onAdicionar }:
     <button type="button" onClick={onAdicionar} className="flex h-10 items-center gap-1 rounded-full bg-[var(--edu-p-600)] px-6 text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90"><IconMais className="size-[18px]" aria-hidden />{rotuloBotao}</button>
   </div>
 }
-export function CartaoRegistro({ imagem, titulo, descricao, onClick }: { imagem: string; titulo: string; descricao?: string; onClick: () => void }) {
+export function CartaoRegistro({ imagem, titulo, apoio, descricao, onClick }: { imagem: string; titulo: string; /** Linha cinza entre o título e a descrição (ex.: Horário). */ apoio?: string; descricao?: string; onClick: () => void }) {
   return <button type="button" onClick={onClick} className="flex w-full items-stretch gap-4 overflow-hidden rounded-xl bg-white p-2 text-left active:bg-[#F8FAFC]">
     <span className="grid w-[62px] shrink-0 place-items-center self-stretch rounded-md bg-[#CDF5EC]"><ImagemRegistro src={imagem} tamanho={52} /></span>
     <span className="flex min-w-0 flex-1 flex-col justify-center gap-2 py-1 pr-2">
       <span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{titulo}</span>
+      {apoio && <span className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">{apoio}</span>}
       {descricao && <span className="line-clamp-2 text-sm leading-5 tracking-[0.25px] text-[#15161F]">{descricao}</span>}
     </span>
   </button>
