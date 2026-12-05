@@ -53,6 +53,7 @@ import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilResponsav
 import { Alergias, RestricoesAlimentares } from './telas/dependentes/area-saude'
 import { comRedirecionamento } from './telas/faixa-contexto'
 import MedicamentosDependente from './telas/dependentes/medicamentos'
+import AgendaDigital from './telas/agenda-digital/agenda-digital'
 import ResponsaveisDependente from './telas/dependentes/responsaveis'
 import SaidaAntecipadaDependente from './telas/dependentes/saida-antecipada'
 import { ContatoDependente, DadosDependente, EnderecoDependente, MeusDependentes, PerfilDependente } from './telas/dependentes/dependentes'
@@ -127,6 +128,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.pesquisasConcluida, title: 'Pesquisas e Feedback: concluída', group: 'Telas', icon: Smartphone, component: PesquisaConcluida, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.pesquisasRespostas, title: 'Pesquisas e Feedback: respostas', group: 'Telas', icon: Smartphone, component: RespostasFeedback, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.agendaDigital, title: 'Agenda digital', group: 'Telas', icon: Smartphone, component: AgendaDigital, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.dependentes, title: 'Meus dependentes', group: 'Telas', icon: Smartphone, component: MeusDependentes, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.dependentesPerfil, title: 'Meus dependentes: perfil do dependente', group: 'Telas', icon: Smartphone, component: PerfilDependente, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.dependentesDados, title: 'Meus dependentes: dados pessoais', group: 'Telas', icon: Smartphone, component: DadosDependente, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },

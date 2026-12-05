@@ -42,3 +42,16 @@ export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFec
     </DialogPrimitive.Portal>
   </DialogPrimitive.Root>
 }
+
+/** Hospeda um painel pronto de `folhas-produto` (PainelFolha e as ModalSheet_*) sobre o scrim de 50%: o painel já traz alça, título e fechar. Fecha ao tocar fora ou com Esc. */
+export function FolhaPainel({ aberto, onFechar, rotulo, children }: { aberto: boolean; onFechar: () => void; rotulo: string; children: ReactNode }) {
+  return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Backdrop data-slot="folha-modal-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-300 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Popup data-slot="folha-modal" aria-label={rotulo} className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[calc(100dvh-var(--safe-top,0px)-8px)] w-full max-w-[360px] flex-col overflow-hidden rounded-t-3xl bg-white pb-[var(--safe-bottom,0px)] outline-none [&_[data-indicador]]:hidden duration-300 ease-in data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom">
+        <DialogPrimitive.Title className="sr-only">{rotulo}</DialogPrimitive.Title>
+        {children}
+      </DialogPrimitive.Popup>
+    </DialogPrimitive.Portal>
+  </DialogPrimitive.Root>
+}

@@ -39,15 +39,15 @@ export function LinhaSessaoAgenda({ onSelect, ativo }: { onSelect?: (id: Categor
 function IconeSessao({ sessao, ativo, onClick }: { sessao: CategoriaAgenda; ativo: boolean; onClick?: () => void }) {
   return <button type="button" aria-label={tituloSessao(sessao)} aria-current={ativo ? 'page' : undefined} onClick={onClick} className={cn('grid size-8 shrink-0 place-items-center rounded-full', ativo ? 'bg-white' : '[&_*]:brightness-0 [&_*]:invert')}><IconeAgenda categoria={sessao} tamanho="sm" /></button>
 }
-export function CabecalhoAgenda({ sessao, dependente, onSessao, onSair, onBusca, onPilha, novo, className }: { sessao: CategoriaAgenda; dependente?: string; onSessao?: (id: CategoriaAgenda) => void; onSair?: () => void; onBusca?: () => void; onPilha?: () => void; novo?: boolean; className?: string }) {
+export function CabecalhoAgenda({ sessao, titulo, dependente, onDependente, onSessao, onSair, onBusca, onPilha, novo, ponto, className }: { sessao: CategoriaAgenda; /** Título no lugar do padrão da sessão (o Recado usa Recado). */ titulo?: string; dependente?: string; onDependente?: () => void; onSessao?: (id: CategoriaAgenda) => void; onSair?: () => void; onBusca?: () => void; onPilha?: () => void; novo?: boolean; /** Ponto vermelho no ícone da pilha (publicações novas), no lugar da etiqueta. */ ponto?: boolean; className?: string }) {
   return <header className={cn('w-[360px] max-w-full rounded-b-2xl px-3 pt-3 pb-3 text-white shadow-md', className)} style={{ background: categoriasAgenda[sessao].cor }}>
     <div className="relative flex h-8 items-center justify-between">
       <button type="button" onClick={onSair} className="flex items-center gap-1 text-xs leading-4"><IconVoltar className="size-3.5" />Sair</button>
-      <h1 className="pointer-events-none absolute inset-x-16 text-center text-base leading-6 !font-medium !text-white">{tituloSessao(sessao)}</h1>
-      <div className="flex items-center gap-3"><button type="button" aria-label="Todas as sessões" onClick={onPilha} className="relative"><IconPilha className="size-5" />{novo && <span className="absolute -top-2 -right-3 rounded bg-[#D41F1F] px-1 text-[8px] leading-3 font-bold">Novo</span>}</button>
+      <h1 className="pointer-events-none absolute inset-x-16 text-center text-base leading-6 !font-medium !text-white">{titulo ?? tituloSessao(sessao)}</h1>
+      <div className="flex items-center gap-3"><button type="button" aria-label="Todas as sessões" onClick={onPilha} className="relative"><IconPilha className="size-5" />{novo && <span className="absolute -top-2 -right-3 rounded bg-[#D41F1F] px-1 text-[8px] leading-3 font-bold">Novo</span>}{ponto && !novo && <span className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-[#D41F1F]" />}</button>
         <button type="button" aria-label="Buscar" onClick={onBusca}><IconBusca className="size-5" /></button></div>
     </div>
-    <div className="mt-3 flex items-center gap-2"><TrocarDependente src={dependente} />
+    <div className="mt-3 flex items-center gap-2"><TrocarDependente src={dependente} onClick={onDependente} />
       <div className="flex flex-1 items-center justify-between gap-1">{sessoesAgenda.map((s) => <IconeSessao key={s.id} sessao={s.id} ativo={s.id === sessao} onClick={onSessao ? () => onSessao(s.id) : undefined} />)}</div></div>
   </header>
 }

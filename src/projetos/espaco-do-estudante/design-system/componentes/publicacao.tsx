@@ -32,8 +32,8 @@ export function BotaoReacaoPost({ tipo, contagem, ativo, onClick }: { tipo: Tipo
 }
 
 /** Group_Buttons_Interaction_Publi: linha de reações (espaço de 16px) com o menu "mais" no fim. */
-export function GrupoInteracaoPost({ children, onMais }: { children: ReactNode; onMais?: () => void }) {
-  return <div className="flex items-center gap-4">{children}<span className="ml-auto"><BotaoIcone rotulo="Mais opções" tamanho="pequeno" estilo="padrao" onClick={onMais} icone={<IconMais aria-hidden />} /></span></div>
+export function GrupoInteracaoPost({ children, onMais, menu }: { children: ReactNode; onMais?: () => void; /** Menu aberto a partir do botão "mais" (ex.: MenuSuspenso absoluto). */ menu?: ReactNode }) {
+  return <div className="flex items-center gap-4">{children}<span className="relative ml-auto"><BotaoIcone rotulo="Mais opções" tamanho="pequeno" estilo="padrao" onClick={onMais} icone={<IconMais aria-hidden />} />{menu}</span></div>
 }
 
 /** Button_Info_Day_Time_Text: chip clicável de 28px (`#F8FAFC`, raio 4, texto 14 `#1932D4`) com dia, horário ou texto. */

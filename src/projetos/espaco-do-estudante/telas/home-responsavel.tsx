@@ -60,9 +60,9 @@ const atalhosEstudante = [
   { id: 'mais' as DestinoEstudante | 'mais', rotulo: 'Mais opções', icone: IconMoreVert },
 ]
 const novidades = [
-  { rotulo: 'Alimentação', total: '1 nova', cor: '#D7641D', icone: 'agenda-alimentacao' as const },
-  { rotulo: 'Banheiro', total: '2 novos', cor: '#6F3FCF', icone: 'agenda-banheiro' as const },
-  { rotulo: 'Sono', total: '1 nova', cor: '#C243B5', icone: 'agenda-sono' as const },
+  { rotulo: 'Alimentação', total: '1 nova', cor: '#D7641D', icone: 'agenda-alimentacao' as const, sessao: 'alimentacao' },
+  { rotulo: 'Banheiro', total: '2 novos', cor: '#6F3FCF', icone: 'agenda-banheiro' as const, sessao: 'banheiro' },
+  { rotulo: 'Sono', total: '1 nova', cor: '#C243B5', icone: 'agenda-sono' as const, sessao: 'sono' },
 ]
 const dependentes = [dependente1, dependente2, dependente3]
 
@@ -156,10 +156,10 @@ function HomeResponsavelTela({ inicial }: { inicial: Variacao }) {
             {variacao === 'sem-atualizacoes'
               ? <p className="mx-4 flex items-center gap-3 rounded-xl bg-white px-3 py-3 text-xs leading-4 tracking-[0.4px] text-[#8B8B97]"><span aria-hidden className="text-base">😊</span>Sem atualizações disponíveis hoje</p>
               : <div className="mx-4 flex rounded-xl bg-white">
-                {novidades.map((n, i) => <div key={n.rotulo} className={cn('flex flex-1 flex-col gap-1 p-3', i < 2 && 'border-r border-[#F2F4F6]')}>
+                {novidades.map((n, i) => <button type="button" key={n.rotulo} onClick={() => navigate(`${rotasEstudante.agendaDigital}?sessao=${n.sessao}`)} className={cn('flex flex-1 flex-col gap-1 p-3 text-left', i < 2 && 'border-r border-[#F2F4F6]')}>
                   <span className="flex items-center gap-1 text-xs leading-4 tracking-[0.4px]" style={{ color: n.cor }}><IconeEduca nome={n.icone} tamanho={16} />{n.rotulo}</span>
                   <span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{n.total}</span>
-                </div>)}
+                </button>)}
               </div>}
           </section>}
           {aluno && <Secao titulo="Acessar">

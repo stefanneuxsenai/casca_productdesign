@@ -13,6 +13,7 @@ import { AlertaIcone, CartaoLinkDestaque, CartaoLinkInterativo, CartaoNoticiaIma
 import { CartaoEstudanteCotista, CartaoFichaCotista, CartaoResumoCotista, LinhaEstudanteCotista } from './cotistas'
 import { AvisoPublicacoesAgendadas, BuscaPublicacoes, CartaoMetadadosCompacto, CartaoResumoPublicacoes, CartaoWidgetPublicacao, LinhaAutorPublicacao, MetadadosPublicacao } from './publicacao-resumo'
 import { BarraNovaPublicacao, CabecalhoNovaPublicacao, CampoPublicacao, CartaoNovaPublicacao, LinhaNovaAcao } from './publicacao-criar'
+import { iconesDetalheAgenda, PublicacaoAgenda, SeparadorData } from './agenda-feed'
 import { AvisoTarefaFeita, CabecalhoPublicacao, CartaoAprovacaoPublicacao, CartaoPublicacao, LinhaDetalhePost } from './publicacao-card'
 import { BotaoGerarTexto, BotaoInfoPost, BotaoReacaoPost, BotaoTituloPost, GrupoInteracaoPost, SeloFixado } from './publicacao'
 import { BotaoHorario, CartaoAlunoAcoes, CartaoHorarioTrabalho, CartaoMensagemAutomatica, CartaoRemedio, CartaoSelecionavel, CartaoTurma, GrupoOpcoesEmoji, LinhaAlunoExpansivel, PeriodoHorario } from './diario'
@@ -225,6 +226,13 @@ export function VitrineCampos() {
       <div className="flex flex-wrap gap-4">
         <div className="w-[360px] rounded-xl bg-white p-4"><EnvioArquivo /></div>
         <div className={caixa}><DocumentoAnexado nome="historico-escolar.pdf" tamanho="320 KB" onBaixar={() => {}} /><DocumentoAnexado nome="foto-3x4.jpg" tamanho="1,2 MB" tipo="imagem" progresso={60} onRemover={() => {}} /></div>
+      </div>
+    </Bloco>
+    <Bloco titulo="PublicacaoAgenda e SeparadorData (feed da Agenda digital)" nota="Card_Publi_User_CompletView com Publi_Header_Types_Responsible e Divider_Data; recuado para sessões com linhas de detalhe, sem recuo no Recado; Ler mais corta o texto longo">
+      <div className="w-[360px] rounded-xl bg-white">
+        <PublicacaoAgenda autor="Rosangela K." cargo="Professor" privacidade="Privada" hora="10:30" texto="Luiza fez o lanche da manhã." comentarios={1} detalhes={[{ identificador: 'Tipo', texto: 'Café da manhã', icone: iconesDetalheAgenda.tipo }, { identificador: 'Como comeu', texto: 'Comeu bem', icone: iconesDetalheAgenda.humor }]} />
+        <SeparadorData rotulo="Ontem" />
+        <PublicacaoAgenda autor="Rosangela K." cargo="Professor" privacidade="Todos da turma" hora="10:30" recuado={false} fixada curtidas={10} texto="Prezados Pais/Responsáveis, gostaríamos de lembrar que a nossa Reunião de Pais e Mestres ocorrerá na próxima sexta-feira, às 18h." onCompartilhar={() => {}} />
       </div>
     </Bloco>
   </div>

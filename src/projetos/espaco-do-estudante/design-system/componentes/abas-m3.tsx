@@ -35,12 +35,12 @@ export function AbasNeutras({ abas, valor, onChange, rotulo = 'Abas', className 
     })}
   </div>
 }
-export function AbasAgenda({ abas, valor, onChange, rotulo = 'Sessões', className }: { abas: AbaM3[]; valor: string; onChange: (id: string) => void; rotulo?: string; className?: string }) {
+export function AbasAgenda({ abas, valor, onChange, rotulo = 'Sessões', preencher, className }: { abas: AbaM3[]; valor: string; onChange: (id: string) => void; rotulo?: string; /** Cada aba ocupa a mesma fração da largura (Tab_Group do feed da agenda). */ preencher?: boolean; className?: string }) {
   return <div role="tablist" aria-label={rotulo} className={cn('flex items-center gap-2 overflow-x-auto p-1 [scrollbar-width:none]', className)}>
     {abas.map((a) => {
       const ativa = a.id === valor
       return <button key={a.id} type="button" role="tab" aria-selected={ativa} onClick={() => onChange(a.id)}
-        className={cn('flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm leading-5 font-bold text-[#15161F]', ativa ? 'bg-white shadow-[0_1px_4px_rgba(21,22,31,0.25)]' : 'hover:bg-[#15161F]/[0.06]')}>
+        className={cn('flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm leading-5 font-bold text-[#15161F]', preencher && 'flex-1 justify-center', ativa ? 'bg-white shadow-[0_1px_4px_rgba(21,22,31,0.25)]' : 'hover:bg-[#15161F]/[0.06]')}>
         {a.rotulo}{a.aviso && <span aria-label="Novidades" className="size-1.5 rounded-full bg-[#D41F1F]" />}
       </button>
     })}

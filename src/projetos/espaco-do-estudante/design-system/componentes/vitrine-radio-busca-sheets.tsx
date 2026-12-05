@@ -4,7 +4,8 @@ import { BotaoContorno } from './desempenho-conteudo'
 import { GrupoRadio, Radio, BotaoSelect } from './radio-select'
 import { BarraBusca, BuscaVidro, VisaoBusca } from './busca-educaui'
 import { BottomSheet, BottomSheetModal, SideSheet, SideSheetModal } from './sheets'
-import { FolhaComentarios, FolhaEstudantesDiario, FolhaPrivacidade, FolhaTipoArquivo, FolhaTipoRequerimento, type Comentario, type NivelPrivacidade } from './folhas-produto'
+import { CampoFiltro, CampoFiltroMultiplo, CampoFiltroSelecao, CampoFiltroTexto, CartaoFiltros, PilulaBuscando } from './agenda-busca'
+import { FolhaComentarios, FolhaCompartilhar, FolhaEstudantesDiario, FolhaOpcoesComentario, FolhaPrivacidade, FolhaReportar, FolhaTipoArquivo, FolhaTipoRequerimento, type Comentario, type NivelPrivacidade } from './folhas-produto'
 import { MenuSuspenso } from './menu-suspenso'
 const resultados = [1, 2, 3].map((i) => ({ id: String(i), titulo: 'List item', apoio: 'Supporting line text lorem ipsum dolor sit amet' }))
 const estudantes = ['Dulce Aminoff', 'Dulce Septimus', 'Lydia Herwitz', 'Lindsey Herwitz', 'Ahmad Lubin'].map((n) => ({ id: n, nome: n }))
@@ -14,6 +15,7 @@ const tipos = [
 ]
 const comentariosIniciais: Comentario[] = [{ id: 'c1', autor: 'João F.', tempo: '14 min', texto: 'O Pedro adorou a atividade, parabéns, muito legal 😀', respostas: [{ id: 'r1', autor: 'Você', tempo: '14 min', texto: 'Ja to loca pra ver o resultado <3', meu: true }] }]
 export function VitrineRadioBuscaSheets() {
+  const [marc, setMarc] = useState<string[]>([])
   const [r, setR] = useState('b')
   const [solto, setSolto] = useState(true)
   const [aberto, setAberto] = useState(false)
@@ -55,7 +57,7 @@ export function VitrineRadioBuscaSheets() {
         <div className="space-y-4 rounded-xl bg-[#B0B0B0] p-4"><BottomSheet sombra className="h-32" /><BottomSheet alca={false} className="h-24" /></div>
       </div>
     </Bloco>
-    <Bloco titulo="Folhas do produto" nota="ModalSheet: tipo de arquivo, privacidade, estudantes do diário, tipo do requerimento e comentários (responder, editar e vazio)">
+    <Bloco titulo="Folhas do produto" nota="ModalSheet: tipo de arquivo, privacidade, estudantes do diário, tipo do requerimento, comentários (responder, editar e vazio), opções do comentário, reportar publicação e compartilhar; a cor do Voltar, do Responder, do Radio e dos atalhos é opcional (verde no Responsável)">
       <div className="flex flex-wrap items-start gap-4 rounded-xl bg-[#F2F4F6] p-4">
         <FolhaTipoArquivo onFechar={() => {}} />
         <FolhaPrivacidade valor={priv} onChange={setPriv} onFechar={() => {}} />
@@ -63,6 +65,19 @@ export function VitrineRadioBuscaSheets() {
         <FolhaTipoRequerimento tipos={tipos} filtros={['Documento', 'Serviço']} onFechar={() => {}} />
         <FolhaComentarios comentarios={coments} onFechar={() => {}} onEnviar={(t, a) => setComents((c) => a ? c.map((x) => x.id === a ? { ...x, respostas: [...(x.respostas ?? []), { id: String(Date.now()), autor: 'Você', tempo: 'agora', texto: t, meu: true }] } : x) : [...c, { id: String(Date.now()), autor: 'Você', tempo: 'agora', texto: t, meu: true }])} />
         <FolhaComentarios comentarios={[]} onEnviar={() => {}} onFechar={() => {}} />
+        <FolhaOpcoesComentario cor="#1A9278" onFechar={() => {}} />
+        <FolhaReportar cor="#1A9278" onChange={() => {}} onFechar={() => {}} />
+        <FolhaCompartilhar cor="#1A9278" onFechar={() => {}} previa={<p className="p-3 text-sm leading-5">Prezados Pais/Responsáveis, gostaríamos de lembrar a nossa Reunião de Pais e Mestres.</p>} />
+      </div>
+    </Bloco>
+    <Bloco titulo="Filtros da busca de publicações (CartaoFiltros)" nota="campos Fill com o rótulo dentro: seleção única, seleção múltipla com caixas (Marcados), data e texto; Limpar fica cinza sem filtro; PilulaBuscando é o carregamento">
+      <div className="flex flex-wrap items-start gap-4 rounded-xl bg-[#F2F4F6] p-4">
+        <div className="w-[360px] bg-white p-4"><CartaoFiltros limparDesativado>
+          <div className="grid grid-cols-2 gap-2"><CampoFiltroSelecao rotulo="Categoria" valor="todas" opcoes={[{ id: 'todas', rotulo: 'Todas' }, { id: 'avisos', rotulo: 'Avisos' }]} onChange={() => {}} /><CampoFiltro rotulo="De" valor="00/00/00" /></div>
+          <CampoFiltroMultiplo rotulo="Marcados" valor={marc} opcoes={[{ id: 'a', rotulo: 'Larissa Manoela' }, { id: 'b', rotulo: 'Luis Felipe Andersson' }]} onChange={setMarc} />
+          <CampoFiltroTexto valor="" onChange={() => {}} />
+        </CartaoFiltros></div>
+        <div className="w-[360px] bg-white p-4"><PilulaBuscando /></div>
       </div>
     </Bloco>
   </div>

@@ -306,7 +306,8 @@ export const espacoDoEstudante: DadosProjeto = {
   estados: {
     query: [
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }, { value: 'resp-estudante', label: 'Responsável: também estudante (Jorge F.)' }, { value: 'resp-sem-agenda', label: 'Responsável: estudante sem Agenda Digital' }, { value: 'resp-sem-atualizacoes', label: 'Responsável: Agenda digital sem atualizações' }] },
-      { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
+      { entity: 'agenda digital', path: '/agenda-digital', options: [{ value: 'com-publicacoes', label: 'Com publicações' }, { value: 'vazio', label: 'Sem registros (estados vazios)' }] },
+{ entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
       { entity: 'quadro de horários', path: '/quadro-horarios', options: [{ value: 'com-aulas', label: 'Com matrícula' }, { value: 'sem-matricula', label: 'Sem matrícula (Matriculado/Regular)' }] },
       { entity: 'rematrícula (responsável financeiro)', path: '/rematricula/responsavel', options: [{ value: 'responsavel', label: 'Responsável financeiro' }, { value: 'nao-responsavel', label: 'Estudante que não é responsável financeiro' }] },
   { entity: 'rematrícula (regime de permanência)', path: '/rematricula/regime', options: [{ value: 'infantil', label: 'Educação infantil' }] },

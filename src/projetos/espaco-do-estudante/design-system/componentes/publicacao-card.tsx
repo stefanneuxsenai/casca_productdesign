@@ -65,15 +65,17 @@ export function LinhaAgendamento({ texto, onEditar, onExcluir }: { texto: string
 }
 
 /** Publi_Line_Details_Metadata: linha de 32px com ícone, identificador 14 `#8B8B97` e texto 14 (tipo Link em cor principal). */
-export function LinhaDetalhePost({ identificador, texto, icone, link, onClick }: { identificador: string; texto: string; icone?: ReactNode; link?: boolean; onClick?: () => void }) {
-  const corpo = <><span className="flex shrink-0 items-center gap-1 text-sm leading-5 text-[#8B8B97]"><span className="grid [&>svg]:size-4">{icone ?? <IconGrupo aria-hidden />}</span>{identificador}</span><span className={cn('min-w-0 flex-1 truncate text-sm leading-5', link ? 'text-primary' : 'text-[#15161F]')}>{texto}</span></>
+export function LinhaDetalhePost({ identificador, texto, icone, link, onClick, aoFim }: { identificador: string; texto: string; icone?: ReactNode; link?: boolean; onClick?: () => void; /** Valor alinhado à direita (feed do responsável). */ aoFim?: boolean }) {
+  const corpo = <><span className="flex shrink-0 items-center gap-1 text-sm leading-5 text-[#8B8B97]"><span className="grid [&>svg]:size-4">{icone ?? <IconGrupo aria-hidden />}</span>{identificador}</span><span className={cn('min-w-0 flex-1 truncate text-sm leading-5', aoFim && 'text-right', link ? 'text-primary' : 'text-[#15161F]')}>{texto}</span></>
   const classes = 'flex min-h-8 w-full items-center gap-4 rounded-lg py-1.5 pr-4 pl-2 text-left'
   return link ? <button type="button" onClick={onClick} className={classes}>{corpo}</button> : <div className={classes}>{corpo}</div>
 }
 
 /** Card_Alert_Task_Feedback_Positive: faixa rosa `#F9E0F1`, raio 8, "Parabéns! Tarefa feita" 14 Bold `#8F0041` (sem a ilustração). */
 export function AvisoTarefaFeita({ children = 'Parabéns! Tarefa feita' }: { children?: ReactNode }) {
-  return <div role="status" className="rounded-lg bg-[#F9E0F1] px-4 py-3 text-sm leading-5 font-bold text-[#8F0041]">{children}</div>
+  return <div role="status" className="relative overflow-hidden rounded-lg bg-[#F9E0F1] px-4 py-3 text-sm leading-5 font-bold text-[#8F0041]">{children}
+    {/* Arte do check (aproximada: o Figma usa uma ilustração) */}
+    <svg aria-hidden viewBox="0 0 64 46" className="pointer-events-none absolute top-0 right-0 h-full" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M28 -6 A26 26 0 0 0 28 52" strokeWidth="6" /><path d="M32 22 L44 34 L62 12" strokeWidth="7" /></svg></div>
 }
 
 /** Card_Publi_User_Creator e Card_Publi_User_CompletView: publicação com agendamento opcional, cabeçalho, texto, mídia, detalhes, ação, feedback e interações.
