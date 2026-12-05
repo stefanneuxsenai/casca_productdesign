@@ -8,6 +8,7 @@ import { VitrineBotoes, VitrineCampos, VitrineChips } from './espaco-do-estudant
 import { VitrineIlustracoes } from './espaco-do-estudante/design-system/ilustracoes/vitrine-ilustracoes'
 import { VitrineBusca, VitrineFlutuantes, VitrineSelecao } from './espaco-do-estudante/design-system/componentes/vitrine-m3'
 import { VitrineEntradasChat, VitrineSeletoresData } from './espaco-do-estudante/design-system/componentes/vitrine-entradas'
+import { VitrineListasExtras, VitrineModaisExtras } from './espaco-do-estudante/design-system/componentes/vitrine-listas-modais'
 import { VitrineCaixaSelecao } from './espaco-do-estudante/design-system/componentes/vitrine-caixa-selecao'
 import { VitrineCarrossel, VitrineHorario, VitrineNavegacaoApp } from './espaco-do-estudante/design-system/componentes/vitrine-navegacao-app'
 import { VitrineGrids, VitrineMarca } from './espaco-do-estudante/design-system/marca/vitrine-fundamentos'
@@ -57,6 +58,8 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'caixa-selecao-educaui', titulo: 'Checkboxes', nota: 'Figma: Checkboxes → Selected, Indeterminate, Unselected e erro', Componente: VitrineCaixaSelecao },
     { id: 'seletores-data-educaui', titulo: 'Seletores de data', nota: 'Figma: Date pickers → Modal, Docked e Input (data, intervalo, data e hora)', Componente: VitrineSeletoresData },
     { id: 'entradas-chat-educaui', titulo: 'Login, mensagem e reações', nota: 'Figma: Inputs → Input_Login, Input_Message_Types, Badge_React_Emoji, More_Dots, View_Delivery, Dropdown emoji', Componente: VitrineEntradasChat },
+    { id: 'listas-extras-educaui', titulo: 'Listas e avaliação', nota: 'Figma: Lists → pagamento, dados, seleção, usuários, mensagens e avaliação por item', Componente: VitrineListasExtras },
+    { id: 'modais-extras-educaui', titulo: 'Modais', nota: 'Figma: Modais → tamanhos, notícia, memórias, Chat IA e opinião (NPS e CSAT)', Componente: VitrineModaisExtras },
     { id: 'horario-educaui', titulo: 'Seletor de horário', nota: 'Figma: Time pickers → Keyboard picker', Componente: VitrineHorario },
     { id: 'ilustracoes-educaui', titulo: 'Ilustrações', nota: 'Figma: Ilustrações → estados vazios, confirmação, feedback e apoio', Componente: VitrineIlustracoes },
     { id: 'icones-educaui', titulo: 'Ícones próprios do EducaUI', nota: 'Figma EducaUI, página Ícones: arquivos, redes, emojis, Highlight Page, Menu, Agenda Digital e ícones com fundo', Componente: VitrineIconesEducaUI },
