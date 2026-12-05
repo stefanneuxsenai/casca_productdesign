@@ -20,7 +20,9 @@ export type ServicoMenu = { id: string; rotulo: string; apoio: string; icone: Ic
 export type BuscaEmAlta = { id: string; rotulo: string }
 const normaliza = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const IconeBusca = () => <svg viewBox="0 0 16 16" fill="none" aria-hidden className="size-4 shrink-0 text-[#15161F]"><circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="2" /><path d="M14 14l-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-export function MenuServicos({ aberto, onFechar, servicos, emAlta = [], onSelecionar, onSelecionarEmAlta, buscaAtiva: buscaAtivaInicial }: {
+export function MenuServicos({ aberto, onFechar, servicos, emAlta = [], onSelecionar, onSelecionarEmAlta, buscaAtiva: buscaAtivaInicial, desktop }: {
+  /** Nav-Desktop_Menu_Line: cartão de 520px com os serviços em duas colunas. */
+  desktop?: boolean
   aberto: boolean
   onFechar: () => void
   servicos: ServicoMenu[]
@@ -40,7 +42,7 @@ export function MenuServicos({ aberto, onFechar, servicos, emAlta = [], onSeleci
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop data-slot="menu-servicos-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={cartao} tabIndex={-1} data-slot="menu-servicos" initialFocus={buscaAtivaInicial ? campo : cartao}
-        className="fixed top-1/2 left-1/2 z-50 flex h-[619px] max-h-[calc(100%-32px)] w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl bg-white text-[#15161F] shadow-[0_12px_16px_6px_rgb(0_0_0/0.1)] duration-150 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
+        className={`fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100%-32px)] max-w-[calc(100%-32px)] ${desktop ? 'h-[560px] w-[520px]' : 'h-[619px] w-[328px]'} -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl bg-white text-[#15161F] shadow-[0_12px_16px_6px_rgb(0_0_0/0.1)] duration-150 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95`}>
         <DialogPrimitive.Title className="sr-only">Mais opções</DialogPrimitive.Title>
         <FabFechar className="absolute top-0 right-0.5" onClick={onFechar} />
         <img src={simbolo} alt="Espaço do Estudante" className="mx-auto mt-4 h-8 w-[31.3px] shrink-0" />
@@ -62,7 +64,7 @@ export function MenuServicos({ aberto, onFechar, servicos, emAlta = [], onSeleci
               </button></li>)}
             </ul>
           </div>
-          : <ul className="mt-[15px] flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 pb-px [scrollbar-width:none]">
+          : <ul className={`mt-[15px] min-h-0 flex-1 gap-3 overflow-y-auto overscroll-contain px-4 pb-px [scrollbar-width:none] ${desktop ? 'grid grid-cols-2 content-start gap-x-6 gap-y-4' : 'flex flex-col'}`}>
             {lista.map((s) => <li key={s.id}><button type="button" onClick={() => onSelecionar(s.id)} className="flex w-full items-center gap-3 text-left active:opacity-70">
               <IconeDestaque icone={s.icone} hierarquia="neutra" tamanho="md" />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
