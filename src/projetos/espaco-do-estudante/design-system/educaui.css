@@ -501,3 +501,11 @@ html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-novo] [dat
 @keyframes girar-anel { to { rotate: 360deg; } }
 
 @keyframes edu-linear-indet { 0% { left: -40%; width: 40%; } 60% { left: 100%; width: 20%; } 100% { left: 100%; width: 20%; } }
+
+/* Switch (Figma Switch): marcador com ícone e camadas de estado (hover 8%, foco e clique 12%). */
+html.ds-educaui [data-slot="switch"][data-size="default"][data-icone] [data-slot="switch-thumb"][data-unchecked] { width: 1.5rem; height: 1.5rem; margin-left: 0.125rem; background-color: var(--outline); }
+html.ds-educaui [data-slot="switch"][data-size="default"]:hover:not([data-disabled]) [data-slot="switch-thumb"][data-checked] { box-shadow: 0 0 0 0.5rem rgb(25 50 212 / 8%); }
+html.ds-educaui [data-slot="switch"][data-size="default"]:hover:not([data-disabled]) [data-slot="switch-thumb"][data-unchecked] { box-shadow: 0 0 0 0.5rem rgb(26 27 35 / 8%); }
+html.ds-educaui [data-slot="switch"][data-size="default"]:is(:focus-visible, :active):not([data-disabled]) [data-slot="switch-thumb"][data-checked] { box-shadow: 0 0 0 0.5rem rgb(25 50 212 / 12%); }
+html.ds-educaui [data-slot="switch"][data-size="default"]:is(:focus-visible, :active):not([data-disabled]) [data-slot="switch-thumb"][data-unchecked] { box-shadow: 0 0 0 0.5rem rgb(26 27 35 / 12%); }
+html.ds-educaui [data-slot="switch"][data-size="default"]:active:not([data-disabled]) [data-slot="switch-thumb"] { width: 1.75rem; height: 1.75rem; margin-left: 0.125rem; }
