@@ -65,7 +65,7 @@ const avisos: Noticia[] = [
 const banners = [1, 2, 3, 4]
 const chaveAviso = storageKey('home-estudante:avisos-vistos')
 const avisosJaVistos = () => { try { return sessionStorage.getItem(chaveAviso) === '1' } catch { return true } }
-const aulas = [
+export const aulas = [
   { titulo: 'Ciências Humanas e Sociais Aplicadas I', horario: '07:10', sala: 'TJ - LABINFO - 01 OK', cor: '#C73F9E' },
   { titulo: 'Matemática e suas Tecnologias I', horario: '08:10', sala: 'TJ - LABINFO - 01 OK', cor: '#58A04A' },
   { titulo: 'Mundo do Trabalho', horario: '09:10', sala: 'TJ - LABINFO - 01 OK', cor: 'var(--edu-realce)' },
@@ -76,22 +76,22 @@ const notas = [
   { disciplina: 'Matemática e suas Tecnologias I', media: '5,00', faltas: '3', cor: '#58A04A' },
   { disciplina: 'Ciências Humanas e Sociais Aplicadas I', media: '5,00', faltas: '10', cor: '#C73F9E' },
 ]
-const posts: (Noticia & { categoria: string; imagem: string })[] = [
+export const posts: (Noticia & { categoria: string; imagem: string })[] = [
   { id: 'b1', categoria: 'Tecnologia', quando: 'Há 3 horas', titulo: 'Vem aí 8º Encontro do nosso Clube de Leitura online', imagem: fotoBlog1 },
   { id: 'b2', categoria: 'Saúde', quando: 'Há 1 dia', titulo: 'Avanços na Saúde: Novas Inovações Transformam Cuidados Médicos', imagem: fotoBlog2 },
   { id: 'b3', categoria: 'Tecnologia', quando: 'Há 1 dia', titulo: 'Apple oferece tecnologias ainda mais poderosas aos desenvolvedores para melhorar a experiência dos apps', imagem: fotoBlog3 },
 ]
 // Ícones: Material Symbols Rounded preenchidos, como no Figma (atalhos do topo, Ajuda e Acessar).
 // Título de seção: 16/24 Bold, espaçamento 0,2, 12px acima do conteúdo
-function Secao({ titulo, apoio, children, className }: { titulo: string; apoio?: string; children: ReactNode; className?: string }) {
+export function Secao({ titulo, apoio, children, className }: { titulo: string; apoio?: string; children: ReactNode; className?: string }) {
   return <section className={cn('space-y-3', className)}>
     <h2 className="px-4 text-base leading-6 font-bold tracking-[0.2px] !text-[#15161F]">{titulo}{apoio && <span className="ml-3 font-medium text-[#8B8B97]">{apoio}</span>}</h2>
     {children}
   </section>
 }
 // Ícone de busca do Figma (flowbite:search-outline, traço 2px)
-const IconeBusca = () => <svg viewBox="0 0 16 16" fill="none" aria-hidden className="size-4 shrink-0"><circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="2" /><path d="M14 14l-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-export default function HomeEstudanteMobile() {
+export const IconeBusca = () => <svg viewBox="0 0 16 16" fill="none" aria-hidden className="size-4 shrink-0"><circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="2" /><path d="M14 14l-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+export function HomeEstudante() {
   const [matricula, setMatricula] = useState(matriculas[0].id)
   const [post, setPost] = useState<(typeof posts)[number] | null>(null)
   const indice = post ? posts.indexOf(post) : -1

@@ -1,7 +1,7 @@
 // Telas do Espaço do Estudante (rota + menu). As páginas ficam em ./telas/.
 import { Bell, ChartColumn, Home, Smartphone, User, Wallet } from '@/components/icons'
 import type { Screen } from '../tipos'
-import HomeEstudanteMobile from './telas/home-estudante-mobile'
+import HomeEstudanteMobile from './telas/home-inicio'
 import Inicio from './telas/inicio'
 import Notificacoes from './telas/notificacoes'
 import ConfigNotificacoes, { ConfigNotificacoesEmail, ConfigNotificacoesWhatsapp } from './telas/config-notificacoes'

@@ -1,11 +1,12 @@
 import { useNavigate } from 'react-router-dom'
 import { BarraNavegacao, type ItemNavegacao } from '../design-system/componentes/navegacao-app'
 import { IconeEduca } from '../design-system/icones/icone-educa'
+import { useProfile } from '@/journey/profile'
 import { rotasEstudante } from './rotas-estudante'
 
 // Barra inferior do app do Estudante (Figma: Início, Desempenho, Financeiro, Notificações, Perfil), com os Menu Icons
 // do EducaUI. Destinos iguais aos do protótipo do Figma (Nav_item → Home - Main, Desempenho, Financeiro, Notificações, Perfil).
-const rotas: Record<string, string> = { inicio: rotasEstudante.inicio, desempenho: rotasEstudante.desempenho, financeiro: rotasEstudante.financeiro, notificacoes: rotasEstudante.notificacoes, perfil: rotasEstudante.perfil }
+const rotas: Record<string, string> = { inicio: rotasEstudante.inicio, desempenho: rotasEstudante.desempenho, financeiro: rotasEstudante.financeiro, notificacoes: rotasEstudante.notificacoes, perfil: rotasEstudante.perfil, agenda: rotasEstudante.agendaDigital, mensagens: rotasEstudante.mensagens }
 
 const itens: ItemNavegacao[] = [
   { id: 'inicio', rotulo: 'Início', icone: <IconeEduca nome="menu-home" tamanho={20} />, iconeAtivo: <IconeEduca nome="menu-home-filled" tamanho={20} /> },
@@ -15,7 +16,19 @@ const itens: ItemNavegacao[] = [
   { id: 'perfil', rotulo: 'Perfil', icone: <IconeEduca nome="menu-user" tamanho={20} />, iconeAtivo: <IconeEduca nome="menu-user-filled" tamanho={20} /> },
 ]
 
-export function RodapeEstudante({ ativo }: { ativo: string }) {
+// Barra do Responsável (Figma ↳ Responsável): Início, Agenda digital, Mensagens, Notificações, Perfil.
+const itensResponsavel: ItemNavegacao[] = [
+  itens[0],
+  { id: 'agenda', rotulo: 'Agenda digital', icone: <IconeEduca nome="menu-note" tamanho={20} /> },
+  { id: 'mensagens', rotulo: 'Mensagens', icone: <IconeEduca nome="menu-chat" tamanho={20} />, iconeAtivo: <IconeEduca nome="menu-chat-filled" tamanho={20} /> },
+  itens[3],
+  itens[4],
+]
+
+/** `variante` força a barra do estudante (Home do Responsável que também é estudante, sem Agenda Digital). */
+export function RodapeEstudante({ ativo, variante }: { ativo: string; variante?: 'estudante' | 'responsavel' }) {
   const navigate = useNavigate()
-  return <BarraNavegacao itens={itens} ativo={ativo} onSelect={(id) => { if (id !== ativo) navigate(rotas[id]) }} />
+  const perfil = useProfile()
+  const responsavel = (variante ?? (perfil === 'Responsável' ? 'responsavel' : 'estudante')) === 'responsavel'
+  return <BarraNavegacao itens={responsavel ? itensResponsavel : itens} ativo={ativo} onSelect={(id) => { if (id !== ativo) navigate(rotas[id]) }} />
 }

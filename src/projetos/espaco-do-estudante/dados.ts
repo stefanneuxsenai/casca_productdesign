@@ -120,11 +120,11 @@ export const espacoDoEstudante: DadosProjeto = {
     {
       id: 'responsavel',
       title: 'Responsável: app do estudante',
-      description: 'O perfil Responsável vê o app igual ao Estudante (Padrão), no tema verde. Muda só o Perfil: Responsáveis no lugar de Polo EaD e Aviso legal abaixo de Termos de uso.',
+      description: 'O perfil Responsável tem Home própria (Meus dependentes, Agenda digital, barra com Mensagens) e, nas demais áreas, o app do Estudante no tema verde. No Perfil: Responsáveis no lugar de Polo EaD e Aviso legal abaixo de Termos de uso.',
       profile: 'Responsável',
       dispositivo: 'mobile',
       steps: [
-        { title: 'Home', path: '/home-estudante-mobile', profile: 'Responsável', note: 'Home do Padrão no tema verde do Responsável.', availability: 'simulado' },
+        { title: 'Home do Responsável', path: '/home-estudante-mobile', profile: 'Responsável', note: 'Figma ↳ Responsável, Início: cabeçalho com Financeiro, Rematrícula, Assinaturas e Mais opções, Meus dependentes, Agenda digital e Blog. Variações no seletor de estado (Responsável e Estudante, sem Agenda Digital, sem atualizações) e na lista de matrículas.', action: 'Abra a matrícula do curso no cabeçalho e o menu Mais opções.', result: 'A Home vira a do Responsável e Estudante (Jorge F.); Meus dependentes, Agenda digital e Mensagens abrem telas em construção.', availability: 'simulado' },
         { title: 'Desempenho', path: '/desempenho', profile: 'Responsável', note: 'Os 4 cursos do Padrão (técnico, ensino médio, jovem aprendiz, graduação).', availability: 'simulado' },
         { title: 'Financeiro', path: '/financeiro', profile: 'Responsável', note: 'Cobranças, cartões e contratos, iguais ao Padrão.', availability: 'simulado' },
         { title: 'Perfil do responsável', path: '/perfil', profile: 'Responsável', note: 'Responsáveis no lugar de Polo EaD e Aviso legal abaixo de Termos de uso.', action: 'Abra "Responsáveis".', result: 'Uma aba por responsável, com os dados e os contatos.', availability: 'simulado' },
@@ -305,7 +305,7 @@ export const espacoDoEstudante: DadosProjeto = {
   // Estados de preview das telas do projeto (seletor de estado da casca; ver src/screens.ts)
   estados: {
     query: [
-      { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
+      { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }, { value: 'resp-estudante', label: 'Responsável: também estudante (Jorge F.)' }, { value: 'resp-sem-agenda', label: 'Responsável: estudante sem Agenda Digital' }, { value: 'resp-sem-atualizacoes', label: 'Responsável: Agenda digital sem atualizações' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
       { entity: 'quadro de horários', path: '/quadro-horarios', options: [{ value: 'com-aulas', label: 'Com matrícula' }, { value: 'sem-matricula', label: 'Sem matrícula (Matriculado/Regular)' }] },
       { entity: 'rematrícula (responsável financeiro)', path: '/rematricula/responsavel', options: [{ value: 'responsavel', label: 'Responsável financeiro' }, { value: 'nao-responsavel', label: 'Estudante que não é responsável financeiro' }] },

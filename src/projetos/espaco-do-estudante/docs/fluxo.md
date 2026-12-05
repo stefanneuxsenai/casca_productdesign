@@ -78,6 +78,16 @@ Destinos ainda não prototipados abrem uma tela "em construção" com o nome do 
 - A Home mostra o quadro de horário do dia, atalhos de acesso, notas recentes e publicações do blog.
 - A navegação inferior tem 5 itens: Início, Agenda, Notas, Mensagens e Perfil.
 
+## Home do Responsável
+Figma ↳ Responsável › Início (96910:71681). Aparece quando o perfil da casca é Responsável; os outros perfis usam a Home do Estudante.
+- Responsável (Thays Medeiros): cabeçalho com Financeiro, Rematrícula, Assinaturas e Mais opções, círculos decorativos, Meus dependentes (3 fotos e seta), Agenda digital (Alimentação, Banheiro, Sono) e Blog.
+- Responsável e Estudante (Jorge F.): cabeçalho do Estudante, Quadro de horário, Meus dependentes, Agenda digital, Acessar (AVA em azul, como no quadro da Home) e Blog.
+- Sem Agenda Digital: igual, sem o bloco Agenda digital e com a barra do Estudante (Início, Desempenho, Financeiro, Notificações, Perfil).
+- Agenda digital sem atualizações: linha "Sem atualizações disponíveis hoje".
+- Variações: seletor de estado da casca ou lista de matrículas do cabeçalho (Responsável ↔ matrícula do curso).
+- Barra inferior: Início, Agenda digital, Mensagens, Notificações, Perfil. Desempenho e Financeiro ficam em Mais opções.
+- Meus dependentes, Agenda digital e Mensagens abrem a tela "em construção".
+
 ## Pendências
 - A validar: origem dos dados de horário e notas (integração com o sistema acadêmico).
 
