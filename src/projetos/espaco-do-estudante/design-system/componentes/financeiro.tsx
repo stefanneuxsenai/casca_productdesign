@@ -1,14 +1,13 @@
 import { Alerta } from '@/components/ui/alert'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { CaixaSelecao } from './caixa-selecao'
 import IconCopiar from '~icons/material-symbols/content-copy-rounded'
 import IconCopiado from '~icons/material-symbols/check-rounded'
 import IconInfo from '~icons/material-symbols/info-rounded'
 import IconQr from '~icons/material-symbols/qr-code-rounded'
 import IconBaixar from '~icons/material-symbols/download-rounded'
 import IconVer from '~icons/material-symbols/visibility-rounded'
-import IconMarcado from '~icons/material-symbols/check-small-rounded'
-import IconTraco from '~icons/material-symbols/remove-rounded'
 import IconAdicionar from '~icons/material-symbols/add-rounded'
 import IconAvancar from '~icons/material-symbols/arrow-forward-ios-rounded'
 import IconEscanear from '~icons/material-symbols/fit-screen-rounded'
@@ -28,14 +27,7 @@ import { FolhaModal } from './folha-modal'
 //   DialogoQrCode    = Modal - pagar com qr code (45015); FolhaCartaoVinculado = Modal sheet - Cartão vinculado (45106)
 //                      com LinhaCartao (apelido, bandeira Mastercard e final do cartão).
 
-export function CaixaSelecao({ marcado, parcial, onChange, rotulo }: { marcado: boolean; parcial?: boolean; onChange: (v: boolean) => void; rotulo: string }) {
-  const ligado = marcado || parcial
-  return <span className="relative grid size-[18px] shrink-0 place-items-center">
-    <input type="checkbox" aria-label={rotulo} checked={marcado} ref={(el) => { if (el) el.indeterminate = !!parcial && !marcado }} onChange={(e) => onChange(e.target.checked)} className="peer absolute -inset-[11px] z-10 cursor-pointer opacity-0" />
-    <span aria-hidden className="absolute -inset-[11px] rounded-full peer-active:bg-[#15161F]/10 peer-focus-visible:bg-[#15161F]/10" />
-    <span aria-hidden className={cn('grid size-[18px] place-items-center rounded-[2px]', ligado ? 'bg-[var(--edu-p-600)] text-white' : 'border-2 border-[#8B8B97]')}>{marcado ? <IconMarcado className="size-6" /> : parcial ? <IconTraco className="size-4" /> : null}</span>
-  </span>
-}
+export { CaixaSelecao }
 
 export const coresCobranca = { pagos: '#27862C', vencido: '#D41F1F', aVencer: '#BB6401' } as const
 export function ResumoCobrancas({ pagos, vencidos, aVencer }: { pagos: number; vencidos: number; aVencer: number }) {

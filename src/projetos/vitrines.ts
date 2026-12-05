@@ -7,6 +7,8 @@ import { VitrineAbas, VitrineEtapas, VitrineListas } from './espaco-do-estudante
 import { VitrineBotoes, VitrineCampos, VitrineChips } from './espaco-do-estudante/design-system/componentes/vitrine-acoes'
 import { VitrineIlustracoes } from './espaco-do-estudante/design-system/ilustracoes/vitrine-ilustracoes'
 import { VitrineBusca, VitrineFlutuantes, VitrineSelecao } from './espaco-do-estudante/design-system/componentes/vitrine-m3'
+import { VitrineEntradasChat, VitrineSeletoresData } from './espaco-do-estudante/design-system/componentes/vitrine-entradas'
+import { VitrineCaixaSelecao } from './espaco-do-estudante/design-system/componentes/vitrine-caixa-selecao'
 import { VitrineCarrossel, VitrineHorario, VitrineNavegacaoApp } from './espaco-do-estudante/design-system/componentes/vitrine-navegacao-app'
 import { VitrineGrids, VitrineMarca } from './espaco-do-estudante/design-system/marca/vitrine-fundamentos'
 import { VitrineQuadro } from './espaco-do-estudante/design-system/componentes/vitrine-quadro'
@@ -52,6 +54,9 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'central-ajuda-educaui', titulo: 'Central de ajuda', nota: 'Figma ↳ Estudante › Central de Ajuda - Novo: faq-nav, List_Action_Interactive, Modal sheet - descrição ajuda', Componente: VitrineCentralAjuda },
   { id: 'quadro-horarios-educaui', titulo: 'Quadro de horários', nota: 'Figma ↳ Estudante › Quadro de horários: cabeçalho com faixa de dias, Card_Events_Types, calendário do mês e Cursos em exibição', Componente: VitrineQuadroHorarios },
     { id: 'carrossel-educaui', titulo: 'Carrossel', nota: 'Figma: Carousel e Dots_Slide', Componente: VitrineCarrossel },
+    { id: 'caixa-selecao-educaui', titulo: 'Checkboxes', nota: 'Figma: Checkboxes → Selected, Indeterminate, Unselected e erro', Componente: VitrineCaixaSelecao },
+    { id: 'seletores-data-educaui', titulo: 'Seletores de data', nota: 'Figma: Date pickers → Modal, Docked e Input (data, intervalo, data e hora)', Componente: VitrineSeletoresData },
+    { id: 'entradas-chat-educaui', titulo: 'Login, mensagem e reações', nota: 'Figma: Inputs → Input_Login, Input_Message_Types, Badge_React_Emoji, More_Dots, View_Delivery, Dropdown emoji', Componente: VitrineEntradasChat },
     { id: 'horario-educaui', titulo: 'Seletor de horário', nota: 'Figma: Time pickers → Keyboard picker', Componente: VitrineHorario },
     { id: 'ilustracoes-educaui', titulo: 'Ilustrações', nota: 'Figma: Ilustrações → estados vazios, confirmação, feedback e apoio', Componente: VitrineIlustracoes },
     { id: 'icones-educaui', titulo: 'Ícones próprios do EducaUI', nota: 'Figma EducaUI, página Ícones: arquivos, redes, emojis, Highlight Page, Menu, Agenda Digital e ícones com fundo', Componente: VitrineIconesEducaUI },

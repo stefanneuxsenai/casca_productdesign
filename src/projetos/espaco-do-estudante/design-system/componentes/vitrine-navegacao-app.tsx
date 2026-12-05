@@ -3,7 +3,8 @@ import { Bell, FileText, GraduationCap, Home, Mail, Menu, Wallet } from '@/compo
 import { Bloco } from '@/pages/vitrine-ui'
 import { IconeEduca } from '../icones/icone-educa'
 import { BarraNavegacao, GavetaNavegacao, TrilhoNavegacao, type ItemNavegacao } from './navegacao-app'
-import { Carrossel } from './carrossel'
+import { Carrossel, ItemCarrossel } from './carrossel'
+import { GrupoImagens } from './grupo-imagens'
 import { MenuServicos } from './menu-servicos'
 import { CartaoCursoRecomendado } from './curso'
 import { areasRecomendadas } from '../../telas/cursos-recomendados'
@@ -62,6 +63,18 @@ export function VitrineCarrossel() {
     </Bloco>
     <Bloco titulo='Carrossel layout="destaque"' nota="item grande (85%) e a ponta do próximo">
       <div className="w-[360px] rounded-xl bg-white py-2"><Carrossel layout="destaque" pontos altura={180}>{cores.slice(0, 3).map((c, i) => <div key={c} className="grid h-full place-items-center text-2xl font-bold text-white" style={{ background: c }}>Destaque {i + 1}</div>)}</Carrossel></div>
+    </Bloco>
+    <Bloco titulo='Carrossel layout="tela-cheia" com ItemCarrossel' nota="Carousel - Full screen: um item por vez, sem raio; texto do item (Carousel-item-text) opcional">
+      <div className="w-[360px] rounded-xl bg-white"><Carrossel layout="tela-cheia" pontos altura={200}>{cores.slice(0, 3).map((c, i) => <ItemCarrossel key={c} rotulo={`Item ${i + 1}`} apoio="Texto de apoio"><div className="size-full" style={{ background: c }} /></ItemCarrossel>)}</Carrossel></div>
+    </Bloco>
+    <Bloco titulo="GrupoImagens (Group_Image)" nota="1, 2, 3, mais de 3 (+N) e vídeo; miniaturas de 124px, raio 8">
+      <div className="flex flex-col gap-4 rounded-xl bg-white p-4">
+        <GrupoImagens imagens={[{}]} />
+        <GrupoImagens imagens={[{}, {}]} />
+        <GrupoImagens imagens={[{}, {}, {}]} />
+        <GrupoImagens imagens={[{}, {}, {}, {}, {}, {}, {}, {}]} />
+        <GrupoImagens imagens={[{}]} video />
+      </div>
     </Bloco>
     <Bloco titulo="CartaoCursoRecomendado (Card_Body_CourseRecommendation)" nota="266x141, foto de fundo, faixa e título na cor da área; em fila que desliza">
       <div className="flex w-[360px] gap-2 overflow-x-auto rounded-xl bg-[#F2F4F6] p-4 [scrollbar-width:none]">{areasRecomendadas.map((g) => <CartaoCursoRecomendado key={g.area} curso={g.cursos[0]} />)}</div>

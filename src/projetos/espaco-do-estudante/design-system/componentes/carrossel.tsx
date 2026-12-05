@@ -15,9 +15,19 @@ export function PontosSlide({ total, atual, escuro, primaria, onSelect }: { tota
   </div>
 }
 
+// ItemCarrossel (Figma .Building Blocks/Carousel-item-text): fundo (imagem ou cor) com rótulo e texto de apoio opcional embaixo.
+export function ItemCarrossel({ rotulo, apoio, children }: { rotulo: string; apoio?: string; children?: ReactNode }) {
+  return <div className="relative size-full">
+    {children}
+    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+      <p className="text-base font-medium leading-6">{rotulo}</p>
+      {apoio && <p className="text-sm leading-5">{apoio}</p>}
+    </div>
+  </div>
+}
 export function Carrossel({ children, layout = 'multiplo', variante = 'm3', larguraItem, altura = 205, pontos, rotulo = 'Carrossel', className }: {
   children: ReactNode
-  layout?: 'multiplo' | 'destaque'
+  layout?: 'multiplo' | 'destaque' | 'tela-cheia'
   variante?: 'm3' | 'banner'
   /** Largura de cada item em px (padrão: 184 no múltiplo; 85% da largura no destaque). */
   larguraItem?: number
@@ -30,7 +40,7 @@ export function Carrossel({ children, layout = 'multiplo', variante = 'm3', larg
   const trilho = useRef<HTMLDivElement>(null)
   const itens = Children.toArray(children)
   const [atual, setAtual] = useState(0)
-  const largura = larguraItem ? `${larguraItem}px` : layout === 'destaque' ? '85%' : '184px'
+  const largura = larguraItem ? `${larguraItem}px` : layout === 'tela-cheia' ? '100%' : layout === 'destaque' ? '85%' : '184px'
   const aoRolar = () => {
     const el = trilho.current
     if (!el) return
@@ -44,8 +54,8 @@ export function Carrossel({ children, layout = 'multiplo', variante = 'm3', larg
     if (el && alvo) el.scrollTo({ left: alvo.offsetLeft - el.offsetLeft - 16, behavior: 'smooth' })
   }
   return <div role="region" aria-roledescription="carrossel" aria-label={rotulo} className={cn(variante === 'banner' ? 'space-y-2' : 'space-y-3', className)}>
-    <div ref={trilho} onScroll={aoRolar} className={cn('flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 [scrollbar-width:none]', variante === 'm3' && 'py-2')}>
-      {itens.map((item, i) => <div key={i} role="group" aria-roledescription="item" aria-label={`${i + 1} de ${itens.length}`} className={cn('shrink-0 snap-start overflow-hidden bg-[#E1E3E5]', variante === 'banner' ? 'rounded-xl border border-[#E1E7F8]' : 'rounded-[28px]')} style={{ width: largura, height: altura }}>{item}</div>)}
+    <div ref={trilho} onScroll={aoRolar} className={cn('flex snap-x snap-mandatory gap-2 overflow-x-auto [scrollbar-width:none]', layout === 'tela-cheia' ? 'scroll-px-0 px-0' : 'scroll-px-4 px-4', variante === 'm3' && layout !== 'tela-cheia' && 'py-2')}>
+      {itens.map((item, i) => <div key={i} role="group" aria-roledescription="item" aria-label={`${i + 1} de ${itens.length}`} className={cn('shrink-0 snap-start overflow-hidden bg-[#E1E3E5]', variante === 'banner' ? 'rounded-xl border border-[#E1E7F8]' : layout === 'tela-cheia' ? 'rounded-none' : 'rounded-[28px]')} style={{ width: largura, height: altura }}>{item}</div>)}
     </div>
     {pontos && itens.length > 1 && <PontosSlide total={itens.length} atual={atual} primaria={variante === 'banner'} onSelect={irPara} />}
   </div>
