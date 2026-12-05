@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronLeft, ChevronRight, Info, LayoutList, Maximize2, Minimize2, Search, SlidersHorizontal, Table2, X, type LucideIcon } from '@/components/icons'
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, Info, LayoutList, Maximize2, Minimize2, Search, SlidersHorizontal, Table2, X, type LucideIcon } from '@/components/icons'
 import { Popover } from '@base-ui/react/popover'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { cn } from '@/lib/utils'
+import { GrupoPaginacao } from './grupo-paginacao'
 import { digitosCnpj } from '@/lib/cnpj'
 import { digitosTelefone } from '@/lib/telefone'
 import { EmptyState } from './empty-state'
@@ -617,36 +618,13 @@ export function DataTable<T extends { id: string }>({
 
 // Paginador (DS EducaUI, Figma Pagination: botões em pílula de 40px com contorno; página ativa em Primary Container).
 function Paginador({ pagina, total, de, ate, n, ir }: { pagina: number; total: number; de: number; ate: number; n: number; ir: (p: number) => void }) {
-  const nums: (number | '…')[] = []
-  for (let p = 1; p <= total; p++) {
-    if (p === 1 || p === total || Math.abs(p - pagina) <= 1) nums.push(p)
-    else if (nums.at(-1) !== '…') nums.push('…')
-  }
-  const btn = 'flex size-10 items-center justify-center rounded-full text-sm tabular-nums transition-colors'
   return (
     <div data-inspect-column="Paginação" className="flex flex-wrap items-center justify-between gap-2 border-t px-3 py-2.5">
       <span className="text-xs text-muted-foreground tabular-nums">Mostrando {de}–{ate} de {n}</span>
-      <div className="flex items-center gap-1">
-        <button type="button" aria-label="Página anterior" disabled={pagina === 1} onClick={() => ir(pagina - 1)} className={cn(btn, 'border bg-background hover:bg-muted disabled:opacity-40')}>
-          <ChevronLeft className="size-4" />
-        </button>
-        {nums.map((p, i) =>
-          p === '…' ? (
-            <span key={`e${i}`} className="px-1 text-sm text-muted-foreground">…</span>
-          ) : (
-            <button key={p} type="button" onClick={() => ir(p)} className={cn(btn, p === pagina ? 'bg-primary-container font-semibold text-white' : 'border bg-background hover:bg-muted')}>
-              {p}
-            </button>
-          ),
-        )}
-        <button type="button" aria-label="Próxima página" disabled={pagina === total} onClick={() => ir(pagina + 1)} className={cn(btn, 'border bg-background hover:bg-muted disabled:opacity-40')}>
-          <ChevronRight className="size-4" />
-        </button>
-      </div>
+      <GrupoPaginacao pagina={pagina} total={total} ir={ir} />
     </div>
   )
 }
-
 /** Botão de ação de linha: ícone com tooltip. */
 // Ação de clique dentro de uma célula (fora da coluna Ações): 3º nível — outline neutro, menos destaque que as Ações.
 export const cellButton = 'h-6 border-neutral-300 bg-white px-2 text-xs font-normal text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
