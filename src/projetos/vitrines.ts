@@ -11,6 +11,7 @@ import { VitrineEntradasChat, VitrineSeletoresData } from './espaco-do-estudante
 import { VitrineListasExtras, VitrineModaisExtras } from './espaco-do-estudante/design-system/componentes/vitrine-listas-modais'
 import { VitrineCabecalhosProduto, VitrineNavDesktop } from './espaco-do-estudante/design-system/componentes/vitrine-nav-cabecalhos'
 import { VitrineAbasBarrasProgresso } from './espaco-do-estudante/design-system/componentes/vitrine-abas-barras-progresso'
+import { VitrineRadioBuscaSheets } from './espaco-do-estudante/design-system/componentes/vitrine-radio-busca-sheets'
 import { VitrineCaixaSelecao } from './espaco-do-estudante/design-system/componentes/vitrine-caixa-selecao'
 import { VitrineCarrossel, VitrineHorario, VitrineNavegacaoApp } from './espaco-do-estudante/design-system/componentes/vitrine-navegacao-app'
 import { VitrineGrids, VitrineMarca } from './espaco-do-estudante/design-system/marca/vitrine-fundamentos'
@@ -65,6 +66,7 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'nav-desktop-educaui', titulo: 'Navegação desktop e menu', nota: 'Figma: Nav/Navigation e Nav/Menu → topo EE e ED, menu desktop, rodapé e menus suspensos', Componente: VitrineNavDesktop },
     { id: 'cabecalhos-produto-educaui', titulo: 'Cabeçalhos do produto', nota: 'Figma: Nav/Headers → Home, perfil, requerimento, mensagens, dependentes, desempenho e Agenda Digital', Componente: VitrineCabecalhosProduto },
     { id: 'abas-barras-progresso-educaui', titulo: 'Abas, barras de topo e progresso', nota: 'Figma: Nav/Tabs, Nav/Top bars e Progress indicators', Componente: VitrineAbasBarrasProgresso },
+    { id: 'radio-busca-sheets-educaui', titulo: 'Radio, select, busca e sheets', nota: 'Figma: Radio button, Select, Search e Sheets (side, bottom e folhas do produto)', Componente: VitrineRadioBuscaSheets },
     { id: 'horario-educaui', titulo: 'Seletor de horário', nota: 'Figma: Time pickers → Keyboard picker', Componente: VitrineHorario },
     { id: 'ilustracoes-educaui', titulo: 'Ilustrações', nota: 'Figma: Ilustrações → estados vazios, confirmação, feedback e apoio', Componente: VitrineIlustracoes },
     { id: 'icones-educaui', titulo: 'Ícones próprios do EducaUI', nota: 'Figma EducaUI, página Ícones: arquivos, redes, emojis, Highlight Page, Menu, Agenda Digital e ícones com fundo', Componente: VitrineIconesEducaUI },
