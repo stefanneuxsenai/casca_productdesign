@@ -36,4 +36,5 @@ Fases na ordem sugerida (1 a 6, ver pergunta 1): confirmadas.
 ## Andamento
 1. Fase 1 feita: hub, perfil do dependente, Dados pessoais, Contato e Endereço (somente leitura). Código em `telas/dependentes/` e `design-system/componentes/dependentes.tsx`.
 2. Fase 2 feita: Alergias e Restrições alimentares (`telas/dependentes/area-saude.tsx`, uma tela configurável): lista, vazio, formulário com lista de opções e Outros, anexo, confirmação, detalhes, editar e deletar. Dados por dependente: Luiza tem uma alergia, Marcos uma restrição e Mateus nenhuma.
-3. Fases 3 a 6: Medicamentos, Responsáveis e Saída antecipada abrem "em construção"; depois a integração por dependente.
+3. Fase 3 feita: Medicamentos (`telas/dependentes/medicamentos.tsx`, `design-system/componentes/medicamentos.tsx`): lista com situação (Ativo, Desativado, Expirado), Histórico de administração com Detalhamento de data, assistente de 4 etapas (identificação, periodicidade, horários, observação ou dias, data final), editar e deletar. As etapas por tipo seguem a posição das telas no Figma: contínuo = horários todos os dias, eventual = observação, diário = dias da semana e horários.
+4. Fases 4 a 6: Responsáveis e Saída antecipada abrem "em construção"; depois a integração por dependente.

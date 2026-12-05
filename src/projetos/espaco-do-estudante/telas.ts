@@ -51,6 +51,7 @@ import AtendimentoAjuda from './telas/central-ajuda/atendimento'
 import ConversaAjuda, { DetalhesConversa } from './telas/central-ajuda/conversa'
 import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilResponsaveis, PerfilSenha } from './telas/perfil/cadastro'
 import { Alergias, RestricoesAlimentares } from './telas/dependentes/area-saude'
+import MedicamentosDependente from './telas/dependentes/medicamentos'
 import { ContatoDependente, DadosDependente, EnderecoDependente, MeusDependentes, PerfilDependente } from './telas/dependentes/dependentes'
 import { criarTelaEmConstrucao } from './telas/em-construcao'
 import { rotasEstudante, telasEmConstrucao } from './telas/rotas-estudante'
@@ -130,6 +131,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.dependentesEndereco, title: 'Meus dependentes: endereço', group: 'Telas', icon: Smartphone, component: EnderecoDependente, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.dependentesAlergias, title: 'Meus dependentes: alergias', group: 'Telas', icon: Smartphone, component: Alergias, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.dependentesRestricoes, title: 'Meus dependentes: restrições alimentares', group: 'Telas', icon: Smartphone, component: RestricoesAlimentares, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.dependentesMedicamentos, title: 'Meus dependentes: medicamentos', group: 'Telas', icon: Smartphone, component: MedicamentosDependente, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   // Destinos das interações do Figma ainda não prototipados (fora do menu; abertos pela navegação do app)
   ...telasEmConstrucao.map((t) => ({ path: rotasEstudante[t.id], title: t.titulo, group: 'Telas' as const, icon: Smartphone, component: criarTelaEmConstrucao(t), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true })),
 ]

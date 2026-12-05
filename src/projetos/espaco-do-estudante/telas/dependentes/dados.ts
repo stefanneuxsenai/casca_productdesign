@@ -75,3 +75,20 @@ const registros: Record<AreaSaude, Record<string, RegistroSaude[]>> = {
 }
 export const registrosDe = (area: AreaSaude, dependenteId: string) => registros[area][dependenteId] ?? []
 export const guardarRegistros = (area: AreaSaude, dependenteId: string, lista: RegistroSaude[]) => { registros[area][dependenteId] = lista }
+
+// Medicamentos por dependente (Figma 96910:73232). `uso` define as etapas do cadastro: contínuo (todos os dias, no horário
+// definido), eventual (com observação da situação) e diário (dias da semana e horários). `dias` usa 0 = domingo a 6 = sábado.
+export type UsoMedicamento = 'continuo' | 'eventual' | 'diario'
+export type Medicamento = { id: string; nome: string; dosagem: string; anexos: { nome: string; tamanho: string }[]; uso: UsoMedicamento; observacao: string; dias: number[]; horarios: string[]; dataFinal: string; desativado?: boolean }
+const todosDias = [0, 1, 2, 3, 4, 5, 6]
+const medicamentos: Record<string, Medicamento[]> = {
+  luiza: [
+    { id: 'm1', nome: 'Nimesulida', dosagem: '500 mg', anexos: [], uso: 'eventual', observacao: 'Em caso de dor ou febre', dias: [], horarios: ['13:30'], dataFinal: '2027-12-11' },
+    { id: 'm2', nome: 'Nimesulida', dosagem: '500 mg', anexos: [], uso: 'continuo', observacao: '', dias: todosDias, horarios: ['08:00', '20:00'], dataFinal: '2027-12-11', desativado: true },
+    { id: 'm3', nome: 'Nimesulida', dosagem: '500 mg', anexos: [], uso: 'diario', observacao: '', dias: [1, 2, 3, 4], horarios: ['10:00', '17:30'], dataFinal: '2024-12-11' },
+  ],
+  marcos: [{ id: 'm4', nome: 'Dipirona', dosagem: '1 comprimido', anexos: [], uso: 'continuo', observacao: '', dias: todosDias, horarios: ['12:00'], dataFinal: '2027-06-30' }],
+  mateus: [],
+}
+export const medicamentosDe = (dependenteId: string) => medicamentos[dependenteId] ?? []
+export const guardarMedicamentos = (dependenteId: string, lista: Medicamento[]) => { medicamentos[dependenteId] = lista }
