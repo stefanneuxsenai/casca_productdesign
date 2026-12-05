@@ -1,4 +1,10 @@
-import { useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode, type SVGProps } from 'react'
+import { useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode, type SVGProps } from 'react'
+import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
+import IconSeta from '~icons/material-symbols/arrow-drop-down'
+import IconBaixar from '~icons/material-symbols/download'
+import IconMais from '~icons/material-symbols/add'
+import { DocumentoAnexado } from './campos'
+import { BotaoContorno } from './desempenho-conteudo'
 import { cn } from '@/lib/utils'
 import IconArrastar from '~icons/material-symbols/drag-indicator'
 import IconInfo from '~icons/material-symbols/info-rounded'
@@ -99,4 +105,86 @@ export function EsqueletoDependentes() {
     <div className="flex items-center justify-between"><span className={cn(bloco, 'h-5 w-[270px]')} /><span className={cn(bloco, 'size-8')} /></div>
     <div className="flex flex-col gap-3">{[0, 1, 2, 3].map((i) => <div key={i} className="flex items-center gap-3 px-1"><span className={cn(bloco, 'size-10')} /><span className="flex flex-1 flex-col gap-1.5"><span className={cn(bloco, 'h-4')} /><span className={cn(bloco, 'h-8')} /></span></div>)}</div>
   </div>
+}
+// ── Registros do dependente (Alergias e Restrições alimentares, Figma 96910:73514 e 96910:72070) ──
+//   EstadoVazioRegistro = tela sem registros: imagem de 76px, frase em 16/24 Bold e botão pílula "+ Adicionar …".
+//   CartaoRegistro      = cartão da lista: faixa menta (#CDF5EC) com a imagem à esquerda, título 16/24 Bold e descrição 14/20 em até 2 linhas.
+//   CampoSelecionarLista= campo Fill de 48px com seta; abre a lista de opções e, no fim, "Outros" com texto livre.
+//   CampoAnexo          = cartão com contorno de 12px: arquivos anexados, botão pílula "Escolher arquivo" e os formatos aceitos.
+//   DialogoExcluir      = "Deletar …": título 22/28 Bold, texto com o nome em negrito, "Deletar" vermelho e "Cancelar" contorno.
+export function ImagemRegistro({ src, tamanho = 76 }: { src: string; tamanho?: number }) {
+  return <img src={src} alt="" aria-hidden className="shrink-0 rounded-full object-cover" style={{ width: tamanho, height: tamanho }} />
+}
+export function EstadoVazioRegistro({ imagem, texto, rotuloBotao, onAdicionar }: { imagem: string; texto: ReactNode; rotuloBotao: string; onAdicionar: () => void }) {
+  return <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
+    <ImagemRegistro src={imagem} />
+    <p className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{texto}</p>
+    <button type="button" onClick={onAdicionar} className="flex h-10 items-center gap-1 rounded-full bg-[var(--edu-p-600)] px-6 text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90"><IconMais className="size-[18px]" aria-hidden />{rotuloBotao}</button>
+  </div>
+}
+export function CartaoRegistro({ imagem, titulo, descricao, onClick }: { imagem: string; titulo: string; descricao?: string; onClick: () => void }) {
+  return <button type="button" onClick={onClick} className="flex w-full items-stretch gap-4 overflow-hidden rounded-xl bg-white p-2 text-left active:bg-[#F8FAFC]">
+    <span className="grid w-[62px] shrink-0 place-items-center self-stretch rounded-md bg-[#CDF5EC]"><ImagemRegistro src={imagem} tamanho={52} /></span>
+    <span className="flex min-w-0 flex-1 flex-col justify-center gap-2 py-1 pr-2">
+      <span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{titulo}</span>
+      {descricao && <span className="line-clamp-2 text-sm leading-5 tracking-[0.25px] text-[#15161F]">{descricao}</span>}
+    </span>
+  </button>
+}
+export function BotaoAdicionarNovo({ onClick }: { onClick: () => void }) {
+  return <button type="button" onClick={onClick} className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90"><IconMais className="size-[18px]" aria-hidden />Adicionar novo</button>
+}
+export function CampoSelecionarLista({ rotulo = 'Selecionar', valor, opcoes, onChange, rotuloOutros = 'Outros', placeholderOutros = 'Digite aqui...' }: { rotulo?: string; valor: string; opcoes: string[]; onChange: (v: string) => void; rotuloOutros?: string; placeholderOutros?: string }) {
+  const [aberto, setAberto] = useState(false)
+  const caixa = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!aberto) return
+    const fora = (e: PointerEvent) => { if (!caixa.current?.contains(e.target as Node)) setAberto(false) }
+    document.addEventListener('pointerdown', fora)
+    return () => document.removeEventListener('pointerdown', fora)
+  }, [aberto])
+  const outros = !!valor && !opcoes.includes(valor)
+  return <div ref={caixa} className="relative">
+    <button type="button" aria-haspopup="listbox" aria-expanded={aberto} onClick={() => setAberto(!aberto)} className="flex min-h-12 w-full items-center gap-3 rounded-lg bg-[#F2F4F6] px-3 py-1.5 text-left">
+      <span className="flex min-w-0 flex-1 flex-col">
+        {valor && <span className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">{rotulo}</span>}
+        <span className="truncate text-base leading-6 tracking-[0.5px] text-[#15161F]" style={valor ? { fontWeight: 500 } : undefined}>{valor || rotulo}</span>
+      </span>
+      <IconSeta className="size-6 shrink-0 text-[#444655]" aria-hidden />
+    </button>
+    {aberto && <div role="listbox" aria-label={rotulo} className="absolute top-full right-0 left-0 z-30 mt-1 max-h-[460px] overflow-y-auto rounded bg-[#F2F4F6] py-2 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]">
+      {opcoes.map((o) => <button key={o} type="button" role="option" aria-selected={o === valor} onClick={() => { onChange(o); setAberto(false) }} className="block w-full px-4 py-2 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]">{o}</button>)}
+      <label className="mx-4 mt-1 flex flex-col text-xs leading-4 tracking-[0.4px] text-[#444655]">{rotuloOutros}
+        <input value={outros ? valor : ''} placeholder={placeholderOutros} onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && outros) setAberto(false) }} className="w-full bg-transparent py-1 text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#8B8B97]" />
+      </label>
+    </div>}
+  </div>
+}
+export type AnexoRegistro = { nome: string; tamanho: string }
+const FORMATOS = 'doc, docx, rtf, txt, pdf, wps, jpg, jpeg, png, odt, ods,xls,xlsx'
+export function CampoAnexo({ anexos, onChange }: { anexos: AnexoRegistro[]; onChange: (a: AnexoRegistro[]) => void }) {
+  const entrada = useRef<HTMLInputElement>(null)
+  const tamanho = (b: number) => b >= 1048576 ? `${(b / 1048576).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(b / 1024))} KB`
+  return <div className="flex w-full flex-col gap-4 rounded-xl border border-[#E1E7F8] p-4">
+    {anexos.map((a, i) => <DocumentoAnexado key={`${a.nome}${i}`} nome={a.nome} tamanho={a.tamanho} onRemover={() => onChange(anexos.filter((_, j) => j !== i))} />)}
+    <input ref={entrada} type="file" className="sr-only" tabIndex={-1} onChange={(e) => { const f = e.target.files?.[0]; if (f) onChange([...anexos, { nome: f.name, tamanho: tamanho(f.size) }]); if (entrada.current) entrada.current.value = '' }} />
+    <button type="button" onClick={() => entrada.current?.click()} className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] active:bg-[#F9FAFB]"><IconBaixar className="size-[18px]" aria-hidden />Escolher arquivo</button>
+    <p className="text-center text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">Devem ser enviados arquivos nos formatos: {FORMATOS}.</p>
+  </div>
+}
+export function DialogoExcluir({ aberto, titulo, texto, rotuloExcluir = 'Deletar', onFechar, onExcluir }: { aberto: boolean; titulo: string; texto: ReactNode; rotuloExcluir?: string; onFechar: () => void; onExcluir: () => void }) {
+  const caixa = useRef<HTMLDivElement>(null)
+  return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-[18px] bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
+        <DialogPrimitive.Title className="text-[22px] leading-7 !font-bold !text-[#15161F]">{titulo}</DialogPrimitive.Title>
+        <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">{texto}</DialogPrimitive.Description>
+        <div className="flex flex-col gap-2">
+          <button type="button" onClick={onExcluir} className="h-10 rounded-full bg-[#D41F1F] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#F2F4F6] active:opacity-90">{rotuloExcluir}</button>
+          <BotaoContorno className="w-full" onClick={onFechar}>Cancelar</BotaoContorno>
+        </div>
+      </DialogPrimitive.Popup>
+    </DialogPrimitive.Portal>
+  </DialogPrimitive.Root>
 }

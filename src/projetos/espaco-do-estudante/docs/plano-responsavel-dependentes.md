@@ -35,4 +35,5 @@ Fases na ordem sugerida (1 a 6, ver pergunta 1): confirmadas.
 - Dark mode da seção Responsáveis: parado por enquanto.
 ## Andamento
 1. Fase 1 feita: hub, perfil do dependente, Dados pessoais, Contato e Endereço (somente leitura). Código em `telas/dependentes/` e `design-system/componentes/dependentes.tsx`.
-2. Fases 2 a 6: Responsáveis, Medicamentos, Alergias, Restrições alimentares e Saída antecipada abrem "em construção".
+2. Fase 2 feita: Alergias e Restrições alimentares (`telas/dependentes/area-saude.tsx`, uma tela configurável): lista, vazio, formulário com lista de opções e Outros, anexo, confirmação, detalhes, editar e deletar. Dados por dependente: Luiza tem uma alergia, Marcos uma restrição e Mateus nenhuma.
+3. Fases 3 a 6: Medicamentos, Responsáveis e Saída antecipada abrem "em construção"; depois a integração por dependente.

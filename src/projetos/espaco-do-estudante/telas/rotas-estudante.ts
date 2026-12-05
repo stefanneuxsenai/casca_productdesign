@@ -85,8 +85,6 @@ export type DestinoEstudante = keyof typeof rotasEstudante
 export const telasEmConstrucao: { id: DestinoEstudante; titulo: string; figma: string; aba?: string }[] = [
   { id: 'dependentesResponsaveis', titulo: 'Responsáveis', figma: '↳ Responsável › Meus dependentes › Responsáveis' },
   { id: 'dependentesMedicamentos', titulo: 'Medicamentos', figma: '↳ Responsável › Meus dependentes › Medicamentos' },
-  { id: 'dependentesAlergias', titulo: 'Alergias', figma: '↳ Responsável › Meus dependentes › Alergias' },
-  { id: 'dependentesRestricoes', titulo: 'Restrições alimentares', figma: '↳ Responsável › Meus dependentes › Restrições alimentares' },
   { id: 'dependentesSaida', titulo: 'Saída antecipada', figma: '↳ Responsável › Meus dependentes › Saída antecipada' },
   { id: 'agendaDigital', titulo: 'Agenda digital', figma: '↳ Responsável › Agenda digital', aba: 'agenda' },
   { id: 'mensagens', titulo: 'Mensagens', figma: '↳ Responsável › Mensagens', aba: 'mensagens' },

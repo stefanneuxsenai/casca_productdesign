@@ -57,3 +57,21 @@ export function useDependenteAtual(): [Dependente, (id: string) => void] {
 let ordem: string[] | undefined
 export const ordemGuardada = () => ordem
 export const guardarOrdem = (ids: string[]) => { ordem = ids }
+// Registros de saúde por dependente (Alergias e Restrições alimentares, Figma 96910:73514 e 96910:72070): guardados
+// enquanto o protótipo está aberto. A Luiza tem uma alergia, o Marcos uma restrição alimentar e o Mateus nenhum
+// registro (mostra o estado vazio).
+export type RegistroSaude = { id: string; tipo: string; descricao: string; anexos: { nome: string; tamanho: string }[] }
+export type AreaSaude = 'alergias' | 'restricoes'
+const registros: Record<AreaSaude, Record<string, RegistroSaude[]>> = {
+  alergias: {
+    luiza: [{ id: 'a1', tipo: 'Medicamentos (como antibióticos, analgésicos)', descricao: 'Descobri que meu filho tem alergia a dipirona de uma maneira que, infelizmente, muitos pais vivenciam: após a administração de um medicamento.', anexos: [{ nome: 'Prontuário', tamanho: '100 MB' }] }],
+    marcos: [], mateus: [],
+  },
+  restricoes: {
+    luiza: [],
+    marcos: [{ id: 'r1', tipo: 'Alergia ao Glúten (não celíaca)', descricao: 'Meu filho tem alergia ao glúten, vou enviar o arquivo com as informações necessárias.', anexos: [{ nome: 'Laudo.pdf', tamanho: '240 KB' }] }],
+    mateus: [],
+  },
+}
+export const registrosDe = (area: AreaSaude, dependenteId: string) => registros[area][dependenteId] ?? []
+export const guardarRegistros = (area: AreaSaude, dependenteId: string, lista: RegistroSaude[]) => { registros[area][dependenteId] = lista }

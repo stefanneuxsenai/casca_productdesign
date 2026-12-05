@@ -15,7 +15,7 @@ import { IconeLanding } from '../icones/icone-educa'
 //                     aceitos (11/16 Medium) e os arquivos com ícone, nome, tamanho e progresso (Secondary #F86EAB).
 //   Nada é enviado: o progresso é simulado no navegador.
 
-export function CampoTextoLongo({ rotulo, valor, onChange, placeholder, apoio, erro, limite, tipo = 'fill', linhas = 5, desativado }: {
+export function CampoTextoLongo({ rotulo, valor, onChange, placeholder, apoio, erro, limite, tipo = 'fill', linhas = 5, desativado, rotuloFixo }: {
   rotulo: string
   valor: string
   onChange: (valor: string) => void
@@ -26,15 +26,17 @@ export function CampoTextoLongo({ rotulo, valor, onChange, placeholder, apoio, e
   tipo?: 'fill' | 'outline'
   linhas?: number
   desativado?: boolean
+  /** Rótulo sempre pequeno e dica sempre visível, como no Textarea Placeholder do Figma. */
+  rotuloFixo?: boolean
 }) {
   const id = useId()
   const [foco, setFoco] = useState(false)
-  const flutua = foco || !!valor
+  const flutua = foco || !!valor || !!rotuloFixo
   const legenda = erro ?? apoio
   return <div className={cn('w-full', desativado && 'pointer-events-none opacity-40')}>
     <label htmlFor={id} className={cn('block cursor-text rounded-lg px-3 py-2 transition-colors', tipo === 'fill' ? 'bg-[#F2F4F6]' : 'border bg-white', erro ? 'ring-1 ring-[#D41F1F]' : foco ? 'ring-2 ring-primary' : tipo === 'outline' && 'border-[#757687]')}>
       <span className={cn('block transition-all', flutua ? 'text-xs leading-4' : 'text-base leading-6', erro ? 'text-[#D41F1F]' : foco ? 'text-primary' : 'text-[#15161F]')}>{rotulo}</span>
-      <textarea id={id} value={valor} rows={flutua ? linhas : 1} maxLength={limite} placeholder={foco ? placeholder : undefined} disabled={desativado} aria-invalid={!!erro} aria-describedby={legenda ? `${id}-legenda` : undefined}
+      <textarea id={id} value={valor} rows={flutua ? linhas : 1} maxLength={limite} placeholder={foco || rotuloFixo ? placeholder : undefined} disabled={desativado} aria-invalid={!!erro} aria-describedby={legenda ? `${id}-legenda` : undefined}
         onFocus={() => setFoco(true)} onBlur={() => setFoco(false)} onChange={(event) => onChange(event.target.value)}
         className={cn('block w-full resize-none bg-transparent text-base leading-6 text-[#15161F] outline-none placeholder:text-[#8B8B97]', !flutua && 'h-0')} />
     </label>
