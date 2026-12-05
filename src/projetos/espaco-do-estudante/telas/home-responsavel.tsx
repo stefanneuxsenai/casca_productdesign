@@ -1,5 +1,5 @@
 import { BotaoIcone } from '../design-system/componentes/acoes'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -29,6 +29,7 @@ import { instituicaoDoTema } from '../design-system/componentes/instituicao'
 import { profileOf } from '@/journey/profiles'
 import { useProfile } from '@/journey/profile'
 import { rotasEstudante, type DestinoEstudante } from './rotas-estudante'
+import { definirMatriculaResponsavel, definirViaDependente } from './dependentes/dados'
 import { IconeBusca, Secao, aulas, posts } from './home-estudante-mobile'
 import avatarThays from '../design-system/ilustracoes/img/responsavel/avatar-thays.png'
 import dependente1 from '../design-system/ilustracoes/img/responsavel/dependente-1.png'
@@ -74,6 +75,8 @@ export default function HomeResponsavel() {
 function HomeResponsavelTela({ inicial }: { inicial: Variacao }) {
   const [variacao, setVariacao] = useState<Variacao>(inicial)
   const aluno = variacao === 'estudante' || variacao === 'sem-agenda'
+  // Contexto para as áreas do Estudante (estado vazio ou alerta de redirecionamento): a Home é a origem fora do hub Meus dependentes
+  useEffect(() => { definirViaDependente(false); definirMatriculaResponsavel(aluno ? 'estudante' : 'responsavel') }, [aluno])
   const [post, setPost] = useState<(typeof posts)[number] | null>(null)
   const indice = post ? posts.indexOf(post) : -1
   const [menu, setMenu] = useState<false | 'menu' | 'busca'>(false)

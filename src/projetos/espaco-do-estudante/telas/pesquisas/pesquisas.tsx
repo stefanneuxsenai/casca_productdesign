@@ -12,6 +12,7 @@ import iconePesquisas from '../../design-system/ilustracoes/img/pesquisas/pesqui
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { matriculas, pesquisas, situacaoAtual, titulosGrupos, useEstadoPesquisas, type GrupoPesquisa, type Pesquisa } from './dados'
+import { FaixaContexto } from '../faixa-contexto'
 
 // Pesquisas e Feedback (Figma ↳ Estudante › Pesquisas de satisfação, nó 96862:7338): lista (7339), filtro de matrícula
 // (Dropdown matricula 7629), grupo sem pesquisa (Type=Empty 7550) e lista vazia (Type=Empty All 7572). Voltar sai pela
@@ -32,6 +33,7 @@ export default function PesquisasFeedback() {
     {!modoMobile && <PageHeader title="Pesquisas e Feedback" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
       <BarraTopoApp titulo="" cor="clara" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
+      <FaixaContexto />
       <CabecalhoTela icone={iconePesquisas} titulo="Pesquisas e Feedback" descricao="Ajude a melhorar a qualidade dos nossos cursos e serviços através de pesquisas." />
       <div className="flex flex-col gap-6 px-4 py-3">
         {responsavel && <AvisoInfo esquema="aviso" titulo="A pesquisa de satisfação do responsável é diferente do dependente." texto="Caso ambas estejam disponíveis, cada uma deverá ser respondida separadamente." />}

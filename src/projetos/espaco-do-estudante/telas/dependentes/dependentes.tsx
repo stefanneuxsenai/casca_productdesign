@@ -29,7 +29,7 @@ import { LinksPerfil, ListaEmails, ListaTelefones, type LinkPerfil } from '../..
 import { comTransicao, useNavegarComTransicao } from '../transicao'
 import { rotasEstudante } from '../rotas-estudante'
 import { Campos, TelaCadastro } from '../perfil/cadastro'
-import { dependentes, guardarOrdem, ordemGuardada, useDependenteAtual } from './dados'
+import { definirViaDependente, dependentes, guardarOrdem, ordemGuardada, useDependenteAtual } from './dados'
 // Meus dependentes (Figma ↳ Responsável › Meus dependentes, 96910:71898). Fase 1: o hub, o perfil do dependente e as
 // telas Dados pessoais, Contato e Endereço (somente leitura). Os outros itens do perfil (Responsáveis, Medicamentos,
 // Alergias, Restrições alimentares e Saída antecipada) abrem "em construção" até as próximas fases. Os cartões e as
@@ -67,7 +67,7 @@ export function MeusDependentes() {
     return () => window.clearTimeout(t)
   }, [dependente.id])
   const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(rotasEstudante.inicio, 'sair'))
-  const ir = (rota: string) => () => navegar(rota, 'entrar')
+  const ir = (rota: string) => () => { definirViaDependente(true); navegar(rota, 'entrar') }
   const opcoes: OpcaoDependente[] = ordem.map((id) => opcoesBase.find((o) => o.id === id)).filter((o): o is (typeof opcoesBase)[number] => !!o).map((o) => ({ ...o, onClick: ir(o.rota) }))
   const reordenar = (ids: string[]) => { setOrdem(ids); guardarOrdem(ids) }
   return <>

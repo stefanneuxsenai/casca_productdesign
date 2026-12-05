@@ -12,6 +12,7 @@ import { cursosDoPerfil } from '../desempenho/dados'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { certificadosPorCurso, type Certificado } from './dados'
+import { FaixaContexto } from '../faixa-contexto'
 
 // Certificados (Figma ↳ Estudante › Certificados, nó 96862:7293): lista (Certificado 7313) e estado vazio
 // (Sem Certificado 7315). Fundo #F2F4F6; Voltar sai pela direita para a Home. O seletor do curso abre a folha com os
@@ -33,6 +34,7 @@ export default function Certificados() {
     {!modoMobile && <PageHeader title="Certificados" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
       <BarraTopoApp titulo="" cor="clara" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
+      <FaixaContexto />
       <div className="flex flex-col gap-6">
         <CabecalhoTela icone={iconeCertificado} titulo="Certificado" descricao="Acesse seus diplomas, certificado e históricos. " />
         <div className="flex flex-col gap-4 px-4">

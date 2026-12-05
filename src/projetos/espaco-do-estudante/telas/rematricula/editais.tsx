@@ -8,6 +8,7 @@ import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { filtrosEditais, useEditais, type Edital } from './dados'
+import { FaixaContexto } from '../faixa-contexto'
 // Editais da Rematrícula (Figma ↳ Rematricula - NOVO: 46766 com os 5 editais, 46781 vazio, 46798 concluídos): título
 // "Editais", filtros em pílula por situação e os cartões dos editais. "Aguardando rematrícula" abre o passo a passo (fase 2);
 // "Em ajustes" abre a folha "Ajustes necessários"; os demais abrem o detalhe. Voltar sai pela direita para a Home.
@@ -28,6 +29,7 @@ export default function EditaisRematricula() {
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
       <div className="bg-white pb-3">
         <BarraTopoApp titulo="Rematrícula" cor="branca" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
+        <FaixaContexto />
         <h1 className="px-4 pt-4 pb-3 text-[22px] leading-7 !font-bold !text-[#15161F]">Editais</h1>
         <AbasPilula abas={filtrosEditais.map((f) => ({ id: f.id, rotulo: f.rotulo }))} valor={filtro} onChange={setFiltro} rotulo="Situação do edital" className="px-4" />
       </div>

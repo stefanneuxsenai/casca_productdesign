@@ -12,6 +12,7 @@ import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { baixarComprovante } from './arquivos'
 import { filtrosRequerimentos, useRequerimentos, type Requerimento } from './dados'
+import { FaixaContexto } from '../faixa-contexto'
 // Lista de Requerimentos (Figma ↳ Requerimento - NOVO: lista 51405, vazio 51741, boleto vencido 56990): ícone, título e subtítulo,
 // busca por ID ou título, filtros em pílula, cartões (toque abre o detalhe) e o botão fixo "Novo requerimento". No cartão, o botão
 // de código de barras abre o boleto e o de documento baixa o resultado. Voltar sai pela direita para a Home.
@@ -34,6 +35,7 @@ export default function ListaRequerimentos() {
       rodape={<div className="bg-[#F2F4F6] px-2.5 py-2"><button type="button" onClick={() => navegar(rotasEstudante.requerimentoNovo, 'entrar')} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Novo requerimento</button></div>}>
       <div className="flex flex-col gap-4 pb-3">
         <div className="px-2 pt-4"><button type="button" onClick={() => navegar(rotasEstudante.inicio, 'sair')} className="flex h-10 items-center gap-1 pr-3 pl-1 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)]"><IconVoltar className="size-6" aria-hidden />Voltar</button></div>
+        <FaixaContexto />
         <div className="flex flex-col items-center gap-3 px-4 text-center">
           <IconeRequerimentos />
           <h1 className="text-[22px] leading-7 !font-normal !text-[#15161F]">Requerimentos</h1>

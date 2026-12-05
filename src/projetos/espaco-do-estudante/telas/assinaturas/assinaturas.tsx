@@ -9,6 +9,7 @@ import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
 import { assinarDocumento, documentosAssinados, useDocumentosAssinatura } from './dados'
+import { FaixaContexto } from '../faixa-contexto'
 
 // Assinatura de documentos (Figma ↳ Estudante › Assinatura de documentos, nó 96862:13312): lista com as abas
 // Aguardando (13313 / vazio 13334) e Assinado (13345 / vazio 13323) e o Visualizar documento (13352). Voltar sai pela
@@ -33,6 +34,7 @@ export default function AssinaturaDocumentos() {
     {!modoMobile && <PageHeader title="Assinatura de documentos" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
       <BarraTopoApp titulo="Assinatura de documentos" cor="branca" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
+      <FaixaContexto />
       <div className="bg-white px-4 py-2">
         <AbasPilula rotulo="Situação dos documentos" valor={aba} onChange={(id) => setAba(id as Aba)} abas={[{ id: 'aguardando', rotulo: 'Aguardando' }, { id: 'assinado', rotulo: 'Assinado' }]} />
       </div>

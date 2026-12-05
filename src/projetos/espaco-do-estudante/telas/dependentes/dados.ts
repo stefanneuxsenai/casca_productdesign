@@ -122,3 +122,23 @@ const saidas: Record<string, SaidaAntecipada[]> = {
 }
 export const saidasDe = (dependenteId: string) => saidas[dependenteId] ?? []
 export const guardarSaidas = (dependenteId: string, lista: SaidaAntecipada[]) => { saidas[dependenteId] = lista }
+
+// Contexto do Responsável (Figma "Especificação - Redirecionamento", 96910:73882): qual matrícula está em uso na Home
+// ("responsavel" = só Responsável; "estudante" = Responsável e Estudante) e se a área foi aberta pelo hub Meus dependentes.
+// As telas do Estudante usam isso para mostrar o estado vazio com "Acessar meus dependentes", o alerta "Ir para dependentes"
+// ou a faixa com o dependente selecionado.
+let matriculaResponsavel: 'responsavel' | 'estudante' = 'responsavel'
+let viaDependente = false
+const ouvintesContexto = new Set<() => void>()
+const assinarContexto = (f: () => void) => { ouvintesContexto.add(f); return () => { ouvintesContexto.delete(f) } }
+const notificar = () => ouvintesContexto.forEach((f) => f())
+export const definirMatriculaResponsavel = (m: 'responsavel' | 'estudante') => { if (m !== matriculaResponsavel) { matriculaResponsavel = m; notificar() } }
+export const definirViaDependente = (v: boolean) => { if (v !== viaDependente) { viaDependente = v; notificar() } }
+export const useMatriculaResponsavel = () => useSyncExternalStore(assinarContexto, () => matriculaResponsavel)
+export const useViaDependente = () => useSyncExternalStore(assinarContexto, () => viaDependente)
+
+// Dados das áreas do Estudante quando abertas pelo hub Meus dependentes: cursos do Desempenho e quantas cobranças cada
+// dependente tem no Financeiro. As outras áreas mostram os mesmos dados do protótipo com a faixa do dependente.
+import type { IdCenario } from '../desempenho/dados'
+export const cursosDoDependente: Record<string, IdCenario[]> = { luiza: ['tecnico', 'ensino-medio'], marcos: ['ensino-medio'], mateus: ['jovem-aprendiz'] }
+export const cobrancasDoDependente: Record<string, number> = { luiza: 99, marcos: 3, mateus: 2 }

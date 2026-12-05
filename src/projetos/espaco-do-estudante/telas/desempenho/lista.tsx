@@ -9,6 +9,8 @@ import { RodapeEstudante } from '../navegacao-estudante'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { cenarios, cursosDoPerfil, situacoes } from './dados'
+import { cursosDoDependente, useDependenteAtual, useViaDependente } from '../dependentes/dados'
+import { FaixaContexto } from '../faixa-contexto'
 // Desempenho — lista de cursos (Figma ↳ Estudante › Desempenho › "Desempenho", nó 96862:10090): barra do topo com
 // Voltar (sai pela direita para a Home), filtro de situação (Tab_Nav) que desliza, cartões Card_Course_Type_Status e a
 // barra inferior. Cada cartão abre o desempenho do curso entrando pela direita (300ms).
@@ -18,11 +20,15 @@ export default function DesempenhoLista() {
   const navegar = useNavegarComTransicao()
   const perfil = useProfile()
   const [situacao, setSituacao] = useState('Matriculado')
-  const cursos = cursosDoPerfil(perfil).map((id) => cenarios[id]).filter((c) => c.resumo.situacao === situacao)
+  const via = useViaDependente()
+  const [dependente] = useDependenteAtual()
+  const ids = via && perfil === 'Responsável' ? cursosDoDependente[dependente.id] ?? [] : cursosDoPerfil(perfil)
+  const cursos = ids.map((id) => cenarios[id]).filter((c) => c.resumo.situacao === situacao)
   return <>
     {!modoMobile && <PageHeader title="Desempenho" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={<RodapeEstudante ativo="desempenho" />}>
       <BarraTopoApp titulo="Desempenho" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
+      <FaixaContexto />
       <div className="flex flex-col gap-4 px-4 pt-[15px] pb-4">
         <AbasPilula abas={situacoes.map((s) => ({ id: s, rotulo: s }))} valor={situacao} onChange={setSituacao} rotulo="Situação do curso" className="-mx-4 scroll-px-4 px-4" />
         {cursos.length

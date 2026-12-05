@@ -13,6 +13,7 @@ import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { abreviacoesDia, aulasDoDia, cursosQuadro, nomesDia, nomesMes, type VersaoQuadro } from './dados'
+import { FaixaContexto } from '../faixa-contexto'
 // Quadro de horários (Figma ↳ Estudante › Quadro de horários, nó 96862:7667): quadro do dia (96862:7668; Unisenai
 // 97574:95002), dia sem aula (7710) e sem matrícula (7755, só como estado de preview). Hoje é a data e a hora reais: a
 // faixa mostra a semana do dia escolhido, a linha vermelha segue o relógio no dia de hoje e tocar noutro dia da faixa troca
@@ -72,6 +73,7 @@ export default function QuadroHorarios() {
             <CabecalhoQuadro titulo={titulo} dias={dias} selecionado={data.getDay()} onSelecionar={(i) => setData(dias[i].data)} onVoltar={voltar} cursosTexto={versao === 'unisenai'}
               onCursos={() => setFolhaCursos(true)} onBaixar={() => setFolhaBaixar(true)} onExpandir={alternarCalendario}
               calendario={expandido ? <CalendarioMes mes={mes} selecionado={data} hoje={hoje} eventosDoDia={(d) => doDia(d).length} onMes={setMes} onSelecionar={(d) => { setData(d); setExpandido(false) }} onFechar={() => setExpandido(false)} /> : undefined} />
+            <FaixaContexto />
             <GradeQuadro aulas={aulas} agora={mesmoDia(data, hoje) ? agora : undefined} onAula={abrir} />
           </>}
     </TelaMobile>

@@ -11,6 +11,7 @@ import iconeDocumentos from '../../design-system/ilustracoes/img/documentos/docu
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
 import { pastasDocumentos, type ArquivoDocumento } from './dados'
+import { FaixaContexto } from '../faixa-contexto'
 
 // Documentos (Figma ↳ Estudante › Documentos, nó 96862:7262): lista de pastas ([template] Documentos 7263) e os
 // arquivos da pasta (Documentos 7274 Manual / 7281 Calendário). Fundo #F2F4F6; Voltar sai pela direita (Move out);
@@ -23,6 +24,7 @@ export default function Documentos() {
     {!modoMobile && <PageHeader title="Documentos" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
       <BarraTopoApp titulo="" cor="clara" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
+      <FaixaContexto />
       <div className="flex flex-col gap-6">
         <CabecalhoTela icone={iconeDocumentos} titulo="Documentos" descricao="Acesse os documentos disponibilizados pela instituição" />
         {pastas.length

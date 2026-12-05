@@ -51,6 +51,7 @@ import AtendimentoAjuda from './telas/central-ajuda/atendimento'
 import ConversaAjuda, { DetalhesConversa } from './telas/central-ajuda/conversa'
 import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilResponsaveis, PerfilSenha } from './telas/perfil/cadastro'
 import { Alergias, RestricoesAlimentares } from './telas/dependentes/area-saude'
+import { comRedirecionamento } from './telas/faixa-contexto'
 import MedicamentosDependente from './telas/dependentes/medicamentos'
 import ResponsaveisDependente from './telas/dependentes/responsaveis'
 import SaidaAntecipadaDependente from './telas/dependentes/saida-antecipada'
@@ -66,7 +67,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.configNotificacoes, title: 'Notificações: configurações', group: 'Telas', icon: Bell, component: ConfigNotificacoes, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.configNotificacoesEmail, title: 'Notificações via e-mail', group: 'Telas', icon: Bell, component: ConfigNotificacoesEmail, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.configNotificacoesWhatsapp, title: 'Notificações via WhatsApp', group: 'Telas', icon: Bell, component: ConfigNotificacoesWhatsapp, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.desempenho, title: 'Desempenho', group: 'Telas', icon: ChartColumn, component: DesempenhoLista, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
+  { path: rotasEstudante.desempenho, title: 'Desempenho', group: 'Telas', icon: ChartColumn, component: comRedirecionamento(DesempenhoLista, rotasEstudante.desempenho), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
   { path: rotasEstudante.desempenhoCurso, title: 'Desempenho do curso', group: 'Telas', icon: ChartColumn, component: DesempenhoCurso, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.desempenhoDetalhe, title: 'Desempenho: detalhe', group: 'Telas', icon: ChartColumn, component: DesempenhoDetalhe, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.desempenhoHabilidade, title: 'Desempenho: habilidade do RA', group: 'Telas', icon: ChartColumn, component: DesempenhoHabilidade, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
@@ -88,19 +89,19 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.pendenciasDocumento, title: 'Pendência de Documentação: documento', group: 'Telas', icon: Smartphone, component: PendenciaDocumento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.documentos, title: 'Documentos', group: 'Telas', icon: Smartphone, component: Documentos, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.documentosPasta, title: 'Documentos: pasta', group: 'Telas', icon: Smartphone, component: DocumentosPasta, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.certificados, title: 'Certificados', group: 'Telas', icon: Smartphone, component: Certificados, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.assinaturas, title: 'Assinatura de documentos', group: 'Telas', icon: Smartphone, component: AssinaturaDocumentos, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.certificados, title: 'Certificados', group: 'Telas', icon: Smartphone, component: comRedirecionamento(Certificados, rotasEstudante.certificados), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.assinaturas, title: 'Assinatura de documentos', group: 'Telas', icon: Smartphone, component: comRedirecionamento(AssinaturaDocumentos, rotasEstudante.assinaturas), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.assinaturasDocumento, title: 'Assinatura de documentos: documento', group: 'Telas', icon: Smartphone, component: AssinaturaDocumento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.carteira, title: 'Carteira de transporte público', group: 'Telas', icon: Smartphone, component: CarteiraTransporte, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.carteiraTermo, title: 'Carteira de transporte: termo de aceite', group: 'Telas', icon: Smartphone, component: CarteiraTermo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.identificacao, title: 'Identificação Estudantil', group: 'Telas', icon: Smartphone, component: IdentificacaoEstudantil, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.pesquisas, title: 'Pesquisas e Feedback', group: 'Telas', icon: Smartphone, component: PesquisasFeedback, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.pesquisas, title: 'Pesquisas e Feedback', group: 'Telas', icon: Smartphone, component: comRedirecionamento(PesquisasFeedback, rotasEstudante.pesquisas), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.pesquisasResponder, title: 'Pesquisas e Feedback: responder', group: 'Telas', icon: Smartphone, component: ResponderPesquisa, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.ajuda, title: 'Central de ajuda', group: 'Telas', icon: Smartphone, component: CentralAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.ajudaTopico, title: 'Central de ajuda: tópico', group: 'Telas', icon: Smartphone, component: CentralAjudaTopico, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.ajudaContato, title: 'Central de ajuda: entrar em contato', group: 'Telas', icon: Smartphone, component: ContatoAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.ajudaContatoConcluido, title: 'Central de ajuda: mensagem enviada', group: 'Telas', icon: Smartphone, component: ContatoConcluido, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.rematricula, title: 'Rematrícula', group: 'Telas', icon: Smartphone, component: EditaisRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematricula, title: 'Rematrícula', group: 'Telas', icon: Smartphone, component: comRedirecionamento(EditaisRematricula, rotasEstudante.rematricula), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.rematriculaEdital, title: 'Rematrícula: detalhe do edital', group: 'Telas', icon: Smartphone, component: EditalRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.rematriculaUcs, title: 'Rematrícula: unidades curriculares', group: 'Telas', icon: Smartphone, component: UcsRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.requerimentos, title: 'Requerimentos', group: 'Telas', icon: Smartphone, component: ListaRequerimentos, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
@@ -119,7 +120,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.rematriculaMetodo, title: 'Rematrícula: método de pagamento', group: 'Telas', icon: Smartphone, component: MetodoRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.rematriculaParcelas, title: 'Rematrícula: visualizar parcelas', group: 'Telas', icon: Smartphone, component: ParcelasRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.rematriculaAssinatura, title: 'Rematrícula: assinatura do contrato', group: 'Telas', icon: Smartphone, component: AssinaturaRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.quadro, title: 'Quadro de horários', group: 'Telas', icon: Smartphone, component: QuadroHorarios, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.quadro, title: 'Quadro de horários', group: 'Telas', icon: Smartphone, component: comRedirecionamento(QuadroHorarios, rotasEstudante.quadro), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.atendimento, title: 'Central de ajuda: atendimento', group: 'Telas', icon: Smartphone, component: AtendimentoAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.atendimentoConversa, title: 'Central de ajuda: conversa', group: 'Telas', icon: Smartphone, component: ConversaAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.atendimentoDetalhes, title: 'Central de ajuda: detalhes do atendimento', group: 'Telas', icon: Smartphone, component: DetalhesConversa, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },

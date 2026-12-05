@@ -13,6 +13,7 @@ import iconeCarteira from '../../design-system/ilustracoes/img/carteira-transpor
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
 import { curso, dadosCompartilhados, definirCompartilhamento, empresa, estadoCompartilhado, paginasTermo, useCarteiraTransporte } from './dados'
+import { FaixaContexto } from '../faixa-contexto'
 
 // Carteira de transporte público (Figma ↳ Estudante › Carteira de transporte púbico, nó 96862:13378): não compartilhado
 // (13379) e compartilhado (13388). Voltar sai pela direita para a Home. Compartilhado: termo → visualizador em tela cheia
@@ -31,6 +32,7 @@ export default function CarteiraTransporte() {
     {!modoMobile && <PageHeader title="Carteira de transporte público" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
       <BarraTopoApp titulo="" cor="clara" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
+      <FaixaContexto />
       <div className="flex flex-col gap-4 pb-6">
         <CabecalhoTela icone={iconeCarteira} titulo="Carteira de transporte público" descricao="Disponibilize suas informações com a empresa de transporte listada para ter acesso a carteira de transporte público" />
         {status === 'vazio'

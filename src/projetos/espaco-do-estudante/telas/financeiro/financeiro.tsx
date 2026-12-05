@@ -22,6 +22,8 @@ import { RodapeEstudante } from '../navegacao-estudante'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { cartaoPadrao, cobrancas, contratos, codigoBoleto, filtrarCobrancas, filtroPadrao, opcoesAno, opcoesCursos, opcoesExibir, opcoesMetodo, qtdFiltros, resumo, type CobrancaFin, type FiltroFinanceiro } from './dados'
+import { FaixaContexto } from '../faixa-contexto'
+import { cobrancasDoDependente, useDependenteAtual, useViaDependente } from '../dependentes/dados'
 // Financeiro (Figma ↳ Estudante › Financeiro - NOVO: Financeiro 44807, Filtro aplicado 44839, folhas Filtrar 45047 /
 // 45076, menu de cursos 45030, dica 45105). Topo branco com Voltar (sai pela direita para a Home), abas em pílula
 // Cobranças · Meus cartões · Contratos vigentes (trocam na hora), IRPF e Filtrar, seleção das cobranças, Resumo, aviso e
@@ -36,6 +38,7 @@ export default function Financeiro() {
     {!modoMobile && <PageHeader title="Financeiro" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={<RodapeEstudante ativo="financeiro" />}>
       <BarraTopoApp titulo="Financeiro" cor="branca" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
+      <FaixaContexto />
       <div className="bg-white px-4 py-2"><AbasPilula abas={abas} valor={aba} onChange={setAba} rotulo="Seções do financeiro" className="-mx-4 px-4" /></div>
       {aba === 'cobrancas' ? <Cobrancas />
         : aba === 'cartoes' ? <MeusCartoes />
@@ -46,7 +49,9 @@ export default function Financeiro() {
 
 function Cobrancas() {
   const vazio = useScreenStatus() === 'vazio'
-  const todas = vazio ? [] : cobrancas
+  const via = useViaDependente()
+  const [dependente] = useDependenteAtual()
+  const todas = vazio ? [] : via ? cobrancas.slice(0, cobrancasDoDependente[dependente.id] ?? cobrancas.length) : cobrancas
   const [filtro, setFiltro] = useState<FiltroFinanceiro>(filtroPadrao)
   const [folha, setFolha] = useState(false)
   const [selecionadas, setSelecionadas] = useState<Set<string>>(new Set())

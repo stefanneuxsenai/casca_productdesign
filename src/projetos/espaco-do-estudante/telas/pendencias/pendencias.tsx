@@ -11,6 +11,7 @@ import iconePendencia from '../../design-system/ilustracoes/img/pendencias/pende
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
 import { contar, cursosPendencia, todosAprovados } from './dados'
+import { FaixaContexto } from '../faixa-contexto'
 // Pendência de Documentação (Figma ↳ Estudante › Pendência de Documentação - NOVO): lista (1 77124, Em análise 77139,
 // vazio 207600) e documentos do curso (Doc Pendente 1 77155). Fundo #F2F4F6, Voltar sai pela direita para a Home; abas
 // em pílula com as contagens (trocam na hora); o curso entra pela direita nos documentos, que entram no detalhe.
@@ -32,6 +33,7 @@ export default function PendenciaDocumentacao() {
     {!modoMobile && <PageHeader title="Pendência de Documentação" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
       <BarraTopoApp titulo="" cor="clara" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
+      <FaixaContexto />
       <CabecalhoTela icone={iconePendencia} titulo="Pendência de Documentação" descricao="Envie os documentos solicitados e acompanhe o fluxo." />
       <div className="flex flex-col gap-4 p-4">
         <AbasPilula rotulo="Situação dos documentos" valor={aba} onChange={(id) => setAba(id as Aba)} className="-mx-4 px-4"
