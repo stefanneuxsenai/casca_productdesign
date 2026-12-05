@@ -499,3 +499,5 @@ html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-novo] [dat
 
 /* Identificação Estudantil: o anel da carteirinha gira sem parar (Figma: 4 variantes, 90° a cada 5 s, linear). */
 @keyframes girar-anel { to { rotate: 360deg; } }
+
+@keyframes edu-linear-indet { 0% { left: -40%; width: 40%; } 60% { left: 100%; width: 20%; } 100% { left: 100%; width: 20%; } }
