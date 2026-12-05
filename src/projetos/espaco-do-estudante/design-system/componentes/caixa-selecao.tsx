@@ -22,7 +22,7 @@ export function CaixaSelecao({ marcado, parcial, onChange, rotulo, erro, disable
       className="peer absolute -inset-[11px] z-10 cursor-pointer opacity-0 disabled:cursor-not-allowed" />
     <span aria-hidden className="absolute -inset-[11px] rounded-full peer-hover:bg-[color-mix(in_srgb,var(--camada)_8%,transparent)] peer-focus-visible:bg-[color-mix(in_srgb,var(--camada)_12%,transparent)] peer-active:bg-[color-mix(in_srgb,var(--camada)_12%,transparent)]" />
     <span aria-hidden className={cn('relative grid size-[18px] place-items-center rounded-[2px] text-white', !ligado && 'border-2')} style={ligado ? { background: cor } : { borderColor: erro ? '#D41F1F' : '#8B8B97' }}>
-      {marcado ? <IconMarcado className="size-6 max-w-none" /> : parcial ? <IconTraco className="size-6 max-w-none" /> : null}
+      {marcado ? <IconMarcado className="absolute top-1/2 left-1/2 size-6 max-w-none -translate-1/2" /> : parcial ? <IconTraco className="absolute top-1/2 left-1/2 size-6 max-w-none -translate-1/2" /> : null}
     </span>
   </span>
 }
