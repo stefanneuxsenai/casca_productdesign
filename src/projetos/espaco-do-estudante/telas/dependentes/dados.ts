@@ -92,3 +92,24 @@ const medicamentos: Record<string, Medicamento[]> = {
 }
 export const medicamentosDe = (dependenteId: string) => medicamentos[dependenteId] ?? []
 export const guardarMedicamentos = (dependenteId: string, lista: Medicamento[]) => { medicamentos[dependenteId] = lista }
+
+// Responsáveis autorizados por dependente (Figma 96910:73933). `autorizacao`: contínua (sem prazo) ou temporária (início e
+// fim, ISO); temporária com o fim no passado vira "Expirado". `ultimaEdicao` e `loginExistente` mudam o rodapé do Detalhes.
+import fotoLindalva from '../../design-system/ilustracoes/img/responsavel/resp-lindalva.png'
+import fotoMaristela from '../../design-system/ilustracoes/img/responsavel/resp-maristela.png'
+import fotoCarlos from '../../design-system/ilustracoes/img/responsavel/resp-carlos.png'
+import fotoMinerva from '../../design-system/ilustracoes/img/responsavel/resp-minerva.png'
+export type ResponsavelAutorizado = { id: string; nome: string; cpf: string; nascimento: string; telefone: string; email: string; foto?: string; autorizacao: 'continua' | 'temporaria'; inicio: string; fim: string; agenda: boolean; ultimaEdicao?: string; loginExistente?: boolean }
+const lindalva: ResponsavelAutorizado = { id: 'r-lindalva', nome: 'Lindalva Soares', cpf: '999.888.777-66', nascimento: '1990-02-11', telefone: '(99) 88888 7777', email: 'lindalva@gmail.com', foto: fotoLindalva, autorizacao: 'temporaria', inicio: '2026-01-10', fim: '2027-03-11', agenda: true, ultimaEdicao: '11/03/2026 às 14:30 por Thays Medeiros' }
+const responsaveisPorDependente: Record<string, ResponsavelAutorizado[]> = {
+  luiza: [
+    lindalva,
+    { id: 'r-maristela', nome: 'Maristela de Souza', cpf: '123.456.789-00', nascimento: '1985-07-02', telefone: '(48) 99123 4567', email: '', foto: fotoMaristela, autorizacao: 'continua', inicio: '', fim: '', agenda: false },
+    { id: 'r-carlos', nome: 'Carlos Emanuel', cpf: '321.654.987-11', nascimento: '1982-11-20', telefone: '(48) 98877 6655', email: 'carlos@gmail.com', foto: fotoCarlos, autorizacao: 'continua', inicio: '', fim: '', agenda: true, loginExistente: true },
+    { id: 'r-minerva', nome: 'Minerva Figueredo', cpf: '999.888.777-66', nascimento: '1990-02-11', telefone: '(99) 88888 7777', email: 'minerva@gmail.com', foto: fotoMinerva, autorizacao: 'temporaria', inicio: '2024-03-11', fim: '2025-03-11', agenda: true },
+  ],
+  marcos: [{ ...lindalva, id: 'r-lindalva-2' }, { id: 'r-carlos-2', nome: 'Carlos Emanuel', cpf: '321.654.987-11', nascimento: '1982-11-20', telefone: '(48) 98877 6655', email: 'carlos@gmail.com', foto: fotoCarlos, autorizacao: 'continua', inicio: '', fim: '', agenda: true, ultimaEdicao: '02/02/2026 às 09:10 por Thays Medeiros' }],
+  mateus: [],
+}
+export const responsaveisDe = (dependenteId: string) => responsaveisPorDependente[dependenteId] ?? []
+export const guardarResponsaveis = (dependenteId: string, lista: ResponsavelAutorizado[]) => { responsaveisPorDependente[dependenteId] = lista }

@@ -172,7 +172,7 @@ export function CampoAnexo({ anexos, onChange }: { anexos: AnexoRegistro[]; onCh
     <p className="text-center text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">Devem ser enviados arquivos nos formatos: {FORMATOS}.</p>
   </div>
 }
-export function DialogoExcluir({ aberto, titulo, texto, rotuloExcluir = 'Deletar', onFechar, onExcluir }: { aberto: boolean; titulo: string; texto: ReactNode; rotuloExcluir?: string; onFechar: () => void; onExcluir: () => void }) {
+export function DialogoExcluir({ aberto, titulo, texto, rotuloExcluir = 'Deletar', corPositiva, onFechar, onExcluir }: { aberto: boolean; titulo: string; texto: ReactNode; rotuloExcluir?: string; /** Botão principal na cor principal (confirmação sem risco, ex.: enviar). */ corPositiva?: boolean; onFechar: () => void; onExcluir: () => void }) {
   const caixa = useRef<HTMLDivElement>(null)
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
@@ -181,7 +181,7 @@ export function DialogoExcluir({ aberto, titulo, texto, rotuloExcluir = 'Deletar
         <DialogPrimitive.Title className="text-[22px] leading-7 !font-bold !text-[#15161F]">{titulo}</DialogPrimitive.Title>
         <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">{texto}</DialogPrimitive.Description>
         <div className="flex flex-col gap-2">
-          <button type="button" onClick={onExcluir} className="h-10 rounded-full bg-[#D41F1F] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#F2F4F6] active:opacity-90">{rotuloExcluir}</button>
+          <button type="button" onClick={onExcluir} className={cn('h-10 rounded-full px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#F2F4F6] active:opacity-90', corPositiva ? 'bg-[var(--edu-p-600)]' : 'bg-[#D41F1F]')}>{rotuloExcluir}</button>
           <BotaoContorno className="w-full" onClick={onFechar}>Cancelar</BotaoContorno>
         </div>
       </DialogPrimitive.Popup>
