@@ -45,7 +45,7 @@ export function BotaoSuporte({ contador, onClick, rotulo = 'Atendimento', classN
     {contador !== undefined && contador > 0 && <span aria-hidden className="absolute -top-0.5 left-[30px] [&>span]:text-[11px] [&>span]:font-medium"><MarcadorBadge valor={contador} hierarquia="alerta" tamanho="sm" /></span>}
   </button>
 }
-export function DicaRica({ children, titulo, descricao, acao, estilo = 'destaque', lado = 'bottom' }: {
+export function DicaRica({ children, titulo, descricao, acao, estilo = 'destaque', lado = 'bottom', alinhar = 'center' }: {
   /** Elemento que abre a dica ao clicar ou tocar (ex.: um botão de ícone de informação). */
   children: ReactElement
   titulo?: string
@@ -54,11 +54,13 @@ export function DicaRica({ children, titulo, descricao, acao, estilo = 'destaque
   /** destaque: azul do EducaUI (Primary Container); superficie: Rich Tooltip do M3. */
   estilo?: 'destaque' | 'superficie'
   lado?: 'top' | 'bottom' | 'left' | 'right'
+  /** Alinhamento da dica em relação ao botão (Figma: Arrow Position = direita → 'end'). */
+  alinhar?: 'start' | 'center' | 'end'
 }) {
   const destaque = estilo === 'destaque'
   return <Popover>
     <PopoverTrigger render={children} />
-    <PopoverContent side={lado} sideOffset={8} className={cn('w-80 max-w-[calc(100vw-32px)] gap-1 border-0 p-3 ring-0', destaque ? 'rounded-lg bg-[var(--edu-p-700)] text-white shadow-[0_1px_3px_1px_rgb(0_0_0/0.15)]' : 'rounded-xl bg-[#EDEFF1] px-4 pt-3 pb-2 text-[#444655] shadow-[0_1px_2px_rgb(0_0_0/0.3),0_2px_6px_2px_rgb(0_0_0/0.15)]')}>
+    <PopoverContent side={lado} align={alinhar} sideOffset={8} className={cn('w-80 max-w-[calc(100vw-32px)] gap-1 border-0 p-3 ring-0', destaque ? 'rounded-lg bg-[var(--edu-p-700)] text-white shadow-[0_1px_3px_1px_rgb(0_0_0/0.15)]' : 'rounded-xl bg-[#EDEFF1] px-4 pt-3 pb-2 text-[#444655] shadow-[0_1px_2px_rgb(0_0_0/0.3),0_2px_6px_2px_rgb(0_0_0/0.15)]')}>
       {titulo && <p className={cn('text-sm leading-5', destaque ? 'font-normal' : 'font-medium')}>{titulo}</p>}
       <div className="text-sm leading-5">{descricao}</div>
       {acao && <div className="-ml-2 pt-2">{acao}</div>}

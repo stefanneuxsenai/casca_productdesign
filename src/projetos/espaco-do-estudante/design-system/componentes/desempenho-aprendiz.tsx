@@ -37,7 +37,7 @@ export function CartaoFicha({ titulo, situacao, esquema, linhas, onVerArquivo, r
 }) {
   return <article className={comBorda ? 'flex flex-col gap-2 rounded-xl border border-[#E1E7F8] bg-white px-4 py-3' : 'flex flex-col gap-2 rounded-xl bg-white px-4 py-3'}>
     <div className="flex flex-col gap-1">
-      <div className="flex items-start gap-3"><p className="min-w-0 flex-1 text-base leading-6 tracking-[0.5px] text-[#15161F]">{titulo}</p>{dica && <DicaRica lado="top" descricao={dica}><button type="button" aria-label="Informação importante" className="grid size-[30px] shrink-0 place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] active:bg-[#F2F4F6]"><IconInfo className="size-[18px]" aria-hidden /></button></DicaRica>}</div>
+      <div className="flex items-start gap-3"><p className="min-w-0 flex-1 text-base leading-6 tracking-[0.5px] text-[#15161F]">{titulo}</p>{dica && <DicaRica lado="bottom" alinhar="end" descricao={dica}><button type="button" aria-label="Informação importante" className="grid size-[30px] shrink-0 place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] active:bg-[#F2F4F6]"><IconInfo className="size-[18px]" aria-hidden /></button></DicaRica>}</div>
       <div className="flex items-center justify-between gap-4"><Etiqueta tamanho="md" esquema={esquema}>{situacao}</Etiqueta>{onVerArquivo && <button type="button" onClick={onVerArquivo} className="text-xs leading-4 tracking-[0.4px] text-[var(--edu-p-600)]">{rotuloArquivo}</button>}</div>
     </div>
     <CaixaValores linhas={linhas} />
