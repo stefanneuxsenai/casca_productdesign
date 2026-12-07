@@ -120,6 +120,14 @@ export const instrumentos: Instrumento[] = [
 export const complementares: Instrumento[] = [
   { id: 'c1', titulo: 'Atitudes em Oficina', tipo: 'Seminário', nivel: 'Em consolidação', data: '25/08/2026', capacidades: [{ titulo: 'Capacidade 1', nivel: 'Efetivo' }, { titulo: 'Capacidade 2', nivel: 'Em consolidação' }, { titulo: 'Capacidade 3', nivel: 'Em desenvolvimento' }] },
 ]
+// Histórico de status da UC (Figma Níveis de desempenho 97018): do mais recente ao mais antigo.
+export const historicoStatusUc: { titulo: string; data: string; situacao: 'atual' | 'concluida' }[] = [
+  { titulo: 'Alteração de Status C1 - Prova objetiva - Fundamentos Teóricos', data: '20/08/2026 às 18:30', situacao: 'atual' },
+  { titulo: 'Alteração de Status C1 - Prova objetiva - Fundamentos Teóricos', data: '20/08/2026 às 18:30', situacao: 'concluida' },
+  { titulo: 'Alteração de Status C2 - Projeto integrador', data: '20/09/2026 às 09:40', situacao: 'concluida' },
+  { titulo: 'Alteração de Status C2 - Projeto integrador', data: '19/09/2026 às 08:20', situacao: 'concluida' },
+  { titulo: 'Alteração de Status - Com pendência', data: '18/08/2026 às 13:00', situacao: 'concluida' },
+]
 export const descricaoCapacidade = 'Descrição da capacidade avaliada neste instrumento.'
 export const registrosPedagogicos = [
   { id: 'r1', titulo: 'Atitude / Capacidade social, organizativa e metodológica', situacao: 'Em acompanhamento', periodo: '21/10/2024' },

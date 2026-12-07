@@ -47,8 +47,8 @@ function PontoStatus({ situacao }: { situacao: StatusEtapa['situacao'] }) {
  * Histórico de status em linha do tempo, do mais recente (topo) para o mais antigo.
  * Com `recolhivel`, mostra só o primeiro item e um botão para abrir o restante (Line_Status_Step_Item).
  */
-export function LinhaDoTempo({ itens, recolhivel, inversa, rotulo = 'Histórico', className }: { itens: StatusEtapa[]; recolhivel?: boolean; inversa?: boolean; rotulo?: string; className?: string }) {
-  const [aberto, setAberto] = useState(!recolhivel)
+export function LinhaDoTempo({ itens, recolhivel, inversa, rotulo = 'Histórico', className, abertoInicial }: { itens: StatusEtapa[]; recolhivel?: boolean; abertoInicial?: boolean; inversa?: boolean; rotulo?: string; className?: string }) {
+  const [aberto, setAberto] = useState(!recolhivel || !!abertoInicial)
   const visiveis = aberto ? itens : itens.slice(0, 1)
   return <div className={cn('flex items-start gap-4', className)}>
     <ol aria-label={rotulo} className="min-w-0 flex-1">
