@@ -7,7 +7,7 @@ import { AbasPrimarias, BarraTopoApp, DialogoPeriodo, SeletorPeriodo } from '../
 import { BotaoContorno, ItemInfo, ListaInfo, VisualizadorBoletim } from '../../design-system/componentes/desempenho-conteudo'
 import { LinhaDoTempo } from '../../design-system/componentes/etapas'
 import { CartaoFicha } from '../../design-system/componentes/desempenho-aprendiz'
-import { CartaoAtividade } from '../../design-system/componentes/desempenho-regime'
+import { CartaoInstrumento } from '../../design-system/componentes/desempenho-regime'
 import { BlocoCapacidades } from '../../design-system/componentes/desempenho-indice'
 import { FolhaModal } from '../../design-system/componentes/folha-modal'
 import imagemBoletim from '../../design-system/ilustracoes/img/desempenho/boletim.png'
@@ -62,16 +62,15 @@ export default function DesempenhoNiveis() {
       <BarraTopoApp titulo="Níveis de desempenho" cor="branca" onVoltar={voltar} />
       <div className="flex flex-col gap-1.5 bg-white px-4 pt-4">
         <CartaoFicha titulo={uc.nome} situacao={uc.desempenho ?? ''} esquema={esquema(uc.desempenho ?? '')} linhas={[{ rotulo: 'Docentes', valor: uc.docentes, empilhado: true }]} dica="Essas informações ainda podem ser atualizadas até o encerramento da Unidade Curricular" />
-        <LinhaDoTempo recolhivel rotulo="Histórico de status" className="px-1 pt-3 pb-1" itens={historicoStatusUc} />
+        <LinhaDoTempo recolhivel linhaUnica rotulo="Histórico de status" className="pt-2" itens={historicoStatusUc} />
         <AbasPrimarias cor="clara" compacta abas={[{ id: 'instrumentos', rotulo: `Instrumento Avaliativo (${instrumentos.length})` }, { id: 'complementar', rotulo: `Complementar (${complementares.length})` }]} valor={aba} onChange={setAba} rotulo="Tipos de avaliação" />
       </div>
       <div className="flex flex-col gap-4 p-4">
-        {lista.map((i) => <CartaoAtividade key={i.id} atividade={{ id: i.id, titulo: i.titulo, responsavel: i.tipo, situacao: i.nivel, esquema: esquema(i.nivel), entrega: i.data }} datas={[{ rotulo: 'Data', valor: i.data }]} onVisualizar={() => { setUltimo(i); setAberto(i) }} />)}
+        {lista.map((i) => <CartaoInstrumento key={i.id} titulo={i.titulo} tipo={i.tipo} datas={[{ rotulo: 'Data', valor: i.data }]} onVisualizar={() => { setUltimo(i); setAberto(i) }} />)}
       </div>
     </TelaMobile>
-    {/* Modal sheet - Níveis de desempenho (93611): alça e fechar; instrumento com o nível e as capacidades avaliadas */}
-    <FolhaModal aberto={!!aberto} onFechar={() => setAberto(undefined)} rotulo={`Níveis de desempenho de ${ultimo.titulo}`}>
-      <span aria-hidden className="block h-[52px] shrink-0 border-b border-[#E1E7F8]" />
+    {/* Modal sheet - Níveis de desempenho (98487:133688): só a alça, sem botão de fechar (fecha tocando fora); instrumento com o nível e as capacidades avaliadas */}
+    <FolhaModal semFechar aberto={!!aberto} onFechar={() => setAberto(undefined)} rotulo={`Níveis de desempenho de ${ultimo.titulo}`}>
       <div className="flex items-center gap-4 border-b border-[#E1E7F8] px-4 py-3"><p className="min-w-0 flex-1 text-base leading-6 font-medium tracking-[0.2px] text-[#15161F]">{ultimo.titulo}</p></div>
       <div className="max-h-[472px] overflow-y-auto p-4">
         <BlocoCapacidades plano titulo="Capacidades avaliadas" capacidades={ultimo.capacidades.map((c) => ({ titulo: c.titulo, situacao: c.nivel, esquema: esquema(c.nivel), texto: descricaoCapacidade, data: ultimo.data }))} />

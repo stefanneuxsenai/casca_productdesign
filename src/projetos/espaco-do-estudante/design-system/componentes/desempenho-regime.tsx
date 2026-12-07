@@ -52,7 +52,19 @@ export function CartaoAtividade({ atividade, completo, onVisualizar, descricao, 
   </article>
 }
 
-export function ItemDisciplina({ titulo, onClick }: { titulo: string; onClick?: () => void }) {
+/** Card_Info_Details_Typesetting Type=niveis de desempenho (instrumento avaliativo/complementar): título 16/24, tipo 12/16 #8B8B97 com "Visualizar" na mesma linha e caixa de datas direto no cartão (sem situação). */
+export function CartaoInstrumento({ titulo, tipo, datas, onVisualizar, className }: { titulo: string; tipo: string; datas: { rotulo: string; valor: string }[]; onVisualizar?: () => void; className?: string }) {
+  return <article className={cn('flex flex-col gap-3 rounded-xl border border-[#E1E7F8] bg-white p-4', className)}>
+    <div className="flex flex-col gap-1">
+      <h3 className="text-base leading-6 !font-normal tracking-[0.5px] !text-[#15161F]">{titulo}</h3>
+      <div className="flex items-center justify-between gap-1">
+        <p className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{tipo}</p>
+        {onVisualizar && <button type="button" onClick={onVisualizar} className="text-xs leading-4 tracking-[0.4px] text-[var(--edu-p-600)]">Visualizar</button>}
+      </div>
+    </div>
+    <CaixaDatas linhas={datas} />
+  </article>
+}export function ItemDisciplina({ titulo, onClick }: { titulo: string; onClick?: () => void }) {
   return <button type="button" onClick={onClick} className="flex w-full items-center gap-3 rounded-xl border border-[#E1E7F8] bg-white p-4 text-left active:bg-[#F8FAFC]">
     <span className="min-w-0 flex-1 text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{titulo}</span><SetaItem />
   </button>
