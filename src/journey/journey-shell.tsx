@@ -660,6 +660,14 @@ export function JourneyShell() {
               {grupos.map((g) => <DropdownMenuItem key={g} onClick={() => trocarPerfil(membros(g)[0].name)}><span className="size-2 rounded-full" style={{ background: membros(g)[0]?.color }} />{g}</DropdownMenuItem>)}
             </DropdownMenuContent>
           </DropdownMenu>
+          {subperfis.length > 1 && <DropdownMenu>
+            <DropdownMenuTrigger render={<button type="button" className={pilula} aria-label={`Subperfil: ${subDe(profile) ?? profile}`} />}>
+              <span className="size-2 rounded-full" style={{ background: profileDef.color }} aria-hidden /><span className="max-w-48 truncate">{subDe(profile) ?? profile}</span><ChevronDown className="size-3.5 opacity-70" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="dark min-w-56">
+              {subperfis.map((m) => <DropdownMenuItem key={m.name} className={cn(m.name === profile && 'font-semibold')} onClick={() => trocarSubperfil(m.name)}><span className="size-2 rounded-full" style={{ background: m.color }} />{subDe(m.name) ?? m.name}</DropdownMenuItem>)}
+            </DropdownMenuContent>
+          </DropdownMenu>}
           <DropdownMenu>
             <DropdownMenuTrigger render={<button type="button" className={pilula} aria-label={`Tela: ${areaName}`} />}>
               <span className="max-w-48 truncate">{areaName}</span><ChevronDown className="size-3.5 opacity-70" />
