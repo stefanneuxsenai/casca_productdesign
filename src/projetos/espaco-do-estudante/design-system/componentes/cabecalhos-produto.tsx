@@ -61,7 +61,7 @@ function LinhaIcone({ icone, children, escuro }: { icone: ReactNode; children: R
 }
 function Abas({ abas, aba, onAba, escuro, pontos }: { abas: string[]; aba: string; onAba: (a: string) => void; escuro?: boolean; pontos?: string[] }) {
   return <div role="tablist" className="flex gap-6">{abas.map((a) => <button key={a} type="button" role="tab" aria-selected={a === aba} onClick={() => onAba(a)}
-    className={cn('relative flex items-center gap-1 pb-2 text-sm leading-5', a === aba ? (escuro ? 'font-medium text-white' : 'font-medium text-[#1932D4]') : escuro ? 'text-white/70' : 'text-[#444655]')}>{a}
+    className={cn('relative flex items-center gap-1 pb-2 text-sm leading-5 whitespace-nowrap', a === aba ? (escuro ? 'font-medium text-white' : 'font-medium text-[#1932D4]') : escuro ? 'text-white/70' : 'text-[#444655]')}>{a}
     {pontos?.includes(a) && <span aria-label="Novidades" className="size-1.5 rounded-full bg-[#D41F1F]" />}
     {a === aba && <span className={cn('absolute inset-x-0 bottom-0 mx-auto h-1 w-8 rounded-t-full', escuro ? 'bg-white' : 'bg-[#1932D4]')} />}</button>)}</div>
 }

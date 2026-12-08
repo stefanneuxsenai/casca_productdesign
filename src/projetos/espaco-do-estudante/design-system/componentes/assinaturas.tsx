@@ -98,14 +98,14 @@ export function BarraDocumento({ onPagina = (d) => irParaPagina(d), onBaixar, on
 
 // ── Diálogos (Modal - confirmar assinatura 13357, Baixando documento 13370, Arquivo baixado! 13374) ──
 // Caixa centralizada: branca, raio 12, padding 24, gap 24, 328px; título 22/28 Bold.
-export function DialogoCentral({ aberto, onFechar, titulo, centro, children }: { aberto: boolean; onFechar: () => void; titulo: string; centro?: boolean; children?: ReactNode }) {
+export function DialogoCentral({ aberto, onFechar, titulo, centro, children, className, semTitulo }: { aberto: boolean; onFechar: () => void; titulo: string; centro?: boolean; children?: ReactNode; className?: string; /** O conteúdo traz o próprio título (ex.: cabeçalho com fechar no desktop). */ semTitulo?: boolean }) {
   const caixa = useRef<HTMLDivElement>(null)
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop data-slot="dialogo-assinatura-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="dialogo-assinatura"
-        className={cn('fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-6 rounded-xl bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95', centro && 'items-center text-center')}>
-        {children && centro ? null : <DialogPrimitive.Title className="w-full text-[22px] leading-7 !font-bold !text-[#15161F]">{titulo}</DialogPrimitive.Title>}
+        className={cn('fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-6 rounded-xl bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95', centro && 'items-center text-center', className)}>
+        {semTitulo || (children && centro) ? null : <DialogPrimitive.Title className="w-full text-[22px] leading-7 !font-bold !text-[#15161F]">{titulo}</DialogPrimitive.Title>}
         {children}
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>

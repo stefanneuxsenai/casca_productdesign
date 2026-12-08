@@ -12,6 +12,7 @@ import { FolhaModal } from '../../design-system/componentes/folha-modal'
 import imagemBoletim from '../../design-system/ilustracoes/img/desempenho/boletim.png'
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
+import { DesempenhoNiveisDesktop } from './competencia-desktop'
 import { complementares, descricaoCapacidade, instrumentos, historicoStatusUc, niveisDesempenho, significadoNiveis, registrosPedagogicos, ucsCompetencia, type Instrumento } from './dados-tecnico'
 // Avaliação por competência (Figma ↳ Estudante › Desempenho › seção "Avaliação por competência AI" 98487:131570, perfil
 // Aprendizagem Industrial; antes eram as seções "Avaliação por competência (AI)", "Níveis de desempenho" e "Registros Pedagógicos"):
@@ -46,6 +47,10 @@ export function AbaRegistros() {
 }
 
 export default function DesempenhoNiveis() {
+  const [params] = useSearchParams()
+  return modoMobile ? <DesempenhoNiveisMobile /> : <DesempenhoNiveisDesktop ucId={params.get('uc')} />
+}
+function DesempenhoNiveisMobile() {
   const navigate = useNavigate()
   const navegar = useNavegarComTransicao()
   const [params] = useSearchParams()

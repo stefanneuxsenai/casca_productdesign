@@ -41,9 +41,9 @@ export function CartaoHabilidade({ titulo = 'Habilidade', conceito, esquema = 'p
 
 export type Capacidade = { titulo: string; situacao: string; esquema: EsquemaEtiqueta; texto: string; data?: string }
 // `plano` = Figma Modal sheet - Níveis de desempenho: sem o contorno externo, direto sobre a folha branca; `data` aparece abaixo do título.
-export function BlocoCapacidades({ titulo = 'Capacidades Socioemocionais', capacidades, plano }: { titulo?: string; capacidades: Capacidade[]; plano?: boolean }) {
+export function BlocoCapacidades({ titulo = 'Capacidades Socioemocionais', capacidades, plano, total = capacidades.length }: { titulo?: string; capacidades: Capacidade[]; plano?: boolean; /** Total no título quando a lista está paginada. */ total?: number }) {
   return <section className={plano ? 'flex flex-col gap-3' : 'flex flex-col gap-3 rounded-xl border border-[#E1E7F8] bg-white p-3'}>
-    <h2 className="flex items-center gap-1"><span className="text-base leading-6 !font-bold tracking-[0.5px] !text-[#15161F]">{titulo}</span><span className="text-xs leading-4 font-bold tracking-[0.4px] text-[#5C5B5B]">({String(capacidades.length).padStart(2, '0')})</span></h2>
+    <h2 className="flex items-center gap-1"><span className="text-base leading-6 !font-bold tracking-[0.5px] !text-[#15161F]">{titulo}</span><span className="text-xs leading-4 font-bold tracking-[0.4px] text-[#5C5B5B]">({String(total).padStart(2, '0')})</span></h2>
     {capacidades.map((c, i) => <article key={i} className="flex flex-col gap-4 rounded-xl border border-[#E1E7F8] bg-white p-4">
       <div className="flex items-center gap-3"><div className="flex min-w-0 flex-1 flex-col gap-1"><p className="text-base leading-6 tracking-[0.5px] text-[#15161F]">{c.titulo}</p>{c.data && <p className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{c.data}</p>}</div><Etiqueta tamanho="md" esquema={c.esquema}>{c.situacao}</Etiqueta></div>
       <BlocoTexto>{c.texto}</BlocoTexto>

@@ -24,7 +24,7 @@ function LinhaPeriodo({ periodo, onPeriodo, acao }: { periodo?: string; onPeriod
 }
 
 // ── Boletim ──
-export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixar boletim do período', ucs = disciplinas, criteriosUc = criterios }: PropsAba & { rotuloBaixar?: string; ucs?: Disciplina[]; criteriosUc?: { rotulo: string; valor: string }[] }) {
+export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixar boletim do período', ucs = disciplinas, criteriosUc = criterios, desktop }: PropsAba & { /** Layout desktop das linhas de UC (CartaoDisciplina desktop). */ desktop?: boolean; rotuloBaixar?: string; ucs?: Disciplina[]; criteriosUc?: { rotulo: string; valor: string }[] }) {
   const comIndices = useScreenStatus() === 'boletim-indices'
   const [aberta, setAberta] = useState<Disciplina | null>(null)
   const [ultima, setUltima] = useState<Disciplina>(ucs[0])
@@ -35,7 +35,7 @@ export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixa
     {comIndices && <div className="flex flex-col overflow-hidden rounded-xl border border-[#E1E7F8] bg-white [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]">
       {indices.map((i) => <div key={i.rotulo} className="flex items-center gap-4 px-4 py-3"><span className="min-w-0 flex-1 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F]">{i.rotulo}</span><Etiqueta tamanho="md">{i.valor}</Etiqueta></div>)}
     </div>}
-    <div className="flex flex-col gap-2">{ucs.map((d) => <CartaoDisciplina key={d.id} situacao={d.situacao} esquema={d.esquema} titulo={d.nome} onClick={() => { setUltima(d); setAberta(d) }} />)}</div>
+    <div className="flex flex-col gap-2">{ucs.map((d) => <CartaoDisciplina key={d.id} desktop={desktop} situacao={d.situacao} esquema={d.esquema} titulo={d.nome} onClick={() => { setUltima(d); setAberta(d) }} />)}</div>
     {/* Modal sheet - Detalhamento disciplina (10198): só a alça no topo; título e situação; critérios com valores */}
     <FolhaModal aberto={!!aberta} onFechar={() => setAberta(null)} semFechar rotulo={ultima.nome} className="rounded-t-2xl">
       <div className="flex items-center gap-4 border-y border-[#E1E7F8] px-4 py-3"><p className="min-w-0 flex-1 text-[22px] leading-7 text-[#15161F]">{ultima.nome}</p><Etiqueta esquema={ultima.esquema}>{ultima.situacao}</Etiqueta></div>

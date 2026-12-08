@@ -13,6 +13,7 @@ import { AbaJovemAprendiz, ucsAprendiz } from './abas-aprendiz'
 import { AbaAcompanhamento, AbaPei, AbaRa, AbaRegime } from './abas-ensino-medio'
 import { AbaIndice } from './abas-indice'
 import { AbaNiveis, AbaRegistros } from './competencia'
+import { CursoAprendizDesktop } from './competencia-desktop'
 import { AbaAac, avaliacoesGraduacao, criteriosGraduacao, ucsGraduacao } from './abas-graduacao'
 import { cenarios, type IdCenario } from './dados'
 // Desempenho do curso (Figma ↳ Estudante › Desempenho: [local] Header Desempenho + abas de cada cenário). A barra do
@@ -69,6 +70,8 @@ function DesempenhoCursoTela() {
     : tecnico && aba === 'frequencia' ? <AbaFrequencia {...propsAba} filtro={frequencia.filtro} />
     : (id === 'tecnico' || id === 'tecnico-conceito') && aba === 'plano' ? <AbaPlano {...propsAba} />
     : null
+  // Avaliação por competência (AI) no desktop: página própria (Figma 98628:107088), com os mesmos componentes do mobile
+  if (!modoMobile && aprendiz) return <CursoAprendizDesktop cenario={cenario} abaInicial={aba} />
   const barraFiltrar = conteudo && !graduacao && aba === 'frequencia' && mostraBarraFiltrar(status) ? frequencia.barra : undefined
   return <>
     {!modoMobile && <PageHeader title={`Desempenho · ${cenario.cabecalho.curso}`} />}

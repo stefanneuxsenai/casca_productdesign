@@ -104,6 +104,7 @@ A construir no Design System do projeto (com variantes, seção na vitrine e doc
 6. **Ensino médio II (D3–D4)** (feita): Regime Domiciliar e Acompanhamento pedagógico (respostas e confirmações).
 7. **Ensino médio III (D5–D6)** (feita): Aluno conceito e Índice Acadêmico.
 8. **Avaliação por competência (E1–E3)** (feita): boletim por competência, Níveis de desempenho, Registros Pedagógicos.
+   Atualização (Figma 98487:131570 e versão desktop 98628:107088): histórico de status da UC (`LinhaDoTempo` com `linhaUnica`, status final colorido), botão de informação que abre a folha "Informações importantes" (`significadoNiveis`), `CartaoInstrumento` (tipo + Visualizar + Data), folha de capacidades sem fechar com data por capacidade e Registros Pedagógicos como última aba. Desktop (`telas/desempenho/competencia-desktop.tsx`, só quando `!modoMobile` e curso `jovem-aprendiz`): `NavTopoEE` + coluna de 692px, `CabecalhoDesempenhoDesktop`, Boletim com `CartaoDisciplina desktop`, página de capacidades com `Paginacao` (5 por página) e diálogo central "Informação importante" (`DialogoCentral` com `semTitulo`).
 
 Em cada fase: ler a árvore de cada quadro (medidas, cores, fontes), exportar imagens e ícones do Figma, montar com os
 componentes do DS, ligar as interações do protótipo, comparar com capturas do Figma e registrar no `fluxo.md`.

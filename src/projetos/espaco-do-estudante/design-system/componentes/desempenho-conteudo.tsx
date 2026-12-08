@@ -1,3 +1,4 @@
+import IconExpandir from '~icons/material-symbols/keyboard-arrow-down-rounded'
 import { X } from '@/components/icons'
 import { Alerta } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -56,7 +57,11 @@ export function Etiqueta({ children, esquema = 'info', variante = 'secundario', 
 const SetaItem = () => <span aria-hidden className="grid size-[30px] shrink-0 place-items-center text-[#444655]"><IconAvancar className="size-[18px]" /></span>
 
 /** Cartão de unidade curricular do boletim (Card_UC_Action_Status_Title-Sub). */
-export function CartaoDisciplina({ situacao, esquema = 'info', titulo, onClick }: { situacao: string; esquema?: EsquemaEtiqueta; titulo: string; onClick?: () => void }) {
+/** `desktop` = Figma desktop (Boletim D1): linha única de 56px com o título à esquerda e, à direita, a situação e a seta para baixo. */
+export function CartaoDisciplina({ situacao, esquema = 'info', titulo, onClick, desktop }: { situacao: string; esquema?: EsquemaEtiqueta; titulo: string; onClick?: () => void; desktop?: boolean }) {
+  if (desktop) return <button type="button" onClick={onClick} className="flex min-h-14 w-full items-center gap-3 rounded-xl bg-white px-6 py-3 text-left active:bg-[#F8FAFC]">
+    <span className="min-w-0 flex-1 text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{titulo}</span><Etiqueta esquema={esquema} tamanho="md">{situacao}</Etiqueta><IconExpandir aria-hidden className="size-6 shrink-0 text-[#444655]" />
+  </button>
   return <button type="button" onClick={onClick} className="flex w-full flex-col justify-center gap-1 rounded-xl bg-white px-4 py-3 text-left active:bg-[#F8FAFC]">
     <Etiqueta esquema={esquema}>{situacao}</Etiqueta>
     <span className="flex items-center gap-2"><span className="min-w-0 flex-1 py-[5px] text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F]">{titulo}</span><SetaItem /></span>
