@@ -19,12 +19,12 @@ function NotFound() {
 export default function App() {
   return (
     <Routes>
-      {/* Modo mobile: telas de app (telaCheiaMobile) ocupam a tela inteira, sem menu lateral nem topo do sistema */}
-      {modoMobile && screens.filter((s) => s.telaCheiaMobile).map((s) => (
+      {/* Modo mobile: telas de app (telaCheiaMobile) e telas com telaCheia ocupam a tela inteira, sem menu lateral nem topo do sistema */}
+      {screens.filter((s) => s.telaCheia || (modoMobile && s.telaCheiaMobile)).map((s) => (
         <Route key={s.path} path={s.path} element={<BarreiraErro><s.component /></BarreiraErro>} />
       ))}
       <Route element={<BarreiraErro><AppShell /></BarreiraErro>}>
-        {screens.filter((s) => !(modoMobile && s.telaCheiaMobile)).map((s) => (
+        {screens.filter((s) => !(s.telaCheia || (modoMobile && s.telaCheiaMobile))).map((s) => (
           <Route key={s.path} path={s.path} element={<s.component />} />
         ))}
         <Route path="*" element={<NotFound />} />

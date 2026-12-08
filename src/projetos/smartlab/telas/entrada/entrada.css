@@ -1,0 +1,94 @@
+/* SMARTLAB · entrada (login e seleção de perfil). Valores medidos na homologação
+   (docs/smartlab-hml/compartilhado/login.md). Prefixo .sle-. A Neo Sans Pro do original é comercial e não é
+   hospedada aqui: se não estiver instalada, os títulos caem na Open Sans. */
+.sle-login { --sle-titulo: 'Neo Sans Pro', 'neoSansPro', 'Open Sans Variable', 'Open Sans', system-ui, sans-serif; position: relative; background: #fff; }
+
+/* Topo: voltar e logotipo sobre o conteúdo (24 px de margem; 56 px a partir de 1280). */
+.sle-login__topo { position: absolute; inset: 0 0 auto; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 24px; }
+.sle-login__voltar { display: block; width: 24px; height: 24px; color: #000; }
+.sle-login__voltar svg { display: block; }
+.sle-login__topo img { display: block; flex: none; }
+
+.sle-login__corpo { display: flex; flex-direction: column; min-height: 100vh; }
+.sle-login__arte { display: none; }
+.sle-login__acesso { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 112px 32px; }
+.sle-login__coluna { display: flex; flex-direction: column; gap: 32px; width: 100%; max-width: 592px; }
+.sle-login__titulo { font-family: var(--sle-titulo); font-size: 34px; line-height: 48px; font-weight: 400; color: #383e41; }
+.sle-login__titulo strong { font-weight: 700; }
+.sle-login__texto { font-size: 16px; line-height: 24px; color: #22272a; }
+.sle-login__botoes { display: flex; flex-direction: column; gap: 8px; }
+
+/* Botões de acesso: contorno (SENAI/SC) e cheio (Meu SENAI), com os estados das classes do original. */
+.sle-botao { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px 16px; border-radius: 12px; font-size: 16px; line-height: 24px; font-weight: 600; text-align: center; }
+.sle-botao--contorno { border: 2px solid #982b14; color: #bf340f; }
+.sle-botao--contorno:active { border-color: #982b14; background: rgb(232 73 16 / 0.1); color: #982b14; }
+.sle-botao--cheio { background: #bf340f; color: #fff; }
+.sle-botao--cheio:active { background: #982b14; }
+@media (hover: hover) {
+  .sle-botao--contorno:hover { border-color: #e84910; background: rgb(232 73 16 / 0.05); }
+  .sle-botao--cheio:hover { background: #e84910; }
+  .sle-botao--contorno:hover:active { border-color: #982b14; background: rgb(232 73 16 / 0.1); }
+  .sle-botao--cheio:hover:active { background: #982b14; }
+}
+
+/* Painel da Nai: só a partir de 1280 px (xl), metade esquerda com o fundo holográfico. */
+@media (min-width: 1280px) {
+  .sle-login__topo { padding: 56px; }
+  .sle-login__corpo { flex-direction: row; }
+  .sle-login__arte { display: flex; align-items: center; justify-content: center; width: 50%; height: 100vh; background: url('./assets/fundo-holografico.svg') center / cover no-repeat; }
+  .sle-login__acesso { width: 50%; height: 100vh; padding: 0 32px; }
+  .sle-login__vitrine { display: flex; flex-direction: column; width: 544px; height: 814px; padding: 192px 24px 24px; border-radius: 24px; background: rgb(255 255 255 / 0.3); }
+  .sle-login__chamada { font-family: var(--sle-titulo); font-size: 44px; line-height: 66px; font-weight: 700; color: #475157; }
+  .sle-login__vitrine > p { font-size: 16px; line-height: 24px; color: #000; }
+  .sle-login__base { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sle-nai { display: flex; width: 100%; padding: 24px; border-radius: 16px; background: rgb(255 255 255 / 0.5); }
+  .sle-nai__moldura { width: calc(100% * 5 / 12); border-radius: 12px 12px 0 12px; background: rgb(255 255 255 / 0.7); }
+  .sle-nai__figura { position: relative; width: 208px; height: 100%; }
+  .sle-nai__figura img { position: absolute; right: 0; bottom: 0; width: 208px; height: auto; max-width: 100%; }
+  .sle-nai__textos { display: flex; flex-direction: column; width: calc(100% * 7 / 12); padding-left: 24px; }
+  .sle-nai__fala { margin-bottom: 32px; font-size: 14px; line-height: 24px; color: #000; }
+  .sle-nai__nome { font-size: 18px; line-height: 28px; font-weight: 600; color: #000; }
+  .sle-nai__cargo { font-size: 14px; line-height: 20px; color: #617379; }
+}
+/* Seleção de perfil (/auth/selecionar-perfil): fundo em gradiente do produto (.smartlab-app), topo só com o logotipo. */
+.sle-selecao { --sle-titulo: 'Neo Sans Pro', 'neoSansPro', 'Open Sans Variable', 'Open Sans', system-ui, sans-serif; }
+.sle-selecao__topo { display: flex; align-items: center; justify-content: space-between; padding: 24px; }
+.sle-selecao__topo img { display: block; flex: none; }
+.sle-selecao__corpo { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; }
+.sle-selecao__caixa { width: 100%; max-width: 900px; }
+.sle-selecao__cabeca { margin-bottom: 40px; text-align: center; }
+.sle-selecao__titulo { margin-bottom: 12px; font-family: var(--sle-titulo); font-size: 34px; line-height: 48px; font-weight: 700; color: #383e41; }
+.sle-selecao__titulo span { color: #bf340f; }
+.sle-selecao__texto { font-size: 16px; line-height: 24px; color: #617379; }
+.sle-selecao__perfis { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 640px; margin: 0 auto 32px; }
+.sle-perfil { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 32px; border: 2px solid #e4e8e9; border-radius: 16px; background: #fff; text-align: left; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.sle-perfil__icone { display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 9999px; background: rgb(255 255 255 / 0.5); color: #617379; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.sle-perfil__icone svg { display: block; }
+.sle-perfil__textos { display: block; text-align: center; }
+.sle-perfil__titulo { display: block; margin-bottom: 8px; font-family: var(--sle-titulo); font-size: 20px; line-height: 30px; font-weight: 700; color: #475157; transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.sle-perfil__texto { display: block; font-size: 14px; line-height: 24px; color: #617379; }
+.sle-perfil__check { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 9999px; }
+/* Escolhido: Professor em laranja, Aluno em azul (cores do código do produto). */
+.sle-perfil.is-escolhido { box-shadow: 0 0 8px 4px rgb(34 39 42 / 0.05); }
+.sle-perfil.is-escolhido .sle-perfil__titulo { color: #383e41; }
+.sle-perfil--professor.is-escolhido { border-color: #e84910; background: rgb(232 73 16 / 0.05); }
+.sle-perfil--professor.is-escolhido .sle-perfil__icone { background: rgb(232 73 16 / 0.1); color: #bf340f; }
+.sle-perfil--professor .sle-perfil__check { background: #bf340f; }
+.sle-perfil--aluno.is-escolhido { border-color: #1670fa; background: rgb(22 65 148 / 0.05); }
+.sle-perfil--aluno.is-escolhido .sle-perfil__icone { background: rgb(22 65 148 / 0.1); color: #0f59e6; }
+.sle-perfil--aluno .sle-perfil__check { background: #0f59e6; }
+@media (hover: hover) {
+  .sle-perfil--professor:not(.is-escolhido):hover { border-color: #a7b5b9; background: rgb(232 73 16 / 0.1); }
+  .sle-perfil--aluno:not(.is-escolhido):hover { border-color: #a7b5b9; background: rgb(22 65 148 / 0.1); }
+}
+/* Continuar: botão "filled" tamanho lg do produto; durante a entrada mostra só o indicador. */
+.sle-continuar { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 60px; padding: 16px 24px; border-radius: 12px; background: #bf340f; color: #fff; font-size: 18px; line-height: 28px; font-weight: 600; }
+.sle-continuar:active { background: #982b14; }
+.sle-continuar:disabled { background: rgb(232 73 16 / 0.3); }
+@media (hover: hover) { .sle-continuar:hover:not(:disabled) { background: #e84910; } .sle-continuar:hover:active:not(:disabled) { background: #982b14; } }
+.sle-girando { animation: sle-girar 1s linear infinite; }
+@keyframes sle-girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sle-girando { animation-duration: 3s; } .sle-perfil, .sle-perfil__icone, .sle-perfil__titulo { transition: none; } }
+.sle-selecao__nota { margin-top: 24px; font-size: 14px; line-height: 20px; color: #7c8e94; text-align: center; }
+@media (min-width: 640px) { .sle-selecao__perfis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .sle-selecao__topo { padding: 56px; } }

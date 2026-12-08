@@ -1,0 +1,232 @@
+/* SMARTLAB · perfil Docente. Valores medidos na homologação (docs/smartlab-hml/docente/telas).
+   Reaproveita as classes .smartlab-* do Estudante; as exclusivas usam o prefixo .sld-. */
+
+/* Painel: alternância mais larga (393 x 64) e cartão de laboratório (240 x 110). */
+.sld-alternancia { width: 393px; max-width: 100%; }
+.sld-alternancia button { flex: 1 1 0; min-width: 0; padding: 4px 16px; line-height: 20px; }
+.sld-cartao-lab { display: flex; justify-content: space-between; gap: 16px; width: 240px; max-width: 100%; padding: 24px; border: 1px solid var(--sl-borda); border-radius: 8px; background: #fff; color: #000; text-decoration: none; }
+.sld-cartao-lab:hover { border-color: var(--sl-borda-forte); }
+.sld-cartao-lab__textos { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sld-cartao-lab__textos h3 { font-size: 16px; line-height: 24px; font-weight: 700; }
+.sld-cartao-lab__textos p { margin-top: 8px; }
+
+/* Selos. */
+.sld-selo { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 8px; background: #d8edff; color: var(--sl-azul-apoio); font-size: 16px; line-height: 22px; white-space: nowrap; }
+.sld-selo.is-vermelho { background: rgb(227 26 26 / 0.1); color: #000; font-size: 14px; }
+.sld-cronometro { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid var(--sl-borda); border-radius: 12px; color: var(--sl-vermelho); }
+.sld-iniciais { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 9999px; background: #2d90ff; color: #fff; font-size: 16px; }
+.sld-vazio { color: var(--sl-texto-3); font-size: 14px; }
+.sld-forte { font-weight: 700; }
+
+/* Supervisão. */
+.sld-sup__topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.sld-sup__titulo { display: flex; align-items: center; gap: 16px; }
+/* Botões da barra: 226 x 48 e 130 x 48 no original. */
+.sld-acoes > .smartlab-botao-secundario { min-height: 48px; padding: 12px 16px; }
+.sld-acoes > .smartlab-botao-secundario:nth-of-type(1) { min-width: 226px; }
+.sld-acoes > .smartlab-botao-secundario:nth-of-type(2) { min-width: 130px; }
+.sld-acoes { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 4px; border-radius: 12px; background: rgb(34 39 42 / 0.05); }
+.sld-turma { position: relative; }
+.sld-turma__botao { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 460px; max-width: 100%; min-height: 44px; padding: 12px 16px; border-radius: 12px; background: rgb(255 255 255 / 0.7); color: var(--sl-vermelho); font-size: 14px; line-height: 20px; font-weight: 600; text-align: left; }
+.sld-turma__lista { position: absolute; left: 0; top: calc(100% + 4px); z-index: 40; width: 460px; max-width: 90vw; max-height: 300px; overflow-y: auto; padding: 4px; border: 1px solid var(--sl-borda); border-radius: 12px; background: #fff; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+.sld-turma__lista li { min-height: 36px; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--sl-texto); cursor: pointer; }
+.sld-turma__lista li:hover, .sld-turma__lista li:focus-visible { background: rgb(34 39 42 / 0.05); }
+.sld-turma__lista li.is-sel { background: rgb(152 43 20 / 0.06); color: var(--sl-vinho); font-weight: 600; }
+.sld-sup__vazio { margin-top: 24px; }
+.sld-contadores { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.sld-contador { display: flex; align-items: center; gap: 16px; width: 220px; padding: 24px; border: 1px solid var(--sl-borda); border-radius: 16px; background: #fff; }
+.sld-contador__icone { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 9999px; }
+.sld-contador__icone.is-azul { background: rgb(0 134 255 / 0.1); color: #0086ff; }
+.sld-contador__icone.is-laranja { background: rgb(249 118 7 / 0.1); color: #f97607; }
+.sld-contador__icone.is-vermelho { width: 48px; height: 48px; background: rgb(227 26 26 / 0.1); color: #e31a1a; }
+.sld-contador__icone.is-marinho { background: rgb(22 65 148 / 0.05); color: var(--sl-azul); }
+.sld-contador__rotulo { display: block; font-size: 14px; line-height: 20px; color: var(--sl-texto-2); }
+.sld-contador strong { display: block; font-size: 24px; line-height: 32px; }
+.sld-sup__corpo { display: flex; gap: 8px; margin-top: 24px; align-items: flex-start; }
+.sld-mapa { flex: 1; min-width: 0; padding: 24px; border: 1px solid var(--sl-borda); border-radius: 8px; background: #fff radial-gradient(circle, rgb(0 0 0 / 0.15) 2px, transparent 1px) 0 0 / 48px 48px; }
+.sld-zoom { display: flex; gap: 8px; width: max-content; margin: 0 auto; padding: 4px; border-radius: 12px; background: rgb(34 39 42 / 0.05); }
+.sld-zoom button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #fff; color: var(--sl-vermelho); }
+.sld-zoom button:disabled { opacity: 0.5; }
+/* Original: 2 blocos por linha no zoom normal e 3 no compacto, centralizados; cada bloco tem margem superior de 24 px. */
+.sld-mapa__blocos { padding-top: 16px; display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 16px 48px; }
+.sld-mapa__blocos.is-compacto { grid-template-columns: repeat(3, auto); }
+.sld-bloco { display: flex; flex-direction: column; gap: 12px; width: 364px; max-width: 100%; padding: 24px; border: 1px solid var(--sl-borda); border-radius: 8px; background: #fff; box-shadow: 0 0 8px 4px rgb(34 39 42 / 0.1); text-align: left; margin-top: 24px; }
+.sld-bloco.is-compacto { width: 256px; gap: 0; }
+.sld-bloco__topo { display: flex; justify-content: space-between; align-items: flex-start; }
+.sld-bloco__topo .sld-selo { margin-top: -3px; }
+.sld-bloco__topo > span:first-child { display: flex; flex-direction: column; min-width: 0; white-space: nowrap; }
+.sld-bloco__pessoa { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding: 8px; border: 1px solid var(--sl-borda); border-radius: 6px; font-size: 14px; line-height: 20px; }
+.sld-bloco.is-compacto .sld-bloco__pessoa { border: 0; border-top: 1px solid var(--sl-borda); border-radius: 0; padding: 8px 0 0; }
+.sld-bloco__pessoa img { border-radius: 9999px; flex: none; }
+.sld-bloco__pessoa > span { display: flex; flex-direction: column; min-width: 0; }
+.sld-bloco__pessoa strong { line-height: 21px; }
+.sld-bloco__etapa { display: flex; align-items: center; gap: 4px; color: var(--sl-texto-3); font-size: 14px; font-weight: 600; }
+.sld-bloco__num { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--sl-texto-3); border-radius: 9999px; font-size: 16px; font-weight: 400; }
+.sld-bloco__rodape { display: flex; align-items: center; gap: 16px; }
+.sld-bloco__passo { color: var(--sl-texto-3); }
+.sld-central { flex: none; display: flex; align-items: flex-start; }
+.sld-central__faixa { display: flex; flex-direction: column; align-items: center; gap: 28px; width: 64px; min-height: 454px; padding: 16px; border-radius: 12px; background: rgb(22 65 148 / 0.1); color: var(--sl-azul); font-size: 20px; line-height: 30px; font-weight: 500; }
+.sld-central__faixa span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.sld-central__recolher { display: grid; place-items: center; width: 34px; height: 58px; border-radius: 12px 0 0 12px; background: rgb(22 65 148 / 0.1); color: var(--sl-azul); }
+.sld-central__painel { display: grid; gap: 16px; width: 500px; padding: 16px; border-radius: 0 12px 12px; background: rgb(22 65 148 / 0.1); }
+.sld-central__painel h2 { display: flex; align-items: center; gap: 16px; font-size: 24px; line-height: 32px; font-weight: 700; color: var(--sl-azul); }
+.sld-central__lista { display: grid; gap: 8px; padding: 24px; border: 1px solid var(--sl-borda); border-radius: 8px; background: #fff; }
+
+/* Ocorrência. */
+.sld-ocorrencia { display: flex; flex-direction: column; gap: 4px; padding: 24px; border: 1px solid var(--sl-borda); border-radius: 8px; background: #fff; }
+.sld-ocorrencia__linha { display: flex; justify-content: space-between; gap: 8px; }
+.sld-ocorrencia__titulo { display: flex; gap: 8px; font-weight: 700; }
+.sld-ocorrencia__icone { flex: none; width: 16px; height: 16px; margin-top: 4px; border-radius: 4px; background: #c11414; }
+.sld-ocorrencia__icone.is-alerta { background: #b73506; }
+.sld-ocorrencia__quando, .sld-ocorrencia__rodape { font-size: 14px; color: var(--sl-texto-3); }
+.sld-ocorrencia__valor { font-weight: 600; color: #c11414; }
+.sld-ocorrencia__valor.is-alerta { color: #b73506; }
+.sld-ocorrencia__faixa { color: var(--sl-texto-3); text-align: right; }
+.sld-ocorrencia__aluno { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Paginação. */
+.sld-paginacao { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sld-paginacao button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--sl-borda-forte); border-radius: 8px; background: #fff; color: var(--sl-texto-2); font-weight: 600; }
+.sld-paginacao button.is-atual { border: 2px solid var(--sl-azul); color: var(--sl-azul); }
+.sld-paginacao button:disabled { background: var(--sl-borda-forte); color: var(--sl-texto-4); }
+
+/* Gavetas do Docente. */
+.sld-gav { display: grid; gap: 16px; margin-top: 16px; font-size: 16px; line-height: 24px; }
+.sld-gav__pessoa { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: rgb(22 65 148 / 0.05); }
+.sld-gav__pessoa > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.sld-gav__desc { font-size: 14px; line-height: 20px; color: var(--sl-texto-2); }
+.sld-gav__peca { padding: 16px; border: 1px solid var(--sl-borda); border-radius: 12px; }
+.sld-gav__peca-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sld-gav__peca-topo > span:first-child { display: flex; align-items: center; gap: 8px; }
+.sld-gav__tempos { display: grid; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--sl-borda); }
+.sld-gav__tempo { display: flex; justify-content: space-between; align-items: center; padding-left: 14px; }
+.sld-gav__t { color: var(--sl-texto-3); }
+.sld-segmentado { display: inline-flex; gap: 4px; width: max-content; max-width: 100%; flex-wrap: wrap; padding: 4px; border-radius: 12px; background: rgb(34 39 42 / 0.05); }
+.sld-segmentado button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 12px 16px; border-radius: 12px; background: rgb(255 255 255 / 0.7); color: var(--sl-vermelho); font-weight: 500; }
+.sld-segmentado button.is-ativo { background: var(--sl-vermelho); color: #fff; }
+.sld-lista { display: grid; gap: 8px; }
+.sld-abas-etapa { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--sl-borda); }
+.sld-abas-etapa button { padding: 10px 12px; color: var(--sl-texto-3); border-bottom: 2px solid transparent; }
+.sld-abas-etapa button.is-ativa { color: #1f2937; border-bottom-color: #1f2937; }
+.sld-hist__filtros { display: flex; flex-wrap: wrap; gap: 16px; }
+.sld-hist__filtros .smartlab-seletor { width: 250px; }
+.sld-data { display: flex; flex-direction: column; gap: 4px; width: 168px; }
+.sld-data > span:first-child { font-weight: 600; color: #22272a; }
+.sld-data input { width: 100%; min-height: 50px; padding: 12px; border: 1px solid var(--sl-borda); border-radius: 12px; font: inherit; color: var(--sl-texto); }
+.sld-hist { padding: 12px; border: 1px solid var(--sl-borda); border-radius: 8px; }
+.sld-hist__topo { display: flex; justify-content: space-between; }
+.sld-hist__topo span { color: var(--sl-texto-2); }
+.sld-hist__registro { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; padding: 12px; border: 1px solid var(--sl-borda); border-radius: 8px; }
+.sld-hist__registro .sld-selo { font-size: 14px; }
+.sld-rolagem, .sld-chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px; border-radius: 12px; background: rgb(34 39 42 / 0.05); }
+.sld-rolagem button { flex: none; padding: 8px 12px; border-radius: 8px; background: rgb(255 255 255 / 0.7); color: var(--sl-texto-2); font-weight: 600; white-space: nowrap; }
+.sld-rolagem button.is-ativa { background: var(--sl-vinho); color: #fff; }
+.sld-chips { background: none; padding: 0; }
+.sld-chips button { flex: none; padding: 6px 12px; border-radius: 8px; background: rgb(34 39 42 / 0.05); color: var(--sl-texto-2); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.sld-chips button.is-ativo { background: var(--sl-vinho); color: #fff; }
+.sld-gab__resumo { display: flex; gap: 16px; }
+.sld-gab__img { position: relative; flex: 0 0 238px; height: 160px; border: 1px solid var(--sl-borda); border-radius: 16px; overflow: hidden; display: grid; place-items: center; background: #fff; }
+.sld-gab__img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.sld-gab__semimg { width: 100%; height: 100%; background: #f7f9fa; }
+.sld-gab__info { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
+.sld-gab__info > strong { font-size: 18px; line-height: 28px; }
+.sld-gab__info > span { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #3d4448; }
+.sld-gab__curso { flex-direction: column; align-items: flex-start !important; gap: 2px !important; }
+.sld-gab__curso small { font-size: 12px; color: var(--sl-texto-2); }
+.sld-barra { display: flex; align-items: center; gap: 8px; }
+.sld-barra__trilha { flex: 1; height: 8px; border-radius: 9999px; background: rgb(34 39 42 / 0.05); overflow: hidden; }
+.sld-barra__trilha > div { height: 100%; border-radius: inherit; background: var(--sl-azul); }
+
+/* Gabarito por etapa. */
+.sld-gabarito { display: grid; gap: 0; }
+.sld-gabarito__painel { display: grid; gap: 8px; padding: 16px 0 0; }
+.sld-secao { display: grid; gap: 16px; padding: 16px; border: 1px solid var(--sl-borda); border-radius: 12px; background: #fff; }
+.sld-secao h3 button { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; text-align: left; color: #22272a; font-size: 18px; font-weight: 500; }
+.sld-secao__cabeca { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.sld-selo-passo { padding: 4px 8px; border-radius: 8px; background: #d8edff; color: var(--sl-azul-apoio); }
+.sld-secao__texto { font-size: 16px; font-weight: 700; }
+.sld-tabela { width: 100%; border-collapse: separate; border-spacing: 0; color: var(--sl-texto); font-size: 16px; }
+.sld-tabela th { padding: 16px; background: rgb(34 39 42 / 0.05); text-align: left; font-weight: 400; }
+.sld-tabela th:first-child { border-radius: 8px 0 0 8px; }
+.sld-tabela th:last-child { border-radius: 0 8px 8px 0; }
+.sld-tabela td { padding: 16px; border-bottom: 1px solid var(--sl-borda); vertical-align: top; }
+.sld-tabela__unidade { display: block; margin-top: 8px; }
+
+/* Visualizador. */
+.sld-visor { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; background: rgb(34 39 42 / 0.9); backdrop-filter: blur(4px); color: #fff; }
+.sld-visor__topo { display: flex; justify-content: space-between; align-items: center; padding: 16px; }
+.sld-visor__topo button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 9999px; background: rgb(255 255 255 / 0.1); color: #fff; }
+.sld-visor__imagem { flex: 1; display: grid; place-items: center; padding: 16px; min-height: 0; }
+.sld-visor__imagem img, .sld-visor__imagem svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+
+/* Desempenho. */
+.sld-des__topo { display: flex; align-items: center; gap: 8px; }
+.sld-des__titulo { font-size: 36px; line-height: 40px; font-weight: 700; }
+.sld-des { display: grid; grid-template-columns: minmax(0, 465px) minmax(0, 1fr); gap: 32px; margin-top: 32px; align-items: start; }
+.smartlab-pagina > .sld-des:first-child { margin-top: 0; }
+.sld-des__resumo { display: grid; gap: 24px; padding: 16px; border-radius: 16px; background: rgb(255 255 255 / 0.5); }
+.sld-des__resumo--aluno { padding: 24px; border-radius: 8px; }
+.sld-des__status { padding: 10px 16px; }
+.sld-des__status p { font-size: 20px; line-height: 30px; font-weight: 700; }
+.sld-des__turma { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.sld-des__turma p { font-weight: 600; color: #111827; }
+.sld-des__qtd { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 8px; background: rgb(34 39 42 / 0.05); font-size: 14px; white-space: nowrap; }
+.sld-des__img { position: relative; border: 1px solid var(--sl-borda); border-radius: 16px; overflow: hidden; background: #fff; display: grid; place-items: center; min-height: 240px; }
+.sld-des__img img { display: block; width: 100%; height: auto; }
+.sld-des__dir { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.sld-cartao { padding: 24px; border: 1px solid var(--sl-borda); border-radius: 8px; background: #fff; min-width: 0; }
+.sld-cartao__titulo { font-size: 18px; line-height: 28px; font-weight: 700; color: #22272a; }
+.sld-cartao__sub { margin-top: 4px; font-size: 14px; line-height: 20px; color: #383e41; }
+.sld-legenda { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 0; font-size: 12px; line-height: 18px; color: var(--sl-texto-2); }
+.sld-legenda li { display: flex; align-items: center; gap: 8px; }
+.sld-cor { width: 12px; height: 12px; border-radius: 4px; }
+.sld-cor.is-critico, .sld-celula.is-critico { background: #c11414; }
+.sld-cor.is-medio, .sld-celula.is-medio { background: #f97607; }
+.sld-cor.is-baixo, .sld-celula.is-baixo { background: #01b574; }
+.sld-cor.is-nao-iniciado, .sld-celula.is-nao-iniciado { background: #cbd4d6; }
+.sld-cor.is-sem-passo, .sld-celula.is-sem-passo { background: #e4e8e9; }
+.sld-mapa-calor__grade { display: grid; gap: 16px 32px; overflow-x: auto; padding-bottom: 4px; }
+.sld-mapa-calor__linha { display: contents; }
+.sld-mapa-calor__etapa, .sld-mapa-calor__passo { display: flex; align-items: center; font-size: 14px; font-weight: 500; color: var(--sl-texto-2); }
+.sld-mapa-calor__passo { justify-content: center; }
+.sld-celula { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 8px; color: #fff; font-weight: 600; }
+.sld-celula.is-nao-iniciado { color: var(--sl-texto-2); }
+.sld-erros { display: grid; gap: 8px; margin-top: 16px; }
+.sld-erro { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--sl-borda); border-radius: 12px; }
+.sld-erro__texto { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #1e1e1e; }
+.sld-erro__texto span, .sld-erro__peca { font-size: 14px; color: #6b7280; }
+.sld-alunos__topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.sld-busca { position: relative; width: 280px; max-width: 100%; }
+.sld-busca input { width: 100%; min-height: 50px; padding: 12px 40px 12px 12px; border: 1px solid var(--sl-borda); border-radius: 12px; font: inherit; }
+.sld-busca svg { position: absolute; right: 12px; top: 15px; color: var(--sl-texto-3); }
+.sld-alunos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+.sld-aluno { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 13px; border-radius: 8px; background: #fff; border: 1px solid var(--sl-borda); color: #000; text-decoration: none; font-size: 14px; }
+.sld-aluno:hover { border-color: var(--sl-borda-forte); }
+.sld-aluno__avatar { position: relative; }
+.sld-aluno__ponto { position: absolute; right: 0; bottom: 0; width: 10px; height: 10px; border-radius: 9999px; background: #22c55e; }
+.sld-des__cartao { display: grid; gap: 8px; padding: 12px; border-radius: 8px; background: #fff; }
+.sld-etapa-aluno { display: grid; gap: 8px; padding: 12px; border-radius: 8px; border: 1px solid var(--sl-borda); }
+.sld-etapa-aluno__topo { display: flex; justify-content: space-between; }
+.sld-etapa-aluno__linha { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.sld-etapa-aluno__linha small { color: var(--sl-texto-3); white-space: nowrap; }
+
+/* Responsivo: corrige a rolagem horizontal do original no painel (768 px ou menos) e na supervisão. */
+@media (max-width: 1023px) {
+  .sld-mapa__blocos, .sld-mapa__blocos.is-compacto { display: flex; flex-wrap: wrap; justify-content: center; }
+  .sld-sup__corpo { flex-direction: column; }
+  .sld-central, .sld-central__painel { width: 100%; }
+  .sld-central__faixa { flex-direction: row; justify-content: center; width: 100%; min-height: 56px; }
+  .sld-central__faixa span { writing-mode: horizontal-tb; transform: none; }
+  .sld-des { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  .sld-turma__botao { width: 100%; }
+  .sld-turma, .sld-acoes { width: 100%; }
+  .sld-contador { width: 100%; }
+  .sld-bloco { width: 100%; }
+  .sld-mapa { padding: 12px; }
+  .sld-gab__resumo { flex-direction: column; }
+  .sld-gab__img { flex-basis: auto; }
+  .sld-hist__filtros .smartlab-seletor, .sld-data { width: 100%; }
+  .sld-des__titulo { font-size: 28px; line-height: 34px; }
+}

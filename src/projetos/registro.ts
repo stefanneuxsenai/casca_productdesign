@@ -4,8 +4,9 @@
 // telas em src/projetos/telas.ts. Ver src/projetos/README.md.
 import type { DadosProjeto } from './tipos'
 import { espacoDoEstudante } from './espaco-do-estudante/dados'
+import { smartlab } from './smartlab/dados'
 
-export const projetos: DadosProjeto[] = [espacoDoEstudante]
+export const projetos: DadosProjeto[] = [espacoDoEstudante, smartlab]
 
 // Só a casca, com as telas de exemplo (modelo para começar um projeto novo).
 export const somenteCasca: DadosProjeto = {

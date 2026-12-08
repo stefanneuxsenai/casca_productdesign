@@ -30,6 +30,7 @@ import { VitrineIdentificacao } from './espaco-do-estudante/design-system/compon
 import { VitrineCentralAjuda } from './espaco-do-estudante/design-system/componentes/vitrine-central-ajuda'
 import { VitrineQuadroHorarios } from './espaco-do-estudante/design-system/componentes/vitrine-quadro-horarios'
 
+import { VitrineComposicoesSmartlab, VitrineSenaiComponentes, VitrineSenaiFundamentos } from './smartlab/design-system/vitrine-smartlab'
 export type SecaoVitrine = { id: string; titulo: string; nota?: string; Componente: ComponentType }
 
 export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
@@ -74,5 +75,10 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'horario-educaui', titulo: 'Seletor de horário', nota: 'Figma: Time pickers → Keyboard picker', Componente: VitrineHorario },
     { id: 'ilustracoes-educaui', titulo: 'Ilustrações', nota: 'Figma: Ilustrações → estados vazios, confirmação, feedback e apoio', Componente: VitrineIlustracoes },
     { id: 'icones-educaui', titulo: 'Ícones próprios do EducaUI', nota: 'Figma EducaUI, página Ícones: arquivos, redes, emojis, Highlight Page, Menu, Agenda Digital e ícones com fundo', Componente: VitrineIconesEducaUI },
+  ],
+  smartlab: [
+    { id: 'composicoes-smartlab', titulo: 'Composições do SMARTLAB', nota: 'Componentes do projeto (prefixo smartlab-), lidos de src/projetos/smartlab/design-system/composicoes.ts', Componente: VitrineComposicoesSmartlab },
+    { id: 'senai-fundamentos', titulo: 'Biblioteca SENAI: fundamentos', nota: 'Cores, tipografia, espaçamento, raios e elevação do pacote design-system-senai-react', Componente: VitrineSenaiFundamentos },
+    { id: 'senai-componentes', titulo: 'Biblioteca SENAI: componentes', nota: 'Componentes oficiais, com as props extraídas do pacote e a página no Zeroheight', Componente: VitrineSenaiComponentes },
   ],
 }

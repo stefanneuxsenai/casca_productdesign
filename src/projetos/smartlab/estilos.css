@@ -1,0 +1,4 @@
+@import '@fontsource-variable/open-sans';
+@import './telas/estudante/estudante.css';
+@import './telas/docente/docente.css';
+@import './telas/entrada/entrada.css';

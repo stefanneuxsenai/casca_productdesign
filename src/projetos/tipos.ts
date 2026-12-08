@@ -18,6 +18,7 @@ export type Screen = {
   hidden?: boolean // rota existe mas não aparece no menu (ex.: detalhe)
   profiles?: string[] // perfis que veem no menu; sem isso, todos veem
   data?: string[] // coleções (src/lib/mock.ts, sem versão) que "Restaurar dados desta tela" apaga
+  telaCheia?: boolean // em qualquer modo, abre sem o menu lateral e o topo do sistema da casca (a tela traz o próprio cabeçalho)
   telaCheiaMobile?: boolean // no modo Mobile da casca, abre como app (sem o menu lateral e o topo do sistema)
 }
 
@@ -51,7 +52,16 @@ export type DesignSystemProjeto = {
   base: string
   /** Links de referência mostrados no topo da vitrine. */
   referencias: { rotulo: string; url: string }[]
-  tokens: { name: string; use: string }[]
+  /** `valor`: cor fixa (hex). Sem ele, `name` é uma variável CSS lida do tema em uso. */
+  tokens: { name: string; use: string; valor?: string }[]
+  /** Texto abaixo dos tokens (vitrine → Tokens semânticos). Sem ele, vale o aviso do tema neutro. */
+  notaTokens?: string
+  /** Família CSS aplicada aos exemplos da Tipografia (o padrão é a fonte da casca). */
+  fonteCss?: string
+  /** Texto sobre espaçamentos (vitrine → Border Radius e espaçamento). */
+  notaEspacamento?: string
+  /** Projeto cujas telas não usam os componentes da casca: a vitrine esconde o catálogo `ui`/`wf` e mostra estes números. */
+  catalogoProprio?: { biblioteca: { numero: number; rotulo: string }; proprios: { numero: number; rotulo: string } }
   escalas?: { nome: string; tons: string[] }[]
   tipografia?: [string, string][]
   raios?: { rotulo: string; valor: string }[]
