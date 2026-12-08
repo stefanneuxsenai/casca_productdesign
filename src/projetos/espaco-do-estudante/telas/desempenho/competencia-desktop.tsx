@@ -48,7 +48,9 @@ const esquema = (nivel: string) => niveisDesempenho[nivel] ?? 'info'
 function PaginaDesktop({ titulo, onVoltar, children }: { titulo: string; onVoltar: () => void; children: ReactNode }) {
   const navigate = useNavigate()
   const ir = (id: string) => { const rota = (rotasEstudante as Record<string, string>)[id]; if (rota) navigate(rota) }
-  return <div className="min-h-svh bg-[#F2F4F6]">
+  // Tela inteira do Espaço do Estudante: cobre o menu lateral e o topo do sistema (AppShell), como as telas com telaCheia;
+  // as rotas são compartilhadas com os outros cursos, por isso não dá para marcar a rota inteira como telaCheia.
+  return <div className="fixed inset-0 z-40 overflow-y-auto bg-[#F2F4F6]">
     <NavTopoEE itens={itensTopo} ativo="desempenho" onSelect={ir} />
     <main className="mx-auto flex w-[692px] max-w-full flex-col gap-4 pt-9 pb-12">
       <CabecalhoDesktop titulo={titulo} onVoltar={onVoltar} />
