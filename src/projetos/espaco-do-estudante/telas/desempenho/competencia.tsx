@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
-import IconBaixar from '~icons/material-symbols/download-rounded'
 import { AbasPrimarias, BarraTopoApp, DialogoPeriodo, SeletorPeriodo } from '../../design-system/componentes/desempenho'
 import { BotaoContorno, ItemInfo, ListaInfo, VisualizadorBoletim } from '../../design-system/componentes/desempenho-conteudo'
 import { LinhaDoTempo } from '../../design-system/componentes/etapas'
@@ -30,7 +29,7 @@ export function AbaNiveis({ periodo, periodos, onPeriodo }: { periodo?: string; 
   return <div className="flex flex-col gap-4">
     <div className="flex h-8 items-center justify-between gap-4">
       <SeletorPeriodo rotulo={periodo ?? 'Período'} onClick={onPeriodo} />
-      <BotaoContorno className="h-8 px-4 py-1.5" icone={<IconBaixar aria-hidden />} onClick={() => setEscolher(true)}>Baixar Relatório </BotaoContorno>
+      <BotaoContorno className="h-8 px-4 py-1.5" onClick={() => setEscolher(true)}>Baixar Relatório </BotaoContorno>
     </div>
     <ListaInfo>{ucsCompetencia.map((u) => u.desempenho
       ? <ItemInfo key={u.id} titulo={u.nome} apoio={`Desempenho: ${u.desempenho}`} onClick={() => navegar(`${rotasEstudante.desempenhoNiveis}?uc=${u.id}`, 'entrar')} />
