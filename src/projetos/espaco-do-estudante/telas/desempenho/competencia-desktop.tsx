@@ -1,14 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import IconCasa from '~icons/material-symbols/home-rounded'
-import IconSino from '~icons/material-symbols/notifications-rounded'
-import IconDoc from '~icons/material-symbols/description-rounded'
-import IconCartao from '~icons/material-symbols/credit-card-rounded'
-import IconGrafico from '~icons/material-symbols/bar-chart-rounded'
-import IconAssina from '~icons/material-symbols/draw-rounded'
-import IconAjuda from '~icons/material-symbols/help-rounded'
-import IconMais from '~icons/material-symbols/more-vert-rounded'
 import IconInfo from '~icons/material-symbols/info-rounded'
 import IconEscola from '~icons/material-symbols/school-rounded'
 import IconPessoa from '~icons/material-symbols/person-rounded'
@@ -22,7 +14,9 @@ import { BlocoCapacidades } from '../../design-system/componentes/desempenho-ind
 import { CartaoInstrumento } from '../../design-system/componentes/desempenho-regime'
 import { DialogoCentral } from '../../design-system/componentes/assinaturas'
 import { LinhaDoTempo } from '../../design-system/componentes/etapas'
-import { NavTopoEE, type ItemTopo } from '../../design-system/componentes/nav-desktop'
+import { NavTopoEE } from '../../design-system/componentes/nav-desktop'
+import fotoAvatar from '../../design-system/ilustracoes/img/avatar-talya.png'
+import { itensTopoEstudante } from '../itens-topo-desktop'
 import { IconeCirculo } from '../../design-system/icones/icone-educa'
 import { rotasEstudante } from '../rotas-estudante'
 import { TelaCheiaDesktop } from '../tela-cheia-desktop'
@@ -40,11 +34,6 @@ import { complementares, descricaoCapacidade, historicoDoInstrumento, instrument
 //   DesempenhoNiveisDesktop  = D3 UC: card da UC (situação, docentes, abas Instrumento Avaliativo /
 //                              Complementar) e os instrumentos; "Visualizar" abre a página do instrumento (DesempenhoInstrumentoDesktop, 5 capacidades por
 //                              página) e o botão de informação abre o diálogo "Informação importante".
-const itensTopo: ItemTopo[] = [
-  { id: 'inicio', rotulo: 'Início', icone: <IconCasa /> }, { id: 'notificacoes', rotulo: 'Notificações', icone: <IconSino />, aviso: true }, { id: 'requerimentos', rotulo: 'Requerimentos', icone: <IconDoc /> },
-  { id: 'financeiro', rotulo: 'Financeiro', icone: <IconCartao /> }, { id: 'desempenho', rotulo: 'Desempenho', icone: <IconGrafico /> }, { id: 'assinaturas', rotulo: 'Assinaturas', icone: <IconAssina /> },
-  { id: 'ajuda', rotulo: 'Ajuda', icone: <IconAjuda /> }, { id: 'mais', rotulo: 'Mais opções', icone: <IconMais /> },
-]
 const esquema = (nivel: string) => niveisDesempenho[nivel] ?? 'info'
 
 /** Página desktop: NavTopoEE + coluna de 692px com o cabeçalho de página (voltar e título). */
@@ -52,7 +41,7 @@ function PaginaDesktop({ titulo, onVoltar, children }: { titulo: string; onVolta
   const navigate = useNavigate()
   const ir = (id: string) => { const rota = (rotasEstudante as Record<string, string>)[id]; if (rota) navigate(rota) }
   return <TelaCheiaDesktop>
-    <NavTopoEE itens={itensTopo} ativo="desempenho" onSelect={ir} />
+    <NavTopoEE itens={itensTopoEstudante} ativo="desempenho" onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)} usuario={{ src: fotoAvatar, onClick: () => navigate(rotasEstudante.perfil) }} />
     <main className="mx-auto flex w-[692px] max-w-full flex-col gap-4 pt-9 pb-12">
       <CabecalhoDesktop titulo={titulo} onVoltar={onVoltar} />
       {children}

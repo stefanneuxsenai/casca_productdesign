@@ -1,82 +1,116 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import IconCasa from '~icons/material-symbols/home-rounded'
-import IconSino from '~icons/material-symbols/notifications-rounded'
-import IconDoc from '~icons/material-symbols/description-rounded'
-import IconCartao from '~icons/material-symbols/credit-card-rounded'
-import IconGrafico from '~icons/material-symbols/bar-chart-rounded'
-import IconAssina from '~icons/material-symbols/draw-rounded'
-import IconAjuda from '~icons/material-symbols/help-rounded'
-import IconMais from '~icons/material-symbols/more-vert-rounded'
 import IconEscola from '~icons/material-symbols/school-rounded'
 import IconEmail from '~icons/material-symbols/mail-rounded'
 import IconLivro from '~icons/material-symbols/book-rounded'
-import { NavTopoEE, RodapeInstitucional, type ItemTopo } from '../design-system/componentes/nav-desktop'
-import { AreaBanners, BannerOfertasCursos, CabecalhoHomeEE, CartaoNoticiaData, CartaoNotasDesktop, ItemBlogDesktop, TituloSecaoDesktop, WidgetCalendarioEventos, type AtalhoAcesso, type AvisoHome } from '../design-system/componentes/home-desktop'
+import { useScreenStatus } from '@/hooks/use-screen-status'
+import { storageKey } from '@/lib/storage-key'
+import { NavTopoEE, RodapeInstitucional } from '../design-system/componentes/nav-desktop'
+import { itensTopoEstudante } from './itens-topo-desktop'
+import {
+  AreaBanners, BannerOfertasCursos, CabecalhoHomeEE, CartaoNoticiaData, CartaoNotasDesktop, DialogoDetalheAviso, DialogoNoticiasDesktop, ItemBlogDesktop,
+  PainelNotificacoesDesktop, TituloSecaoDesktop, WidgetCalendarioEventos, type AtalhoAcesso, type AvisoHome, type EstadoCarga, type EventoDia, type MatriculaHome, type NoticiaDesktop,
+} from '../design-system/componentes/home-desktop'
 import fotoAvatar from '../design-system/ilustracoes/img/avatar-talya.png'
-import { FolhaNoticia, type Noticia } from './folha-noticia'
+import fotoNoticia from '../design-system/ilustracoes/img/blog-clube-leitura.png'
 import { MenuMaisOpcoes } from './home-extras'
-import { aulas, matriculas, notas, posts } from './home-estudante-mobile'
+import { matriculas as matriculasApp, notas, posts } from './home-estudante-mobile'
+import { ConteudoNotificacoes } from './notificacoes'
 import { rotasEstudante } from './rotas-estudante'
 import { TelaCheiaDesktop } from './tela-cheia-desktop'
 import { useNavegarComTransicao } from './transicao'
-// Home do Estudante na versão desktop (Figma ↳ Estudante, seção Home, quadro "Home Padrão - Main" 96934:130053). Fica visível quando o
-// protótipo não está no modo mobile (`!modoMobile`, ver home-inicio.tsx). NavTopoEE (Início ativo) + cabeçalho com
-// boas-vindas, "Acessar" e "Últimos avisos"; coluna de 604 px (calendário, notas, oferta de cursos, banners) e de 371 px (notícias, blog).
-// A cor principal e os acentos vêm dos tokens do perfil (data-tema). Dados fictícios.
-const itensTopo: ItemTopo[] = [
-  { id: 'inicio', rotulo: 'Início', icone: <IconCasa /> }, { id: 'notificacoes', rotulo: 'Notificações', icone: <IconSino />, aviso: true }, { id: 'requerimentos', rotulo: 'Requerimentos', icone: <IconDoc /> },
-  { id: 'financeiro', rotulo: 'Financeiro', icone: <IconCartao /> }, { id: 'desempenho', rotulo: 'Desempenho', icone: <IconGrafico /> }, { id: 'assinaturas', rotulo: 'Assinaturas', icone: <IconAssina /> },
-  { id: 'ajuda', rotulo: 'Central de Ajuda', icone: <IconAjuda /> }, { id: 'mais', rotulo: 'Mais opções', icone: <IconMais /> },
-]
+// Home do Estudante na versão desktop (Figma ↳ Estudante, seção Home, quadro "Home Padrão - Main" 96934:130053), com os
+// comportamentos do app real (referencias/app-redesign-develop, home_screen_body_web.dart e appbar). Fica visível quando o protótipo
+// não está no modo mobile (`!modoMobile`, ver home-inicio.tsx). A cor vem dos tokens do perfil (data-tema). Dados fictícios.
+// Estados de preview (seletor da casca): sem-notas, desktop-sem-avisos, desktop-sem-eventos, desktop-sem-matricula, desktop-erro, desktop-carregando.
+// Matrícula de educação básica (ensino médio) mostra os grafismos no cabeçalho, como no app.
+const matriculas: MatriculaHome[] = matriculasApp.map((m) => ({ ...m, basica: /ensino m[eé]dio/i.test(m.curso) }))
 const avisos: AvisoHome[] = [
-  { id: 'a1', titulo: 'Biblioteca Blumenau - AVISO DE HORÁRIO PARA O DIA 03/10', tempo: '1 dia' },
-  { id: 'a2', titulo: 'Biblioteca Blumenau - AVISO DE HORÁRIO PARA O DIA 03/10', tempo: '1 dia' },
-  { id: 'a3', titulo: 'Atualização do Aplicativo Espaço do Estudante', tempo: '1 dia' },
+  { id: 'a1', titulo: 'Biblioteca Blumenau - AVISO DE HORÁRIO PARA O DIA 03/10', tempo: '1 dia', data: '02/10/2025', texto: 'A biblioteca funcionará das 8h às 12h no dia 03/10. Devoluções podem ser feitas na caixa de autoatendimento.' },
+  { id: 'a2', titulo: 'Biblioteca Blumenau - AVISO DE HORÁRIO PARA O DIA 03/10', tempo: '1 dia', data: '02/10/2025', texto: 'No dia 03/10 o atendimento do balcão será das 13h às 18h.' },
+  { id: 'a3', titulo: 'Atualização do Aplicativo Espaço do Estudante', tempo: '1 dia', data: '02/10/2025', texto: 'Uma nova versão do Espaço do Estudante está disponível, com melhorias no Quadro de horários e nas Notificações.' },
 ]
 const noticias = [
-  { id: 'n1', mes: 'Out', dia: '14', titulo: 'Vem aí 8º Encontro do nosso Clube de Leitura online', tempo: 'Há 3 horas' },
-  { id: 'n2', mes: 'Out', dia: '16', titulo: 'Participe do Estudo de Usuários da Rede de Bibliotecas SESI e SENAI SC!', tempo: 'Há 6 horas' },
-  { id: 'n3', mes: 'Out', dia: '13', titulo: 'Edital de Seleção de Estudantes do Programa Oportuniza Nº 001/2024', tempo: 'Há 1 dia' },
+  { id: 'n1', mes: 'Out', dia: '14', titulo: 'Vem aí 8º Encontro do nosso Clube de Leitura online', tempo: 'Há 3 horas', data: '14/10/2025', imagem: fotoNoticia, texto: 'O Clube de Leitura online chega ao 8º encontro. Inscreva-se pela biblioteca e participe da conversa sobre o livro do mês.' },
+  { id: 'n2', mes: 'Out', dia: '16', titulo: 'Participe do Estudo de Usuários da Rede de Bibliotecas SESI e SENAI SC!', tempo: 'Há 6 horas', data: '16/10/2025', texto: 'Queremos ouvir você para melhorar as bibliotecas da rede. A participação leva cerca de 10 minutos.' },
+  { id: 'n3', mes: 'Out', dia: '13', titulo: 'Edital de Seleção de Estudantes do Programa Oportuniza Nº 001/2024', tempo: 'Há 1 dia', data: '13/10/2025', texto: 'Estão abertas as inscrições do Programa Oportuniza. Confira o edital e os prazos.' },
 ]
+const noticiasDialogo: NoticiaDesktop[] = noticias.map((n) => ({ id: n.id, titulo: n.titulo, data: n.data, texto: n.texto, imagem: n.imagem }))
+const eventos: EventoDia[] = [
+  { titulo: 'Ciências Humanas e Sociais Aplicadas I', horario: '07:10', curso: 'Técnico em Desenvolvimento de Sistemas', cor: '#C73F9E' },
+  { titulo: 'Matemática e suas Tecnologias I', horario: '08:10', curso: 'Técnico em Desenvolvimento de Sistemas', cor: '#58A04A' },
+  { titulo: 'Mundo do Trabalho', horario: '09:10', curso: 'Técnico em Desenvolvimento de Sistemas', cor: 'var(--edu-realce)' },
+  { titulo: 'Lógica de Programação', horario: '10:10', curso: 'Técnico em Desenvolvimento de Sistemas', cor: '#5C3FC7' },
+  { titulo: 'Banco de Dados', horario: '11:10', curso: 'Técnico em Desenvolvimento de Sistemas', cor: '#107CD1' },
+]
+const blog = 'https://blog.sesisenai.org.br/'
+const chaveNoticias = storageKey('home-desktop:noticias-vistas')
+const noticiasJaVistas = () => { try { return sessionStorage.getItem(chaveNoticias) === '1' } catch { return true } }
 export function HomeEstudanteDesktop() {
   const navigate = useNavigate()
   const navegar = useNavegarComTransicao()
+  const status = useScreenStatus()
+  const semMatricula = status === 'desktop-sem-matricula'
+  const semAvisos = status === 'desktop-sem-avisos'
+  const cargaGeral: EstadoCarga = status === 'desktop-erro' ? 'erro' : status === 'desktop-carregando' ? 'carregando' : 'ok'
   const [matricula, setMatricula] = useState(matriculas[0].id)
   const [menu, setMenu] = useState(false)
-  const [aberta, setAberta] = useState<Noticia | null>(null)
+  const [painel, setPainel] = useState(false)
+  const [aviso, setAviso] = useState<{ titulo: string; quando: string; texto?: string } | null>(null)
+  // Pop-up de Notícias: abre uma vez por sessão ao entrar na Home; o clique numa notícia reabre na página dela
+  const [popup, setPopup] = useState<{ inicial: number; lista: NoticiaDesktop[] } | null>(() => (noticiasJaVistas() || semAvisos ? null : { inicial: 0, lista: noticiasDialogo }))
+  const fecharPopup = () => { setPopup(null); try { sessionStorage.setItem(chaveNoticias, '1') } catch { /* sem armazenamento */ } }
   const ir = (id: string) => {
     if (id === 'mais') return setMenu(true)
+    if (id === 'notificacoes') return setPainel(true)
     const rota = (rotasEstudante as Record<string, string>)[id]
     if (rota) navigate(rota)
   }
+  const abrirAviso = (a: AvisoHome) => {
+    if (a.tipo === 'rematricula') return navigate(rotasEstudante.rematriculaEdital)
+    setAviso({ titulo: a.titulo, quando: a.data ?? a.tempo, texto: a.texto })
+  }
   const atalhos: AtalhoAcesso[] = [
-    { id: 'ava', rotulo: 'Ambiente virtual de aprendizagem (AVA)', icone: <IconEscola aria-hidden /> },
-    { id: 'email', rotulo: 'E-mail estudantil', icone: <IconEmail aria-hidden /> },
-    { id: 'biblioteca', rotulo: 'Biblioteca', icone: <IconLivro aria-hidden /> },
+    { id: 'ava', rotulo: 'Ambiente virtual de aprendizagem (AVA)', icone: <IconEscola aria-hidden />, href: 'http://ava.sesisenai.org.br/' },
+    { id: 'email', rotulo: 'E-mail estudantil', icone: <IconEmail aria-hidden />, href: 'https://www.google.com/gmail/' },
+    { id: 'biblioteca', rotulo: 'Biblioteca', icone: <IconLivro aria-hidden />, href: 'https://biblioteca.sc.senai.br' },
   ]
+  const listaAvisos = semAvisos ? [] : avisos
+  const listaNoticias = semAvisos ? [] : noticias
+  const estadoEventos: EstadoCarga = status === 'desktop-sem-eventos' ? 'vazio' : cargaGeral
+  const estadoNotas: EstadoCarga = status === 'sem-notas' ? 'vazio' : cargaGeral
   return <TelaCheiaDesktop>
-    <NavTopoEE itens={itensTopo} ativo="inicio" onSelect={ir} usuario={{ src: fotoAvatar }} />
-    <CabecalhoHomeEE nome="Seu nome aqui" foto={fotoAvatar} matriculas={matriculas} matricula={matricula} onMatricula={setMatricula} atalhos={atalhos} avisos={avisos}
-      onVerTudo={() => ir('notificacoes')} />
+    <NavTopoEE itens={itensTopoEstudante} ativo="inicio" onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)} usuario={{ src: fotoAvatar, onClick: () => navigate(rotasEstudante.perfil) }} />
+    <CabecalhoHomeEE nome="Seu nome aqui" foto={fotoAvatar} onPerfil={() => navigate(rotasEstudante.perfil)} carregandoMatriculas={cargaGeral === 'carregando'}
+      matriculas={semMatricula ? [] : matriculas} matricula={semMatricula ? undefined : matricula} onMatricula={setMatricula}
+      atalhos={atalhos} avisos={listaAvisos} onVerTudo={() => setPainel(true)} onAviso={abrirAviso} />
     <main className="mx-auto grid w-full max-w-[1120px] gap-12 px-6 py-8 lg:grid-cols-[604px_371px] lg:justify-center">
       <div className="flex min-w-0 flex-col gap-8">
-        <WidgetCalendarioEventos mes={new Date(2026, 5, 1)} selecionado={22} eventos={aulas} extras={2} />
-        <CartaoNotasDesktop disciplinas={notas} />
+        {/* Quadro de horários e Notas só aparecem com matrícula (app real) */}
+        {!semMatricula && <>
+          <WidgetCalendarioEventos dia={new Date(2026, 5, 22)} eventos={eventos} estado={estadoEventos} onAbrir={() => navigate(rotasEstudante.quadro)} />
+          <CartaoNotasDesktop disciplinas={notas} estado={estadoNotas} />
+        </>}
         <BannerOfertasCursos onClick={() => navegar(rotasEstudante.descubra, 'entrar')} />
         <AreaBanners total={4} />
       </div>
       <div className="flex min-w-0 flex-col gap-8">
-        <TituloSecaoDesktop titulo="Notícias" onVerMais={() => ir('notificacoes')}>
-          <ul className="flex flex-col gap-2">{noticias.map((n) => <li key={n.id}><CartaoNoticiaData mes={n.mes} dia={n.dia} titulo={n.titulo} tempo={n.tempo} onClick={() => setAberta({ id: n.id, titulo: n.titulo, quando: n.tempo })} /></li>)}</ul>
-        </TituloSecaoDesktop>
-        <TituloSecaoDesktop titulo="Blog SESI SENAI">
-          <ul className="flex flex-col gap-4">{posts.map((p) => <li key={p.id}><ItemBlogDesktop categoria={p.categoria} tempo={p.quando} titulo={p.titulo} imagem={p.imagem} onClick={() => setAberta(p)} /></li>)}</ul>
+        {listaNoticias.length > 0 && <TituloSecaoDesktop titulo="Notícias" onVerMais={() => setPainel(true)}>
+          <ul className="flex flex-col gap-2">{listaNoticias.map((n, i) => <li key={n.id}><CartaoNoticiaData mes={n.mes} dia={n.dia} titulo={n.titulo} tempo={n.tempo} onClick={() => setPopup({ inicial: i, lista: noticiasDialogo })} /></li>)}</ul>
+        </TituloSecaoDesktop>}
+        <TituloSecaoDesktop titulo="Blog SESI SENAI" hrefVerMais={blog}>
+          <ul className="flex flex-col gap-4">{posts.map((p) => <li key={p.id}><ItemBlogDesktop categoria={p.categoria} tempo={p.quando} titulo={p.titulo} imagem={p.imagem} href={blog} /></li>)}</ul>
         </TituloSecaoDesktop>
       </div>
     </main>
     <RodapeInstitucional variante="claro" className="mt-8" />
     <MenuMaisOpcoes key={menu ? 'aberto' : 'fechado'} aberto={menu} onFechar={() => setMenu(false)} />
-    <FolhaNoticia noticia={aberta} onFechar={() => setAberta(null)} />
+    <PainelNotificacoesDesktop aberto={painel} onFechar={() => setPainel(false)}>
+      <ConteudoNotificacoes semVazio={semAvisos} onConfigurar={() => navigate(rotasEstudante.configNotificacoes)}
+        onAbrirAviso={(a) => setAviso({ titulo: a.titulo, quando: a.quando, texto: a.texto })}
+        onAbrirNoticia={(n) => setPopup({ inicial: 0, lista: [{ id: n.id, titulo: n.titulo, data: n.quando, imagem: fotoNoticia }] })} />
+    </PainelNotificacoesDesktop>
+    <DialogoDetalheAviso aviso={aviso} onFechar={() => setAviso(null)} />
+    {popup && <DialogoNoticiasDesktop key={`${popup.inicial}-${popup.lista.length}`} aberto noticias={popup.lista} inicial={popup.inicial} onFechar={fecharPopup} />}
   </TelaCheiaDesktop>
 }
