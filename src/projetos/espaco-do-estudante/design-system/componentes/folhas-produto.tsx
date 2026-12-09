@@ -38,7 +38,7 @@ export function PainelFolha({ titulo, onFechar, voltar, onVoltar, cor, children,
   return <section className={cn('flex w-[360px] max-w-full flex-col rounded-t-3xl bg-white text-[#15161F]', className)}>
     <div aria-hidden className="flex justify-center pt-2"><span className="h-1 w-8 rounded-full bg-[#DADDE3]" /></div>
     <header className="relative flex min-h-12 items-center justify-center border-b border-[#E1E7F8] px-4 py-3">
-      {voltar && <button type="button" onClick={onVoltar} style={cor ? { color: cor } : undefined} className="absolute left-3 flex items-center gap-0.5 text-sm leading-5 font-medium text-[#1932D4]"><IconVoltar className="size-3.5" />Voltar</button>}
+      {voltar && <button type="button" onClick={onVoltar} style={cor ? { color: cor } : undefined} className="absolute left-3 flex items-center gap-0.5 text-sm leading-5 font-medium text-[var(--edu-p-600)]"><IconVoltar className="size-3.5" />Voltar</button>}
       <h2 className="text-base leading-6 !font-bold !text-[#15161F]">{titulo}</h2>
       {onFechar && <button type="button" aria-label="Fechar" onClick={onFechar} className="absolute right-3 grid size-[30px] place-items-center rounded-full bg-[#F2F4F6] text-[#444655]"><IconFechar className="size-[18px]" /></button>}
     </header>
@@ -49,7 +49,7 @@ export function PainelFolha({ titulo, onFechar, voltar, onVoltar, cor, children,
 export function FolhaTipoArquivo({ onEscolher, onFechar }: { onEscolher?: (id: 'camera' | 'imagem' | 'video' | 'pdf') => void; onFechar?: () => void }) {
   const itens = [{ id: 'camera', rotulo: 'Abrir camera', icone: <IconCamera /> }, { id: 'imagem', rotulo: 'Imagem', icone: <IconImagem /> }, { id: 'video', rotulo: 'Vídeo', icone: <IconVideo /> }, { id: 'pdf', rotulo: 'Documento PDF', icone: <IconPdf /> }] as const
   return <PainelFolha titulo="Tipo do arquivo" onFechar={onFechar}><ul className="flex flex-col gap-3 p-4">{itens.map((i) => <li key={i.id}><button type="button" onClick={() => onEscolher?.(i.id)} className="flex w-full items-center gap-4 text-left text-base leading-6">
-    <span className="grid size-10 place-items-center rounded-lg bg-[#F2F4F6] text-[#1932D4] [&_svg]:size-6">{i.icone}</span>{i.rotulo}</button></li>)}</ul></PainelFolha>
+    <span className="grid size-10 place-items-center rounded-lg bg-[#F2F4F6] text-[var(--edu-p-600)] [&_svg]:size-6">{i.icone}</span>{i.rotulo}</button></li>)}</ul></PainelFolha>
 }
 export type NivelPrivacidade = 'privada' | 'marcados' | 'turma' | 'modalidade' | 'diario' | 'unidade' | 'produto'
 const niveis: { id: NivelPrivacidade; titulo: string; texto: string; icone: ReactNode }[] = [
@@ -84,13 +84,13 @@ export function FolhaTipoRequerimento({ tipos, filtros, onEscolher, onFechar }: 
   const lista = tipos.filter((t) => (!filtro || t.categoria === filtro) && norm(t.titulo).includes(norm(busca)))
   return <PainelFolha titulo="Tipo do requerimento" onFechar={onFechar} className="h-[600px]">
     <div className="space-y-3 px-4 pt-3"><BarraBusca valor={busca} onChange={setBusca} />
-      <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]">{filtros.map((f) => <button key={f} type="button" aria-pressed={f === filtro} onClick={() => setFiltro(f)} className={cn('h-8 shrink-0 rounded-full border px-3 text-sm leading-5 font-bold text-[#0D2ACF]', f === filtro ? 'border-[#E1E7F8] bg-[#E1E7F8]' : 'border-[#E1E7F8] bg-white')}>{f}</button>)}</div></div>
+      <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]">{filtros.map((f) => <button key={f} type="button" aria-pressed={f === filtro} onClick={() => setFiltro(f)} className={cn('h-8 shrink-0 rounded-full border px-3 text-sm leading-5 font-bold text-[var(--edu-p-700)]', f === filtro ? 'border-[#E1E7F8] bg-[#E1E7F8]' : 'border-[#E1E7F8] bg-white')}>{f}</button>)}</div></div>
     <ul className="px-4 pt-3">{lista.map((t) => <li key={t.id}><button type="button" onClick={() => onEscolher?.(t.id)} className="block w-full py-3 text-left"><span className="block text-base leading-6">{t.titulo}</span><span className="block text-sm leading-5 text-[#444655]">{t.categoria}{t.forma && ` • ${t.forma}`}</span></button></li>)}
       {!lista.length && <li className="py-8 text-center text-sm text-[#8B8B97]">Nenhum tipo encontrado</li>}</ul>
   </PainelFolha>
 }
 export type Comentario = { id: string; autor: string; src?: string; tempo: string; texto: string; meu?: boolean; respostas?: Comentario[] }
-export function ComentarioItem({ comentario, onResponder, onMenu, editando, onSalvar, onCancelar, aninhado, cor = '#1932D4', editandoId, onMenuItem, onSalvarItem }: {
+export function ComentarioItem({ comentario, onResponder, onMenu, editando, onSalvar, onCancelar, aninhado, cor = 'var(--edu-p-600)', editandoId, onMenuItem, onSalvarItem }: {
   comentario: Comentario; onResponder?: () => void; onMenu?: () => void; editando?: boolean; onSalvar?: (texto: string) => void; onCancelar?: () => void; aninhado?: boolean
   /** Cor do "Responder" (padrão azul do produto). */
   cor?: string
@@ -103,23 +103,23 @@ export function ComentarioItem({ comentario, onResponder, onMenu, editando, onSa
     <AvatarEdu tamanho="xs" tipo={comentario.src ? 'imagem' : 'usuario'} src={comentario.src} />
     <div className="min-w-0 flex-1"><p className="flex items-center gap-2 text-sm leading-5"><span className="font-bold">{comentario.autor}</span><span className="text-xs text-[#8B8B97]">{comentario.tempo}</span>
       {comentario.meu && <button type="button" aria-label="Opções do comentário" onClick={onMenu} className="ml-auto text-[#444655]"><IconMais className="size-5" /></button>}</p>
-      {editando ? <><input value={texto} onChange={(e) => setTexto(e.target.value)} aria-label="Editar comentário" autoFocus className="mt-1 w-full rounded-lg border border-[#E1E7F8] px-2 py-1 text-sm leading-5 caret-[#1932D4] outline-none" />
+      {editando ? <><input value={texto} onChange={(e) => setTexto(e.target.value)} aria-label="Editar comentário" autoFocus className="mt-1 w-full rounded-lg border border-[#E1E7F8] px-2 py-1 text-sm leading-5 caret-[var(--edu-p-600)] outline-none" />
         <div className="mt-2 flex gap-2"><button type="button" onClick={() => onSalvar?.(texto)} className="h-8 rounded-full border border-[#E1E7F8] px-4 text-sm leading-5 text-[#444655]">Salvar</button><button type="button" onClick={onCancelar} className="h-8 rounded-full border border-[#E1E7F8] px-4 text-sm leading-5 text-[#444655]">Cancelar</button></div></>
         : <p className="text-sm leading-5">{comentario.texto}</p>}
       {onResponder && !comentario.meu && <button type="button" onClick={onResponder} style={{ color: cor }} className="mt-1 text-xs leading-4 font-medium">Responder</button>}
       {comentario.respostas?.map((r) => <ComentarioItem key={r.id} comentario={r} aninhado cor={cor} onMenu={onMenuItem ? () => onMenuItem(r) : onMenu} editando={editandoId === r.id} onSalvar={(t) => onSalvarItem?.(r, t)} onCancelar={onCancelar} />)}</div>
   </div>
 }
-export function CampoComentar({ valor, onChange, onEnviar, responderPara, placeholder = 'Comentar', cor = '#1932D4' }: { cor?: string; valor: string; onChange: (v: string) => void; onEnviar: () => void; responderPara?: string; placeholder?: string }) {
+export function CampoComentar({ valor, onChange, onEnviar, responderPara, placeholder = 'Comentar', cor = 'var(--edu-p-600)' }: { cor?: string; valor: string; onChange: (v: string) => void; onEnviar: () => void; responderPara?: string; placeholder?: string }) {
   return <form onSubmit={(e) => { e.preventDefault(); if (valor.trim()) onEnviar() }} className="flex items-center gap-2 px-3 pb-1">
     <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-[#E1E7F8] bg-white px-3">
-      {responderPara && <span className="shrink-0 text-sm leading-5 text-[#8B8B97]">Responder para <span className="text-[#1932D4]">{responderPara}</span></span>}
-      <input value={valor} onChange={(e) => onChange(e.target.value)} placeholder={responderPara ? '' : placeholder} aria-label={placeholder} className="min-w-0 flex-1 bg-transparent text-sm leading-5 caret-[#1932D4] outline-none placeholder:text-[#8B8B97]" />
+      {responderPara && <span className="shrink-0 text-sm leading-5 text-[#8B8B97]">Responder para <span className="text-[var(--edu-p-600)]">{responderPara}</span></span>}
+      <input value={valor} onChange={(e) => onChange(e.target.value)} placeholder={responderPara ? '' : placeholder} aria-label={placeholder} className="min-w-0 flex-1 bg-transparent text-sm leading-5 caret-[var(--edu-p-600)] outline-none placeholder:text-[#8B8B97]" />
       <IconEmoji className="size-5 shrink-0 text-[#8B8B97]" aria-hidden /></label>
     <button type="submit" aria-label="Enviar comentário" style={{ background: cor }} className="grid size-10 shrink-0 place-items-center rounded-full text-white"><IconEnviar className="size-5" /></button>
   </form>
 }
-export function FolhaComentarios({ comentarios, onEnviar, onFechar, className, cor = '#1932D4', onMenu, editandoId, onSalvar, onCancelar }: {
+export function FolhaComentarios({ comentarios, onEnviar, onFechar, className, cor = 'var(--edu-p-600)', onMenu, editandoId, onSalvar, onCancelar }: {
   comentarios: Comentario[]; onEnviar: (texto: string, respondendoA?: string) => void; onFechar?: () => void; className?: string
   /** Cor do Voltar, do Responder e do botão de enviar (padrão azul do produto). */
   cor?: string
@@ -141,7 +141,7 @@ export function FolhaComentarios({ comentarios, onEnviar, onFechar, className, c
   </PainelFolha>
 }
 /** ModalSheet de opções do comentário próprio: Editar e Excluir (quadro de 40px `#F2F4F6` com o ícone na cor do produto). */
-export function FolhaOpcoesComentario({ onEditar, onExcluir, onFechar, cor = '#1932D4' }: { onEditar?: () => void; onExcluir?: () => void; onFechar?: () => void; cor?: string }) {
+export function FolhaOpcoesComentario({ onEditar, onExcluir, onFechar, cor = 'var(--edu-p-600)' }: { onEditar?: () => void; onExcluir?: () => void; onFechar?: () => void; cor?: string }) {
   const itens = [{ id: 'editar', rotulo: 'Editar', icone: <IconEditar />, onClick: onEditar }, { id: 'excluir', rotulo: 'Excluir', icone: <IconExcluir />, onClick: onExcluir }]
   return <PainelFolha titulo="Opções" onFechar={onFechar}><ul className="flex flex-col gap-3 p-4">{itens.map((i) => <li key={i.id}><button type="button" onClick={i.onClick} className="flex w-full items-center gap-4 text-left text-base leading-6">
     <span className="grid size-10 place-items-center rounded-lg bg-[#F2F4F6] [&_svg]:size-6" style={{ color: cor }}>{i.icone}</span>{i.rotulo}</button></li>)}</ul></PainelFolha>
@@ -153,7 +153,7 @@ export const motivosReporte: MotivoReporte[] = [
   { id: 'sensiveis', titulo: 'Informações sensíveis', texto: 'A publicação divulga informações privadas ou sensíveis que não deveriam ser públicas.' },
 ]
 /** ModalSheet "Reportar publicação": motivos com Radio à direita e o botão Enviar (desativado até escolher um motivo). */
-export function FolhaReportar({ valor, onChange, onEnviar, onFechar, cor = '#1932D4', motivos = motivosReporte }: { valor?: string; onChange: (id: string) => void; onEnviar?: () => void; onFechar?: () => void; cor?: string; motivos?: MotivoReporte[] }) {
+export function FolhaReportar({ valor, onChange, onEnviar, onFechar, cor = 'var(--edu-p-600)', motivos = motivosReporte }: { valor?: string; onChange: (id: string) => void; onEnviar?: () => void; onFechar?: () => void; cor?: string; motivos?: MotivoReporte[] }) {
   return <PainelFolha titulo="Reportar publicação" onFechar={onFechar}>
     <ul role="radiogroup" aria-label="Motivo" className="px-4 pt-1">{motivos.map((m) => <li key={m.id} className="border-b border-[#E1E7F8] last:border-b-0">
       <button type="button" role="radio" aria-checked={valor === m.id} onClick={() => onChange(m.id)} className="flex w-full items-start gap-2 py-3 text-left">
@@ -163,7 +163,7 @@ export function FolhaReportar({ valor, onChange, onEnviar, onFechar, cor = '#193
   </PainelFolha>
 }
 /** ModalSheet "Compartilhar": a publicação em prévia (contorno `#E1E7F8`, raio 12) e os atalhos Whatsapp e Copiar link. */
-export function FolhaCompartilhar({ previa, onWhatsapp, onCopiar, onFechar, cor = '#1932D4' }: { previa: ReactNode; onWhatsapp?: () => void; onCopiar?: () => void; onFechar?: () => void; cor?: string }) {
+export function FolhaCompartilhar({ previa, onWhatsapp, onCopiar, onFechar, cor = 'var(--edu-p-600)' }: { previa: ReactNode; onWhatsapp?: () => void; onCopiar?: () => void; onFechar?: () => void; cor?: string }) {
   const atalhos = [{ id: 'whatsapp', rotulo: 'Whatsapp', icone: <IconWhatsapp />, onClick: onWhatsapp }, { id: 'copiar', rotulo: 'Copiar link', icone: <IconCopiar />, onClick: onCopiar }]
   return <PainelFolha titulo="Compartilhar" onFechar={onFechar}>
     <div className="p-4"><div className="max-h-[260px] overflow-hidden rounded-xl border border-[#E1E7F8]">{previa}</div></div>

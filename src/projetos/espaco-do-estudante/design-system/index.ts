@@ -3,6 +3,7 @@
 // A vitrine da casca (menu Design System) lê estes dados. Documentação completa: ../docs/design-system.md.
 import type { DesignSystemProjeto } from '../../tipos'
 import { coresFigmaEducaUI } from './cores-figma'
+import { escalasEE, temasEE } from './tokens-ee.gerado'
 
 export const educaUI: DesignSystemProjeto = {
   nome: 'EducaUI',
@@ -31,14 +32,7 @@ export const educaUI: DesignSystemProjeto = {
     { name: '--ring', use: 'Anel de foco (Primary Fixed Dim)' },
     { name: '--background', use: 'Superfície base do tema' },
   ],
-  escalas: [
-    { nome: 'Azul (primária)', tons: ['#E1E7F8', '#C0C6FE', '#98A4FF', '#5166FF', '#3449E6', '#1932D4', '#0D2ACF', '#001EB8', '#00117D', '#000533'] },
-    { nome: 'Erro', tons: ['#FFEBEB', '#FFCACA', '#FF9090', '#FF6262', '#F63333', '#D41F1F', '#B20F0F', '#900303', '#6E0000', '#4C0000'] },
-    { nome: 'Sucesso', tons: ['#D0FFD2', '#ADFFB0', '#86F78B', '#6DDA72', '#57BD5B', '#43A047', '#27862C', '#256829', '#1D5620', '#154617'] },
-    { nome: 'Atenção (âmbar)', tons: ['#FFEDE0', '#FFD4B9', '#FFB689', '#FF9959', '#EE7326', '#D7641D', '#AA4607', '#883400', '#562201', '#401901'] },
-    { nome: 'Aqua', tons: ['#EFFFFB', '#CEF5ED', '#7CF2D8', '#60E6CA', '#3FCAAC', '#29AD91', '#3A9A87', '#1A9278', '#0A6954', '#01382C'] },
-    { nome: 'Neutros (cinza frio)', tons: ['#F8FAFC', '#F2F4F6', '#D9DBDC', '#ABAAB4', '#8B8B97', '#757687', '#444655', '#3A3B43', '#242429', '#15161F'] },
-  ],
+  escalas: escalasEE.map(({ nome, tons }) => ({ nome, tons })),
   tipografia: [
     ['display-lg', '57 / 64'], ['display-md', '45 / 52'], ['display-sm', '36 / 44'],
     ['headline-lg', '32 / 40'], ['headline-md', '28 / 36'], ['headline-sm', '24 / 32'],
@@ -48,14 +42,6 @@ export const educaUI: DesignSystemProjeto = {
   ],
   raios: [{ rotulo: 'Card', valor: '12 px' }, { rotulo: 'Campo', valor: '8 px' }, { rotulo: 'Botão e tag', valor: 'pílula' }],
   coresNomeadas: coresFigmaEducaUI,
-  // Figma "Cores - Perfis": cor principal por tipo de curso (estilos em ./educaui.css, bloco de temas)
-  temas: [
-    { nome: 'Padrão', cor: '#1932D4' },
-    { id: 'aprendizagem', nome: 'Aprendizagem Industrial', cor: '#D7641D' },
-    { id: 'profissionais', nome: 'Cursos Profissionais', cor: '#5F4F9C' },
-    { id: 'unisenai', nome: 'Uni Senai', cor: '#005CA9' },
-    { id: 'tecnico', nome: 'Técnico', cor: '#3A9A87' },
-    { id: 'cooperativa', nome: 'Educação Cooperativa', cor: '#107CD1' },
-    { id: 'responsavel', nome: 'Responsável', cor: '#1A9278' },
-  ],
+  // Figma "Cores - Perfis": cor principal por tipo de curso (valores em ./tokens-ee.gerado.ts, gerado de ../tokensEE.json; estilos em ./educaui.css)
+  temas: temasEE.map(({ id, nome, cor }) => ({ id, nome, cor })),
 }

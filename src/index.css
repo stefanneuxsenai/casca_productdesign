@@ -61,6 +61,44 @@
     --text-label-md--line-height: 1rem;
     --text-label-sm: 0.6875rem;
     --text-label-sm--line-height: 1rem;
+    /* @tokens-ee:start */
+    /* Tracking e peso por estilo (Typescale/Baseline). Label …--weight-prominent = peso do texto em destaque (Weight Prominent). */
+    --text-display-lg--letter-spacing: -0.25px;
+    --text-display-lg--font-weight: 400;
+    --text-display-md--letter-spacing: 0;
+    --text-display-md--font-weight: 400;
+    --text-display-sm--letter-spacing: 0;
+    --text-display-sm--font-weight: 400;
+    --text-headline-lg--letter-spacing: 0;
+    --text-headline-lg--font-weight: 400;
+    --text-headline-md--letter-spacing: 0;
+    --text-headline-md--font-weight: 400;
+    --text-headline-sm--letter-spacing: 0;
+    --text-headline-sm--font-weight: 400;
+    --text-title-lg--letter-spacing: 0;
+    --text-title-lg--font-weight: 400;
+    --text-title-md--letter-spacing: 0.15000000596046448px;
+    --text-title-md--font-weight: 500;
+    --text-title-sm--letter-spacing: 0.10000000149011612px;
+    --text-title-sm--font-weight: 500;
+    --text-body-lg--letter-spacing: 0.5px;
+    --text-body-lg--font-weight: 400;
+    --text-body-md--letter-spacing: 0.25px;
+    --text-body-md--font-weight: 400;
+    --text-body-sm--letter-spacing: 0.4000000059604645px;
+    --text-body-sm--font-weight: 400;
+    --text-label-xl--letter-spacing: 0.10000000149011612px;
+    --text-label-xl--font-weight: 500;
+    --edu-text-label-xl--weight-prominent: 600;
+    --text-label-lg--letter-spacing: 0.10000000149011612px;
+    --text-label-lg--font-weight: 500;
+    --edu-text-label-lg--weight-prominent: 600;
+    --text-label-md--letter-spacing: 0.5px;
+    --text-label-md--font-weight: 500;
+    --edu-text-label-md--weight-prominent: 600;
+    --text-label-sm--letter-spacing: 0.5px;
+    --text-label-sm--font-weight: 500;
+/* @tokens-ee:end */
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);

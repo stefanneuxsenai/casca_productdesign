@@ -29,7 +29,7 @@ export function AvatarEdu({ tamanho = 'md', estilo = 'redondo', tipo = 'letra', 
   className?: string
 }) {
   const t = tamanhos[tamanho]
-  const cores = tipo === 'selecionado' ? 'bg-[#E1E7F8] text-[#1932D4]' : 'bg-[#F9E0F1] text-[#F86EAB]'
+  const cores = tipo === 'selecionado' ? 'bg-[#E1E7F8] text-[var(--edu-p-600)]' : 'bg-[#F9E0F1] text-[#F86EAB]'
   let conteudo: ReactNode
   if (tipo === 'imagem' && src) conteudo = <img src={src} alt={alt} className="size-full object-cover" />
   else if (tipo === 'usuario') conteudo = <IconPessoa className={t.icone} aria-hidden />

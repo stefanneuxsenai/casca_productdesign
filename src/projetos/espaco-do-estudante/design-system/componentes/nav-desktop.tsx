@@ -9,29 +9,28 @@ import IconPessoa from '~icons/material-symbols/person-rounded'
 import IconTelefone from '~icons/material-symbols/call-rounded'
 import IconLocal from '~icons/material-symbols/location-on-rounded'
 // Navegação desktop do EducaUI (Figma Nav/Navigation).
-//   NavTopoEE       = Nav_HomeEE_Top_Desktop + Nav_TopEE_Item: barra de 67px na cor principal (`tema="responsavel"` #3A9A87), símbolo à esquerda,
+//   NavTopoEE       = Nav_HomeEE_Top_Desktop + Nav_TopEE_Item: barra de 67px na cor do perfil (`--edu-p-600`, vem do `data-tema`), símbolo à esquerda,
 //                     itens centrais (ícone 20 e rótulo 12; o ativo é uma pílula branca com o ícone na cor da barra; `aviso` = ponto vermelho),
 //                     à direita avatar de 40px, com `usuario.nome` (16 Bold), "Perfil: …" opcional e o botão sair.
 //   NavTopoED       = Nav_HomeED_Top_Desktop + Nav_TopED_Item: barra branca com linha embaixo, itens com ícone e rótulo 12 Bold (ativo azul sobre #F2F4F6,
 //                     inativo #8B8B97) e o avatar rosa à direita.
-//   RodapeInstitucional = Footer: variante azul (#1932D4) ou clara, SESI e SENAI com redes, endereço, links e copyright.
+//   RodapeInstitucional = Footer: variante na cor do perfil (`--edu-p-600`) ou clara, SESI e SENAI com redes, endereço, links e copyright.
 export type ItemTopo = { id: string; rotulo: string; icone: ReactNode; aviso?: boolean }
-export function NavTopoEE({ itens, ativo, onSelect, tema = 'estudante', usuario, onSair, className }: {
+export function NavTopoEE({ itens, ativo, onSelect, usuario, onSair, className }: {
   itens: ItemTopo[]
   ativo: string
   onSelect: (id: string) => void
-  tema?: 'estudante' | 'responsavel'
   usuario?: { nome?: string; src?: string; perfil?: string; onPerfil?: () => void }
   onSair?: () => void
   className?: string
 }) {
-  return <header className={cn('flex h-[67px] items-center gap-6 px-8 text-white', tema === 'responsavel' ? 'bg-[#3E9A87]' : 'bg-[#1932D4]', className)}>
+  return <header className={cn('flex h-[67px] items-center gap-6 px-8 text-white', 'bg-[var(--edu-p-600)]', className)}>
     <img src={simbolo} alt="Espaço do Estudante" className="h-8 w-[31px] shrink-0 brightness-0 invert" />
     <nav aria-label="Navegação principal" className="flex flex-1 items-center justify-center gap-5">
       {itens.map((i) => {
         const sel = i.id === ativo
         return <button key={i.id} type="button" aria-current={sel ? 'page' : undefined} onClick={() => onSelect(i.id)} className="group flex min-w-14 flex-col items-center gap-0.5 text-xs leading-4 outline-none">
-          <span className={cn('relative grid h-8 w-12 place-items-center rounded-full transition-colors group-hover:bg-white/15 group-focus-visible:bg-white/20 group-active:bg-white/25 [&_svg]:size-5', sel && 'bg-white text-[#1932D4] group-hover:bg-white')} style={sel && tema === 'responsavel' ? { color: '#3E9A87' } : undefined}>
+          <span className={cn('relative grid h-8 w-12 place-items-center rounded-full transition-colors group-hover:bg-white/15 group-focus-visible:bg-white/20 group-active:bg-white/25 [&_svg]:size-5', sel && 'bg-white text-[var(--edu-p-600)] group-hover:bg-white')}>
             {i.icone}
             {i.aviso && <span aria-label="Novidades" className="absolute top-1 right-3 size-1.5 rounded-full bg-[#D41F1F]" />}
           </span>
@@ -43,7 +42,7 @@ export function NavTopoEE({ itens, ativo, onSelect, tema = 'estudante', usuario,
       {usuario?.nome && <div className="text-right"><p className="text-base leading-6 font-bold">{usuario.nome}</p>
         {usuario.perfil && <button type="button" onClick={usuario.onPerfil} className="flex items-center text-xs leading-4 text-white/90">Perfil: {usuario.perfil}<IconSeta className="size-4" /></button>}</div>}
       <AvatarEdu tamanho="md" tipo={usuario?.src ? 'imagem' : 'usuario'} src={usuario?.src} borda />
-      {onSair && <button type="button" aria-label="Sair" onClick={onSair} className="grid size-10 place-items-center rounded-full bg-white text-[#1932D4]"><IconSair className="size-5" /></button>}
+      {onSair && <button type="button" aria-label="Sair" onClick={onSair} className="grid size-10 place-items-center rounded-full bg-white text-[var(--edu-p-600)]"><IconSair className="size-5" /></button>}
     </div>
   </header>
 }
@@ -57,7 +56,7 @@ export function NavTopoED({ itens, ativo, onSelect, onPerfil, className }: { ite
       {itens.map((i) => {
         const sel = i.id === ativo
         return <button key={i.id} type="button" aria-current={sel ? 'page' : undefined} onClick={() => onSelect(i.id)}
-          className={cn('relative flex min-w-[104px] flex-col items-center gap-0.5 rounded-lg px-4 py-1.5 text-xs leading-4 font-bold transition-colors hover:bg-[#F2F4F6]', sel ? 'bg-[#F2F4F6] text-[#1932D4]' : 'text-[#8B8B97]')}>
+          className={cn('relative flex min-w-[104px] flex-col items-center gap-0.5 rounded-lg px-4 py-1.5 text-xs leading-4 font-bold transition-colors hover:bg-[#F2F4F6]', sel ? 'bg-[#F2F4F6] text-[var(--edu-p-600)]' : 'text-[#8B8B97]')}>
           <span className="[&_svg]:size-6">{i.icone}</span>{i.rotulo}
           {i.aviso && <span aria-label="Novidades" className="absolute top-1.5 right-7 size-1.5 rounded-full bg-[#D41F1F]" />}
         </button>
@@ -73,11 +72,11 @@ const redes = [
   { nome: 'YouTube', d: <><rect x="5" y="7.5" width="14" height="9" rx="2.800" fill="none" stroke="currentColor" strokeWidth="1.800" /><path d="M10.700 10.200v3.600l3.200-1.800z" fill="currentColor" /></> },
 ]
 function Redes({ claro }: { claro?: boolean }) {
-  return <span className="flex items-center gap-2">{redes.map((r) => <span key={r.nome} role="img" aria-label={r.nome} className={cn('grid size-6 place-items-center rounded-full', claro ? 'bg-[#ABAAB4] text-white' : 'bg-white text-[#1932D4]')}><svg viewBox="0 0 24 24" className="size-6">{r.d}</svg></span>)}</span>
+  return <span className="flex items-center gap-2">{redes.map((r) => <span key={r.nome} role="img" aria-label={r.nome} className={cn('grid size-6 place-items-center rounded-full', claro ? 'bg-[#ABAAB4] text-white' : 'bg-white text-[var(--edu-p-600)]')}><svg viewBox="0 0 24 24" className="size-6">{r.d}</svg></span>)}</span>
 }
 export function RodapeInstitucional({ variante = 'azul', ano = 2025, className }: { variante?: 'azul' | 'claro'; ano?: number; className?: string }) {
   const azul = variante === 'azul'
-  return <footer className={cn('px-[100px] pt-10 pb-8', azul ? 'bg-[#1932D4] text-white' : 'bg-white text-[#15161F]', className)}>
+  return <footer className={cn('px-[100px] pt-10 pb-8', azul ? 'bg-[var(--edu-p-600)] text-white' : 'bg-white text-[#15161F]', className)}>
     <div className="flex items-start justify-between gap-10">
       <div className="flex flex-col gap-4">
         {(['sesi', 'senai'] as const).map((m) => <div key={m} className="flex items-center gap-3"><span className={cn(!azul && 'opacity-60 grayscale')}><Marca nome={m} cor={azul ? 'branco' : 'preto'} altura={28} /></span><Redes claro={!azul} /></div>)}

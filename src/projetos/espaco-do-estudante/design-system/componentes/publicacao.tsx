@@ -38,7 +38,7 @@ export function GrupoInteracaoPost({ children, onMais, menu }: { children: React
 
 /** Button_Info_Day_Time_Text: chip clicável de 28px (`#F8FAFC`, raio 4, texto 14 `#1932D4`) com dia, horário ou texto. */
 export function BotaoInfoPost({ children, onClick }: { children: ReactNode; onClick?: () => void }) {
-  return <button type="button" onClick={onClick} className="inline-flex h-7 items-center rounded bg-[#F8FAFC] px-2 py-1 text-sm leading-5 text-[#1932D4] active:bg-[#E1E7F8]">{children}</button>
+  return <button type="button" onClick={onClick} className="inline-flex h-7 items-center rounded bg-[#F8FAFC] px-2 py-1 text-sm leading-5 text-[var(--edu-p-600)] active:bg-[#E1E7F8]">{children}</button>
 }
 
 /** Button_Alternate_Title_Post (Tittle_Link_Buttom): botão de texto de 36px com ícone, para alternar agendamento e privacidade. `ativo` destaca em cor principal. */
@@ -48,7 +48,7 @@ export function BotaoTituloPost({ rotulo, icone, ativo, onClick }: { rotulo: str
 
 /** Button_Special_AI: "Gerar texto" com faísca rosa `#F86EAB` e texto em gradiente (rosa para azul: gradiente derivado, o Figma usa imagem). */
 export function BotaoGerarTexto({ onClick, rotulo = 'Gerar texto' }: { onClick?: () => void; rotulo?: string }) {
-  return <button type="button" onClick={onClick} className="inline-flex h-5 items-center gap-1 text-sm leading-5 active:opacity-70"><IconIA className="size-3 text-[#F86EAB]" aria-hidden /><span className="bg-gradient-to-r from-[#F86EAB] to-[#1932D4] bg-clip-text text-transparent">{rotulo}</span></button>
+  return <button type="button" onClick={onClick} className="inline-flex h-5 items-center gap-1 text-sm leading-5 active:opacity-70"><IconIA className="size-3 text-[#F86EAB]" aria-hidden /><span className="bg-gradient-to-r from-[#F86EAB] to-[var(--edu-p-600)] bg-clip-text text-transparent">{rotulo}</span></button>
 }
 
 /** Badge_fixed: selo "fixado" com o ícone de alfinete, 12/16 `#444655`. */

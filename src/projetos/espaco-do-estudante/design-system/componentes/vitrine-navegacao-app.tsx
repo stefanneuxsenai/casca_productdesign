@@ -55,7 +55,7 @@ export function VitrineNavegacaoApp() {
   </div>
 }
 
-const cores = ['#3449E6', '#F86EAB', '#27862C', '#D7641D', '#6F3FCF']
+const cores = ['var(--edu-p-500)', '#F86EAB', '#27862C', '#D7641D', '#6F3FCF']
 export function VitrineCarrossel() {
   return <div className="space-y-6">
     <Bloco titulo='Carrossel layout="multiplo" com pontos' nota="itens de 184px, raio 28, encaixe ao rolar; PontosSlide (Dots_Slide)">

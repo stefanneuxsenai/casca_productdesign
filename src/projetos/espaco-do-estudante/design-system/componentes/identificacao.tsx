@@ -30,7 +30,7 @@ export type DadosCarteirinha = { curso: string; nome: string; matricula: string;
 
 const aneis: Record<Instituicao, [string, string, string, string]> = { // quartos: superior direito, inferior direito, inferior esquerdo, superior esquerdo
   sesi: ['#CD4135', '#05BDCD', '#F0B52F', '#32B04A'],
-  senai: ['#D7641D', '#5F4F9C', '#2196F3', '#29AD91'],
+  senai: ['#D7641D', '#6F3FCF', '#2196F3', '#29AD91'],
   unisenai: ['#005CA9', '#2196F3', '#005CA9', '#2196F3'],
 }
 

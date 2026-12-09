@@ -3,22 +3,481 @@
    (src/projetos/espaco-do-estudante/design-system/index.ts → classe). Documentação: ../docs/design-system.md. */
 @import "@fontsource-variable/roboto";
 
-/* ══ Temas por perfil de curso (Figma "Cores - Perfis"; coleções M3 e md*) ══
+/* ══ Tokens oficiais por perfil de curso (Figma: tokensEE.json) ══
    A cor principal vem de --edu-p-100…1000. Padrão = azul. A casca põe data-tema no <html> do protótipo conforme o
-   perfil/curso escolhido (ProfileDef.tema). As bordas (Outline Variant) não mudam com o tema. */
-html.ds-educaui { --edu-p-100: #E1E7F8; --edu-p-200: #C0C6FE; --edu-p-300: #98A4FF; --edu-p-400: #5166FF; --edu-p-500: #3449E6; --edu-p-600: #1932D4; --edu-p-700: #0D2ACF; --edu-p-800: #001EB8; --edu-p-900: #00117D; --edu-p-1000: #000533; --edu-realce: var(--edu-p-600); --edu-ava: var(--edu-p-500); }
-/* Aprendizagem Industrial (M3 Light_Aprendizagem, Amber) */
-html.ds-educaui[data-tema="aprendizagem"] { --edu-p-100: #FFEDE0; --edu-p-200: #FFD4B9; --edu-p-300: #FFB689; --edu-p-400: #FF9959; --edu-p-500: #EE7326; --edu-p-600: #D7641D; --edu-p-700: #883400; --edu-p-800: #562201; --edu-p-900: #562201; --edu-p-1000: #401901; --edu-ava: var(--edu-realce); }
-/* Cursos Profissionais (M3 Light_Profissionais, Lavender) */
-html.ds-educaui[data-tema="profissionais"] { --edu-p-100: #EEE4FF; --edu-p-200: #DEC6FF; --edu-p-300: #C79FFF; --edu-p-400: #B078FF; --edu-p-500: #6F5CAD; --edu-p-600: #5F4F9C; --edu-p-700: #4C3F7D; --edu-p-800: #532692; --edu-p-900: #320B67; --edu-p-1000: #23064C; --edu-ava: var(--edu-realce); }
-/* Uni Senai (M3 Light_Unisenai, Blue Baby) */
-html.ds-educaui[data-tema="unisenai"] { --edu-p-100: #E1EBF5; --edu-p-200: #E9F5FF; --edu-p-300: #D6EDFF; --edu-p-400: #86C9FF; --edu-p-500: #54B3FF; --edu-p-600: #005CA9; --edu-p-700: #003C6B; --edu-p-800: #107CD1; --edu-p-900: #003C6B; --edu-p-1000: #002949; --edu-ava: var(--edu-realce); }
-/* Técnico (md6_tecnico, Aqua) */
-html.ds-educaui[data-tema="tecnico"] { --edu-p-100: #EFFFFB; --edu-p-200: #CEF5ED; --edu-p-300: #7CF2D8; --edu-p-400: #60E6CA; --edu-p-500: #3FCAAC; --edu-p-600: #3A9A87; --edu-p-700: #0A6954; --edu-p-800: #1A9278; --edu-p-900: #0A6954; --edu-p-1000: #01382C; --edu-realce: #29AD91; --edu-ava: var(--edu-realce); }
-/* Educação Cooperativa (md7_corporativa, Blue Baby) */
-html.ds-educaui[data-tema="cooperativa"] { --edu-p-100: #E1EBF5; --edu-p-200: #E9F5FF; --edu-p-300: #D6EDFF; --edu-p-400: #86C9FF; --edu-p-500: #54B3FF; --edu-p-600: #107CD1; --edu-p-700: #003C6B; --edu-p-800: #005CA9; --edu-p-900: #003C6B; --edu-p-1000: #002949; --edu-realce: #2196F3; --edu-ava: var(--edu-realce); }
-/* Responsável (M3 Light_Responsável, Aqua) */
-html.ds-educaui[data-tema="responsavel"] { --edu-p-100: #CEF5ED; --edu-p-200: #EFFFFB; --edu-p-300: #7CF2D8; --edu-p-400: #60E6CA; --edu-p-500: #3FCAAC; --edu-p-600: #1A9278; --edu-p-700: #3A9A87; --edu-p-800: #0A6954; --edu-p-900: #0A6954; --edu-p-1000: #01382C; --edu-ava: var(--edu-realce); }
+   perfil/curso escolhido (ProfileDef.tema). As bordas (Outline Variant) não mudam com o tema. O bloco abaixo é gerado:
+   para alterar valores, edite tokensEE.json e rode `npm run tokens:ee`. */
+/* @tokens-ee:start */
+/* Paletas (COLORS): --edu-pal-<família>-<100…1000>. */
+html.ds-educaui {
+  --edu-pal-amber-100: #FFEDE0; --edu-pal-amber-200: #FFD4B9; --edu-pal-amber-300: #FFB689; --edu-pal-amber-400: #FF9959; --edu-pal-amber-500: #EE7326; --edu-pal-amber-600: #D7641D; --edu-pal-amber-700: #AA4607; --edu-pal-amber-800: #883400; --edu-pal-amber-900: #562201; --edu-pal-amber-1000: #401901;
+  --edu-pal-blue-100: #E1E7F8; --edu-pal-blue-200: #C0C6FE; --edu-pal-blue-300: #98A4FF; --edu-pal-blue-400: #5166FF; --edu-pal-blue-500: #3449E6; --edu-pal-blue-600: #1932D4; --edu-pal-blue-700: #0D2ACF; --edu-pal-blue-800: #001EB8; --edu-pal-blue-900: #00117D; --edu-pal-blue-1000: #000533;
+  --edu-pal-yellow-100: #FFF6E5; --edu-pal-yellow-200: #FFE7B7; --edu-pal-yellow-300: #FFD88A; --edu-pal-yellow-400: #FFC95C; --edu-pal-yellow-500: #FFBD39; --edu-pal-yellow-600: #F6A801; --edu-pal-yellow-700: #DB9500; --edu-pal-yellow-800: #C48709; --edu-pal-yellow-900: #7F5501; --edu-pal-yellow-1000: #634301;
+  --edu-pal-blue-baby-100: #E1EBF5; --edu-pal-blue-baby-200: #E9F5FF; --edu-pal-blue-baby-300: #D6EDFF; --edu-pal-blue-baby-400: #86C9FF; --edu-pal-blue-baby-500: #54B3FF; --edu-pal-blue-baby-600: #2196F3; --edu-pal-blue-baby-700: #107CD1; --edu-pal-blue-baby-800: #005CA9; --edu-pal-blue-baby-900: #003C6B; --edu-pal-blue-baby-1000: #002949;
+  --edu-pal-red-100: #FFEBEB; --edu-pal-red-200: #FFCACA; --edu-pal-red-300: #FF9090; --edu-pal-red-400: #FF6262; --edu-pal-red-500: #F63333; --edu-pal-red-600: #D41F1F; --edu-pal-red-700: #B20F0F; --edu-pal-red-800: #900303; --edu-pal-red-900: #6E0000; --edu-pal-red-1000: #4C0000;
+  --edu-pal-green-100: #D0FFD2; --edu-pal-green-200: #ADFFB0; --edu-pal-green-300: #86F78B; --edu-pal-green-400: #6DDA72; --edu-pal-green-500: #57BD5B; --edu-pal-green-600: #43A047; --edu-pal-green-700: #27862C; --edu-pal-green-800: #256829; --edu-pal-green-900: #1D5620; --edu-pal-green-1000: #154617;
+  --edu-pal-grey-cool-100: #F8FAFC; --edu-pal-grey-cool-200: #F2F4F6; --edu-pal-grey-cool-300: #D9DBDC; --edu-pal-grey-cool-400: #ABAAB4; --edu-pal-grey-cool-500: #8B8B97; --edu-pal-grey-cool-600: #757687; --edu-pal-grey-cool-700: #444655; --edu-pal-grey-cool-800: #3A3B43; --edu-pal-grey-cool-900: #242429; --edu-pal-grey-cool-1000: #15161F;
+  --edu-pal-aqua-100: #EFFFFB; --edu-pal-aqua-200: #CEF5ED; --edu-pal-aqua-300: #7CF2D8; --edu-pal-aqua-400: #60E6CA; --edu-pal-aqua-500: #3FCAAC; --edu-pal-aqua-600: #29AD91; --edu-pal-aqua-700: #3A9A87; --edu-pal-aqua-800: #1A9278; --edu-pal-aqua-900: #0A6954; --edu-pal-aqua-1000: #01382C;
+  --edu-pal-terracota-100: #FFF8F6; --edu-pal-terracota-200: #FFD9D2; --edu-pal-terracota-300: #FFAC99; --edu-pal-terracota-400: #FF7352; --edu-pal-terracota-500: #C85134; --edu-pal-terracota-600: #A7391F; --edu-pal-terracota-700: #972D14; --edu-pal-terracota-800: #862208; --edu-pal-terracota-900: #621000; --edu-pal-terracota-1000: #2A0300;
+  --edu-pal-pink-100: #F9E0F1; --edu-pal-pink-200: #FFD9E0; --edu-pal-pink-300: #FF9CC7; --edu-pal-pink-400: #F86EAB; --edu-pal-pink-500: #E6136E; --edu-pal-pink-600: #BB0056; --edu-pal-pink-700: #8F0041; --edu-pal-pink-800: #7A0036; --edu-pal-pink-900: #520022; --edu-pal-pink-1000: #2B000F;
+  --edu-pal-orchid-100: #FFE9FC; --edu-pal-orchid-200: #FFD0FA; --edu-pal-orchid-300: #FFAFF7; --edu-pal-orchid-400: #FF8FF3; --edu-pal-orchid-500: #FF6EF0; --edu-pal-orchid-600: #E459D6; --edu-pal-orchid-700: #C243B5; --edu-pal-orchid-800: #A03195; --edu-pal-orchid-900: #7E2175; --edu-pal-orchid-1000: #5C1455;
+  --edu-pal-grey-warm-100: #FFFFFF; --edu-pal-grey-warm-200: #EDEFF1; --edu-pal-grey-warm-300: #EAEFF3; --edu-pal-grey-warm-400: #E1E3E5; --edu-pal-grey-warm-500: #ADABAA; --edu-pal-grey-warm-600: #787776; --edu-pal-grey-warm-700: #484646; --edu-pal-grey-warm-800: #313030; --edu-pal-grey-warm-900: #1B1A1C; --edu-pal-grey-warm-1000: #121010;
+  --edu-pal-lavender-100: #EEE4FF; --edu-pal-lavender-200: #DEC6FF; --edu-pal-lavender-300: #C79FFF; --edu-pal-lavender-400: #B078FF; --edu-pal-lavender-500: #944EF6; --edu-pal-lavender-600: #6F3FCF; --edu-pal-lavender-700: #5F4F9C; --edu-pal-lavender-800: #532692; --edu-pal-lavender-900: #320B67; --edu-pal-lavender-1000: #23064C;
+  --edu-pal-orange-100: #FFF4E8; --edu-pal-orange-200: #FFE8CD; --edu-pal-orange-300: #FFC584; --edu-pal-orange-400: #FFAD51; --edu-pal-orange-500: #FF961F; --edu-pal-orange-600: #D6760A; --edu-pal-orange-700: #BB6401; --edu-pal-orange-800: #9A5200; --edu-pal-orange-900: #773F00; --edu-pal-orange-1000: #552D00;
+  --edu-opacity-blue60010: #1932D419; --edu-opacity-blue6005: #1932D40C; --edu-opacity-blue6008: #1932D414; --edu-brand500: #CD4135; --edu-brand400: #F0B52F; --edu-brand300: #32B04A; --edu-brand200: #0E758A; --edu-brand100: #05BDCD; --edu-opacity-black60: #00000099; --edu-opacity-black70: #000000B2; --edu-opacity-black80: #000000CC; --edu-opacity-white30: #FFFFFF4C; --edu-opacity-black90: #000000E5; --edu-opacity-white50: #FFFFFF7F; --edu-opacity-white40: #FFFFFF66; --edu-opacity-white70: #FFFFFFB2; --edu-opacity-white20: #FFFFFF33; --edu-opacity-white90: #FFFFFFE5; --edu-opacity-black40: #00000066; --edu-opacity-white80: #FFFFFFCC; --edu-opacity-white95: #FFFFFFF2; --edu-opacity-black30: #0000004C; --edu-opacity-black95: #000000F2; --edu-opacity-black20: #00000033; --edu-opacity-black5: #0000000C; --edu-opacity-black50: #0000007F; --edu-opacity-white10: #FFFFFF19; --edu-opacity-black10: #00000019; --edu-opacity-white5: #FFFFFF0C; --edu-opacity-white60: #FFFFFF99; --edu-opacity-blue60012: #1932D41E; --edu-opacity-blue60016: #1932D428; --edu-opacity-aqua8005: #1A92780C; --edu-opacity-aqua80012: #1A92781E; --edu-opacity-aqua8008: #1A927814; --edu-opacity-aqua80010: #1A927819; --edu-opacity-aqua80016: #1A927828; --edu-opacity-amber5005: #EE73260C; --edu-opacity-amber5008: #EE732614; --edu-opacity-amber50010: #EE732619; --edu-opacity-amber50012: #EE73261E; --edu-opacity-amber50016: #EE732628; --edu-opacity-lavender7005: #5F4F9C0C; --edu-opacity-lavender7008: #5F4F9C14; --edu-opacity-lavender70010: #5F4F9C19; --edu-opacity-lavender70012: #5F4F9C1E; --edu-opacity-lavender70016: #5F4F9C28; --edu-opacity-blue-baby8005: #005CA90C; --edu-opacity-blue-baby8008: #005CA914; --edu-opacity-blue-baby80012: #005CA91E; --edu-opacity-blue-baby80010: #005CA919; --edu-opacity-blue-baby80016: #005CA928; --edu-opacity-aqua4005: #46A2900C; --edu-opacity-aqua4008: #46A29014; --edu-opacity-aqua40010: #46A29019; --edu-opacity-aqua40012: #46A2901E; --edu-opacity-aqua40016: #47A79428; --edu-opacity-red7005: #B20F0F0C; --edu-opacity-red7008: #B20F0F14; --edu-opacity-red70010: #B20F0F19; --edu-opacity-red70016: #B20F0F28; --edu-opacity-red70012: #B20F0F1E; --edu-opacity-grey10005: #1A1B230C; --edu-opacity-blue-baby1005: #E1EBF50C; --edu-opacity-blue-baby1008: #E1EBF514; --edu-opacity-blue-baby10010: #E1EBF519; --edu-opacity-blue-baby10012: #E1EBF51E; --edu-opacity-blue-baby10016: #E1EBF528; --edu-opacity-grey100012: #1A1B231E; --edu-opacity-grey10008: #1A1B2314; --edu-opacity-grey100010: #1A1B2319; --edu-opacity-grey100016: #1A1B2328; --edu-opacity-grey1005: #F8FAFC0C; --edu-opacity-grey10016: #F8FAFC28; --edu-opacity-grey7005: #4446550C; --edu-opacity-grey10012: #F8FAFC1E; --edu-opacity-grey10010: #F8FAFC19; --edu-opacity-grey1008: #F8FAFC14; --edu-opacity-grey70016: #44465528; --edu-opacity-grey70012: #4446551E; --edu-opacity-grey70010: #44465519; --edu-opacity-grey7008: #44465514; --edu-opacity-blue30012: #98A4FF1E; --edu-opacity-blue30010: #98A4FF19; --edu-opacity-blue30016: #98A4FF28; --edu-opacity-blue3008: #98A4FF14; --edu-opacity-blue3005: #98A4FF0C; --edu-opacity-amber30016: #FFB68928; --edu-opacity-amber30012: #FFB6891E; --edu-opacity-amber30010: #FFB68919; --edu-opacity-amber3008: #FFB68914; --edu-opacity-amber3005: #FFB6890C; --edu-opacity-lavender30016: #C79FFF28; --edu-opacity-lavender30012: #C79FFF1E; --edu-opacity-lavender3008: #C79FFF14; --edu-opacity-lavender30010: #C79FFF19; --edu-opacity-lavender3005: #C79FFF0C; --edu-opacity-red30012: #FF90901E; --edu-opacity-red30010: #FF909019; --edu-opacity-red30016: #FF909028; --edu-opacity-red3008: #FF909014; --edu-opacity-red3005: #FF90900C; --edu-opacity-blue-baby10005: #0029490C; --edu-opacity-blue-baby10008: #00294914; --edu-opacity-blue-baby100010: #00294919; --edu-opacity-blue-baby100012: #0029491E; --edu-opacity-blue-baby100016: #00294928; --edu-blue-shock: #65F9FF;
+}
+
+/* Perfil Padrão: escala --edu-p-* (Primary = 600), papéis M3 do modo claro, feedback, extras, opacidades e números. */
+html.ds-educaui {
+  --edu-p-100: var(--edu-pal-blue-100); --edu-p-200: var(--edu-pal-blue-200); --edu-p-300: var(--edu-pal-blue-300); --edu-p-400: var(--edu-pal-blue-400); --edu-p-500: var(--edu-pal-blue-500); --edu-p-600: var(--edu-pal-blue-600); --edu-p-700: var(--edu-pal-blue-700); --edu-p-800: var(--edu-pal-blue-800); --edu-p-900: var(--edu-pal-blue-900); --edu-p-1000: var(--edu-pal-blue-1000);
+  --edu-realce: var(--edu-p-600); --edu-ava: var(--edu-p-500);
+  --edu-extras-agenda-digital-context-on-surface01: var(--edu-pal-aqua-700);
+  --edu-extras-agenda-digital-context-on-surface02-a: var(--edu-pal-amber-600);
+  --edu-extras-agenda-digital-context-on-surface02-b: var(--edu-pal-amber-700);
+  --edu-extras-agenda-digital-context-on-surface03: var(--edu-pal-lavender-600);
+  --edu-extras-agenda-digital-context-on-surface04: var(--edu-pal-orchid-700);
+  --edu-extras-agenda-digital-context-on-surface05: var(--edu-pal-green-700);
+  --edu-extras-agenda-digital-context-on-surface06: var(--edu-pal-blue-baby-700);
+  --edu-extras-agenda-digital-context-on-surface07: var(--edu-pal-yellow-800);
+  --edu-extras-agenda-digital-context-on-surface08: var(--edu-pal-red-800);
+  --edu-extras-agenda-digital-context-surface01: var(--edu-pal-aqua-200);
+  --edu-extras-agenda-digital-context-surface02: var(--edu-pal-amber-100);
+  --edu-extras-agenda-digital-context-surface03: var(--edu-pal-lavender-100);
+  --edu-extras-agenda-digital-context-surface04: var(--edu-pal-orchid-100);
+  --edu-extras-agenda-digital-context-surface05: var(--edu-pal-green-100);
+  --edu-extras-agenda-digital-context-surface06: var(--edu-pal-blue-baby-300);
+  --edu-extras-agenda-digital-context-surface07: var(--edu-pal-yellow-100);
+  --edu-extras-agenda-digital-context-surface08: var(--edu-pal-red-200);
+  --edu-extras-like-reaction: var(--edu-pal-red-500);
+  --edu-extras-sesi-form-a: #05BDCD;
+  --edu-extras-sesi-form-b: #0E758A;
+  --edu-extras-sesi-form-c: #32B04A;
+  --edu-extras-sesi-form-d: #F0B52F;
+  --edu-extras-sesi-form-e: #CD4135;
+  --edu-feedback-error: var(--edu-pal-red-600);
+  --edu-feedback-error-container: var(--edu-pal-red-100);
+  --edu-feedback-info: var(--edu-pal-blue-baby-700);
+  --edu-feedback-info-container: var(--edu-pal-blue-baby-300);
+  --edu-feedback-info-extra: #65F9FF;
+  --edu-feedback-on-error: var(--edu-pal-grey-warm-100);
+  --edu-feedback-on-error-container: var(--edu-pal-red-800);
+  --edu-feedback-on-info: var(--edu-pal-grey-warm-100);
+  --edu-feedback-on-info-container: var(--edu-pal-blue-baby-900);
+  --edu-feedback-on-success: var(--edu-pal-grey-warm-100);
+  --edu-feedback-on-success-container: var(--edu-pal-green-1000);
+  --edu-feedback-on-warning: var(--edu-pal-grey-warm-100);
+  --edu-feedback-on-warning-container: var(--edu-pal-orange-900);
+  --edu-feedback-success: var(--edu-pal-green-700);
+  --edu-feedback-success-container: var(--edu-pal-green-100);
+  --edu-feedback-warning: var(--edu-pal-orange-700);
+  --edu-feedback-warning-container: var(--edu-pal-orange-200);
+  --edu-feedback-warning-high: var(--edu-pal-orange-500);
+  --edu-opacity-high-content-high10: #00000019;
+  --edu-opacity-high-content-high20: #00000033;
+  --edu-opacity-high-content-high30: #0000004C;
+  --edu-opacity-high-content-high5: #0000000C;
+  --edu-opacity-high-content-high50: #0000007F;
+  --edu-opacity-high-content-high70: #000000B2;
+  --edu-opacity-low-content-low10: #FFFFFF19;
+  --edu-opacity-low-content-low20: #FFFFFF33;
+  --edu-opacity-low-content-low30: #FFFFFF4C;
+  --edu-opacity-low-content-low40: #FFFFFF66;
+  --edu-opacity-low-content-low50: #FFFFFF7F;
+  --edu-opacity-low-content-low60: #FFFFFF99;
+  --edu-opacity-low-surface-low70: #FFFFFFB2;
+  --edu-opacity-primary-surface10: #1932D419;
+  --edu-opacity-primary-surface12: #1932D41E;
+  --edu-opacity-primary-surface16: #1932D428;
+  --edu-opacity-primary-surface5: #1932D40C;
+  --edu-opacity-primary-surface8: #1932D414;
+  --edu-m3-background: var(--edu-pal-grey-cool-200);
+  --edu-m3-inverse-on-surface: var(--edu-pal-grey-cool-200);
+  --edu-m3-inverse-primary: var(--edu-pal-blue-200);
+  --edu-m3-inverse-surface: var(--edu-pal-grey-warm-800);
+  --edu-m3-on-background: var(--edu-pal-grey-cool-1000);
+  --edu-m3-on-primary: var(--edu-pal-grey-warm-100);
+  --edu-m3-on-primary-container: var(--edu-pal-grey-warm-100);
+  --edu-m3-on-primary-fixed: var(--edu-pal-blue-1000);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-blue-800);
+  --edu-m3-on-secondary: var(--edu-pal-grey-warm-100);
+  --edu-m3-on-secondary-container: var(--edu-pal-grey-warm-100);
+  --edu-m3-on-secondary-fixed: var(--edu-pal-pink-900);
+  --edu-m3-on-secondary-fixed-variant: var(--edu-pal-pink-700);
+  --edu-m3-on-surface: var(--edu-pal-grey-cool-1000);
+  --edu-m3-on-surface-variant: var(--edu-pal-grey-cool-700);
+  --edu-m3-on-surface-variant-middle: var(--edu-pal-grey-cool-500);
+  --edu-m3-on-surface-variant-soft: var(--edu-pal-grey-cool-400);
+  --edu-m3-on-tertiary: var(--edu-pal-grey-warm-100);
+  --edu-m3-on-tertiary-container: var(--edu-pal-grey-warm-100);
+  --edu-m3-on-tertiary-fixed: var(--edu-pal-terracota-900);
+  --edu-m3-on-tertiary-fixed-variant: var(--edu-pal-terracota-800);
+  --edu-m3-outline: var(--edu-pal-grey-cool-600);
+  --edu-m3-outline-variant: var(--edu-pal-blue-100);
+  --edu-m3-primary: var(--edu-pal-blue-600);
+  --edu-m3-primary-container: var(--edu-pal-blue-700);
+  --edu-m3-primary-fixed: var(--edu-pal-blue-100);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-blue-300);
+  --edu-m3-scrim: var(--edu-pal-grey-warm-1000);
+  --edu-m3-secondary: var(--edu-pal-pink-400);
+  --edu-m3-secondary-container: var(--edu-pal-pink-500);
+  --edu-m3-secondary-fixed: var(--edu-pal-pink-100);
+  --edu-m3-secondary-fixed-dim: var(--edu-pal-pink-300);
+  --edu-m3-shadow: var(--edu-pal-grey-warm-1000);
+  --edu-m3-surface: var(--edu-pal-grey-cool-100);
+  --edu-m3-surface-bright: var(--edu-pal-grey-cool-100);
+  --edu-m3-surface-container: var(--edu-pal-grey-warm-200);
+  --edu-m3-surface-container-high: var(--edu-pal-grey-warm-300);
+  --edu-m3-surface-container-highest: var(--edu-pal-grey-warm-400);
+  --edu-m3-surface-container-low: var(--edu-pal-grey-cool-200);
+  --edu-m3-surface-container-lowest: var(--edu-pal-grey-warm-100);
+  --edu-m3-surface-dim: var(--edu-pal-grey-cool-300);
+  --edu-m3-surface-primary-tint: var(--edu-pal-blue-500);
+  --edu-m3-tertiary: var(--edu-pal-terracota-400);
+  --edu-m3-tertiary-container: var(--edu-pal-terracota-500);
+  --edu-m3-tertiary-fixed: var(--edu-pal-terracota-200);
+  --edu-m3-tertiary-fixed-dim: var(--edu-pal-terracota-300);
+  --edu-state-layers-error-opacity08: #B20F0F14;
+  --edu-state-layers-error-opacity12: #B20F0F1E;
+  --edu-state-layers-error-opacity16: #B20F0F28;
+  --edu-state-layers-on-surface-opacity08: #1A1B2314;
+  --edu-state-layers-on-surface-opacity12: #1A1B231E;
+  --edu-state-layers-on-surface-opacity16: #1A1B2328;
+  --edu-state-layers-on-surface-variant-opacity08: #44465514;
+  --edu-state-layers-on-surface-variant-opacity12: #4446551E;
+  --edu-state-layers-on-surface-variant-opacity16: #44465528;
+  --edu-state-layers-primary-opacity08: #1932D414;
+  --edu-state-layers-primary-opacity12: #1932D41E;
+  --edu-state-layers-primary-opacity16: #1932D428;
+  --edu-state-layers-surface-opacity08: #F8FAFC14;
+  --edu-state-layers-surface-opacity12: #F8FAFC1E;
+  --edu-state-layers-surface-opacity16: #F8FAFC28;
+  --edu-state-layers-surface-variant-opacity08: #E1EBF514;
+  --edu-state-layers-surface-variant-opacity12: #E1EBF51E;
+  --edu-state-layers-surface-variant-opacity16: #E1EBF528;
+  --edu-gap0: 0px;
+  --edu-gap2: 2px;
+  --edu-gap4: 4px;
+  --edu-gap6: 6px;
+  --edu-gap8: 8px;
+  --edu-gap12: 12px;
+  --edu-gap16: 16px;
+  --edu-gap24: 24px;
+  --edu-gap32: 32px;
+  --edu-gap48: 48px;
+  --edu-gap64: 64px;
+  --edu-gap96: 96px;
+  --edu-gap160: 160px;
+  --edu-paddings-body-lf: 16px;
+  --edu-radius-none: 0px;
+  --edu-radius-sm: 4px;
+  --edu-radius-md: 8px;
+  --edu-default: 16px;
+  --edu-radius-full: 1000px;
+  --edu-radius-df: 12px;
+  --edu-radius-xlg: 24px;
+  --edu-gap-elements-bg: 24px;
+  --edu-radius-xsm: 2px;
+  --edu-paddings-body-top-botton-mobile: 16px;
+  --edu-paddings-content-none: 0px;
+  --edu-gap-elements-xs: 8px;
+  --edu-gap-elements-md: 16px;
+  --edu-gap-elements-none: 0px;
+  --edu-gap-elements-sm: 12px;
+  --edu-paddings-content-md: 12px;
+  --edu-paddings-content-df: 16px;
+  --edu-paddings-content-sm: 8px;
+  --edu-gap-elements-xxs: 4px;
+  --edu-paddings-content-xs: 4px;
+  --edu-gap-elements-xxxs: 2px;
+  --edu-paddings-content-xlarge: 96px;
+  --edu-gap-elements-lg: 32px;
+  --edu-gap-elements-xxlg: 96px;
+  --edu-gap-elements-xlg: 64px;
+  --edu-radius-df2: 16px;
+  --edu-paddings-body-margin-top-mobile: 98px;
+  --edu-paddings-body-top-botton-desktop: 24px;
+  --edu-paddings-body-left-right-desktop: 64px;
+  --edu-paddings-body-margin-top-desktop: 138px;
+  --edu-paddings-number: 0px;
+  --edu-paddings-body-lr-desktop-estudante: 208px;
+  --edu-paddings-body-margin-top-desktop-estudante: 147px;
+  --edu-paddings-body-content-desktop-estudante: 166px;
+  --edu-gap-elements-xxxlg: 112px;
+  --edu-paddings-content-xxlarge: 112px;
+  --edu-paddings-content-xxxlarge: 214px;
+  --edu-modal-sm-width: 328px;
+  --edu-modal-md-width: 432px;
+  --edu-modal-lg-width: 570px;
+}
+
+/* Aprendizagem Industrial (claro) */
+html.ds-educaui[data-tema="aprendizagem"] {
+  --edu-p-100: var(--edu-pal-amber-100); --edu-p-200: var(--edu-pal-amber-200); --edu-p-300: var(--edu-pal-amber-300); --edu-p-400: var(--edu-pal-amber-400); --edu-p-500: var(--edu-pal-amber-500); --edu-p-600: var(--edu-pal-amber-600); --edu-p-700: var(--edu-pal-amber-800); --edu-p-800: var(--edu-pal-amber-900); --edu-p-900: var(--edu-pal-amber-900); --edu-p-1000: var(--edu-pal-amber-1000);
+   --edu-ava: var(--edu-realce);
+  --edu-feedback-warning-high: var(--edu-pal-orange-700);
+  --edu-m3-inverse-primary: var(--edu-pal-amber-200);
+  --edu-m3-on-primary-fixed: var(--edu-pal-amber-1000);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-amber-900);
+  --edu-m3-primary: var(--edu-pal-amber-600);
+  --edu-m3-primary-container: var(--edu-pal-amber-800);
+  --edu-m3-primary-fixed: var(--edu-pal-amber-100);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-amber-300);
+  --edu-m3-surface-primary-tint: var(--edu-pal-amber-500);
+}
+
+/* Cursos Profissionais (claro) */
+html.ds-educaui[data-tema="profissionais"] {
+  --edu-p-100: var(--edu-pal-lavender-100); --edu-p-200: var(--edu-pal-lavender-200); --edu-p-300: var(--edu-pal-lavender-300); --edu-p-400: var(--edu-pal-lavender-400); --edu-p-500: var(--edu-pal-lavender-500); --edu-p-600: var(--edu-pal-lavender-600); --edu-p-700: var(--edu-pal-lavender-700); --edu-p-800: var(--edu-pal-lavender-800); --edu-p-900: var(--edu-pal-lavender-900); --edu-p-1000: var(--edu-pal-lavender-1000);
+   --edu-ava: var(--edu-realce);
+  --edu-feedback-warning-high: var(--edu-pal-orange-700);
+  --edu-m3-inverse-primary: var(--edu-pal-lavender-200);
+  --edu-m3-on-primary-fixed: var(--edu-pal-lavender-1000);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-lavender-800);
+  --edu-m3-primary: var(--edu-pal-lavender-600);
+  --edu-m3-primary-container: var(--edu-pal-lavender-700);
+  --edu-m3-primary-fixed: var(--edu-pal-lavender-100);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-lavender-300);
+  --edu-m3-surface-primary-tint: var(--edu-pal-lavender-500);
+}
+
+/* Uni Senai (claro) */
+html.ds-educaui[data-tema="unisenai"] {
+  --edu-p-100: var(--edu-pal-blue-baby-100); --edu-p-200: var(--edu-pal-blue-baby-200); --edu-p-300: var(--edu-pal-blue-baby-300); --edu-p-400: var(--edu-pal-blue-baby-400); --edu-p-500: var(--edu-pal-blue-baby-500); --edu-p-600: var(--edu-pal-blue-baby-800); --edu-p-700: var(--edu-pal-blue-baby-900); --edu-p-800: var(--edu-pal-blue-baby-700); --edu-p-900: var(--edu-pal-blue-baby-900); --edu-p-1000: var(--edu-pal-blue-baby-1000);
+   --edu-ava: var(--edu-realce);
+  --edu-feedback-warning-high: var(--edu-pal-orange-700);
+  --edu-m3-inverse-primary: var(--edu-pal-blue-baby-200);
+  --edu-m3-on-primary-fixed: var(--edu-pal-blue-baby-1000);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-blue-baby-700);
+  --edu-m3-primary: var(--edu-pal-blue-baby-800);
+  --edu-m3-primary-container: var(--edu-pal-blue-baby-900);
+  --edu-m3-primary-fixed: var(--edu-pal-blue-baby-100);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-blue-baby-300);
+  --edu-m3-surface-primary-tint: var(--edu-pal-blue-baby-500);
+}
+
+/* Técnico (claro) */
+html.ds-educaui[data-tema="tecnico"] {
+  --edu-p-100: var(--edu-pal-aqua-100); --edu-p-200: var(--edu-pal-aqua-200); --edu-p-300: var(--edu-pal-aqua-300); --edu-p-400: var(--edu-pal-aqua-400); --edu-p-500: var(--edu-pal-aqua-500); --edu-p-600: var(--edu-pal-aqua-700); --edu-p-700: var(--edu-pal-aqua-900); --edu-p-800: var(--edu-pal-aqua-800); --edu-p-900: var(--edu-pal-aqua-900); --edu-p-1000: var(--edu-pal-aqua-1000);
+  --edu-realce: var(--edu-pal-aqua-600); --edu-ava: var(--edu-realce);
+  --edu-m3-inverse-primary: var(--edu-pal-aqua-200);
+  --edu-m3-on-primary-fixed: var(--edu-pal-aqua-1000);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-aqua-800);
+  --edu-m3-primary: var(--edu-pal-aqua-700);
+  --edu-m3-primary-container: var(--edu-pal-aqua-900);
+  --edu-m3-primary-fixed: var(--edu-pal-aqua-100);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-aqua-300);
+  --edu-m3-surface-primary-tint: var(--edu-pal-aqua-500);
+}
+
+/* Educação Cooperativa (claro) */
+html.ds-educaui[data-tema="cooperativa"] {
+  --edu-p-100: var(--edu-pal-blue-baby-100); --edu-p-200: var(--edu-pal-blue-baby-200); --edu-p-300: var(--edu-pal-blue-baby-300); --edu-p-400: var(--edu-pal-blue-baby-400); --edu-p-500: var(--edu-pal-blue-baby-500); --edu-p-600: var(--edu-pal-blue-baby-700); --edu-p-700: var(--edu-pal-blue-baby-900); --edu-p-800: var(--edu-pal-blue-baby-800); --edu-p-900: var(--edu-pal-blue-baby-900); --edu-p-1000: var(--edu-pal-blue-baby-1000);
+  --edu-realce: var(--edu-pal-blue-baby-600); --edu-ava: var(--edu-realce);
+  --edu-m3-inverse-primary: var(--edu-pal-blue-baby-200);
+  --edu-m3-on-primary-fixed: var(--edu-pal-blue-baby-1000);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-blue-baby-800);
+  --edu-m3-primary: var(--edu-pal-blue-baby-700);
+  --edu-m3-primary-container: var(--edu-pal-blue-baby-900);
+  --edu-m3-primary-fixed: var(--edu-pal-blue-baby-100);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-blue-baby-300);
+  --edu-m3-surface-primary-tint: var(--edu-pal-blue-baby-500);
+}
+
+/* Responsável (claro) */
+html.ds-educaui[data-tema="responsavel"] {
+  --edu-p-100: var(--edu-pal-aqua-200); --edu-p-200: var(--edu-pal-aqua-100); --edu-p-300: var(--edu-pal-aqua-300); --edu-p-400: var(--edu-pal-aqua-400); --edu-p-500: var(--edu-pal-aqua-500); --edu-p-600: var(--edu-pal-aqua-800); --edu-p-700: var(--edu-pal-aqua-700); --edu-p-800: var(--edu-pal-aqua-900); --edu-p-900: var(--edu-pal-aqua-900); --edu-p-1000: var(--edu-pal-aqua-1000);
+   --edu-ava: var(--edu-realce);
+  --edu-feedback-warning-high: var(--edu-pal-orange-700);
+  --edu-m3-inverse-primary: var(--edu-pal-aqua-100);
+  --edu-m3-on-primary-fixed: var(--edu-pal-aqua-1000);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-aqua-900);
+  --edu-m3-primary: var(--edu-pal-aqua-800);
+  --edu-m3-primary-container: var(--edu-pal-aqua-700);
+  --edu-m3-primary-fixed: var(--edu-pal-aqua-200);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-aqua-300);
+  --edu-m3-surface-primary-tint: var(--edu-pal-aqua-500);
+}
+
+/* Modo escuro: papéis M3 do JSON (Dark_*). Nos perfis, só Tint (500), Primary (600) e Container (700) mudam; o resto da escala segue a do claro. */
+html.ds-educaui.dark {
+  --edu-extras-agenda-digital-context-on-surface01: var(--edu-pal-aqua-600);
+  --edu-extras-agenda-digital-context-on-surface02-a: var(--edu-pal-amber-500);
+  --edu-extras-agenda-digital-context-on-surface02-b: var(--edu-pal-amber-200);
+  --edu-extras-agenda-digital-context-on-surface03: var(--edu-pal-lavender-500);
+  --edu-extras-agenda-digital-context-on-surface04: var(--edu-pal-orchid-600);
+  --edu-extras-agenda-digital-context-on-surface05: var(--edu-pal-green-600);
+  --edu-extras-agenda-digital-context-on-surface06: var(--edu-pal-blue-baby-600);
+  --edu-extras-agenda-digital-context-on-surface07: var(--edu-pal-yellow-700);
+  --edu-extras-agenda-digital-context-on-surface08: var(--edu-pal-red-600);
+  --edu-extras-agenda-digital-context-surface01: var(--edu-pal-aqua-1000);
+  --edu-extras-agenda-digital-context-surface02: var(--edu-pal-amber-900);
+  --edu-extras-agenda-digital-context-surface03: var(--edu-pal-lavender-900);
+  --edu-extras-agenda-digital-context-surface04: var(--edu-pal-orchid-1000);
+  --edu-extras-agenda-digital-context-surface05: var(--edu-pal-green-1000);
+  --edu-extras-agenda-digital-context-surface06: var(--edu-pal-blue-baby-900);
+  --edu-extras-agenda-digital-context-surface07: var(--edu-pal-yellow-1000);
+  --edu-extras-agenda-digital-context-surface08: var(--edu-pal-red-1000);
+  --edu-extras-like-reaction: var(--edu-pal-red-400);
+  --edu-feedback-error: var(--edu-pal-red-400);
+  --edu-feedback-error-container: var(--edu-pal-red-1000);
+  --edu-feedback-info: var(--edu-pal-blue-baby-500);
+  --edu-feedback-info-container: var(--edu-pal-blue-baby-900);
+  --edu-feedback-on-error: var(--edu-pal-red-900);
+  --edu-feedback-on-error-container: var(--edu-pal-red-100);
+  --edu-feedback-on-info: var(--edu-pal-blue-baby-1000);
+  --edu-feedback-on-info-container: var(--edu-pal-blue-baby-100);
+  --edu-feedback-on-success: var(--edu-pal-green-1000);
+  --edu-feedback-on-success-container: var(--edu-pal-green-100);
+  --edu-feedback-on-warning: var(--edu-pal-orange-1000);
+  --edu-feedback-on-warning-container: var(--edu-pal-orange-100);
+  --edu-feedback-success: var(--edu-pal-green-400);
+  --edu-feedback-success-container: var(--edu-pal-green-900);
+  --edu-feedback-warning: var(--edu-pal-orange-400);
+  --edu-feedback-warning-container: var(--edu-pal-orange-900);
+  --edu-feedback-warning-high: var(--edu-pal-orange-400);
+  --edu-opacity-high-content-high10: #FFFFFF19;
+  --edu-opacity-high-content-high20: #FFFFFF33;
+  --edu-opacity-high-content-high30: #FFFFFF33;
+  --edu-opacity-high-content-high5: #FFFFFF0C;
+  --edu-opacity-high-content-high50: #FFFFFF7F;
+  --edu-opacity-high-content-high70: #FFFFFFB2;
+  --edu-opacity-low-content-low10: #00000019;
+  --edu-opacity-low-content-low20: #00000033;
+  --edu-opacity-low-content-low30: #0000004C;
+  --edu-opacity-low-content-low40: #00000066;
+  --edu-opacity-low-content-low50: #0000007F;
+  --edu-opacity-low-content-low60: #00000099;
+  --edu-opacity-low-surface-low70: #000000B2;
+  --edu-opacity-primary-surface10: #98A4FF19;
+  --edu-opacity-primary-surface12: #98A4FF1E;
+  --edu-opacity-primary-surface16: #98A4FF28;
+  --edu-opacity-primary-surface5: #98A4FF0C;
+  --edu-opacity-primary-surface8: #98A4FF14;
+  --edu-m3-background: var(--edu-pal-grey-cool-900);
+  --edu-m3-inverse-on-surface: var(--edu-pal-grey-cool-900);
+  --edu-m3-inverse-surface: var(--edu-pal-grey-warm-300);
+  --edu-m3-on-background: var(--edu-pal-grey-cool-100);
+  --edu-m3-on-secondary: var(--edu-pal-grey-warm-900);
+  --edu-m3-on-secondary-container: var(--edu-pal-grey-warm-900);
+  --edu-m3-on-secondary-fixed: var(--edu-pal-pink-200);
+  --edu-m3-on-secondary-fixed-variant: var(--edu-pal-pink-500);
+  --edu-m3-on-surface: var(--edu-pal-grey-cool-100);
+  --edu-m3-on-surface-variant: var(--edu-pal-grey-cool-400);
+  --edu-m3-on-surface-variant-middle: var(--edu-pal-grey-cool-600);
+  --edu-m3-on-surface-variant-soft: var(--edu-pal-grey-cool-500);
+  --edu-m3-on-tertiary: var(--edu-pal-grey-warm-900);
+  --edu-m3-on-tertiary-container: var(--edu-pal-grey-warm-900);
+  --edu-m3-on-tertiary-fixed: var(--edu-pal-terracota-200);
+  --edu-m3-on-tertiary-fixed-variant: var(--edu-pal-terracota-300);
+  --edu-m3-outline: var(--edu-pal-grey-cool-300);
+  --edu-m3-outline-variant: var(--edu-pal-grey-cool-700);
+  --edu-m3-scrim: var(--edu-pal-grey-warm-100);
+  --edu-m3-secondary: var(--edu-pal-pink-300);
+  --edu-m3-secondary-container: var(--edu-pal-pink-400);
+  --edu-m3-secondary-fixed: var(--edu-pal-pink-900);
+  --edu-m3-secondary-fixed-dim: var(--edu-pal-pink-800);
+  --edu-m3-shadow: var(--edu-pal-grey-warm-100);
+  --edu-m3-surface: var(--edu-pal-grey-warm-1000);
+  --edu-m3-surface-bright: var(--edu-pal-grey-cool-1000);
+  --edu-m3-surface-container: var(--edu-pal-grey-warm-800);
+  --edu-m3-surface-container-high: var(--edu-pal-grey-warm-800);
+  --edu-m3-surface-container-highest: var(--edu-pal-grey-warm-700);
+  --edu-m3-surface-container-low: var(--edu-pal-grey-cool-900);
+  --edu-m3-surface-container-lowest: var(--edu-pal-grey-warm-1000);
+  --edu-m3-surface-dim: var(--edu-pal-grey-cool-800);
+  --edu-m3-tertiary: var(--edu-pal-terracota-300);
+  --edu-m3-tertiary-container: var(--edu-pal-terracota-400);
+  --edu-m3-tertiary-fixed: var(--edu-pal-terracota-900);
+  --edu-m3-tertiary-fixed-dim: var(--edu-pal-terracota-800);
+  --edu-state-layers-error-opacity08: #FF909014;
+  --edu-state-layers-error-opacity12: #FF90901E;
+  --edu-state-layers-error-opacity16: #FF909028;
+  --edu-state-layers-on-surface-opacity08: #F8FAFC14;
+  --edu-state-layers-on-surface-opacity12: #F8FAFC1E;
+  --edu-state-layers-on-surface-opacity16: #F8FAFC28;
+  --edu-state-layers-primary-opacity08: #98A4FF14;
+  --edu-state-layers-primary-opacity12: #98A4FF1E;
+  --edu-state-layers-primary-opacity16: #98A4FF28;
+  --edu-state-layers-surface-opacity08: #1A1B2314;
+  --edu-state-layers-surface-opacity12: #1A1B231E;
+  --edu-state-layers-surface-opacity16: #1A1B2328;
+  --edu-state-layers-surface-variant-opacity08: #005CA914;
+  --edu-state-layers-surface-variant-opacity12: #005CA91E;
+  --edu-state-layers-surface-variant-opacity16: #005CA928;
+}
+html.ds-educaui.dark[data-tema="aprendizagem"] {
+  --edu-p-500: var(--edu-pal-amber-400); --edu-p-700: var(--edu-pal-amber-400);
+  --edu-m3-inverse-primary: var(--edu-pal-amber-900);
+  --edu-m3-on-primary-container: var(--edu-pal-grey-warm-900);
+  --edu-m3-on-primary-fixed: var(--edu-pal-amber-200);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-amber-200);
+  --edu-m3-primary: var(--edu-pal-amber-600);
+  --edu-m3-primary-container: var(--edu-pal-amber-400);
+  --edu-m3-primary-fixed: var(--edu-pal-amber-1000);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-amber-800);
+  --edu-m3-surface-primary-tint: var(--edu-pal-amber-400);
+}
+html.ds-educaui.dark[data-tema="profissionais"] {
+  --edu-p-500: var(--edu-pal-lavender-400); --edu-p-600: var(--edu-pal-lavender-500); --edu-p-700: var(--edu-pal-lavender-300);
+  --edu-m3-inverse-primary: var(--edu-pal-lavender-900);
+  --edu-m3-on-primary-container: var(--edu-pal-grey-warm-900);
+  --edu-m3-on-primary-fixed: var(--edu-pal-lavender-100);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-lavender-200);
+  --edu-m3-primary: var(--edu-pal-lavender-500);
+  --edu-m3-primary-container: var(--edu-pal-lavender-300);
+  --edu-m3-primary-fixed: var(--edu-pal-lavender-1000);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-lavender-800);
+  --edu-m3-surface-primary-tint: var(--edu-pal-lavender-400);
+}
+html.ds-educaui.dark[data-tema="unisenai"] {
+  --edu-p-500: var(--edu-pal-blue-baby-400); --edu-p-600: var(--edu-pal-blue-baby-600); --edu-p-700: var(--edu-pal-blue-baby-300);
+  --edu-m3-inverse-primary: var(--edu-pal-blue-baby-900);
+  --edu-m3-on-primary-container: var(--edu-pal-grey-warm-900);
+  --edu-m3-on-primary-fixed: var(--edu-pal-blue-baby-100);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-blue-baby-200);
+  --edu-m3-primary: var(--edu-pal-blue-baby-600);
+  --edu-m3-primary-container: var(--edu-pal-blue-baby-300);
+  --edu-m3-primary-fixed: var(--edu-pal-blue-baby-1000);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-blue-baby-800);
+  --edu-m3-surface-primary-tint: var(--edu-pal-blue-baby-400);
+}
+html.ds-educaui.dark[data-tema="tecnico"] {
+  --edu-p-500: var(--edu-pal-aqua-400); --edu-p-600: var(--edu-pal-aqua-600); --edu-p-700: var(--edu-pal-aqua-300);
+  --edu-m3-inverse-primary: var(--edu-pal-aqua-900);
+  --edu-m3-on-primary-container: var(--edu-pal-grey-warm-900);
+  --edu-m3-on-primary-fixed: var(--edu-pal-aqua-100);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-aqua-200);
+  --edu-m3-primary: var(--edu-pal-aqua-600);
+  --edu-m3-primary-container: var(--edu-pal-aqua-300);
+  --edu-m3-primary-fixed: var(--edu-pal-aqua-1000);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-aqua-800);
+  --edu-m3-surface-primary-tint: var(--edu-pal-aqua-400);
+}
+html.ds-educaui.dark[data-tema="cooperativa"] {
+  --edu-p-500: var(--edu-pal-blue-baby-400); --edu-p-600: var(--edu-pal-blue-baby-600); --edu-p-700: var(--edu-pal-blue-baby-300);
+  --edu-m3-inverse-primary: var(--edu-pal-blue-baby-900);
+  --edu-m3-on-primary-container: var(--edu-pal-grey-warm-900);
+  --edu-m3-on-primary-fixed: var(--edu-pal-blue-baby-100);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-blue-baby-200);
+  --edu-m3-primary: var(--edu-pal-blue-baby-600);
+  --edu-m3-primary-container: var(--edu-pal-blue-baby-300);
+  --edu-m3-primary-fixed: var(--edu-pal-blue-baby-1000);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-blue-baby-800);
+  --edu-m3-surface-primary-tint: var(--edu-pal-blue-baby-400);
+}
+html.ds-educaui.dark[data-tema="responsavel"] {
+  --edu-p-500: var(--edu-pal-aqua-400); --edu-p-600: var(--edu-pal-aqua-700); --edu-p-700: var(--edu-pal-aqua-300);
+  --edu-m3-inverse-primary: var(--edu-pal-aqua-900);
+  --edu-m3-on-primary-container: var(--edu-pal-grey-warm-900);
+  --edu-m3-on-primary-fixed: var(--edu-pal-aqua-100);
+  --edu-m3-on-primary-fixed-variant: var(--edu-pal-aqua-200);
+  --edu-m3-primary: var(--edu-pal-aqua-700);
+  --edu-m3-primary-container: var(--edu-pal-aqua-300);
+  --edu-m3-primary-fixed: var(--edu-pal-aqua-1000);
+  --edu-m3-primary-fixed-dim: var(--edu-pal-aqua-800);
+  --edu-m3-surface-primary-tint: var(--edu-pal-aqua-400);
+}
+/* @tokens-ee:end */
 
 
 /* Design System EducaUI (Figma "EducaUI - Design System", coleção M3, modo Light_Mode; docs/design-system.md) — só no protótipo (iframe ?frame=1, classe posta em main.tsx).
@@ -167,7 +626,7 @@ html.ds-educaui [data-slot="button"] { border-radius: 9999px; }
 html.ds-educaui [data-slot="input"], html.ds-educaui [data-slot="textarea"], html.ds-educaui [data-slot="select-trigger"] { border-radius: 0.5rem; }
 html.ds-educaui [data-slot="input"].h-8, html.ds-educaui [data-slot="select-trigger"].h-8 { height: 2.25rem; }
 html.ds-educaui [data-slot="button"] { font-weight: 500; }
-/* Outlined (Figma): rótulo em Primary forte (#001EB8); ícone de 18px nos tamanhos md e lg. */
+/* Outlined (Figma): rótulo em Primary forte (--edu-p-800); ícone de 18px nos tamanhos md e lg. */
 html.ds-educaui [data-slot="button"].text-primary:not(:disabled):not(.bg-primary) { color: var(--primary-strong); }
 html.ds-educaui [data-slot="button"]:is(.h-8, .h-12, .size-8, .size-9) svg:not([class*="size-"]) { width: 1.125rem; height: 1.125rem; }
 /* Botão desabilitado (Figma): fundo On Surface a 12% e texto a 38%, sem reduzir a opacidade do botão inteiro. */
@@ -195,7 +654,7 @@ html.ds-educaui :is([data-slot="input"], [data-slot="textarea"]):focus-visible {
 /* Títulos em neutral-950, textos de apoio slate */
 html.ds-educaui h1, html.ds-educaui h2, html.ds-educaui h3, html.ds-educaui [data-slot="card-title"] { color: #15161F; letter-spacing: -0.01em; }
 /* Links sublinhados na cor secundária (azul SENAI) */
-html.ds-educaui a.underline { color: var(--edu-p-600); text-decoration-color: rgb(25 50 212 / 0.35); }
+html.ds-educaui a.underline { color: var(--edu-p-600); text-decoration-color: color-mix(in srgb, var(--edu-p-600) 35%, transparent); }
 /* Badges de identificador (secondary, mono) em azul suave */
 html.ds-educaui .font-mono.bg-secondary { font-weight: 600; letter-spacing: 0; }
 /* Tudo que é clicável mostra a mãozinha (botões, links, gatilhos de select/menu) */
@@ -291,7 +750,7 @@ html.ds-educaui:has(.design-system-page) body { min-width: 0; }
    Ativa: texto e indicador na cor primária (3px nas primárias, 2px nas secundárias `line`). Inativa: On Surface Variant. Hover: camada primária a 8%. */
 html.ds-educaui [data-slot="tabs-list"] { height: 3rem; padding: 0; gap: 0; background: transparent; border: 0; border-bottom: 1px solid var(--outline-variant); border-radius: 0; }
 html.ds-educaui [data-slot="tabs-list"] [data-slot="tabs-trigger"] { height: 100%; padding-inline: 1rem; gap: 0.5rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--on-surface-variant); font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
-html.ds-educaui [data-slot="tabs-list"] [data-slot="tabs-trigger"]:hover:not([data-active]) { background: rgb(25 50 212 / 0.08); color: var(--foreground); }
+html.ds-educaui [data-slot="tabs-list"] [data-slot="tabs-trigger"]:hover:not([data-active]) { background: color-mix(in srgb, var(--edu-p-600) 8%, transparent); color: var(--foreground); }
 html.ds-educaui [data-slot="tabs-list"] [data-slot="tabs-trigger"][data-active] { background: transparent; color: var(--primary); border-color: transparent; box-shadow: none; }
 html.ds-educaui [data-slot="tabs-list"] [data-slot="tabs-trigger"]::after { inset-inline: 0; bottom: 0; height: 2px; background: var(--primary); }
 html.ds-educaui [data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-trigger"]::after { height: 3px; border-radius: 3px 3px 0 0; }
@@ -413,7 +872,7 @@ html.ds-educaui.dark [data-slot="sheet-overlay"], html.ds-educaui.dark [data-slo
 html.ds-educaui.dark [data-slot="sheet-overlay"][data-lateral] { background-color: transparent; }
 html.ds-educaui.dark h1, html.ds-educaui.dark h2, html.ds-educaui.dark h3, html.ds-educaui.dark [data-slot="card-title"] { color: #F8FAFC; }
 html.ds-educaui.dark .text-muted-foreground { color: #ABAAB4; }
-html.ds-educaui.dark a.underline { color: var(--edu-p-200); text-decoration-color: rgb(192 198 254 / 0.4); }
+html.ds-educaui.dark a.underline { color: var(--edu-p-200); text-decoration-color: color-mix(in srgb, var(--edu-p-200) 40%, transparent); }
 html.ds-educaui.dark [data-slot="separator"], html.ds-educaui.dark [data-slot="table-row"] { border-color: #313030; }
 html.ds-educaui.dark [data-slot="card"], html.ds-educaui.dark [data-slot="input"], html.ds-educaui.dark [data-slot="select-trigger"], html.ds-educaui.dark [data-slot="textarea"] { border-color: #444655; }
 /* campos */
@@ -455,7 +914,7 @@ html.ds-educaui.dark [data-slot="sidebar-menu-button"][data-active] > svg { colo
 html.ds-educaui.dark [data-slot="sidebar-trigger"] { color: #8B8B97; }
 html.ds-educaui.dark [data-slot="sidebar-trigger"]:hover { color: #F8FAFC; background: rgb(255 255 255 / 0.08); }
 html.ds-educaui.dark .menu-arvore > li::before, html.ds-educaui.dark .menu-arvore > li:not(:last-child)::after { border-color: #444655; }
-html.ds-educaui.dark [data-slot="tabs-list"] [data-slot="tabs-trigger"]:hover:not([data-active]) { background: rgb(192 198 254 / 0.08); color: #F8FAFC; }
+html.ds-educaui.dark [data-slot="tabs-list"] [data-slot="tabs-trigger"]:hover:not([data-active]) { background: color-mix(in srgb, var(--edu-p-200) 8%, transparent); color: #F8FAFC; }
 html.ds-educaui.dark [data-slot="tabs-list"] [data-slot="tabs-trigger"][data-active] { color: var(--edu-p-200); }
 html.ds-educaui.dark [data-slot="tabs-list"] [data-slot="tabs-trigger"]::after { background: var(--edu-p-200); }
 /* toasts (Snackbar azul escuro também no tema escuro, um tom acima para destacar do fundo) */
@@ -504,8 +963,8 @@ html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-novo] [dat
 
 /* Switch (Figma Switch): marcador com ícone e camadas de estado (hover 8%, foco e clique 12%). */
 html.ds-educaui [data-slot="switch"][data-size="default"][data-icone] [data-slot="switch-thumb"][data-unchecked] { width: 1.5rem; height: 1.5rem; margin-left: 0.125rem; background-color: var(--outline); }
-html.ds-educaui [data-slot="switch"][data-size="default"]:hover:not([data-disabled]) [data-slot="switch-thumb"][data-checked] { box-shadow: 0 0 0 0.5rem rgb(25 50 212 / 8%); }
+html.ds-educaui [data-slot="switch"][data-size="default"]:hover:not([data-disabled]) [data-slot="switch-thumb"][data-checked] { box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--edu-p-600) 8%, transparent); }
 html.ds-educaui [data-slot="switch"][data-size="default"]:hover:not([data-disabled]) [data-slot="switch-thumb"][data-unchecked] { box-shadow: 0 0 0 0.5rem rgb(26 27 35 / 8%); }
-html.ds-educaui [data-slot="switch"][data-size="default"]:is(:focus-visible, :active):not([data-disabled]) [data-slot="switch-thumb"][data-checked] { box-shadow: 0 0 0 0.5rem rgb(25 50 212 / 12%); }
+html.ds-educaui [data-slot="switch"][data-size="default"]:is(:focus-visible, :active):not([data-disabled]) [data-slot="switch-thumb"][data-checked] { box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--edu-p-600) 12%, transparent); }
 html.ds-educaui [data-slot="switch"][data-size="default"]:is(:focus-visible, :active):not([data-disabled]) [data-slot="switch-thumb"][data-unchecked] { box-shadow: 0 0 0 0.5rem rgb(26 27 35 / 12%); }
 html.ds-educaui [data-slot="switch"][data-size="default"]:active:not([data-disabled]) [data-slot="switch-thumb"] { width: 1.75rem; height: 1.75rem; margin-left: 0.125rem; }

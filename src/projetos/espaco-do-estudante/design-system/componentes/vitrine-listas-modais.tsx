@@ -18,7 +18,7 @@ export function VitrineListasExtras() {
   return <div className="space-y-6">
     <Bloco titulo="ItemLista: Monogram, Image, Video e Badge" nota="`inicio` e `fim` aceitam qualquer nó; MiniaturaLista (56px, vídeo 100x56)">
       <div className="max-w-[420px] rounded-xl bg-white py-2">
-        <ItemLista titulo="Monogram" apoio="Texto de apoio" inicio={<AvatarEdu letra="M" />} fim={<span className="grid size-5 place-items-center rounded-full bg-[#1932D4] text-[11px] text-white">3</span>} divisoria />
+        <ItemLista titulo="Monogram" apoio="Texto de apoio" inicio={<AvatarEdu letra="M" />} fim={<span className="grid size-5 place-items-center rounded-full bg-[var(--edu-p-600)] text-[11px] text-white">3</span>} divisoria />
         <ItemLista titulo="Image" apoio="Texto de apoio" inicio={<MiniaturaLista />} divisoria />
         <ItemLista titulo="Video" apoio="Texto de apoio" inicio={<MiniaturaLista video />} />
       </div>

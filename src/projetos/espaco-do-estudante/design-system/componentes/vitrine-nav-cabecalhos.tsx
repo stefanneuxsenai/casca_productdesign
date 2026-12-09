@@ -17,7 +17,6 @@ import IconMais from '~icons/material-symbols/more-vert-rounded'
 import IconChapeu from '~icons/material-symbols/school-rounded'
 import IconPasta from '~icons/material-symbols/folder-rounded'
 import IconMsg from '~icons/material-symbols/chat-rounded'
-import IconPessoas from '~icons/material-symbols/groups-rounded'
 import IconTesoura from '~icons/material-symbols/content-cut-rounded'
 import IconCasaRapida from '~icons/material-symbols/dashboard-rounded'
 import IconLivro from '~icons/material-symbols/menu-book-rounded'
@@ -30,10 +29,6 @@ const itensEE: ItemTopo[] = [
   { id: 'fin', rotulo: 'Financeiro', icone: <IconCartao /> }, { id: 'des', rotulo: 'Desempenho', icone: <IconGrafico /> }, { id: 'ass', rotulo: 'Assinaturas', icone: <IconAssina /> },
   { id: 'ajuda', rotulo: 'Ajuda', icone: <IconAjuda /> }, { id: 'mais', rotulo: 'Mais opções', icone: <IconMais /> },
 ]
-const itensResp: ItemTopo[] = [
-  { id: 'inicio', rotulo: 'Início', icone: <IconCasa /> }, { id: 'notificacoes', rotulo: 'Notificações', icone: <IconSino />, aviso: true }, { id: 'agenda', rotulo: 'Agenda digital', icone: <IconLivro /> },
-  { id: 'dep', rotulo: 'Meus Dependentes', icone: <IconPessoas /> }, { id: 'msg', rotulo: 'Mensagens', icone: <IconMsg /> }, { id: 'ajuda', rotulo: 'Ajuda', icone: <IconAjuda /> }, { id: 'mais', rotulo: 'Mais opções', icone: <IconMais /> },
-]
 const itensED: ItemTopo[] = [{ id: 'pub', rotulo: 'Publicações', icone: <IconPasta /> }, { id: 'msg', rotulo: 'Mensagens', icone: <IconMsg /> }, { id: 'not', rotulo: 'Notificações', icone: <IconSino /> }]
 const servicos = [
   { id: 'ass', rotulo: 'Assinatura de documentos', apoio: 'Acesse e assine seus documentos', icone: IconAssina }, { id: 'fin', rotulo: 'Financeiro', apoio: 'Boletos, IRFF e seus cartões', icone: IconCartao },
@@ -44,14 +39,12 @@ const opcoesMenu: OpcaoMenu[] = [{ id: 'a', rotulo: 'Menu item', icone: <IconTes
 function Faixa({ children }: { children: ReactNode }) { return <div className="space-y-3 overflow-x-auto rounded-xl bg-[#F2F4F6] p-3">{children}</div> }
 export function VitrineNavDesktop() {
   const [a1, setA1] = useState('inicio')
-  const [a2, setA2] = useState('inicio')
   const [a3, setA3] = useState('pub')
   const [menu, setMenu] = useState<null | 'lista' | 'busca'>(null)
   const [campo, setCampo] = useState('')
   return <div className="space-y-6">
-    <Bloco titulo="NavTopoEE (Nav_HomeEE_Top_Desktop)" nota="estudante, responsável (verde) e com nome e sair; o ponto vermelho marca novidades">
+    <Bloco titulo="NavTopoEE (Nav_HomeEE_Top_Desktop)" nota="na cor do perfil ativo (data-tema), com nome e sair; o ponto vermelho marca novidades">
       <Faixa><div className="min-w-[1100px] space-y-3"><NavTopoEE itens={itensEE} ativo={a1} onSelect={setA1} />
-        <NavTopoEE tema="responsavel" itens={itensResp} ativo={a2} onSelect={setA2} />
         <NavTopoEE itens={itensEE.slice(0, 3)} ativo={a1} onSelect={setA1} usuario={{ nome: 'Thiago Day' }} onSair={() => {}} />
         <NavTopoEE itens={itensEE.slice(0, 3)} ativo={a1} onSelect={setA1} usuario={{ nome: 'Thiago Day', perfil: 'Gestor(a)' }} onSair={() => {}} /></div></Faixa>
     </Bloco>

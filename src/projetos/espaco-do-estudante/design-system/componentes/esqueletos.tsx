@@ -32,6 +32,6 @@ export function EsqueletoPublicacao({ rotulo = 'Publicando...', className }: { r
       <div className="mt-4" style={esvaece()}><Q className="h-20 rounded-2xl" /></div>
       <div className="mt-4 flex justify-around"><Q className="h-3 w-28 rounded-full" /><Q className="h-3 w-28 rounded-full" /></div>
     </div>
-    <p className="text-sm leading-5 text-[#1932D4]">{rotulo}</p>
+    <p className="text-sm leading-5 text-[var(--edu-p-600)]">{rotulo}</p>
   </div>
 }

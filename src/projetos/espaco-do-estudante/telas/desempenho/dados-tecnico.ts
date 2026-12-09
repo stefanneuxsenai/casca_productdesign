@@ -131,7 +131,7 @@ export const historicoStatusUc: { titulo: string; destaque?: { texto: string; ni
 // Folha "Informações importantes" (Figma Modal sheet - Informação 98610:206140): significado de cada nível.
 export const significadoNiveis: { nivel: string; texto: string; cor: string }[] = [
   { nivel: 'Efetivo', texto: 'Você demonstrou a capacidade de forma plena.', cor: '#27862C' },
-  { nivel: 'Em consolidação', texto: 'Você demonstrou a capacidade, e ainda há pontos a consolidar.', cor: '#107CD1' },
+  { nivel: 'Em consolidação', texto: 'Você demonstrou a capacidade, e ainda há pontos a consolidar.', cor: 'var(--edu-pal-blue-baby-700)' },
   { nivel: 'Em desenvolvimento', texto: 'Você está construindo a capacidade, e ela ainda não atende ao esperado.', cor: '#773F00' },
   { nivel: 'Insuficiente', texto: 'As evidências apresentadas ainda não atendem ao esperado. Ainda não aprovado. Avaliação Complementar obrigatória.', cor: '#900303' },
   { nivel: 'Não realizado', texto: 'A avaliação não foi realizada ou entregue.', cor: '#444655' },

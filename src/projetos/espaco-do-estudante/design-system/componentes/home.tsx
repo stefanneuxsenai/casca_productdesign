@@ -26,7 +26,7 @@ export function CartaoLinkInterativo({ icone, titulo, descricao, horizontal, onC
 
 /** Card_Links_Interactive_Highlighted: atalho em destaque (fundo `#3449E6`, raio 12, padding 16) com ícone de 40px, título 14 Bold e apoio 12 em branco. */
 export function CartaoLinkDestaque({ icone, titulo, descricao, onClick }: { icone?: ReactNode; titulo: string; descricao?: string; onClick?: () => void }) {
-  return <button type="button" onClick={onClick} className="relative flex w-full flex-col gap-3 overflow-hidden rounded-xl bg-[#3449E6] p-4 text-left text-white active:opacity-90">
+  return <button type="button" onClick={onClick} className="relative flex w-full flex-col gap-3 overflow-hidden rounded-xl bg-[var(--edu-p-500)] p-4 text-left text-white active:opacity-90">
     <DestaqueIcone grande>{icone ?? <IconEscola />}</DestaqueIcone>
     <span className="flex flex-col gap-1"><span className="text-sm leading-5 font-bold">{titulo}</span>{descricao && <span className="text-xs leading-4">{descricao}</span>}</span>
   </button>
@@ -43,7 +43,7 @@ export function CartaoNoticiaImagem({ etiqueta = 'Notícia', data, titulo, image
 const alertas = {
   neutro: { caixa: 'bg-black/20 text-white', icone: 'bg-white/20 text-white' },
   primario: { caixa: 'bg-[#F2F4F6] text-[#15161F]', icone: 'bg-[#F2F4F6] text-primary' },
-  destaque: { caixa: 'bg-[#1932D4]/[0.08] text-[#1932D4]', icone: 'bg-white/20 text-[#1932D4]' },
+  destaque: { caixa: 'bg-[var(--edu-p-600)]/[0.08] text-[var(--edu-p-600)]', icone: 'bg-white/20 text-[var(--edu-p-600)]' },
 } as const
 
 /** Card_Body_Alert_Icon (Neutral, Primary e Highlight): aviso da Home de 56px (raio 12, padding 8) com ícone de 40px e texto 14 em até 2 linhas. */

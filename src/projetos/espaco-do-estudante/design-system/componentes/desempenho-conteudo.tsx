@@ -35,12 +35,12 @@ import { MarcadorBadge } from './chips'
 // Tag_Basic (Figma Chips/Tags): esquema (cor) x variante x tamanho. Primario = preenchido, secundario = container suave (padrão das telas),
 // terciario = só texto em negrito, quaternario = fundo branco com texto na cor. sm 20 (pílula), md 24 e lg 28 (raio 8).
 const esquemas = {
-  info: { primario: 'bg-[#107CD1] text-white', secundario: 'bg-[#D6EDFF] text-[#003C6B]', quaternario: 'bg-white text-[#107CD1]', terciario: 'text-[#107CD1]' },
+  info: { primario: 'bg-[var(--edu-pal-blue-baby-700)] text-white', secundario: 'bg-[#D6EDFF] text-[#003C6B]', quaternario: 'bg-white text-[var(--edu-pal-blue-baby-700)]', terciario: 'text-[var(--edu-pal-blue-baby-700)]' },
   positivo: { primario: 'bg-[#27862C] text-white', secundario: 'bg-[#D0FFD2] text-[#154617]', quaternario: 'bg-white text-[#154617]', terciario: 'text-[#27862C]' },
   perigo: { primario: 'bg-[#D41F1F] text-white', secundario: 'bg-[#FFEBEB] text-[#900303]', quaternario: 'bg-white text-[#D41F1F]', terciario: 'text-[#D41F1F]' },
   aviso: { primario: 'bg-[#BB6401] text-white', secundario: 'bg-[#FFE8CD] text-[#773F00]', quaternario: 'bg-white text-[#BB6401]', terciario: 'text-[#BB6401]' },
   neutro: { primario: 'bg-[#EDEFF1] text-[#15161F]', secundario: 'bg-[#D9DBDC] text-[#15161F]', quaternario: 'bg-white text-[#15161F]', terciario: 'text-[#15161F]' },
-  marca: { primario: 'bg-[#1932D4] text-white', secundario: 'bg-[#E1E7F8] text-[#001EB8]', quaternario: 'bg-white text-[#001EB8]', terciario: 'text-[#1932D4]' },
+  marca: { primario: 'bg-[var(--edu-p-600)] text-white', secundario: 'bg-[#E1E7F8] text-[var(--edu-p-800)]', quaternario: 'bg-white text-[var(--edu-p-800)]', terciario: 'text-[var(--edu-p-600)]' },
   secundaria: { primario: 'bg-[#F86EAB] text-white', secundario: 'bg-[#F9E0F1] text-[#8F0041]', quaternario: 'bg-white text-[#F86EAB]', terciario: 'text-[#F86EAB]' },
 } as const
 export type EsquemaEtiqueta = keyof typeof esquemas

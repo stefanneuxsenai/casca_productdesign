@@ -14,12 +14,12 @@ export function AbasM3({ abas, valor, onChange, tipo = 'primaria', rolavel, rotu
     {abas.map((a) => {
       const ativa = a.id === valor
       return <button key={a.id} type="button" role="tab" aria-selected={ativa} onClick={() => onChange(a.id)}
-        className={cn('relative flex items-center justify-center text-sm leading-5 font-medium transition-colors outline-none hover:bg-[#1932D4]/[0.08] focus-visible:bg-[#1932D4]/[0.12] [&_svg]:size-6',
+        className={cn('relative flex items-center justify-center text-sm leading-5 font-medium transition-colors outline-none hover:bg-[var(--edu-p-600)]/[0.08] focus-visible:bg-[var(--edu-p-600)]/[0.12] [&_svg]:size-6',
           rolavel ? 'shrink-0 px-4' : 'flex-1', primaria && comIcone && a.icone ? 'h-16 flex-col gap-0.5' : 'h-12 gap-2',
-          ativa ? (primaria ? 'text-[#1932D4]' : 'text-[#15161F]') : 'text-[#444655]')}>
+          ativa ? (primaria ? 'text-[var(--edu-p-600)]' : 'text-[#15161F]') : 'text-[#444655]')}>
         {a.icone}
         <span className="relative">{a.rotulo}{a.aviso && <span aria-label="Novidades" className="absolute -top-0.5 -right-2 size-1.5 rounded-full bg-[#D41F1F]" />}</span>
-        {ativa && (primaria ? <span className="absolute bottom-0 h-[3px] w-10 rounded-t-full bg-[#1932D4]" style={{ width: 'max(2rem, 60%)', maxWidth: 'calc(100% - 16px)' }} /> : <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#1932D4]" />)}
+        {ativa && (primaria ? <span className="absolute bottom-0 h-[3px] w-10 rounded-t-full bg-[var(--edu-p-600)]" style={{ width: 'max(2rem, 60%)', maxWidth: 'calc(100% - 16px)' }} /> : <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--edu-p-600)]" />)}
       </button>
     })}
   </div>
@@ -28,9 +28,9 @@ export function AbasNeutras({ abas, valor, onChange, rotulo = 'Abas', className 
   return <div role="tablist" aria-label={rotulo} className={cn('flex items-center justify-center gap-6 overflow-x-auto [scrollbar-width:none]', className)}>
     {abas.map((a) => {
       const ativa = a.id === valor
-      return <button key={a.id} type="button" role="tab" aria-selected={ativa} onClick={() => onChange(a.id)} className={cn('relative shrink-0 pb-2 text-sm leading-5 font-medium', ativa ? 'text-[#1932D4]' : 'text-[#444655]')}>
+      return <button key={a.id} type="button" role="tab" aria-selected={ativa} onClick={() => onChange(a.id)} className={cn('relative shrink-0 pb-2 text-sm leading-5 font-medium', ativa ? 'text-[var(--edu-p-600)]' : 'text-[#444655]')}>
         {a.rotulo}{a.aviso && <span aria-label="Novidades" className="ml-1 inline-block size-1.5 rounded-full bg-[#D41F1F] align-middle" />}
-        {ativa && <span className="absolute inset-x-0 bottom-0 mx-auto h-1 w-8 rounded-t-full bg-[#1932D4]" />}
+        {ativa && <span className="absolute inset-x-0 bottom-0 mx-auto h-1 w-8 rounded-t-full bg-[var(--edu-p-600)]" />}
       </button>
     })}
   </div>

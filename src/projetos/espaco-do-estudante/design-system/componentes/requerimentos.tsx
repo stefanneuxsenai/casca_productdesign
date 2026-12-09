@@ -31,7 +31,7 @@ import { FolhaModal } from './folha-modal'
 //   FolhaTipoArquivo, FolhaCancelarRequerimento = folhas "Tipo do arquivo" (51765) e "Cancelar requerimento" (56836).
 export const esquemaRequerimento: Record<string, EsquemaEtiqueta> = { 'Aguardando seu Retorno': 'perigo', 'Aguardando Secretaria': 'aviso', 'Em análise': 'info', Concluído: 'positivo', Reprovado: 'perigo', Cancelado: 'neutro' }
 export function IconeRequerimentos() {
-  return <svg width="36" height="42" viewBox="0 0 36 42" aria-hidden><path d="M0 6a6 6 0 0 1 6-6h14l16 16v20a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#9AA4FF" /><path d="M20 0l16 16h-10a6 6 0 0 1-6-6z" fill="#1932D4" /></svg>
+  return <svg width="36" height="42" viewBox="0 0 36 42" aria-hidden><path d="M0 6a6 6 0 0 1 6-6h14l16 16v20a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#9AA4FF" /><path d="M20 0l16 16h-10a6 6 0 0 1-6-6z" fill="var(--edu-p-600)" /></svg>
 }
 export function CampoBuscaRequerimentos({ valor, onChange }: { valor: string; onChange: (v: string) => void }) {
   return <label className="flex h-12 items-center gap-3 rounded-full bg-white px-4"><IconBusca className="size-6 shrink-0 text-[var(--edu-p-600)]" aria-hidden />

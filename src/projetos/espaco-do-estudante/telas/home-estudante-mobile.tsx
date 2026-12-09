@@ -185,7 +185,7 @@ export function HomeEstudante() {
           </Secao>
           {/* OfertasCursos (estudante novo): 328x90, raio 12, degradê #107CD1 → #D6EDFF; os cupons passam da borda de cima.
               Abre o teste "Descubra seu futuro" entrando pela direita (300ms, Ease out). */}
-          {semNotas && !posTeste && <button type="button" onClick={() => navegar(rotasEstudante.descubra, 'entrar')} className="relative mx-4 block h-[90px] w-[calc(100%-32px)] rounded-xl text-left active:scale-[0.99]" style={{ background: 'linear-gradient(to left, #D6EDFF, #107CD1)' }}>
+          {semNotas && !posTeste && <button type="button" onClick={() => navegar(rotasEstudante.descubra, 'entrar')} className="relative mx-4 block h-[90px] w-[calc(100%-32px)] rounded-xl text-left active:scale-[0.99]" style={{ background: 'linear-gradient(to left, #D6EDFF, var(--edu-pal-blue-baby-700))' }}>
             <img src={ofertasQuadrados} alt="" aria-hidden draggable={false} className="pointer-events-none absolute top-0 left-[177px] mix-blend-overlay h-[89px] w-[150px] max-w-none" />
             <span className="absolute top-5 left-[15px] w-[158px] text-xs leading-4 font-bold tracking-[0.4px] text-white">Descubra as possibilidades do seu futuro, e ganhe até 30% de desconto</span>
             <img src={ofertasCupons} alt="" aria-hidden draggable={false} className="pointer-events-none absolute top-[-18px] left-[191px] h-[108px] w-[131px] max-w-none" />
@@ -208,7 +208,7 @@ export function HomeEstudante() {
             <div className="mx-4 rounded-xl bg-white px-4 py-3">
               <div className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
                 {notas.map((n) => <article key={n.disciplina} className="flex w-[192px] shrink-0 snap-start flex-col gap-2 rounded-xl border border-[#E1E7F8] bg-white p-2">
-                  <p className="flex h-6 items-center gap-2 rounded-lg px-2 py-1" style={{ background: `${n.cor}14` }}>
+                  <p className="flex h-6 items-center gap-2 rounded-lg px-2 py-1" style={{ background: `color-mix(in srgb, ${n.cor} 8%, transparent)` }}>
                     <IconChart className="size-4 shrink-0" style={{ color: n.cor }} aria-hidden />
                     <span className="truncate text-xs leading-4 font-bold tracking-[0.5px] text-[#15161F]">{n.disciplina}</span>
                   </p>

@@ -50,7 +50,7 @@ function Balao({ m }: { m: MensagemRa }) {
   return <div className={cn('flex py-1', direita ? 'justify-end pl-16' : 'pr-16')}>
     <div className={cn('flex w-full flex-col items-end gap-1 p-2', direita ? 'rounded-[12px_12px_4px_12px] bg-[var(--edu-p-600)] text-white' : 'rounded-[12px_12px_12px_4px] bg-white text-[#15161F]')}>
       <p className="w-full text-base leading-6 tracking-[0.5px]">{m.texto}</p>
-      <p className={cn('flex w-full items-center justify-between gap-0.5 text-xs leading-4 tracking-[0.4px]', direita ? 'text-white/70' : 'text-[#8B8B97]')}><span>{m.hora}</span><IconLido className={cn('size-4', direita ? 'text-white/70' : 'text-[#107CD1]')} aria-label="Lida" /></p>
+      <p className={cn('flex w-full items-center justify-between gap-0.5 text-xs leading-4 tracking-[0.4px]', direita ? 'text-white/70' : 'text-[#8B8B97]')}><span>{m.hora}</span><IconLido className={cn('size-4', direita ? 'text-white/70' : 'text-[var(--edu-pal-blue-baby-700)]')} aria-label="Lida" /></p>
     </div>
   </div>
 }

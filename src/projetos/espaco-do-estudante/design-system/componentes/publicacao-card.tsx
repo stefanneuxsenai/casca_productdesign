@@ -20,7 +20,7 @@ import { BotaoIcone } from './acoes'
 // ícone de 16px, rótulo 14 Bold na cor da categoria, privacidade 12 `#444655`, autor 14 Bold e cargo 12. Corpo recuado em 48px, texto 14 `#15161F`.
 // Os ícones de cada categoria são derivados (o Figma usa Icons_Types_AgendaDigital, não extraído); cores e rótulos vêm do Figma.
 const categorias = {
-  geral: { rotulo: 'Recado', fundo: '#CEF5ED', texto: '#3A9A87', Icone: IconGeral },
+  geral: { rotulo: 'Recado', fundo: '#CEF5ED', texto: 'var(--edu-pal-aqua-700)', Icone: IconGeral },
   alimentacao: { rotulo: 'Alimentação', fundo: '#FFEDE0', texto: '#D7641D', Icone: IconAlimentacao },
   banheiro: { rotulo: 'Banheiro', fundo: '#EEE4FF', texto: '#596FE4', Icone: IconBanheiro },
   sono: { rotulo: 'Sono', fundo: '#FFE9FC', texto: '#C243B5', Icone: IconSono },

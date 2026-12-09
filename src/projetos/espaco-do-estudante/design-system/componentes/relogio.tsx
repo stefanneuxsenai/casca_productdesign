@@ -42,9 +42,9 @@ function Face({ formato, etapa, hora, minuto, onHora, onMinuto }: { formato: '12
     onPointerMove={(e) => arrastando && escolher(e.clientX, e.clientY)}
     onPointerUp={() => setArrastando(false)}>
     <svg width={TAM} height={TAM} className="pointer-events-none absolute inset-0" aria-hidden>
-      <line x1={C} y1={C} x2={p.x} y2={p.y} stroke="var(--edu-p-600, #1932D4)" strokeWidth="2" />
-      <circle cx={C} cy={C} r="3" fill="var(--edu-p-600, #1932D4)" />
-      <circle cx={p.x} cy={p.y} r="24" fill="var(--edu-p-600, #1932D4)" />
+      <line x1={C} y1={C} x2={p.x} y2={p.y} stroke="var(--edu-p-600, var(--edu-p-600))" strokeWidth="2" />
+      <circle cx={C} cy={C} r="3" fill="var(--edu-p-600, var(--edu-p-600))" />
+      <circle cx={p.x} cy={p.y} r="24" fill="var(--edu-p-600, var(--edu-p-600))" />
     </svg>
     {numeros.map((n) => { const q = ponto(n.grau, n.raio); const sel = n.raio === ativo.raio && n.grau === ativo.grau; return <span key={`${n.raio}-${n.rot}`} className={cn('pointer-events-none absolute grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center text-base leading-6 tabular-nums', sel ? 'text-white' : n.raio === R_INT ? 'text-sm' : 'text-[#15161F]', sel && 'z-10')} style={{ left: q.x, top: q.y }}>{n.rot}</span> })}
     {etapa === 'minuto' && minuto % 5 !== 0 && <span className="pointer-events-none absolute z-10 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center text-base text-white tabular-nums" style={{ left: p.x, top: p.y }}>{minuto}</span>}
@@ -75,7 +75,7 @@ export function SeletorRelogio({ valor = '07:00', formato = '12h', orientacao = 
   const definirHora = (h: number) => { setHora(formato === '12h' ? (h % 12) + (periodo === 'PM' ? 12 : 0) : h); setEtapa('minuto') }
   const definirPeriodo = (p: 'AM' | 'PM') => setHora((hora % 12) + (p === 'PM' ? 12 : 0))
   const horizontal = orientacao === 'horizontal'
-  const caixa = (ativa: boolean) => cn('grid place-items-center rounded-lg tabular-nums transition-colors', formato === '24h' && !ativa ? 'bg-[#E1E3E5]' : !ativa ? 'bg-[#EAEFF3]' : '', ativa ? 'bg-[var(--edu-p-700,#0D2ACF)] text-white' : 'text-[#15161F]', horizontal ? 'h-20 w-24 text-[45px] leading-[52px]' : 'h-20 w-24 text-[57px] leading-[64px]')
+  const caixa = (ativa: boolean) => cn('grid place-items-center rounded-lg tabular-nums transition-colors', formato === '24h' && !ativa ? 'bg-[#E1E3E5]' : !ativa ? 'bg-[#EAEFF3]' : '', ativa ? 'bg-[var(--edu-p-700,var(--edu-p-700))] text-white' : 'text-[#15161F]', horizontal ? 'h-20 w-24 text-[45px] leading-[52px]' : 'h-20 w-24 text-[57px] leading-[64px]')
   const caixas = <div className="flex items-center">
     <button type="button" aria-label="Hora" aria-pressed={etapa === 'hora'} onClick={() => setEtapa('hora')} className={caixa(etapa === 'hora')}>{dois(mostrado)}</button>
     <span aria-hidden className="w-6 text-center text-[57px] leading-[64px] text-[#15161F]">:</span>

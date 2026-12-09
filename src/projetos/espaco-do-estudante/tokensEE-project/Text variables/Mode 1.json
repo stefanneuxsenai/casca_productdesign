@@ -1,0 +1,32 @@
+{
+  "Gerar texto": {
+    "value": "Digite aqui ou",
+    "type": "text",
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    }
+  },
+  "Timer": {
+    "value": "00",
+    "type": "text",
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    }
+  },
+  "Sec": {
+    "value": 0,
+    "type": "number",
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    }
+  }
+}

@@ -41,7 +41,7 @@ export function Slider({ tipo = 'continuo', valor, onChange, min = 0, max = 100,
     const mapa: Record<string, number> = { ArrowRight: atual + passo, ArrowUp: atual + passo, ArrowLeft: atual - passo, ArrowDown: atual - passo, PageUp: atual + passo * 10, PageDown: atual - passo * 10, Home: min, End: max }
     if (e.key in mapa) { e.preventDefault(); aplica(ajusta(mapa[e.key]), qual) }
   }
-  const cor = desabilitado ? { ativa: 'bg-[#A5A4A8]', inativa: 'bg-[#E1E3E5]', polegar: 'bg-[#A5A4A8]', ponto: 'bg-[#8B8B97]' } : { ativa: 'bg-[#F86EAB]', inativa: 'bg-[#F9E0F1]', polegar: 'bg-[#F86EAB]', ponto: 'bg-[#1932D4]' }
+  const cor = desabilitado ? { ativa: 'bg-[#A5A4A8]', inativa: 'bg-[#E1E3E5]', polegar: 'bg-[#A5A4A8]', ponto: 'bg-[#8B8B97]' } : { ativa: 'bg-[#F86EAB]', inativa: 'bg-[#F9E0F1]', polegar: 'bg-[#F86EAB]', ponto: 'bg-[var(--edu-p-600)]' }
   const paradas = tipo === 'discreto' ? Math.round((max - min) / passo) : 0
   const polegar = (v: number, qual: 0 | 1) => {
     const visivel = indicador === 'sempre' || (indicador === 'ativo' && ativo === qual)
@@ -49,7 +49,7 @@ export function Slider({ tipo = 'continuo', valor, onChange, min = 0, max = 100,
       onKeyDown={tecla(qual)} onFocus={() => !desabilitado && setAtivo(qual)} onBlur={() => setAtivo(null)}
       className="absolute top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 outline-none" style={{ left: px(v) }}>
       <span className={cn('block size-6 rounded-full shadow-[0_0_0_6px_white] transition-transform', cor.polegar, !desabilitado && 'hover:scale-105 focus-visible:ring-4 focus-visible:ring-[#F86EAB]/30', ativo === qual && 'scale-110')} />
-      {visivel && <span className="pointer-events-none absolute bottom-full left-1/2 mb-0 flex -translate-x-1/2 flex-col items-center"><span className="grid size-12 place-items-center rounded-full bg-[#303030] text-sm leading-5 text-white">{v}</span><span className="h-6 w-0.5 bg-[#1932D4]" /></span>}
+      {visivel && <span className="pointer-events-none absolute bottom-full left-1/2 mb-0 flex -translate-x-1/2 flex-col items-center"><span className="grid size-12 place-items-center rounded-full bg-[#303030] text-sm leading-5 text-white">{v}</span><span className="h-6 w-0.5 bg-[var(--edu-p-600)]" /></span>}
     </div>
   }
   return <div ref={raiz} onPointerDown={inicia} onPointerMove={move} onPointerUp={() => setAtivo(null)} className={cn('relative h-6 w-full touch-none select-none', desabilitado ? 'cursor-not-allowed' : 'cursor-pointer', className)}>
@@ -63,6 +63,6 @@ export function Slider({ tipo = 'continuo', valor, onChange, min = 0, max = 100,
 export function IndicadorPaginasSlider({ total, atual, onSelect, className }: { total: number; atual: number; onSelect?: (i: number) => void; className?: string }) {
   return <div role="tablist" aria-label="Páginas" className={cn('flex items-center justify-center gap-2', className)}>
     {Array.from({ length: total }, (_, i) => <button key={i} type="button" role="tab" aria-selected={i === atual} aria-label={`Página ${i + 1} de ${total}`} onClick={() => onSelect?.(i)}
-      className={cn('h-2 rounded-full transition-all', i === atual ? 'w-4 bg-[#1932D4]' : 'w-10 bg-[#DADDE3]')} />)}
+      className={cn('h-2 rounded-full transition-all', i === atual ? 'w-4 bg-[var(--edu-p-600)]' : 'w-10 bg-[#DADDE3]')} />)}
   </div>
 }

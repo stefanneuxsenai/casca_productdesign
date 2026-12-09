@@ -17,14 +17,14 @@ import { AvatarEdu } from './avatar'
 // `selecionada` (Select=True) de `#E1E7F8` e `destaque` de `#E1EBF5` a 12%. Se View=True significa "visualizada" e não "não lida", troque só o nome da prop.
 export type TipoNotificacao = 'comentario' | 'resposta' | 'mencao' | 'atividade' | 'reporte' | 'medicamento' | 'publicacao' | 'geral'
 const tipos: Record<TipoNotificacao, { cor: string; Icone?: typeof IconComentario }> = {
-  comentario: { cor: 'bg-[#001EB8]', Icone: IconComentario },
-  resposta: { cor: 'bg-[#107CD1]', Icone: IconResposta },
+  comentario: { cor: 'bg-[var(--edu-p-800)]', Icone: IconComentario },
+  resposta: { cor: 'bg-[var(--edu-pal-blue-baby-700)]', Icone: IconResposta },
   mencao: { cor: 'bg-[#BB6401]', Icone: IconMencao },
   atividade: { cor: 'bg-[#27862C]', Icone: IconAtividade },
   reporte: { cor: 'bg-[#D41F1F]', Icone: IconReporte },
-  medicamento: { cor: 'bg-[#107CD1]', Icone: IconMedicamento },
+  medicamento: { cor: 'bg-[var(--edu-pal-blue-baby-700)]', Icone: IconMedicamento },
   publicacao: { cor: 'bg-[#E6136E]', Icone: IconPublicacao },
-  geral: { cor: 'bg-[#3A9A87]' },
+  geral: { cor: 'bg-[var(--edu-pal-aqua-700)]' },
 }
 
 /** Icons_Notification: selo redondo de 20px na cor do tipo, com o ícone branco. */

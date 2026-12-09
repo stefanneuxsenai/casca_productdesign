@@ -9,7 +9,7 @@ import { IconeCategoriaPublicacao, infoCategoria, LinhaDetalhePost, type Categor
 // Resumo, busca e metadados das publicações (Figma Cards, grupo Publi). Cartões brancos com contorno `#E1E7F8`; textos 12/16 e 14/20.
 
 /** Icon_Publi_Number: contador redondo de 20px (`#3A9A87`, borda branca de 2px, "+15" em 11 Bold branco). */
-export function ContadorPublicacao({ valor, cor = '#3A9A87', className }: { valor: number | string; cor?: string; className?: string }) {
+export function ContadorPublicacao({ valor, cor = 'var(--edu-pal-aqua-700)', className }: { valor: number | string; cor?: string; className?: string }) {
   return <span className={cn('inline-grid h-5 min-w-5 place-items-center rounded-full px-0.5 text-[11px] leading-4 font-bold text-white ring-2 ring-white', className)} style={{ background: cor }}>{typeof valor === 'number' ? `+${valor}` : valor}</span>
 }
 

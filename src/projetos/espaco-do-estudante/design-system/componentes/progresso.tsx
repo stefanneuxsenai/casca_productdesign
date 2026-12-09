@@ -9,7 +9,7 @@ import IconCheck from '~icons/material-symbols/check-rounded'
 export function ProgressoLinear({ valor, rotulo = 'Progresso', className }: { valor?: number; rotulo?: string; className?: string }) {
   const indet = valor === undefined
   return <div role="progressbar" aria-label={rotulo} aria-valuemin={0} aria-valuemax={100} aria-valuenow={indet ? undefined : Math.round(valor)} className={cn('relative h-1 w-full overflow-hidden rounded-full bg-[#E1E7F8]', className)}>
-    {indet ? <span className="absolute inset-y-0 rounded-full bg-[#1932D4]" style={{ animation: 'edu-linear-indet 1.6s ease-in-out infinite' }} /> : <span className="absolute inset-y-0 left-0 rounded-full bg-[#1932D4] transition-[width] duration-300" style={{ width: `${Math.min(100, Math.max(0, valor))}%` }} />}
+    {indet ? <span className="absolute inset-y-0 rounded-full bg-[var(--edu-p-600)]" style={{ animation: 'edu-linear-indet 1.6s ease-in-out infinite' }} /> : <span className="absolute inset-y-0 left-0 rounded-full bg-[var(--edu-p-600)] transition-[width] duration-300" style={{ width: `${Math.min(100, Math.max(0, valor))}%` }} />}
   </div>
 }
 export function ProgressoCircular({ valor, tamanho = 'bg', rotulo = 'Carregando', className }: { valor?: number; tamanho?: 'sm' | 'bg'; rotulo?: string; className?: string }) {
@@ -21,7 +21,7 @@ export function ProgressoCircular({ valor, tamanho = 'bg', rotulo = 'Carregando'
   const parte = indet ? 0.25 : Math.min(100, Math.max(0, valor)) / 100
   return <svg role="progressbar" aria-label={rotulo} aria-valuemin={0} aria-valuemax={100} aria-valuenow={indet ? undefined : Math.round(valor)} width={px} height={px} viewBox={`0 0 ${px} ${px}`} className={cn(indet && 'animate-spin [animation-duration:1.2s]', className)}>
     <circle cx={px / 2} cy={px / 2} r={r} fill="none" stroke="#E1E7F8" strokeWidth={traco} />
-    <circle cx={px / 2} cy={px / 2} r={r} fill="none" stroke="#1932D4" strokeWidth={traco} strokeLinecap="round" strokeDasharray={`${c * parte} ${c}`} transform={`rotate(-90 ${px / 2} ${px / 2})`} className={cn(!indet && 'transition-[stroke-dasharray] duration-300')} />
+    <circle cx={px / 2} cy={px / 2} r={r} fill="none" stroke="var(--edu-p-600)" strokeWidth={traco} strokeLinecap="round" strokeDasharray={`${c * parte} ${c}`} transform={`rotate(-90 ${px / 2} ${px / 2})`} className={cn(!indet && 'transition-[stroke-dasharray] duration-300')} />
   </svg>
 }
 export function ItemEtapaContainer({ titulo, rotulo, estado = 'concluida', linhaAntes, linhaDepois, escuro = true }: { titulo: string; rotulo?: string; estado?: 'concluida' | 'atual'; linhaAntes?: boolean; linhaDepois?: boolean; escuro?: boolean }) {
@@ -34,7 +34,7 @@ export function ItemEtapaContainer({ titulo, rotulo, estado = 'concluida', linha
 }
 export function MarcaEtapa({ numero, estado = 'pendente' }: { numero: number | string; estado?: 'pendente' | 'concluida' | 'atual' }) {
   return <span aria-current={estado === 'atual' ? 'step' : undefined} className={cn('grid size-7 place-items-center rounded-full text-sm leading-5',
-    estado === 'pendente' && 'border border-[#E1E7F8] bg-white text-[#15161F]', estado === 'concluida' && 'bg-[#F2F4F6] text-[#1932D4]', estado === 'atual' && 'bg-[#1932D4] text-white')}>
+    estado === 'pendente' && 'border border-[#E1E7F8] bg-white text-[#15161F]', estado === 'concluida' && 'bg-[#F2F4F6] text-[var(--edu-p-600)]', estado === 'atual' && 'bg-[var(--edu-p-600)] text-white')}>
     {estado === 'concluida' ? <IconCheck className="size-4" /> : numero}</span>
 }
 function Moinho({ className, style }: { className?: string; style?: React.CSSProperties }) {

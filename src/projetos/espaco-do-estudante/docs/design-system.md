@@ -16,7 +16,7 @@ Material 3 é a base do arquivo Figma e a referência de componentes do EducaUI:
 - Vale **só para o layout do protótipo** (AppShell, menu, telas em `src/pages`, `src/components/wf` e `ui`).
 - **Não** se aplica à casca de jornadas (`src/journey/journey-shell.tsx`, seletor, fluxograma, anotações).
 - Implementação: classe `ds-educaui` no `<html>` do protótipo (iframe `?frame=1`, posta em `src/main.tsx`); tokens em `html.ds-educaui` em `design-system/educaui.css` (carregado por `src/projetos/estilos.ts`; a classe vem de `design-system/index.ts`, aplicada só com o Espaço do Estudante ativo). A casca não recebe a classe.
-- **Modos de cor:** estão aplicados o claro e o escuro padrão (coleção M3, modos Light_Mode e Dark_Mode). O Figma tem ainda as variantes Aprendizagem, Responsável, Profissionais e Unisenai, além dos temas md1 padrão, md6 técnico, md7 corporativa e md8 SCTEC; ficam fora por decisão, para uso futuro.
+- **Modos de cor:** estão aplicados o claro e o escuro de todos os perfis (coleção M3 e sets md1, md6 e md7 do `tokensEE.json`). O tema md8 SCTEC fica fora por decisão, para uso futuro.
 - **Tema escuro:** `html.ds-educaui.dark` em `design-system/educaui.css`. Superfícies: Surface `#121010` (página), Surface Container Low `#242429` (cartões, campos, menus), Surface Container `#313030` (cabeçalho de tabela, secundário); texto On Surface `#F8FAFC`; bordas Outline Variant `#444655`. A cor Primary é a mesma do claro (`#1932D4`); texto e ícones de destaque sobre fundo escuro usam Inverse Primary `#C0C6FE` e Primary Fixed Dim `#98A4FF` para ter contraste. Valores **derivados** (não vêm do Figma): zebra das tabelas `#2B2B2E`, fundo da coluna de apoio `#1B1A1C` e os contornos das tags de status.
 
 **Marca: azul primário (`#1932D4`), com secundária rosa (`#F86EAB`) e terciária coral (`#FF7352`) disponíveis no Figma.** Nas ações do protótipo, a variante secundária de botão usa apenas contorno e texto escuros (On Surface), com fundo transparente. O botão `outline` usa borda neutra e texto na cor primária; `outline-black` mantém a borda neutra e usa texto escuro. O `destructive-outline` mantém a borda, o fundo e o hover do botão com contorno padrão; apenas texto e ícone usam `--destructive`.
@@ -77,18 +77,41 @@ Os utilitários de formulário do projeto (`text-titulo`, `text-secao`, `text-su
 | Aviso | `#BB6401` | `#FFE8CD` | — |
 | Informação | `#107CD1` | `#D6EDFF` | — |
 
-**Paletas (coleção COLORS, escalas 100 → 1000)**
+**Paletas (coleção COLORS, escalas 100 → 1000; tokens `--edu-pal-<família>-<tom>`)**
+
+<!-- @tokens-ee:paletas:start -->
 | Família | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 1000 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Blue (primária) | #E1E7F8 | #C0C6FE | #98A4FF | #5166FF | #3449E6 | #1932D4 | #0D2ACF | #001EB8 | #00117D | #000533 |
-| Red | #FFEBEB | #FFCACA | #FF9090 | #FF6262 | #F63333 | #D41F1F | #B20F0F | #900303 | #6E0000 | #4C0000 |
-| Green | #D0FFD2 | #ADFFB0 | #86F78B | #6DDA72 | #57BD5B | #43A047 | #27862C | #256829 | #1D5620 | #154617 |
-| Amber | #FFEDE0 | #FFD4B9 | #FFB689 | #FF9959 | #EE7326 | #D7641D | #AA4607 | #883400 | #562201 | #401901 |
-| Aqua | #EFFFFB | #CEF5ED | #7CF2D8 | #60E6CA | #3FCAAC | #29AD91 | #3A9A87 | #1A9278 | #0A6954 | #01382C |
-| Grey Cool | #F8FAFC | #F2F4F6 | #D9DBDC | #ABAAB4 | #8B8B97 | #757687 | #444655 | #3A3B43 | #242429 | #15161F |
+| Azul (primária) (`--edu-pal-blue-*`) | #E1E7F8 | #C0C6FE | #98A4FF | #5166FF | #3449E6 | #1932D4 | #0D2ACF | #001EB8 | #00117D | #000533 |
+| Erro (vermelho) (`--edu-pal-red-*`) | #FFEBEB | #FFCACA | #FF9090 | #FF6262 | #F63333 | #D41F1F | #B20F0F | #900303 | #6E0000 | #4C0000 |
+| Sucesso (verde) (`--edu-pal-green-*`) | #D0FFD2 | #ADFFB0 | #86F78B | #6DDA72 | #57BD5B | #43A047 | #27862C | #256829 | #1D5620 | #154617 |
+| Atenção (âmbar) (`--edu-pal-amber-*`) | #FFEDE0 | #FFD4B9 | #FFB689 | #FF9959 | #EE7326 | #D7641D | #AA4607 | #883400 | #562201 | #401901 |
+| Aqua (`--edu-pal-aqua-*`) | #EFFFFB | #CEF5ED | #7CF2D8 | #60E6CA | #3FCAAC | #29AD91 | #3A9A87 | #1A9278 | #0A6954 | #01382C |
+| Neutros (cinza frio) (`--edu-pal-grey-cool-*`) | #F8FAFC | #F2F4F6 | #D9DBDC | #ABAAB4 | #8B8B97 | #757687 | #444655 | #3A3B43 | #242429 | #15161F |
+| Azul bebê (`--edu-pal-blue-baby-*`) | #E1EBF5 | #E9F5FF | #D6EDFF | #86C9FF | #54B3FF | #2196F3 | #107CD1 | #005CA9 | #003C6B | #002949 |
+| Lavanda (`--edu-pal-lavender-*`) | #EEE4FF | #DEC6FF | #C79FFF | #B078FF | #944EF6 | #6F3FCF | #5F4F9C | #532692 | #320B67 | #23064C |
+| Terracota (`--edu-pal-terracota-*`) | #FFF8F6 | #FFD9D2 | #FFAC99 | #FF7352 | #C85134 | #A7391F | #972D14 | #862208 | #621000 | #2A0300 |
+| Rosa (`--edu-pal-pink-*`) | #F9E0F1 | #FFD9E0 | #FF9CC7 | #F86EAB | #E6136E | #BB0056 | #8F0041 | #7A0036 | #520022 | #2B000F |
+| Orquídea (`--edu-pal-orchid-*`) | #FFE9FC | #FFD0FA | #FFAFF7 | #FF8FF3 | #FF6EF0 | #E459D6 | #C243B5 | #A03195 | #7E2175 | #5C1455 |
+| Amarelo (`--edu-pal-yellow-*`) | #FFF6E5 | #FFE7B7 | #FFD88A | #FFC95C | #FFBD39 | #F6A801 | #DB9500 | #C48709 | #7F5501 | #634301 |
+| Laranja (`--edu-pal-orange-*`) | #FFF4E8 | #FFE8CD | #FFC584 | #FFAD51 | #FF961F | #D6760A | #BB6401 | #9A5200 | #773F00 | #552D00 |
+| Cinza quente (`--edu-pal-grey-warm-*`) | #FFFFFF | #EDEFF1 | #EAEFF3 | #E1E3E5 | #ADABAA | #787776 | #484646 | #313030 | #1B1A1C | #121010 |
+<!-- @tokens-ee:paletas:end -->
 
-O Figma tem ainda as paletas Blue Baby, Yellow, Orange, Pink, Orchid, Lavender, Terracota e Grey Warm, além de escalas de opacidade (`Opacity/...`) e estados (`State Layers/...`). Elas ainda não foram trazidas para o protótipo.
 
+### Cores por perfil (mobile e desktop)
+
+**Fonte única: `tokensEE.json`** (export de tokens do Figma, em `src/projetos/espaco-do-estudante/`). Para atualizar cores, tipografia, espaçamento ou raio, substitua esse arquivo e rode `npm run tokens:ee` (`tools/gerar-tokens-ee.mjs`). O script reescreve os trechos marcados com `@tokens-ee` em `educaui.css`, `src/index.css` e nesta página, e gera `design-system/tokens-ee.gerado.ts` (que alimenta `index.ts` e `cores-figma.ts`). O export do Figma trunca os canais de cor (por exemplo `#199178` no lugar de `#1A9278`); valores a ±1 de uma cor já usada no código são trocados por ela (`tools/tokens-ee-exatos.json`). O tema SCTEC está no JSON, mas ainda não é gerado.
+
+O tema do perfil vem do `data-tema` no `<html>` e vale para mobile e desktop. Telas e componentes não usam hex de destaque (`#1932D4` etc.), só os tokens:
+
+- Barra do topo, cabeçalho azul, rodapé azul, estado ativo de menu, botões e links de destaque: `--edu-p-600` (hover `--edu-p-500`, pressionado `--edu-p-800`, fundo suave `--edu-p-100`, foco `--edu-p-300`, Primary Container `--edu-p-700`).
+- Card do AVA: `--edu-ava`. Categoria do blog e chips de destaque: `--edu-realce` (Técnico = Aqua.600, Cooperativa = Blue Baby.600).
+- Paletas fixas, quando a cor não muda com o perfil: `--edu-pal-<família>-<100…1000>`. Papéis M3: `--edu-m3-<papel>` (por exemplo `--edu-m3-primary-container`). Feedback, extras (Agenda Digital, SESI) e opacidades: `--edu-feedback-*`, `--edu-extras-*`, `--edu-opacity-*`.
+- Modo escuro: `html.dark` troca os papéis M3 e, em cada perfil, Tint (500), Primary (600) e Container (700) da escala.
+- Espaçamento, raio e largura de modal: `--edu-gap-*`, `--edu-paddings-*`, `--edu-radius-*` (none 0, xsm 2, sm 4, md 8, df 12, df2 16, xlg 24, full 1000) e `--edu-modal-{sm,md,lg}-width` (328, 432, 570). Os utilitários `rounded-*` do Tailwind não foram trocados por eles.
+- Tipografia: cada `text-<estilo>` da escala M3 recebe também `letter-spacing` e `font-weight` do JSON (por exemplo `text-body-md` = 0.25px e 400; `text-label-lg` = 0.1px e 500). `--edu-text-<estilo>--weight-prominent` guarda o peso em destaque (600).
+- Neutros (`#F2F4F6`, `#15161F`, `#8B8B97`, `#E1E7F8` em bordas) e as cores de feedback podem ficar como hex, porque não mudam com o perfil.
 ### Fundo do protótipo
 Liso, `#F2F4F6` (Schemes/Background). **Sem gradiente no fundo.**
 
@@ -342,7 +365,7 @@ A cor principal do EducaUI muda com o tipo de curso do estudante e com o perfil 
 |---|---|---|---|
 | Padrão | (nenhum) | `#1932D4` | M3 Light_Mode / md1_padrão |
 | Aprendizagem Industrial | `aprendizagem` | `#D7641D` | M3 Light_Aprendizagem |
-| Cursos Profissionais | `profissionais` | `#5F4F9C` | Cores - Perfis (frame Cursos Profissionais; antes `#6F3FCF` do M3 Light_Profissionais) |
+| Cursos Profissionais | `profissionais` | `#6F3FCF` | tokensEE.json (M3 Light_Profissionais, Primary = Lavender.600) |
 | Uni Senai | `unisenai` | `#005CA9` | M3 Light_Unisenai |
 | Técnico | `tecnico` | `#3A9A87` | md6_tecnico |
 | Educação Cooperativa | `cooperativa` | `#107CD1` | md7_corporativa |

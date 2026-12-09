@@ -17,13 +17,13 @@ export function BadgeReacaoEmoji({ tipo = 'padrao', emoji = '👍', onClick, rot
 }
 export function BotaoMaisPontos({ destaque, onClick, rotulo = 'Mais opções' }: { destaque?: boolean; onClick?: () => void; rotulo?: string }) {
   return <button type="button" aria-label={rotulo} onClick={onClick} className={cn('grid size-[30px] place-items-center', destaque ? 'rounded-tr-2xl text-white' : 'rounded-2xl text-[#444655]')}
-    style={{ background: destaque ? 'radial-gradient(circle at 50% 50%, #1932D4 42%, rgba(25,50,212,0) 100%)' : 'radial-gradient(circle at 50% 50%, #fff 42%, rgba(255,255,255,0) 100%)' }}>
+    style={{ background: destaque ? 'radial-gradient(circle at 50% 50%, var(--edu-p-600) 42%, transparent 100%)' : 'radial-gradient(circle at 50% 50%, #fff 42%, rgba(255,255,255,0) 100%)' }}>
     <IconPontos className="size-6" />
   </button>
 }
 export function BotaoVisualizarEntrega({ ativo, onClick }: { ativo?: boolean; onClick?: () => void }) {
   const corpo = <>{ativo ? <IconVisualizar className="size-4" /> : <IconLido className="size-4" />}<span className="text-xs leading-4 tracking-[0.4px]">{ativo ? 'Visualizar' : 'Visualizado'}</span></>
-  const classe = cn('inline-flex items-center justify-center gap-0.5 rounded-[28px] border border-[#E1E7F8] bg-white px-1 py-px', ativo ? 'text-[#1932D4]' : 'text-[#8B8B97]')
+  const classe = cn('inline-flex items-center justify-center gap-0.5 rounded-[28px] border border-[#E1E7F8] bg-white px-1 py-px', ativo ? 'text-[var(--edu-p-600)]' : 'text-[#8B8B97]')
   return ativo || onClick ? <button type="button" onClick={onClick} className={classe}>{corpo}</button> : <span className={classe}>{corpo}</span>
 }
 export const emojisReacao = ['❤️', '😂', '😍', '🎉', '😮']

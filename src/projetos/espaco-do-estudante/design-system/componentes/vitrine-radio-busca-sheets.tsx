@@ -34,7 +34,7 @@ export function VitrineRadioBuscaSheets() {
     </Bloco>
     <Bloco titulo="BotaoSelect (Select)" nota="brand, light (sobre fundo escuro), neutral e contorno × lg, md e sm; o botão abre um MenuSuspenso">
       <div className="grid max-w-[560px] grid-cols-4 items-center gap-4 rounded-xl bg-white p-4">
-        {(['lg', 'md', 'sm'] as const).flatMap((t) => (['brand', 'light', 'neutral', 'contorno'] as const).map((h) => <span key={t + h} className={h === 'light' ? 'rounded bg-[#1932D4] px-2 py-1' : ''}><BotaoSelect rotulo="{label}" hierarquia={h} tamanho={t} /></span>))}
+        {(['lg', 'md', 'sm'] as const).flatMap((t) => (['brand', 'light', 'neutral', 'contorno'] as const).map((h) => <span key={t + h} className={h === 'light' ? 'rounded bg-[var(--edu-p-600)] px-2 py-1' : ''}><BotaoSelect rotulo="{label}" hierarquia={h} tamanho={t} /></span>))}
       </div>
       <div className="mt-3 rounded-xl bg-white p-4 pb-48"><div className="relative w-fit"><BotaoSelect rotulo="Todas turmas" tamanho="lg" aberto={aberto} onClick={() => setAberto(!aberto)} />
         {aberto && <MenuSuspenso className="absolute top-full left-0 z-10" opcoes={[{ id: 'a', rotulo: 'Todas turmas', selecionado: true }, { id: 'b', rotulo: 'Turma 1' }, { id: 'c', rotulo: 'Turma 2' }]} onEscolher={() => setAberto(false)} />}</div></div>
@@ -44,7 +44,7 @@ export function VitrineRadioBuscaSheets() {
         <BarraBusca valor={q} onChange={setQ} /><BarraBusca valor={q} onChange={setQ} tom="branco" /><BarraBusca valor={q} onChange={setQ} avatar={{ letra: 'A' }} />
         <BarraBusca valor={q} onChange={setQ} grande /><BarraBusca valor={q} onChange={setQ} grande avatar={{ letra: 'A', tom: 'azul' }} /><BarraBusca valor={q2} onChange={setQ2} contorno />
       </div>
-        <div className="flex flex-wrap gap-4"><div className="rounded-xl bg-[#1932D4] p-4"><BuscaVidro /></div>
+        <div className="flex flex-wrap gap-4"><div className="rounded-xl bg-[var(--edu-p-600)] p-4"><BuscaVidro /></div>
           <VisaoBusca valor={q} onChange={setQ} placeholder="Hinted search text" resultados={resultados} /><VisaoBusca variante="tela-cheia" valor="" onChange={() => {}} resultados={resultados} /></div></div>
     </Bloco>
     <Bloco titulo="Sheets" nota="SideSheet (standard e modal, com voltar e ações), BottomSheet (com e sem alça) e as versões modais">
@@ -65,9 +65,9 @@ export function VitrineRadioBuscaSheets() {
         <FolhaTipoRequerimento tipos={tipos} filtros={['Documento', 'Serviço']} onFechar={() => {}} />
         <FolhaComentarios comentarios={coments} onFechar={() => {}} onEnviar={(t, a) => setComents((c) => a ? c.map((x) => x.id === a ? { ...x, respostas: [...(x.respostas ?? []), { id: String(Date.now()), autor: 'Você', tempo: 'agora', texto: t, meu: true }] } : x) : [...c, { id: String(Date.now()), autor: 'Você', tempo: 'agora', texto: t, meu: true }])} />
         <FolhaComentarios comentarios={[]} onEnviar={() => {}} onFechar={() => {}} />
-        <FolhaOpcoesComentario cor="#1A9278" onFechar={() => {}} />
-        <FolhaReportar cor="#1A9278" onChange={() => {}} onFechar={() => {}} />
-        <FolhaCompartilhar cor="#1A9278" onFechar={() => {}} previa={<p className="p-3 text-sm leading-5">Prezados Pais/Responsáveis, gostaríamos de lembrar a nossa Reunião de Pais e Mestres.</p>} />
+        <FolhaOpcoesComentario cor="var(--edu-pal-aqua-800)" onFechar={() => {}} />
+        <FolhaReportar cor="var(--edu-pal-aqua-800)" onChange={() => {}} onFechar={() => {}} />
+        <FolhaCompartilhar cor="var(--edu-pal-aqua-800)" onFechar={() => {}} previa={<p className="p-3 text-sm leading-5">Prezados Pais/Responsáveis, gostaríamos de lembrar a nossa Reunião de Pais e Mestres.</p>} />
       </div>
     </Bloco>
     <Bloco titulo="Filtros da busca de publicações (CartaoFiltros)" nota="campos Fill com o rótulo dentro: seleção única, seleção múltipla com caixas (Marcados), data e texto; Limpar fica cinza sem filtro; PilulaBuscando é o carregamento">

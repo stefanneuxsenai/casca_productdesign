@@ -131,5 +131,5 @@ export function PublicacaoAgenda({ autor, cargo, foto, privacidade, hora, fixada
 }
 /** Snackbar do feed (Tooltip do Figma: faixa `#3A9A87`, raio 8, texto branco 14 e sombra): confirma ações como "Link para postagem copiado!". */
 export function SnackbarAgenda({ texto, className }: { texto: string; className?: string }) {
-  return <div role="status" className={cn('w-full max-w-[328px] rounded-lg bg-[#3A9A87] px-4 py-3 text-sm leading-5 text-white shadow-[0_8px_16px_rgba(21,22,31,0.25)]', className)}>{texto}</div>
+  return <div role="status" className={cn('w-full max-w-[328px] rounded-lg bg-[var(--edu-pal-aqua-700)] px-4 py-3 text-sm leading-5 text-white shadow-[0_8px_16px_rgba(21,22,31,0.25)]', className)}>{texto}</div>
 }

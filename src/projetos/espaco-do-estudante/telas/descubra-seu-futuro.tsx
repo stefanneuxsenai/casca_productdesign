@@ -30,7 +30,7 @@ const perguntas = [
 ]
 // Raios das 3 barras de progresso (Figma: 16/2/2/16, 2, 2/16/16/2)
 const raiosProgresso = ['16px 2px 2px 16px', '2px', '2px 16px 16px 2px']
-const fundoAzul: CSSProperties = { background: 'linear-gradient(to bottom, #86C9FF 0%, #107CD1 63%)' }
+const fundoAzul: CSSProperties = { background: 'linear-gradient(to bottom, #86C9FF 0%, var(--edu-pal-blue-baby-700) 63%)' }
 /** Logo do app (Figma "Logo" 74px: Surface #F2F4F6, raio 18, sombra 0 6 10 4 preto 15%), exportado com a sombra. */
 const Logo = ({ x, y }: { x: number; y: number }) => <img src={logo74} alt="Espaço do Estudante" draggable={false} className="pointer-events-none absolute size-[102px] max-w-none" style={{ left: x - 14, top: y - 8 }} />
 /** Botão Sair/Voltar do topo (Header/ButtonBack): seta arrow_back_ios de 18px e rótulo 14/20 Medium branco. */
@@ -70,7 +70,7 @@ export default function DescubraSeuFuturo() {
   if (etapa === 'resultado') return <TelaMobile barraSuperior={false} semMargem alturaClassName={altura} conteudoClassName="bg-[#F2F4F6]">
     {/* Topo (Frame 451): degradê #107CD1 → #86C9FF, quadradinhos e logo de 53px que avança sobre o conteúdo */}
     <div className="relative h-[92px]">
-      <div className="absolute inset-0 overflow-hidden" style={{ background: 'linear-gradient(to bottom, #107CD1 37%, #86C9FF 100%)' }}>
+      <div className="absolute inset-0 overflow-hidden" style={{ background: 'linear-gradient(to bottom, var(--edu-pal-blue-baby-700) 37%, #86C9FF 100%)' }}>
         <img src={resultadoQuadrados} alt="" aria-hidden draggable={false} className="pointer-events-none absolute left-[2px] mix-blend-overlay h-[128px] w-[357px] max-w-none" style={{ top: Y(-40) }} />
       </div>
       <BotaoVoltar rotulo="Voltar" onClick={() => navegar(`${rotasEstudante.inicio}?status=pos-teste`, 'sair')} className="top-[5px]" />

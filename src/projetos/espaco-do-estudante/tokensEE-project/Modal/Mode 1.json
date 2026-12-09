@@ -1,0 +1,32 @@
+{
+  "SM Width": {
+    "value": "{Extras.328}",
+    "type": "number",
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    }
+  },
+  "MD Width": {
+    "value": "{Extras.432}",
+    "type": "number",
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    }
+  },
+  "LG Width": {
+    "value": "{Extras.570}",
+    "type": "number",
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    }
+  }
+}

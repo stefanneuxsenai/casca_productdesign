@@ -24,9 +24,9 @@ export function BarraTopo({ titulo, subtitulo, voltar, onVoltar, cancelar, onCan
   titulo?: string; subtitulo?: string; voltar?: boolean; onVoltar?: () => void; cancelar?: boolean; onCancelar?: () => void; salvar?: boolean; onSalvar?: () => void; publicar?: boolean; onPublicar?: () => void
   icones?: ReactNode[]; iconeInicio?: ReactNode; tituloAEsquerda?: boolean; busca?: string; buscaAtiva?: boolean; onBusca?: (v: string) => void; avatar?: ReactNode; rotuloAvatar?: string; className?: string
 }) {
-  const texto = 'text-xs leading-4 font-bold text-[#1932D4]'
-  const botaoIcone = (n: ReactNode, i: number) => <span key={i} className="grid size-6 place-items-center text-[#1932D4] [&_svg]:size-6">{n}</span>
-  if (busca !== undefined) return <div className={cn('flex h-12 items-center gap-3 bg-white px-4', className)}><IconBusca className="size-5 shrink-0 text-[#1932D4]" />
+  const texto = 'text-xs leading-4 font-bold text-[var(--edu-p-600)]'
+  const botaoIcone = (n: ReactNode, i: number) => <span key={i} className="grid size-6 place-items-center text-[var(--edu-p-600)] [&_svg]:size-6">{n}</span>
+  if (busca !== undefined) return <div className={cn('flex h-12 items-center gap-3 bg-white px-4', className)}><IconBusca className="size-5 shrink-0 text-[var(--edu-p-600)]" />
     <input placeholder={busca} onChange={(e) => onBusca?.(e.target.value)} aria-label={busca} className="min-w-0 flex-1 bg-transparent text-base leading-6 text-[#15161F] outline-none placeholder:text-[#444655]" />
     {buscaAtiva && <button type="button" onClick={onCancelar} className={texto}>Cancelar</button>}</div>
   return <div className={cn('relative flex h-12 items-center gap-3 bg-white px-4', className)}>
@@ -41,7 +41,7 @@ export function BarraTopo({ titulo, subtitulo, voltar, onVoltar, cancelar, onCan
     {!tituloAEsquerda && !avatar && titulo && <div className="pointer-events-none absolute inset-x-24 text-center"><h1 className="truncate text-sm leading-5 !font-bold !text-[#15161F]">{titulo}</h1>{subtitulo && <p className="text-[10px] leading-3 text-[#8B8B97]">{subtitulo}</p>}</div>}
     <div className={cn(lado, 'justify-end')}>
       {salvar && <button type="button" onClick={onSalvar} className={texto}>Salvar</button>}
-      {publicar && <button type="button" onClick={onPublicar} className="h-8 rounded-full bg-[#1932D4] px-4 text-xs leading-4 font-medium text-white">Publicar</button>}
+      {publicar && <button type="button" onClick={onPublicar} className="h-8 rounded-full bg-[var(--edu-p-600)] px-4 text-xs leading-4 font-medium text-white">Publicar</button>}
       {icones?.map(botaoIcone)}
     </div>
   </div>
@@ -53,7 +53,7 @@ export function TopAppBar({ titulo, tamanho = 'pequena', inicio, fim, rolando, c
   const grande = tamanho !== 'pequena'
   return <header className={cn('relative flex w-[360px] max-w-full flex-col justify-between px-4 pt-3 pb-5', tamanho === 'pequena' ? 'h-16 justify-center py-0' : tamanho === 'media' ? 'h-28' : 'h-[152px]', className)}>
     {rolando && <FundoGradiente altura={tamanho === 'pequena' ? 64 : tamanho === 'media' ? 112 : 152} className="absolute inset-0 -z-10" />}
-    <div className={cn('flex items-center justify-between', rolando ? 'text-white' : 'text-[#1932D4]')}>
+    <div className={cn('flex items-center justify-between', rolando ? 'text-white' : 'text-[var(--edu-p-600)]')}>
       <span className="grid size-10 place-items-center [&_svg]:size-6">{inicio}</span>
       {!grande && <h1 className={cn('text-base leading-6 !font-bold', rolando ? '!text-white' : '!text-[#15161F]')}>{titulo}</h1>}
       <span className="flex gap-1 [&_svg]:size-6">{fim?.map((n, i) => <span key={i} className="grid size-10 place-items-center">{n}</span>)}</span>
@@ -63,7 +63,7 @@ export function TopAppBar({ titulo, tamanho = 'pequena', inicio, fim, rolando, c
 }
 export function BarraLoginDisfarce({ nome, onSair, className }: { nome: string; onSair?: () => void; className?: string }) {
   return <div className={cn('flex items-center justify-between bg-[#000533] px-4 py-3 text-white', className)}>
-    <span className="flex items-center gap-2 text-xs leading-4"><span className="grid size-8 place-items-center rounded bg-white text-[#1932D4]"><IconMascara className="size-5" /></span>Login disfarce: {nome}</span>
+    <span className="flex items-center gap-2 text-xs leading-4"><span className="grid size-8 place-items-center rounded bg-white text-[var(--edu-p-600)]"><IconMascara className="size-5" /></span>Login disfarce: {nome}</span>
     <button type="button" onClick={onSair} className="text-base leading-6">Sair</button>
   </div>
 }
@@ -80,7 +80,7 @@ export function BarraChatMobile({ nome, expediente, onVoltar, onPerfil, classNam
   return <header className={cn('w-[360px] max-w-full bg-white', className)}>
     <div className="flex items-center gap-2 px-3 py-2"><button type="button" aria-label="Voltar" onClick={onVoltar} className="grid size-8 place-items-center text-[#444655]"><IconChevron className="size-7" /></button>
       <AvatarLetra letra={nome[0]} /><div className="min-w-0 flex-1"><p className="truncate text-lg leading-6 text-[#15161F]">{nome}</p>{expediente && expediente !== 'fora' && <p className="text-[10px] leading-3 text-[#444655]">{horario[expediente]}</p>}</div>
-      <button type="button" onClick={onPerfil} className="text-sm leading-5 font-bold text-[#1932D4]">Ver perfil</button></div>
+      <button type="button" onClick={onPerfil} className="text-sm leading-5 font-bold text-[var(--edu-p-600)]">Ver perfil</button></div>
     {expediente === 'fora' && <p className="flex items-center gap-1.5 bg-[#FFE8CD] px-3 py-1.5 text-[11px] leading-4 font-bold text-[#444655]"><span className="text-[#D41F1F]">!</span>Fora do expediente</p>}
   </header>
 }
@@ -88,22 +88,22 @@ export function BarraChatDesktop({ nome, cargo, src, expediente, setor, atendime
   nome: string; cargo?: string; src?: string; expediente?: ExpedienteChat; setor?: string; atendimento?: { codigo: string; assunto: string }
   onVerPerfil?: () => void; onVoltar?: () => void; onAssumir?: () => void; onFinalizar?: () => void; onTransferir?: () => void; onHistorico?: () => void; onDetalhes?: () => void; className?: string
 }) {
-  const circulo = 'grid size-10 place-items-center rounded-full border border-[#E1E7F8] bg-white text-[#1932D4]'
-  const pilula = 'inline-flex h-10 items-center gap-2 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium text-[#1932D4]'
+  const circulo = 'grid size-10 place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-600)]'
+  const pilula = 'inline-flex h-10 items-center gap-2 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium text-[var(--edu-p-600)]'
   const avatar = src ? <img src={src} alt="" className="size-8 rounded-full object-cover" /> : <AvatarLetra letra={nome[0]} tamanho={32} />
   return <header className={cn('flex flex-col gap-3 bg-white px-5 py-3', className)}>
-    {setor && <p className="flex items-center gap-2 text-base leading-6 font-bold text-[#15161F]"><IconPredio className="size-6 text-[#1932D4]" />{setor}</p>}
+    {setor && <p className="flex items-center gap-2 text-base leading-6 font-bold text-[#15161F]"><IconPredio className="size-6 text-[var(--edu-p-600)]" />{setor}</p>}
     {atendimento ? <div className="flex items-center gap-3">
-      <button type="button" aria-label="Voltar" onClick={onVoltar} className="text-[#1932D4]"><IconChevron className="size-7" /></button>{avatar}
-      <div className="min-w-0 flex-1"><p className="flex items-center gap-2 text-base leading-6 font-bold text-[#15161F]">{nome}<span className="rounded-full bg-[#E1E7F8] px-2 text-xs leading-5 font-normal text-[#1932D4]">Atendimento #{atendimento.codigo}</span></p><p className="text-xs leading-4 text-[#444655]">{atendimento.assunto}</p></div>
-      <button type="button" onClick={onAssumir} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#1932D4] px-4 text-sm leading-5 font-medium text-white"><IconConversa className="size-5" />Assumir</button>
+      <button type="button" aria-label="Voltar" onClick={onVoltar} className="text-[var(--edu-p-600)]"><IconChevron className="size-7" /></button>{avatar}
+      <div className="min-w-0 flex-1"><p className="flex items-center gap-2 text-base leading-6 font-bold text-[#15161F]">{nome}<span className="rounded-full bg-[#E1E7F8] px-2 text-xs leading-5 font-normal text-[var(--edu-p-600)]">Atendimento #{atendimento.codigo}</span></p><p className="text-xs leading-4 text-[#444655]">{atendimento.assunto}</p></div>
+      <button type="button" onClick={onAssumir} className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--edu-p-600)] px-4 text-sm leading-5 font-medium text-white"><IconConversa className="size-5" />Assumir</button>
       <button type="button" onClick={onFinalizar} className={pilula}><IconFinalizar className="size-5" />Finalizar</button>
       <button type="button" onClick={onTransferir} className={pilula}><IconTransferir className="size-5" />Transferência</button>
       <button type="button" aria-label="Histórico" onClick={onHistorico} className={circulo}><IconHistorico className="size-5" /></button>
       <button type="button" aria-label="Ver detalhes" onClick={onDetalhes} className={circulo}><IconOlho className="size-5" /></button>
     </div> : <div className="flex items-center gap-3">{avatar}
       <div className="min-w-0 flex-1"><p className="text-base leading-6 font-bold text-[#15161F]">{nome}</p>{cargo && <p className="text-xs leading-4 text-[#444655]">{cargo}</p>}</div>
-      <button type="button" onClick={onVerPerfil} className="text-sm leading-5 font-medium text-[#1932D4]">Ver perfil</button>
+      <button type="button" onClick={onVerPerfil} className="text-sm leading-5 font-medium text-[var(--edu-p-600)]">Ver perfil</button>
       {expediente === 'fora' && <span className={cn(aviso, 'px-4 py-2 text-sm')}><span className="text-[#D41F1F]">!</span>Fora do expediente</span>}
       {expediente && expediente !== 'fora' && <span className="text-sm leading-5 text-[#444655]">{horario[expediente]}</span>}</div>}
   </header>

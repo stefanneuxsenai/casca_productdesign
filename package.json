@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "tokens:ee": "node tools/gerar-tokens-ee.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

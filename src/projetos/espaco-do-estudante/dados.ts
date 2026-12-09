@@ -21,7 +21,7 @@ export const espacoDoEstudante: DadosProjeto = {
     // 'Estudante' (Padrão) é o nome usado nas jornadas.
     { name: 'Estudante', grupo: 'Estudante', caixa: 'Padrão', color: '#1932D4', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
     { name: 'Estudante: Aprendizagem Industrial', grupo: 'Estudante', caixa: 'Aprendizagem Industrial', tema: 'aprendizagem', color: '#D7641D', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
-    { name: 'Estudante: Cursos Profissionais', grupo: 'Estudante', caixa: 'Cursos Profissionais', tema: 'profissionais', color: '#5F4F9C', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
+    { name: 'Estudante: Cursos Profissionais', grupo: 'Estudante', caixa: 'Cursos Profissionais', tema: 'profissionais', color: '#6F3FCF', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
     { name: 'Estudante: Uni Senai', grupo: 'Estudante', caixa: 'Uni Senai', tema: 'unisenai', color: '#005CA9', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
     { name: 'Estudante: Técnico', grupo: 'Estudante', caixa: 'Técnico', tema: 'tecnico', color: '#3A9A87', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
     { name: 'Estudante: Educação Cooperativa', grupo: 'Estudante', caixa: 'Educação Cooperativa', tema: 'cooperativa', color: '#107CD1', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
@@ -133,7 +133,7 @@ export const espacoDoEstudante: DadosProjeto = {
     {
       id: 'cursos-profissionais',
       title: 'Cursos Profissionais: app do estudante',
-      description: 'O perfil Cursos Profissionais usa o mesmo app do Estudante (Padrão), no tema roxo. Serve para ver as cores do tema (#5F4F9C).',
+      description: 'O perfil Cursos Profissionais usa o mesmo app do Estudante (Padrão), no tema roxo. Serve para ver as cores do tema (#6F3FCF).',
       profile: 'Estudante: Cursos Profissionais',
       dispositivo: 'mobile',
       steps: [

@@ -10,8 +10,8 @@ export const areasRecomendadas: { area: string; cursos: CursoRecomendado[] }[] =
     { tipo: 'Técnico', modalidade: 'EAD', titulo: 'Excel avançado', imagem: fotoTecnologia, cor: '#000645' },
   ] },
   { area: '🌞 Energia', cursos: [
-    { tipo: 'Curso profissional', modalidade: 'Presencial', titulo: 'Dimensionador e Instalador de Sistemas Fotovoltaicos com Carregador de Veículos Elétricos', imagem: fotoEnergia, cor: '#107CD1' },
-    { tipo: 'Curso profissional', modalidade: 'Presencial', titulo: 'Dimensionador e Instalador de Sistemas Fotovoltaicos com Carregador de Veículos Elétricos', imagem: fotoEnergia, cor: '#107CD1' },
+    { tipo: 'Curso profissional', modalidade: 'Presencial', titulo: 'Dimensionador e Instalador de Sistemas Fotovoltaicos com Carregador de Veículos Elétricos', imagem: fotoEnergia, cor: 'var(--edu-pal-blue-baby-700)' },
+    { tipo: 'Curso profissional', modalidade: 'Presencial', titulo: 'Dimensionador e Instalador de Sistemas Fotovoltaicos com Carregador de Veículos Elétricos', imagem: fotoEnergia, cor: 'var(--edu-pal-blue-baby-700)' },
   ] },
   { area: '📈 Gestão, Logística e Segurança do Trabalho', cursos: [
     { tipo: 'Curso profissional', modalidade: 'EAD', titulo: 'Noções de Macroeconomia para Negócios Internacionais', imagem: fotoGestao, cor: '#003C6B' },

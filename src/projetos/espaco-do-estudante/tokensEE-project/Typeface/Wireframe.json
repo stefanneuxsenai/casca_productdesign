@@ -1,0 +1,39 @@
+{
+  "Brand": {
+    "value": "Flow Circular",
+    "type": "text",
+    "$extensions": {
+      "com.figma.hiddenFromPublishing": false
+    }
+  },
+  "Plain": {
+    "value": "Flow Circular",
+    "type": "text",
+    "$extensions": {
+      "com.figma.hiddenFromPublishing": false
+    }
+  },
+  "Weight": {
+    "Regular": {
+      "value": "Regular",
+      "type": "text",
+      "$extensions": {
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "Medium": {
+      "value": "Regular",
+      "type": "text",
+      "$extensions": {
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "Bold": {
+      "value": "Regular",
+      "type": "text",
+      "$extensions": {
+        "com.figma.hiddenFromPublishing": false
+      }
+    }
+  }
+}

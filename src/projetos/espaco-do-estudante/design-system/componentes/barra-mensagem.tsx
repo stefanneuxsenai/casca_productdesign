@@ -21,18 +21,18 @@ import IconImagem from '~icons/material-symbols/image-rounded'
 //   gravando    = lixeira, tempo 02:00 em #E6136E, "Deslize para excluir" e parar
 //   audio-pronto / audio-play / gravando-play / gravando-fim / apagando = cartão com barra de progresso rosa, tempo -2:00, lixeira e enviar
 export type TipoBarraMensagem = 'padrao' | 'edicao' | 'foco' | 'so-escrita' | 'sem-audio' | 'completo' | 'gravando' | 'audio-pronto' | 'audio-play' | 'gravando-play' | 'gravando-fim' | 'apagando'
-const azul = 'text-[#1932D4]'
+const azul = 'text-[var(--edu-p-600)]'
 function BotaoAzul({ icone, rotulo, onClick }: { icone: ReactNode; rotulo: string; onClick?: () => void }) {
-  return <button type="button" aria-label={rotulo} onClick={onClick} className={cn('grid size-9 shrink-0 place-items-center rounded-full active:bg-[#1932D4]/[0.12] [&_svg]:size-6', azul)}>{icone}</button>
+  return <button type="button" aria-label={rotulo} onClick={onClick} className={cn('grid size-9 shrink-0 place-items-center rounded-full active:bg-[var(--edu-p-600)]/[0.12] [&_svg]:size-6', azul)}>{icone}</button>
 }
 function BotaoRedondo({ icone, rotulo, onClick, apagado }: { icone: ReactNode; rotulo: string; onClick?: () => void; apagado?: boolean }) {
-  return <button type="button" aria-label={rotulo} onClick={onClick} disabled={apagado} className={cn('grid size-9 shrink-0 place-items-center rounded-full bg-[#1932D4] text-white [&_svg]:size-5', apagado && 'opacity-20')}>{icone}</button>
+  return <button type="button" aria-label={rotulo} onClick={onClick} disabled={apagado} className={cn('grid size-9 shrink-0 place-items-center rounded-full bg-[var(--edu-p-600)] text-white [&_svg]:size-5', apagado && 'opacity-20')}>{icone}</button>
 }
 function Pilula({ valor, onChange, foco, className }: { valor?: string; onChange?: (v: string) => void; foco?: boolean; className?: string }) {
   const id = useId()
   return <label htmlFor={id} className={cn('flex h-9 min-w-0 flex-1 items-center rounded-[28px] border border-[#E1E7F8] bg-white px-4', className)}>
     <input id={id} value={valor ?? ''} onChange={(e) => onChange?.(e.target.value)} readOnly={!onChange} placeholder="Escrever mensagem" aria-label="Escrever mensagem" autoFocus={foco}
-      className="min-w-0 flex-1 bg-transparent text-sm leading-5 text-[#15161F] caret-[#1932D4] outline-none placeholder:text-[#757687]" />
+      className="min-w-0 flex-1 bg-transparent text-sm leading-5 text-[#15161F] caret-[var(--edu-p-600)] outline-none placeholder:text-[#757687]" />
   </label>
 }
 function Progresso({ valor, ativo }: { valor: number; ativo?: boolean }) {
@@ -95,7 +95,7 @@ export function BarraMensagem({ tipo = 'padrao', dispositivo = 'mobile', valor, 
       <span className="text-xs leading-4">-2:00</span>
     </div>
     <div className="mt-1 flex items-center gap-3 px-1">
-      <IconLixeira aria-hidden className={cn('shrink-0', apagando ? 'size-7 text-[#1932D4]' : 'size-6 text-[#8B8B97]')} />
+      <IconLixeira aria-hidden className={cn('shrink-0', apagando ? 'size-7 text-[var(--edu-p-600)]' : 'size-6 text-[#8B8B97]')} />
       <span className="flex min-w-0 flex-1 justify-center"><Deslize apagado={apagando} /></span>
       {apagando ? <BotaoRedondo icone={<IconParar />} rotulo="Parar" apagado /> : <BotaoRedondo icone={<IconEnviar />} rotulo="Enviar" onClick={onEnviar} />}
     </div>

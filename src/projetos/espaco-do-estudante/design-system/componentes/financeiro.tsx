@@ -59,8 +59,8 @@ export function DicaCurso({ texto, children }: { texto: string; children: (abrir
   return <span ref={caixa} className="relative inline-flex">
     {children(() => setAberta((v) => !v), aberta)}
     {aberta && <span role="tooltip" className="absolute bottom-full left-[-8px] z-30 mb-1 flex w-[296px] flex-col items-start drop-shadow-[0_4px_6px_rgb(0_0_0/0.15)]">
-      <span className="w-full rounded-lg bg-[#0D2ACF] p-3 text-sm leading-5 tracking-[0.25px] text-white">{texto}</span>
-      <span aria-hidden className="ml-[17px] -mt-[6px] size-3 rotate-45 rounded-[1px] bg-[#0D2ACF]" />
+      <span className="w-full rounded-lg bg-[var(--edu-p-700)] p-3 text-sm leading-5 tracking-[0.25px] text-white">{texto}</span>
+      <span aria-hidden className="ml-[17px] -mt-[6px] size-3 rotate-45 rounded-[1px] bg-[var(--edu-p-700)]" />
     </span>}
   </span>
 }
@@ -135,7 +135,7 @@ export function BandeiraMastercard() {
 export type CartaoPagamento = { apelido: string; final: string }
 /** Linha do cartão (header-container #1932D4/5, raio 8): apelido 12/16, bandeira e "**** **** final" 16/24. */
 export function LinhaCartao({ cartao }: { cartao: CartaoPagamento }) {
-  return <div className="flex items-center justify-between gap-2 rounded-lg bg-[#1932D4]/5 px-3 py-2">
+  return <div className="flex items-center justify-between gap-2 rounded-lg bg-[var(--edu-p-600)]/5 px-3 py-2">
     <span className="min-w-0 flex-1 truncate text-xs leading-4 tracking-[0.4px] text-[#15161F]">{cartao.apelido}</span>
     <span className="flex items-center gap-3.5"><BandeiraMastercard /><span className="flex gap-2 text-base leading-6 tracking-[0.5px]"><span className="text-[#15161F]">****</span><span className="text-[#15161F]">****</span><span className="text-[#444655]">{cartao.final}</span></span></span>
   </div>
@@ -219,7 +219,7 @@ export function FolhaNovoCartao({ aberto, onFechar, onSalvar }: { aberto: boolea
         <div className="flex flex-col gap-1 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><p className="font-bold">As informações do seu cartão estão protegidos</p><p>Estabelecemos parcerias com plataforma de pagamentos para garantir que os detalhes do seu cartão sejam bem protegidos. Não teremos acesso as informações do seu cartão.</p></div>
       </div>
       <div className="flex flex-col gap-4">
-        <p className="flex items-center gap-3 text-xs leading-4 tracking-[0.4px] text-[#107CD1]"><IconInfo className="size-6 shrink-0" aria-hidden />Faremos uma pequena cobrança com devolução automática no cartão selecionado.</p>
+        <p className="flex items-center gap-3 text-xs leading-4 tracking-[0.4px] text-[var(--edu-pal-blue-baby-700)]"><IconInfo className="size-6 shrink-0" aria-hidden />Faremos uma pequena cobrança com devolução automática no cartão selecionado.</p>
         <CampoCartao rotulo="Número do cartão" valor={numero} onChange={(v) => setNumero(mascaraNumero(v))} placeholder="1234 5678 9123 1234" modo="numeric" erro={erros.numero} />
         <div className="flex gap-2">
           <CampoCartao className="flex-1" rotulo="Validade" valor={validade} onChange={(v) => setValidade(mascaraValidade(v))} placeholder="11/25" modo="numeric" erro={erros.validade} />
@@ -285,7 +285,7 @@ export function DialogoAviso({ aberto, onFechar, titulo, texto }: { aberto: bool
       <DialogPrimitive.Backdrop data-slot="dialogo-aviso-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="dialogo-aviso"
         className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 rounded-xl bg-white p-6 text-center text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
-        <IconInfo className="size-[72px] text-[#107CD1]" aria-hidden />
+        <IconInfo className="size-[72px] text-[var(--edu-pal-blue-baby-700)]" aria-hidden />
         <DialogPrimitive.Title className="w-full text-[22px] leading-7 !font-bold !text-[#15161F]">{titulo}</DialogPrimitive.Title>
         {texto && <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">{texto}</DialogPrimitive.Description>}
         <BotaoContorno className="w-full" onClick={onFechar}>OK</BotaoContorno>

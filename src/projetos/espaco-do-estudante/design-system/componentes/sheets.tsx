@@ -20,8 +20,8 @@ export function SideSheet({ tipo = 'standard', titulo, onFechar, onVoltar, acoes
     </div>
     <div className="min-h-0 flex-1 overflow-y-auto px-6">{children}</div>
     {acoes && <div className="flex gap-2 border-t border-[#E1E7F8] px-6 py-4">
-      <button type="button" onClick={acoes.onSalvar} className="h-10 rounded-full bg-[#1932D4] px-6 text-sm leading-5 font-medium text-white">{acoes.salvar ?? 'Salvar'}</button>
-      <button type="button" onClick={acoes.onCancelar ?? onFechar} className="h-10 rounded-full border border-[#757687] px-6 text-sm leading-5 font-medium text-[#1932D4]">{acoes.cancelar ?? 'Cancelar'}</button>
+      <button type="button" onClick={acoes.onSalvar} className="h-10 rounded-full bg-[var(--edu-p-600)] px-6 text-sm leading-5 font-medium text-white">{acoes.salvar ?? 'Salvar'}</button>
+      <button type="button" onClick={acoes.onCancelar ?? onFechar} className="h-10 rounded-full border border-[#757687] px-6 text-sm leading-5 font-medium text-[var(--edu-p-600)]">{acoes.cancelar ?? 'Cancelar'}</button>
     </div>}
   </aside>
 }

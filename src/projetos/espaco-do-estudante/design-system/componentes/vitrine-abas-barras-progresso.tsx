@@ -13,7 +13,7 @@ import IconMenu from '~icons/material-symbols/arrow-back-rounded'
 import IconCasa from '~icons/material-symbols/home-rounded'
 const comIcone = [{ id: 'v', rotulo: 'Video', icone: <IconVideo /> }, { id: 'f', rotulo: 'Photos', icone: <IconImagem /> }, { id: 'a', rotulo: 'Audio', icone: <IconMusica /> }, { id: 'e', rotulo: 'Stars', icone: <IconEstrela /> }]
 const semIcone = comIcone.map(({ id, rotulo }) => ({ id, rotulo }))
-const circulo = <span className="size-5 rounded-full border-2 border-[#1932D4]" />
+const circulo = <span className="size-5 rounded-full border-2 border-[var(--edu-p-600)]" />
 export function VitrineAbasBarrasProgresso() {
   const [a, setA] = useState('v')
   const [n, setN] = useState('b')

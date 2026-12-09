@@ -34,7 +34,7 @@ export function ListaPagamentoTipoCartao({ titulo, aberto, onAlternar, children 
     <button type="button" aria-expanded={expansivel ? !!aberto : undefined} onClick={onAlternar} className="flex w-full items-center gap-3 px-4 py-4 text-left">
       <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#F9E0F1] text-[#F86EAB]"><IconCartao className="size-6" /></span>
       <span className="min-w-0 flex-1 truncate text-base leading-6 text-[#15161F]">{titulo}</span>
-      <Seta className="size-6 shrink-0 text-[#1932D4]" aria-hidden />
+      <Seta className="size-6 shrink-0 text-[var(--edu-p-600)]" aria-hidden />
     </button>
     {aberto && children && <div className="px-4 pb-4">{children}</div>}
   </div>
@@ -44,7 +44,7 @@ export function LinhaPagamentoItem({ parcela, valorParcela, data, valorTotal, on
     <span className="w-[100px] shrink-0">{parcela} {valorParcela}</span>
     <span className="flex-1 text-center">{data}</span>
     <span className="shrink-0 text-right">{valorTotal}</span>
-    <IconProximo className="size-6 shrink-0 text-[#1932D4]" aria-hidden />
+    <IconProximo className="size-6 shrink-0 text-[var(--edu-p-600)]" aria-hidden />
   </>
   const classe = 'flex h-9 w-full items-center gap-2 border-b border-[#E1E7F8] px-2 text-sm leading-5 text-[#15161F]'
   return onClick ? <button type="button" onClick={onClick} className={classe}>{corpo}</button> : <div className={classe}>{corpo}</div>
@@ -78,7 +78,7 @@ export function ItemUsuarioLista({ nome, src, apoio, fim = 'nenhum', onClick, di
   if (fim === 'seta') ponta = <IconProximo className="!text-[#8B8B97]" aria-hidden />
   else if (fim === 'curtir') ponta = <IconCoracao className="!text-[#D41F1F]" aria-hidden />
   else if (fim === 'remover') ponta = <IconFechar className="!text-[#8B8B97]" aria-hidden />
-  else if (fim && typeof fim === 'object' && 'acao' in (fim as object)) { const a = fim as { acao: string; onClick?: () => void }; ponta = <button type="button" onClick={a.onClick} className="text-sm leading-5 font-medium text-[#1932D4]">{a.acao}</button> }
+  else if (fim && typeof fim === 'object' && 'acao' in (fim as object)) { const a = fim as { acao: string; onClick?: () => void }; ponta = <button type="button" onClick={a.onClick} className="text-sm leading-5 font-medium text-[var(--edu-p-600)]">{a.acao}</button> }
   else if (fim !== 'nenhum') ponta = fim as ReactNode
   return <ItemLista titulo={nome} apoio={apoio} inicio={<AvatarEdu tipo={src ? 'imagem' : 'usuario'} src={src} alt="" />} fim={ponta} onClick={onClick} divisoria={divisoria} />
 }

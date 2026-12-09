@@ -28,9 +28,9 @@ export function CartaoTurma({ nome, destaque, onClick }: { nome: string; destaqu
 /** Card_Check_Box: título, descrição e seletor de opção (Radio). Selecionado = contorno `#1A9278` de 1,5px. */
 export function CartaoSelecionavel({ titulo, descricao, selecionado, onChange }: { titulo: string; descricao?: string; selecionado?: boolean; onChange?: () => void }) {
   return <button type="button" role="radio" aria-checked={!!selecionado} onClick={onChange}
-    className={cn('flex min-h-[72px] w-full items-center gap-2 rounded-xl py-3 pr-0 pl-4 text-left', selecionado ? 'border-[1.5px] border-[#1A9278]' : 'border border-[#E1E7F8]')}>
+    className={cn('flex min-h-[72px] w-full items-center gap-2 rounded-xl py-3 pr-0 pl-4 text-left', selecionado ? 'border-[1.5px] border-[var(--edu-pal-aqua-800)]' : 'border border-[#E1E7F8]')}>
     <span className="flex min-w-0 flex-1 flex-col"><span className="text-sm leading-5 font-bold text-[#15161F]">{titulo}</span>{descricao && <span className="text-sm leading-5 text-[#15161F]">{descricao}</span>}</span>
-    <span aria-hidden className="grid size-12 shrink-0 place-items-center"><span className={cn('grid size-5 place-items-center rounded-full border-2', selecionado ? 'border-[#1A9278]' : 'border-[#444655]')}>{selecionado && <span className="size-2.5 rounded-full bg-[#1A9278]" />}</span></span>
+    <span aria-hidden className="grid size-12 shrink-0 place-items-center"><span className={cn('grid size-5 place-items-center rounded-full border-2', selecionado ? 'border-[var(--edu-pal-aqua-800)]' : 'border-[#444655]')}>{selecionado && <span className="size-2.5 rounded-full bg-[var(--edu-pal-aqua-800)]" />}</span></span>
   </button>
 }
 
@@ -55,7 +55,7 @@ export function CartaoMensagemAutomatica({ de, ate, horario, etiqueta, mensagem,
 /** Card_Metadata_Student_Details (Type=Remédio): ícone em círculo `#D6EDFF`, nome, dosagem, frequência, horários em tags e ação. */
 export function CartaoRemedio({ nome, dosagem, frequencia, horarios, onClick }: { nome: string; dosagem: string; frequencia: string; horarios?: string[]; onClick?: () => void }) {
   return <div className="flex w-full gap-3 rounded-2xl bg-white p-2">
-    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[#D6EDFF] text-[#107CD1] [&>svg]:size-4"><IconRemedio /></span>
+    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[#D6EDFF] text-[var(--edu-pal-blue-baby-700)] [&>svg]:size-4"><IconRemedio /></span>
     <div className="flex min-w-0 flex-1 flex-col gap-1">
       <span className="text-sm leading-5 font-bold text-[#15161F]">{nome}</span>
       <span className="text-sm leading-5 text-[#444655]">{dosagem}</span>
@@ -86,7 +86,7 @@ export function PeriodoHorario({ de = '00:00', ate = '00:00', className }: { de?
 /** Button_TimeIcon: botão de ícone de relógio (30px) ou, com `horario`, o horário definido em pílula de 32px (Time Set). */
 export function BotaoHorario({ horario, onClick }: { horario?: string; onClick?: () => void }) {
   if (!horario) return <BotaoIcone rotulo="Definir horário" tamanho="pequeno" onClick={onClick} icone={<Clock aria-hidden />} />
-  return <button type="button" onClick={onClick} aria-label={`Horário ${horario}`} className="inline-flex h-8 items-center gap-1 rounded-full border border-[#E1E7F8] bg-white px-3 text-sm leading-5 font-medium text-[#1932D4] active:bg-[#444655]/[0.12]"><Clock className="size-[18px]" aria-hidden />{horario}</button>
+  return <button type="button" onClick={onClick} aria-label={`Horário ${horario}`} className="inline-flex h-8 items-center gap-1 rounded-full border border-[#E1E7F8] bg-white px-3 text-sm leading-5 font-medium text-[var(--edu-p-600)] active:bg-[#444655]/[0.12]"><Clock className="size-[18px]" aria-hidden />{horario}</button>
 }
 
 /** Button_Group_Option_Emoji: dois botões de emoji de 48x32 unidos (2 opções); a opção marcada fica em `#E1E7F8` (cor derivada). */

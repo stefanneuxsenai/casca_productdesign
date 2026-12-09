@@ -47,7 +47,7 @@ function GradeMes({ mes, modo, sel, onEscolher }: { mes: Date; modo: 'dia' | 'in
       return <div key={v} role="gridcell" className="relative flex h-12 items-center justify-center">
         {faixa && <span aria-hidden className={cn('absolute inset-y-1 bg-[#E6136E]', dentro ? 'inset-x-0' : ini ? 'right-0 left-1/2' : 'right-1/2 left-0')} />}
         <button type="button" aria-pressed={extremo} aria-current={v === hoje ? 'date' : undefined} aria-label={`${diasAbrev[d.getDay()]}, ${d.getDate()} de ${mesesNome[d.getMonth()]}`} onClick={() => onEscolher(v)}
-          className={cn('relative grid size-10 place-items-center rounded-full text-sm leading-5', extremo ? 'bg-[#1932D4] text-white' : dentro ? 'text-white' : v === hoje ? 'border border-[#1932D4] text-[#1932D4]' : 'text-[#15161F] hover:bg-[#15161F]/[0.08]')}>{d.getDate()}</button>
+          className={cn('relative grid size-10 place-items-center rounded-full text-sm leading-5', extremo ? 'bg-[var(--edu-p-600)] text-white' : dentro ? 'text-white' : v === hoje ? 'border border-[var(--edu-p-600)] text-[var(--edu-p-600)]' : 'text-[#15161F] hover:bg-[#15161F]/[0.08]')}>{d.getDate()}</button>
       </div>
     })}
   </div>
@@ -62,7 +62,7 @@ function GradeAnos({ ano, onEscolher }: { ano: number; onEscolher: (a: number) =
   const anos = Array.from({ length: 121 }, (_, i) => base - 100 + i)
   return <div className="h-[312px] overflow-y-auto px-6 py-2 [scrollbar-width:none]"><div className="grid grid-cols-3">
     {anos.map((a) => <div key={a} className="flex h-[52px] items-center justify-center"><button ref={a === ano ? selecionado : undefined} type="button" aria-pressed={a === ano} onClick={() => onEscolher(a)}
-      className={cn('flex h-9 w-[72px] items-center justify-center rounded-full', a === ano ? 'bg-[#1932D4] font-medium text-white' : 'text-[#444655] hover:bg-[#15161F]/[0.08]')}>{a}</button></div>)}
+      className={cn('flex h-9 w-[72px] items-center justify-center rounded-full', a === ano ? 'bg-[var(--edu-p-600)] font-medium text-white' : 'text-[#444655] hover:bg-[#15161F]/[0.08]')}>{a}</button></div>)}
   </div></div>
 }
 type Variante = 'dialogo' | 'docado' | 'tela-cheia'
@@ -91,8 +91,8 @@ function PainelSeletor({ modo, variante, valor, fim, comLimpar, onCancelar, onCo
   const telaCheia = variante === 'tela-cheia'
   return <div className={cn('flex flex-col bg-white text-[#15161F]', telaCheia ? 'h-full w-full' : 'w-[360px] max-w-full rounded-2xl', variante === 'docado' && 'border border-[#E1E7F8] shadow-xl')}>
     {telaCheia && <div className="flex h-14 items-center justify-between px-3">
-      <button type="button" aria-label="Fechar" onClick={onCancelar} className="grid size-10 place-items-center rounded-full text-[#1932D4] active:bg-[#15161F]/[0.08]"><IconFechar className="size-6" /></button>
-      <button type="button" onClick={() => onConfirmar(sel)} disabled={!sel.inicio} className="rounded-full px-3 py-2 text-sm leading-5 font-medium text-[#1932D4] disabled:opacity-40">Salvar</button>
+      <button type="button" aria-label="Fechar" onClick={onCancelar} className="grid size-10 place-items-center rounded-full text-[var(--edu-p-600)] active:bg-[#15161F]/[0.08]"><IconFechar className="size-6" /></button>
+      <button type="button" onClick={() => onConfirmar(sel)} disabled={!sel.inicio} className="rounded-full px-3 py-2 text-sm leading-5 font-medium text-[var(--edu-p-600)] disabled:opacity-40">Salvar</button>
     </div>}
     {variante !== 'docado' && <div className={cn('border-b border-[#E1E7F8] pr-3 pb-3 pl-6', telaCheia ? 'pt-2' : 'pt-4')}>
       <p className="text-sm leading-5 font-medium text-[#444655]">{modo === 'dia' ? 'Selecionar data' : 'Selecionar período'}</p>
@@ -120,7 +120,7 @@ function PainelSeletor({ modo, variante, valor, fim, comLimpar, onCancelar, onCo
       </>}
     </>}
     <div className="flex items-center justify-between border-t border-[#E1E7F8] px-3 pt-2 pb-3">
-      {comLimpar ? <button type="button" onClick={() => setSel({ inicio: null, fim: null })} className="rounded-full px-3 py-2.5 text-sm leading-5 font-medium text-[#1932D4]">Limpar</button> : <span />}
+      {comLimpar ? <button type="button" onClick={() => setSel({ inicio: null, fim: null })} className="rounded-full px-3 py-2.5 text-sm leading-5 font-medium text-[var(--edu-p-600)]">Limpar</button> : <span />}
       <div className="flex gap-2"><BotaoContorno onClick={onCancelar}>Cancelar</BotaoContorno><BotaoContorno onClick={() => onConfirmar(sel)} disabled={!sel.inicio}>OK</BotaoContorno></div>
     </div>
   </div>
@@ -148,7 +148,7 @@ export function SeletorDataModal({ aberto, onFechar, modo = 'dia', variante = 'd
   </DialogPrimitive.Root>
 }
 function CampoRotulado({ rotulo, valor, placeholder, onClick, icone }: { rotulo: string; valor?: string; placeholder: string; onClick: () => void; icone?: React.ReactNode }) {
-  return <button type="button" onClick={onClick} aria-label={`${rotulo}: ${valor || 'vazio'}`} className="relative flex h-14 w-full items-center justify-between rounded border border-[#757687] bg-white px-4 text-left text-base leading-6 hover:border-[#15161F] focus-visible:border-2 focus-visible:border-[#1932D4]">
+  return <button type="button" onClick={onClick} aria-label={`${rotulo}: ${valor || 'vazio'}`} className="relative flex h-14 w-full items-center justify-between rounded border border-[#757687] bg-white px-4 text-left text-base leading-6 hover:border-[#15161F] focus-visible:border-2 focus-visible:border-[var(--edu-p-600)]">
     <span className="absolute -top-2 left-3 bg-white px-1 text-xs leading-4 text-[#444655]">{rotulo}</span>
     <span className={valor ? 'text-[#15161F]' : 'text-[#757687]'}>{valor || placeholder}</span>
     {icone}
@@ -174,14 +174,14 @@ export function SeletorDataHora({ data, hora, titulo = 'Agendar', onConfirmar, o
   return <div className="w-[328px] max-w-full rounded-2xl bg-white text-[#15161F]">
     <div className="flex flex-col gap-9 border-b border-[#E1E7F8] pt-4 pr-3 pb-2 pl-6">
       <p className="text-sm leading-5 font-medium text-[#444655]">Selecionar data e hora</p>
-      <div className="flex items-center gap-px"><p className="flex-1 text-[32px] leading-10">{titulo}</p><span className="grid size-10 place-items-center text-[#1932D4]"><IconCalendarioHora className="size-6" /></span></div>
+      <div className="flex items-center gap-px"><p className="flex-1 text-[32px] leading-10">{titulo}</p><span className="grid size-10 place-items-center text-[var(--edu-p-600)]"><IconCalendarioHora className="size-6" /></span></div>
     </div>
     <div className="flex gap-3 px-6 pt-[18px] pb-4">
       <CampoRotulado rotulo="Data" valor={formatarData(d)} placeholder="dd/mm/aaaa" onClick={() => setAbrir('data')} />
       <CampoRotulado rotulo="Horário" valor={h} placeholder="--:--" onClick={() => setAbrir('hora')} />
     </div>
     <div className="flex items-center justify-between px-3 pt-2 pb-3">
-      <button type="button" onClick={() => { setD(undefined); setH(undefined) }} className="rounded-full px-3 py-2.5 text-sm leading-5 font-medium text-[#1932D4]">Limpar</button>
+      <button type="button" onClick={() => { setD(undefined); setH(undefined) }} className="rounded-full px-3 py-2.5 text-sm leading-5 font-medium text-[var(--edu-p-600)]">Limpar</button>
       <div className="flex gap-2"><BotaoContorno onClick={onCancelar}>Cancelar</BotaoContorno><BotaoContorno onClick={() => onConfirmar({ data: d, hora: h })}>OK</BotaoContorno></div>
     </div>
     <SeletorDataModal aberto={abrir === 'data'} onFechar={() => setAbrir(null)} valor={d} onConfirmar={(v) => v.inicio && setD(v.inicio)} />

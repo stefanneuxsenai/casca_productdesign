@@ -1,0 +1,39 @@
+{
+  "Brand": {
+    "value": "Roboto",
+    "type": "text",
+    "$extensions": {
+      "com.figma.hiddenFromPublishing": false
+    }
+  },
+  "Plain": {
+    "value": "Roboto",
+    "type": "text",
+    "$extensions": {
+      "com.figma.hiddenFromPublishing": false
+    }
+  },
+  "Weight": {
+    "Regular": {
+      "value": "Regular",
+      "type": "text",
+      "$extensions": {
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "Medium": {
+      "value": "Medium",
+      "type": "text",
+      "$extensions": {
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "Bold": {
+      "value": "SemiBold",
+      "type": "text",
+      "$extensions": {
+        "com.figma.hiddenFromPublishing": false
+      }
+    }
+  }
+}

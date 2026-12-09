@@ -1,0 +1,524 @@
+{
+  "Gap": {
+    "0": {
+      "value": "{Total.0}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "2": {
+      "value": "{Total.2}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "4": {
+      "value": "{Total.4}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "6": {
+      "value": "{Total.6}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "8": {
+      "value": "{Total.8}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "12": {
+      "value": "{Total.12}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "16": {
+      "value": "{Total.16}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "24": {
+      "value": "{Total.24}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "32": {
+      "value": "{Total.32}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "48": {
+      "value": "{Total.48}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "64": {
+      "value": "{Total.64}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "96": {
+      "value": "{Total.96}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "160": {
+      "value": "{Total.160}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "Elements": {
+      "bg": {
+        "value": "{Total.24}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "xs": {
+        "value": "{Total.8}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "md": {
+        "value": "{Total.16}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "None": {
+        "value": "{Total.0}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "sm": {
+        "value": "{Total.12}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "xxs": {
+        "value": "{Total.4}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "xxxs": {
+        "value": "{Total.2}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "lg": {
+        "value": "{Total.32}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "xxlg": {
+        "value": "{Total.96}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "xlg": {
+        "value": "{Total.64}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "xxxlg": {
+        "value": "{Extras.112}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      }
+    }
+  },
+  "Paddings": {
+    "Body": {
+      "L+F": {
+        "value": "{Total.16}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "Top + botton [mobile]": {
+        "value": "{Total.16}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "Margin top [mobile]": {
+        "value": "{Extras.98}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "Top + botton [desktop]": {
+        "value": "{Total.24}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "Left + Right [desktop]": {
+        "value": "{Total.64}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "Margin top [desktop]": {
+        "value": "{Extras.138}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "L+R [desktop estudante]": {
+        "value": "{Extras.208}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "Margin top [desktop estudante]": {
+        "value": "{Extras.147}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "Content [desktop estudante]": {
+        "value": "{Extras.166}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      }
+    },
+    "Content": {
+      "None": {
+        "value": "{Total.0}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "md": {
+        "value": "{Total.12}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "df": {
+        "value": "{Total.16}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "sm": {
+        "value": "{Total.8}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "xs": {
+        "value": "{Total.4}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "xlarge": {
+        "value": "{Total.96}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "xxlarge": {
+        "value": "{Extras.112}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      },
+      "xxxlarge": {
+        "value": "{Extras.214}",
+        "type": "number",
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        }
+      }
+    },
+    "Number": {
+      "value": 0,
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    }
+  },
+  "Radius": {
+    "None": {
+      "value": "{Total.0}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "sm": {
+      "value": "{Total.4}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "md": {
+      "value": "{Total.8}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "Full": {
+      "value": "{Total.1000}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "df": {
+      "value": "{Total.12}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "xlg": {
+      "value": "{Total.24}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "xsm": {
+      "value": "{Total.2}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    },
+    "df 2": {
+      "value": "{Total.16}",
+      "type": "number",
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      }
+    }
+  },
+  "Default": {
+    "value": "{Total.16}",
+    "type": "number",
+    "$extensions": {
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    }
+  }
+}

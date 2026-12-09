@@ -80,7 +80,7 @@ export default function AgendaDigital() {
   const temNova = (id: string) => !vazio && publicacoesDe(dependente.id, sessao, id).some((p) => p.nova && !estados[chaveAgenda(dependente.id, p.id)]?.feita)
   const sair = () => navigate(rotasEstudante.inicio)
   const chave = (p: Alvo) => chaveAgenda(p.depId ?? dependente.id, p.id)
-  const corDestaque = busca ? '#1A9278' : sessao === 'avisos' ? '#3A9A87' : cor
+  const corDestaque = busca ? 'var(--edu-pal-aqua-800)' : sessao === 'avisos' ? 'var(--edu-pal-aqua-700)' : cor
   const publicacao = (p: Alvo, extra?: Partial<ComponentProps<typeof PublicacaoAgenda>>) => {
     const e = estados[chave(p)] ?? {}
     return <PublicacaoAgenda {...autorAgenda} privacidade={p.privacidade} hora={p.hora} fixada={p.fixada} texto={p.texto} recuado={busca || sessao !== 'avisos'} corDestaque={categoriasAgenda[p.sessao].cor}

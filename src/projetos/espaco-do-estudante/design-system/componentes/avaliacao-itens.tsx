@@ -28,7 +28,7 @@ export function ItemAvaliacao({ nome, src, valor, onChange, comentario, onComent
     <div className="flex items-center gap-3"><AvatarEdu tamanho="sm" tipo={src ? 'imagem' : 'usuario'} src={src} /><span className="min-w-0 flex-1 truncate text-base leading-6 text-[#15161F]">{nome}</span><EmojiRate valor={valor} onChange={onChange} rotulos={rotulos} compacto rotulo={`Avaliação de ${nome}`} /></div>
     {mostraComentario && <>
       <div className="flex items-center justify-between text-sm leading-5 text-[#15161F]">Comentário
-        {aberto ? <button type="button" aria-label="Remover comentário" onClick={() => { setAberto(false); onComentario?.(undefined) }} className="text-[#D41F1F]"><IconLixeira className="size-6" /></button> : <button type="button" aria-label="Adicionar comentário" onClick={() => setAberto(true)} className="text-[#1932D4]"><IconAdicionar className="size-6" /></button>}
+        {aberto ? <button type="button" aria-label="Remover comentário" onClick={() => { setAberto(false); onComentario?.(undefined) }} className="text-[#D41F1F]"><IconLixeira className="size-6" /></button> : <button type="button" aria-label="Adicionar comentário" onClick={() => setAberto(true)} className="text-[var(--edu-p-600)]"><IconAdicionar className="size-6" /></button>}
       </div>
       {aberto && <textarea value={comentario ?? ''} onChange={(e) => onComentario?.(e.target.value)} placeholder="Digite aqui..." aria-label={`Comentário para ${nome}`} rows={4} className="w-full resize-none rounded-lg border border-[#E1E7F8] bg-[#F8FAFC] p-3 text-base leading-6 text-[#15161F] outline-none placeholder:text-[#8B8B97]" />}
     </>}
