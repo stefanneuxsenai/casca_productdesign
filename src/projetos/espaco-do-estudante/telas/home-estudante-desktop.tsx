@@ -12,7 +12,7 @@ import IconEscola from '~icons/material-symbols/school-rounded'
 import IconEmail from '~icons/material-symbols/mail-rounded'
 import IconLivro from '~icons/material-symbols/book-rounded'
 import { NavTopoEE, RodapeInstitucional, type ItemTopo } from '../design-system/componentes/nav-desktop'
-import { AreaBanners, BannerOfertasCursos, CabecalhoHomeEE, CartaoNoticiaData, CartaoNotasDesktop, ItemBlogDesktop, NavegadorSimulado, TituloSecaoDesktop, WidgetCalendarioEventos, type AtalhoAcesso, type AvisoHome } from '../design-system/componentes/home-desktop'
+import { AreaBanners, BannerOfertasCursos, CabecalhoHomeEE, CartaoNoticiaData, CartaoNotasDesktop, ItemBlogDesktop, TituloSecaoDesktop, WidgetCalendarioEventos, type AtalhoAcesso, type AvisoHome } from '../design-system/componentes/home-desktop'
 import fotoAvatar from '../design-system/ilustracoes/img/avatar-talya.png'
 import { FolhaNoticia, type Noticia } from './folha-noticia'
 import { MenuMaisOpcoes } from './home-extras'
@@ -20,7 +20,7 @@ import { aulas, matriculas, notas, posts } from './home-estudante-mobile'
 import { rotasEstudante } from './rotas-estudante'
 import { useNavegarComTransicao } from './transicao'
 // Home do Estudante na versão desktop (Figma ↳ Estudante, seção Home, quadro "Home Padrão - Main" 96934:130053). Fica visível quando o
-// protótipo não está no modo mobile (`!modoMobile`, ver home-inicio.tsx). Navegador simulado + NavTopoEE (Início ativo) + cabeçalho com
+// protótipo não está no modo mobile (`!modoMobile`, ver home-inicio.tsx). NavTopoEE (Início ativo) + cabeçalho com
 // boas-vindas, "Acessar" e "Últimos avisos"; coluna de 604 px (calendário, notas, oferta de cursos, banners) e de 371 px (notícias, blog).
 // A cor principal e os acentos vêm dos tokens do perfil (data-tema). Dados fictícios.
 const itensTopo: ItemTopo[] = [
@@ -57,7 +57,6 @@ export function HomeEstudanteDesktop() {
   // Tela inteira: cobre o menu lateral e o topo do sistema (AppShell), como as outras telas desktop do Espaço do Estudante.
   // `[&>*]:!mb-0` anula a margem de 20px que o educaui.css põe nos filhos de [data-screen-content] > *.
   return <div className="fixed inset-0 z-40 overflow-y-auto bg-[#F2F4F6] [&>*]:!mb-0">
-    <NavegadorSimulado />
     <NavTopoEE itens={itensTopo} ativo="inicio" onSelect={ir} usuario={{ src: fotoAvatar }} />
     <CabecalhoHomeEE nome="Seu nome aqui" foto={fotoAvatar} matriculas={matriculas} matricula={matricula} onMatricula={setMatricula} atalhos={atalhos} avisos={avisos}
       onVerTudo={() => ir('notificacoes')} />

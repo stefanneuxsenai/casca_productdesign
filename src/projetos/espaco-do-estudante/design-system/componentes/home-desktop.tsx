@@ -6,48 +6,19 @@ import IconSeta from '~icons/material-symbols/arrow-drop-down-rounded'
 import IconRadio from '~icons/material-symbols/radio-button-unchecked'
 import IconRadioMarcado from '~icons/material-symbols/radio-button-checked'
 import IconProximo from '~icons/material-symbols/chevron-right-rounded'
-import IconVoltar from '~icons/material-symbols/arrow-back-rounded'
-import IconAvancar from '~icons/material-symbols/arrow-forward-rounded'
-import IconAtualizar from '~icons/material-symbols/refresh-rounded'
-import IconCasa from '~icons/material-symbols/home-outline-rounded'
-import IconCadeado from '~icons/material-symbols/lock-rounded'
-import IconEstrela from '~icons/material-symbols/star-outline-rounded'
-import IconMais from '~icons/material-symbols/more-vert'
-import IconAdicionar from '~icons/material-symbols/add-rounded'
-import IconFechar from '~icons/material-symbols/close-rounded'
-import IconAbrir from '~icons/material-symbols/keyboard-arrow-down-rounded'
-import IconMinimizar from '~icons/material-symbols/minimize-rounded'
-import IconQuadrado from '~icons/material-symbols/crop-square-outline-rounded'
 import { AvatarEdu } from './avatar'
 import { PontosSlide } from './carrossel'
 import { CartaoDisciplinaNota } from './home'
 import ofertasQuadrados from '../ilustracoes/img/descubra/ofertas-quadrados.svg'
 import ofertasCupons from '../ilustracoes/img/descubra/ofertas-cupons.svg'
-// Home Desktop do Estudante (Figma Espaço do Estudante - EducaUI, seção Home, quadro "Home Padrão - Main" 96934:130053, 1440 px).
+// Home Desktop do Estudante (Figma Espaço do Estudante - EducaUI, seção Home, quadro "Home Padrão - Main" 96934:130053, 1440 px; sem a moldura do Chrome, que o shell já mostra).
 // Cores só por tokens (--edu-p-*, --edu-realce, --edu-ava, --edu-pal-*), para acompanhar o perfil no desktop e no mobile.
-//   NavegadorSimulado       = moldura do Chrome do quadro (abas 42 px + barra de endereço 38 px), só para dar contexto de desktop.
 //   CabecalhoHomeEE         = Headers_Home_Desktop: boas-vindas, perfil com "Minhas Matrículas", "Acessar" e "Últimos avisos".
 //   WidgetCalendarioEventos = CardDesktop_Calendar_Widget_Date_Event: mini calendário do mês + eventos do dia (604 px).
 //   CartaoNotasDesktop      = Card_Widget_Grades_Chart (desktop): título "Notas" e cartões de disciplina com seta de rolagem.
 //   BannerOfertasCursos     = OfertasCursos: degradê azul com cupons, 90 px de altura.
 //   AreaBanners             = Banners: área do carrossel (ainda sem imagem) e pontos.
 //   TituloSecaoDesktop, CartaoNoticiaData, ItemBlogDesktop = colunas "Notícias" e "Blog SESI SENAI".
-export function NavegadorSimulado({ url = 'espacodoestudante.com', titulo = 'Google' }: { url?: string; titulo?: string }) {
-  return <div aria-hidden className="pointer-events-none select-none">
-    <div className="relative h-[42px] bg-[#DEE1E6]">
-      <div className="absolute top-2 left-1 flex h-[34px] w-[160px] items-center gap-2 rounded-t-lg bg-white px-3 text-xs text-[#3C4043]">
-        <span className="text-sm font-bold text-[#4285F4]">G</span><span className="flex-1">{titulo}</span><IconFechar className="size-4" />
-      </div>
-      <IconAdicionar className="absolute top-[11px] left-[176px] size-5 text-[#3C4043]" />
-      <div className="absolute top-[11px] right-4 flex items-center gap-5 text-[#5F6368] [&_svg]:size-5"><IconAbrir /><IconMinimizar /><IconQuadrado /><IconFechar /></div>
-    </div>
-    <div className="flex h-[38px] items-center gap-3 border-b border-[#DADCE0] bg-white px-3 text-[#5F6368] [&_svg]:size-5">
-      <IconVoltar /><IconAvancar className="opacity-40" /><IconAtualizar /><IconCasa />
-      <span className="ml-3 flex h-7 flex-1 items-center gap-2 rounded-2xl bg-[#F1F3F4] px-[10px] text-sm text-[#202124]"><IconCadeado className="!size-4" /><span className="flex-1">{url}</span><IconEstrela /></span>
-      <IconMais />
-    </div>
-  </div>
-}
 export type AtalhoAcesso = { id: string; rotulo: string; icone: ReactNode; onClick?: () => void }
 export type AvisoHome = { id: string; titulo: string; tempo: string }
 export type MatriculaHome = { id: string; curso: string }
