@@ -48,7 +48,7 @@ import { useNavegarComTransicao } from './transicao'
 // na casca). Dados fictícios; fotos exportadas do Figma. O botão de suporte fixo vem do quadro "Home - Main" (nó 96898:55965):
 // 14px da direita e 9px acima da barra inferior, leva à Central de ajuda - Atendimento.
 // No Figma o cabeçalho mostra "Matrícula: 123321" e o dropdown lista 1141766 e 123123; aqui o primeiro item usa 123321.
-const matriculas = [{ id: '123321', curso: 'Técnico em Desenvolvimento de Sistemas' }, { id: '123123', curso: 'Ensino Médio' }]
+export const matriculas = [{ id: '123321', curso: 'Técnico em Desenvolvimento de Sistemas' }, { id: '123123', curso: 'Ensino Médio' }]
 const atalhos = [
   { id: 'requerimentos' as DestinoEstudante | 'mais', rotulo: 'Requerimentos', icone: IconFactCheck },
   { id: 'certificados' as DestinoEstudante | 'mais', rotulo: 'Certificados', icone: IconDeveloperGuide },
@@ -71,7 +71,7 @@ export const aulas = [
   { titulo: 'Mundo do Trabalho', horario: '09:10', sala: 'TJ - LABINFO - 01 OK', cor: 'var(--edu-realce)' },
 ]
 // Card - Detalhado do Card_Widget_Grades_Chart: etiqueta com a cor da disciplina a 8% (sufixo hex 14)
-const notas = [
+export const notas = [
   { disciplina: 'Mundo do Trabalho', media: '5,00', faltas: '3', cor: '#5C3FC7' },
   { disciplina: 'Matemática e suas Tecnologias I', media: '5,00', faltas: '3', cor: '#58A04A' },
   { disciplina: 'Ciências Humanas e Sociais Aplicadas I', media: '5,00', faltas: '10', cor: '#C73F9E' },
