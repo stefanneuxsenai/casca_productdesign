@@ -13,10 +13,11 @@ export const endereco = [
   { rotulo: 'Estado', valor: 'Santa Catarina' },
   { rotulo: 'Cidade', valor: 'SESI/SC - Capivari de baixo' },
   { rotulo: 'Bairro', valor: 'Florianópolis' },
-  { rotulo: 'Rua', valor: 'Avenida das Palmeiras' },
+  { rotulo: 'Logradouro', valor: 'Avenida das Palmeiras' },
   { rotulo: 'Número', valor: '456' },
 ]
-export const polo = { nome: 'Centro de Educação e Tecnologias Arivaldo Silveira Fontes', endereco: endereco.filter((c) => c.rotulo !== 'País') }
+// App (polo_ead_data_form_screen): Cep, Estado, Cidade, Bairro, Rua, Número (sem País; Logradouro vira Rua)
+export const polo = { nome: 'Centro de Educação e Tecnologias Arivaldo Silveira Fontes', endereco: endereco.filter((c) => c.rotulo !== 'País').map((c) => ({ ...c, rotulo: c.rotulo === 'CEP' ? 'Cep' : c.rotulo === 'Logradouro' ? 'Rua' : c.rotulo })) }
 // Contato (7005 / 7015): e-mails (o 1º é o preferencial) e telefones com o tipo
 export const contato = {
   emails: ['exemplo.conta@gmail.com', 'conta.exemplo@hotmail.com', 'exemplo.exemplo@oul.com'],

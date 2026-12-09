@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { useProfile } from '@/journey/profile'
+import { useScreenStatus } from '@/hooks/use-screen-status'
 import IconConta from '~icons/material-symbols/account-circle'
 import IconChat from '~icons/material-symbols/chat-rounded'
 import IconEscola from '~icons/material-symbols/school-rounded'
@@ -30,19 +31,20 @@ export const temaEscuroLigado = () => temaEscuro
 export default function Perfil() {
   const navegar = useNavegarComTransicao()
   const responsavel = useProfile() === 'Responsável'
+  const status = useScreenStatus()
   const [folha, setFolha] = useState<'termos' | 'politica' | 'aviso' | undefined>()
   const [ultima, setUltima] = useState<'termos' | 'politica' | 'aviso'>('termos')
   const [escuro, setEscuro] = useState(temaEscuro)
   const abrir = (f: 'termos' | 'politica' | 'aviso') => { setUltima(f); setFolha(f) }
   const ir = (rota: string) => () => navegar(rota, 'entrar')
   const conta: LinkPerfil[] = [
-    { id: 'dados', rotulo: 'Dados pessoais', icone: <IconConta className={cor} />, onClick: ir(rotasEstudante.perfilDados) },
+    { id: 'dados', rotulo: 'Dados Pessoais', icone: <IconConta className={cor} />, onClick: ir(rotasEstudante.perfilDados) },
     { id: 'contato', rotulo: 'Contato e e-mail', icone: <IconChat className={cor} />, onClick: ir(rotasEstudante.perfilContato) },
     responsavel
       ? { id: 'responsaveis', rotulo: 'Responsáveis', icone: <IconGrupo className={cor} />, onClick: ir(rotasEstudante.perfilResponsaveis) }
-      : { id: 'polo', rotulo: 'Polo EaD', icone: <IconEscola className={cor} />, onClick: ir(rotasEstudante.perfilPolo) },
+      : { id: 'polo', rotulo: 'Polo EAD', icone: <IconEscola className={cor} />, onClick: ir(rotasEstudante.perfilPolo) },
     { id: 'endereco', rotulo: 'Endereço', icone: <IconEndereco className={cor} />, onClick: ir(rotasEstudante.perfilEndereco) },
-    { id: 'senha', rotulo: 'Alterar senha', icone: <IconCadeado className={cor} />, onClick: ir(rotasEstudante.perfilSenha) },
+    { id: 'senha', rotulo: 'Alterar Senha', icone: <IconCadeado className={cor} />, onClick: ir(rotasEstudante.perfilSenha) },
   ]
   // Figma 7157: no perfil com responsável a ordem é Dados pessoais, Contato, Endereço, Responsáveis, Alterar senha
   if (responsavel) conta.splice(2, 2, conta[3], conta[2])
@@ -55,7 +57,7 @@ export default function Perfil() {
   return <>
     {!modoMobile && <PageHeader title="Perfil" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={<RodapeEstudante ativo="perfil" />}>
-      <CabecalhoPerfil nome="Talya Fernandes" email="talya.fernandes@sc.senai.br" avatar={avatar} matriculas={[{ curso: 'Técnico em Desenvolvimento de Sistemas', numero: '1809590' }, { curso: 'Ensino médio', numero: '1744484' }]} />
+      <CabecalhoPerfil nome="Talya Fernandes" email="talya.fernandes@sc.senai.br" avatar={avatar} estado={status === 'carregando' ? 'carregando' : status === 'erro' ? 'erro' : 'ok'} matriculas={[{ curso: 'Técnico em Desenvolvimento de Sistemas', numero: '1809590' }, { curso: 'Ensino médio', numero: '1744484' }]} />
       <div className="flex flex-col gap-4 p-4">
         <LinksPerfil links={conta} />
         <LinksPerfil links={documentos} />

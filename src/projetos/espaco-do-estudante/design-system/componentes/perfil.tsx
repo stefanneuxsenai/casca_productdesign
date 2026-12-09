@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch'
 import { cn } from '@/lib/utils'
+import { Skeleton } from '@/components/ui/skeleton'
 import IconCopiar from '~icons/material-symbols/content-copy-rounded'
 import IconCopiado from '~icons/material-symbols/check-rounded'
 import IconCasa from '~icons/material-symbols/home-rounded'
@@ -33,7 +34,7 @@ import { FolhaModal } from './folha-modal'
 
 export function CartaoMatricula({ curso, matricula }: { curso: string; matricula: string }) {
   const [copiado, setCopiado] = useState(false)
-  const copiar = () => { navigator.clipboard?.writeText(matricula).catch(() => undefined); setCopiado(true); setTimeout(() => setCopiado(false), 1500) }
+  const copiar = () => { navigator.clipboard?.writeText(matricula).catch(() => undefined); setCopiado(true); setTimeout(() => setCopiado(false), 2000) }
   return <div className="flex min-w-0 flex-1 flex-col rounded-lg bg-black/10 p-2 text-white">
     <p className="truncate text-xs leading-4 font-bold tracking-[0.4px]">{curso}</p>
     <p className="flex h-5 items-center gap-1 text-xs leading-4 tracking-[0.4px]">{matricula}
@@ -42,7 +43,7 @@ export function CartaoMatricula({ curso, matricula }: { curso: string; matricula
   </div>
 }
 
-export function CabecalhoPerfil({ nome, email, avatar, matriculas }: { nome: string; email: string; avatar: string; matriculas: { curso: string; numero: string }[] }) {
+export function CabecalhoPerfil({ nome, email, avatar, matriculas, estado = 'ok' }: { nome: string; email: string; avatar: string; matriculas: { curso: string; numero: string }[]; /** App: esqueleto enquanto carrega e erro Não foi possível carregar as matrículas. */ estado?: 'ok' | 'carregando' | 'erro' }) {
   return <header className="flex flex-col items-center gap-3 bg-[var(--edu-p-600)] px-4 pt-5 pb-4 text-white">
     <img src={avatar} alt={`Foto de ${nome}`} className="size-[120px] rounded-full object-cover" />
     <div className="flex w-full flex-col items-center">
@@ -51,7 +52,9 @@ export function CabecalhoPerfil({ nome, email, avatar, matriculas }: { nome: str
     </div>
     <div className="flex w-full flex-col gap-1">
       <p className="text-xs leading-4 tracking-[0.4px]">Matrículas </p>
-      <div className="flex gap-2">{matriculas.map((m) => <CartaoMatricula key={m.numero} curso={m.curso} matricula={m.numero} />)}</div>
+      {estado === 'carregando' && <div className="flex gap-2" role="status" aria-label="Carregando matrículas">{[0, 1].map((i) => <Skeleton key={i} className="h-[52px] flex-1 rounded-lg bg-black/10" />)}</div>}
+      {estado === 'erro' && <p role="alert" className="rounded-lg bg-black/10 p-2 text-xs leading-4 tracking-[0.4px]">Não foi possível carregar as matrículas</p>}
+      {estado === 'ok' && <div className="flex gap-2">{matriculas.map((m) => <CartaoMatricula key={m.numero} curso={m.curso} matricula={m.numero} />)}</div>}
     </div>
   </header>
 }
