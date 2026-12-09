@@ -25,6 +25,7 @@ import { LinhaDoTempo } from '../../design-system/componentes/etapas'
 import { NavTopoEE, type ItemTopo } from '../../design-system/componentes/nav-desktop'
 import { IconeCirculo } from '../../design-system/icones/icone-educa'
 import { rotasEstudante } from '../rotas-estudante'
+import { TelaCheiaDesktop } from '../tela-cheia-desktop'
 import { AbaFrequencia, AbaBoletim, AbaPlano, useFiltroFrequencia } from './abas-tecnico'
 import { ucsAprendiz } from './abas-aprendiz'
 import { AbaNiveis, AbaRegistros } from './competencia'
@@ -50,15 +51,13 @@ const esquema = (nivel: string) => niveisDesempenho[nivel] ?? 'info'
 function PaginaDesktop({ titulo, onVoltar, children }: { titulo: string; onVoltar: () => void; children: ReactNode }) {
   const navigate = useNavigate()
   const ir = (id: string) => { const rota = (rotasEstudante as Record<string, string>)[id]; if (rota) navigate(rota) }
-  // Tela inteira do Espaço do Estudante: cobre o menu lateral e o topo do sistema (AppShell), como as telas com telaCheia;
-  // as rotas são compartilhadas com os outros cursos, por isso não dá para marcar a rota inteira como telaCheia.
-  return <div className="fixed inset-0 z-40 overflow-y-auto bg-[#F2F4F6]">
+  return <TelaCheiaDesktop>
     <NavTopoEE itens={itensTopo} ativo="desempenho" onSelect={ir} />
     <main className="mx-auto flex w-[692px] max-w-full flex-col gap-4 pt-9 pb-12">
       <CabecalhoDesktop titulo={titulo} onVoltar={onVoltar} />
       {children}
     </main>
-  </div>
+  </TelaCheiaDesktop>
 }
 
 const abasDesktop = [

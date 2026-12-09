@@ -18,6 +18,7 @@ import { FolhaNoticia, type Noticia } from './folha-noticia'
 import { MenuMaisOpcoes } from './home-extras'
 import { aulas, matriculas, notas, posts } from './home-estudante-mobile'
 import { rotasEstudante } from './rotas-estudante'
+import { TelaCheiaDesktop } from './tela-cheia-desktop'
 import { useNavegarComTransicao } from './transicao'
 // Home do Estudante na versão desktop (Figma ↳ Estudante, seção Home, quadro "Home Padrão - Main" 96934:130053). Fica visível quando o
 // protótipo não está no modo mobile (`!modoMobile`, ver home-inicio.tsx). NavTopoEE (Início ativo) + cabeçalho com
@@ -54,9 +55,7 @@ export function HomeEstudanteDesktop() {
     { id: 'email', rotulo: 'E-mail estudantil', icone: <IconEmail aria-hidden /> },
     { id: 'biblioteca', rotulo: 'Biblioteca', icone: <IconLivro aria-hidden /> },
   ]
-  // Tela inteira: cobre o menu lateral e o topo do sistema (AppShell), como as outras telas desktop do Espaço do Estudante.
-  // `[&>*]:!mb-0` anula a margem de 20px que o educaui.css põe nos filhos de [data-screen-content] > *.
-  return <div className="fixed inset-0 z-40 overflow-y-auto bg-[#F2F4F6] [&>*]:!mb-0">
+  return <TelaCheiaDesktop>
     <NavTopoEE itens={itensTopo} ativo="inicio" onSelect={ir} usuario={{ src: fotoAvatar }} />
     <CabecalhoHomeEE nome="Seu nome aqui" foto={fotoAvatar} matriculas={matriculas} matricula={matricula} onMatricula={setMatricula} atalhos={atalhos} avisos={avisos}
       onVerTudo={() => ir('notificacoes')} />
@@ -79,5 +78,5 @@ export function HomeEstudanteDesktop() {
     <RodapeInstitucional variante="claro" className="mt-8" />
     <MenuMaisOpcoes key={menu ? 'aberto' : 'fechado'} aberto={menu} onFechar={() => setMenu(false)} />
     <FolhaNoticia noticia={aberta} onFechar={() => setAberta(null)} />
-  </div>
+  </TelaCheiaDesktop>
 }
