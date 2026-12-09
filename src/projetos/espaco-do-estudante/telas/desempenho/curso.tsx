@@ -16,6 +16,7 @@ import { AbaNiveis, AbaRegistros } from './competencia'
 import { CursoAprendizDesktop } from './competencia-desktop'
 import { AbaAac, avaliacoesGraduacao, criteriosGraduacao, ucsGraduacao } from './abas-graduacao'
 import { cenarios, type IdCenario } from './dados'
+import { useAbaNaUrl } from './use-aba-url'
 // Desempenho do curso (Figma ↳ Estudante › Desempenho: [local] Header Desempenho + abas de cada cenário). A barra do
 // topo fica fixa na cor principal; Voltar sai pela direita para a lista. As abas trocam na hora (como no Figma).
 // Barra "Cards Desempenho": seletor de período (abre a folha Período) e, no Boletim, "Baixar boletim do período" (abre o
@@ -23,11 +24,11 @@ import { cenarios, type IdCenario } from './dados'
 // Endereço: /desempenho/curso?curso=tecnico|tecnico-conceito|ensino-medio|jovem-aprendiz|graduacao|indice&aba=…
 // Os cursos vêm da lista (cursosDoPerfil, conforme o perfil na casca); o estado de preview só traz variações de tela.
 const rotuloBaixar: Partial<Record<IdCenario, string>> = { tecnico: 'Baixar boletim do período', 'jovem-aprendiz': 'Baixar Boletim do Período', graduacao: 'Baixar boletim' }
-// Recria a tela quando o endereço ou o estado de preview mudam (abre na aba pedida, com o curso certo)
+// Recria a tela quando o curso ou o estado de preview mudam; a aba fica no endereço (useAbaNaUrl) para o Voltar das telas internas retornar à mesma aba
 export default function DesempenhoCurso() {
   const [params] = useSearchParams()
   const status = useScreenStatus()
-  return <DesempenhoCursoTela key={`${params.get('curso')}|${params.get('aba')}|${status}`} />
+  return <DesempenhoCursoTela key={`${params.get('curso')}|${status}`} />
 }
 function DesempenhoCursoTela() {
   const navegar = useNavegarComTransicao()
@@ -38,7 +39,7 @@ function DesempenhoCursoTela() {
   const abas = cenario.abas
   // Cada curso abre na sua aba inicial (Figma: ensino médio no RA, Índice na própria aba, conceito nas Notas)
   const abaInicial = params.get('aba') ?? cenario.abaInicial ?? 'boletim'
-  const [aba, setAba] = useState(abas.some((a) => a.id === abaInicial) ? abaInicial : abas[0].id)
+  const [aba, setAba] = useAbaNaUrl('aba', abas.some((a) => a.id === abaInicial) ? abaInicial : abas[0].id, abas.map((a) => a.id))
   const atual = abas.find((a) => a.id === aba) ?? abas[0]
   const periodo = usePeriodo()
   const [baixar, setBaixar] = useState(false)

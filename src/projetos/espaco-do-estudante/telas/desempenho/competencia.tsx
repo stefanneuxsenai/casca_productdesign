@@ -13,6 +13,7 @@ import imagemBoletim from '../../design-system/ilustracoes/img/desempenho/boleti
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
 import { DesempenhoNiveisDesktop } from './competencia-desktop'
+import { useAbaNaUrl } from './use-aba-url'
 import { complementares, descricaoCapacidade, instrumentos, niveisDesempenho, significadoNiveis, registrosPedagogicos, ucsCompetencia, type Instrumento } from './dados-tecnico'
 // Avaliação por competência (Figma ↳ Estudante › Desempenho › seção "Avaliação por competência AI" 98487:131570, perfil
 // Aprendizagem Industrial; antes eram as seções "Avaliação por competência (AI)", "Níveis de desempenho" e "Registros Pedagógicos"):
@@ -55,7 +56,7 @@ function DesempenhoNiveisMobile() {
   const navegar = useNavegarComTransicao()
   const [params] = useSearchParams()
   const uc = ucsCompetencia.find((u) => u.id === params.get('uc') && u.desempenho) ?? ucsCompetencia[0]
-  const [aba, setAba] = useState(params.get('tipo') === 'complementar' ? 'complementar' : 'instrumentos')
+  const [aba, setAba] = useAbaNaUrl('tipo', params.get('tipo') === 'complementar' ? 'complementar' : 'instrumentos', ['instrumentos', 'complementar'])
   const [info, setInfo] = useState(false)
   const lista = aba === 'instrumentos' ? instrumentos : complementares
   const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(`${rotasEstudante.desempenhoCurso}?curso=jovem-aprendiz&aba=niveis`, 'sair'))

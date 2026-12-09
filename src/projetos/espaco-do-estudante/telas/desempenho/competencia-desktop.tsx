@@ -28,6 +28,7 @@ import { AbaFrequencia, AbaBoletim, AbaPlano, useFiltroFrequencia } from './abas
 import { ucsAprendiz } from './abas-aprendiz'
 import { AbaNiveis, AbaRegistros } from './competencia'
 import type { Cenario } from './dados'
+import { useAbaNaUrl } from './use-aba-url'
 import { complementares, descricaoCapacidade, historicoStatusUc, instrumentos, niveisDesempenho, significadoNiveis, ucsCompetencia, type Instrumento } from './dados-tecnico'
 // Avaliação por competência (AI) na versão desktop (Figma ↳ Estudante › Desempenho › seção "Avaliação por competência AI"
 // 98628:107088): barra do topo NavTopoEE (Desempenho ativo), coluna central de 692px sobre #F2F4F6 e, dentro dela, os mesmos
@@ -66,7 +67,7 @@ const abasDesktop = [
 
 export function CursoAprendizDesktop({ cenario, abaInicial }: { cenario: Cenario; abaInicial?: string }) {
   const navigate = useNavigate()
-  const [aba, setAba] = useState(abasDesktop.some((a) => a.id === abaInicial) ? abaInicial! : 'boletim')
+  const [aba, setAba] = useAbaNaUrl('aba', abasDesktop.some((a) => a.id === abaInicial) ? abaInicial! : 'boletim', abasDesktop.map((a) => a.id))
   const periodo = usePeriodo()
   const frequencia = useFiltroFrequencia()
   const c = cenario.cabecalho
