@@ -42,6 +42,7 @@ export default function FinanceiroContrato() {
           <dl className="flex flex-col gap-2 text-xs leading-4">
             {linha('Data do Contrato:', c.data)}
             {linha('Vencimento:', c.vencimento)}
+            {linha('Valor do contrato:', c.total)}
             {linha('Parcelas:', c.parcelas)}
             <div className="flex gap-1.5"><dt className="w-[77px] shrink-0 tracking-[0.4px] text-[#444655]">Política de Desconto</dt><dd className="ml-auto max-w-[213px] min-w-0 font-medium tracking-[0.5px] text-[#15161F]">{c.politica}</dd></div>
           </dl>

@@ -1,7 +1,7 @@
 import type { CartaoSalvo, Cobranca, SituacaoCobranca } from '../../design-system/componentes/financeiro'
 // Dados fictícios do Financeiro (Figma ↳ Estudante › Financeiro - NOVO, nó 96862:44806). As 4 primeiras cobranças são
 // as do quadro "Financeiro" (44807); as vencidas de 06/09 e 02/09 completam o "Filtro aplicado" (44839) e as pagas
-// fecham o Resumo (10 pagos, 03 vencidos, 02 a vencer — "A vencer" soma as aguardando).
+// fecham o Resumo (10 pagos, 03 vencidos, 01 a vencer, 01 aguardando; no app "Aguardando" é uma situação à parte).
 const linha = '894946189498465156489166548964631668'
 const sistemas = 'Técnico em Desenvolvimento de Sistemas'
 const jogos = 'Técnico em Desenvolvimento de jogos'
@@ -14,12 +14,12 @@ export type CobrancaFin = Cobranca & { cursoFiltro: string }
 export const codigoBoleto = 'SGN-01024508978-CM-2276597040-981197'
 export const cartaoPadrao = { apelido: 'Cartão pessoal', final: '123' }
 export const cobrancas: CobrancaFin[] = [
-  { id: 'c1', situacao: 'A vencer', parcela: '5/5', linha, vencimento: '20/09/2024', prazo: 'Em 10 dias', valor: 'R$ 333,00', via: 'Pix', curso: dicaSistemas, cursoFiltro: sistemas, acoes: ['qrcode', 'boleto'] },
+  { id: 'c1', situacao: 'A vencer', parcela: '5/5', linha, vencimento: '20/09/2024', prazo: 'Em 10 dias', valor: 'R$ 333,00', via: 'Pix', curso: dicaSistemas, cursoFiltro: sistemas, acoes: ['qrcode', 'boleto'], desconto: 'R$ 20,00' },
   { id: 'c2', situacao: 'Aguardando', parcela: '2/5', linha, vencimento: '30/10/2024', valor: 'R$ 333,00', via: 'Cartão de Credito', curso: dicaJogos, cursoFiltro: jogos, acoes: ['cartao', 'qrcode', 'boleto'] },
-  { id: 'c3', situacao: 'Vencida', parcela: '3/5', linha, vencimento: '05/09/2024', valor: 'R$ 333,00', via: 'Cartão de Credito', curso: dicaSistemas, cursoFiltro: sistemas, acoes: ['cartao', 'qrcode', 'boleto'] },
+  { id: 'c3', situacao: 'Vencida', parcela: '3/5', linha, vencimento: '05/09/2024', prazo: 'Há 5 dias', valor: 'R$ 333,00', via: 'Cartão de Credito', curso: dicaSistemas, cursoFiltro: sistemas, acoes: ['pagar', 'cartao', 'qrcode', 'boleto'] },
   paga('c4', '01/08/2024', '5/5', 'Cartão de Credito'),
-  { id: 'c5', situacao: 'Vencida', parcela: '3/5', linha, vencimento: '06/09/2024', valor: 'R$ 333,00', via: 'Boleto', curso: dicaJogos, cursoFiltro: jogos, acoes: ['cartao', 'qrcode', 'boleto'] },
-  { id: 'c6', situacao: 'Vencida', parcela: '3/5', linha, vencimento: '02/09/2024', valor: 'R$ 333,00', via: 'Cartão de Credito', curso: dicaSistemas, cursoFiltro: sistemas, acoes: ['cartao', 'boleto'] },
+  { id: 'c5', situacao: 'Vencida', parcela: '3/5', linha, vencimento: '06/09/2024', prazo: 'Há 4 dias', valor: 'R$ 333,00', via: 'Boleto', curso: dicaJogos, cursoFiltro: jogos, acoes: ['cartao', 'qrcode', 'boleto'] },
+  { id: 'c6', situacao: 'Vencida', parcela: '3/5', linha, vencimento: '02/09/2024', prazo: 'Há 8 dias', valor: 'R$ 333,00', via: 'Cartão de Credito', curso: dicaSistemas, cursoFiltro: sistemas, acoes: ['pagar', 'cartao', 'boleto'], alteracaoPendente: true },
   paga('c7', '01/07/2024', '4/5', 'Cartão de Credito'),
   paga('c8', '01/06/2024', '3/5', 'Cartão de crédito recorrente'),
   paga('c9', '01/05/2024', '2/5', 'Cartão de crédito recorrente'),
@@ -48,11 +48,15 @@ export function filtrarCobrancas(lista: CobrancaFin[], f: FiltroFinanceiro) {
     && (f.metodo === 'Todos' || (f.metodo === 'Cartão de crédito' ? c.via === 'Cartão de Credito' : f.metodo === 'Boleto/Pix' ? c.via === 'Boleto' || c.via === 'Pix' : c.via === f.metodo)))
   return qtdFiltros(f) ? [...r].sort((a, b) => data(b.vencimento).localeCompare(data(a.vencimento))) : r
 }
+// App (resumo_widget): "Aguardando" é uma situação própria, separada de "A vencer"
 export const resumo = (lista: CobrancaFin[]) => ({
   pagos: lista.filter((c) => c.situacao === 'Pago').length,
   vencidos: lista.filter((c) => c.situacao === 'Vencida').length,
-  aVencer: lista.filter((c) => c.situacao === 'A vencer' || c.situacao === 'Aguardando').length,
+  aVencer: lista.filter((c) => c.situacao === 'A vencer').length,
+  aguardando: lista.filter((c) => c.situacao === 'Aguardando').length,
 })
+// Comunicado de prorrogação (comunicado_prorrogacao_widget do app), na lista de contratos vigentes
+export const comunicado = { dataEnvio: '12/09/2024', enviadoPara: 'exemplo.conta@gmail.com' }
 // Meus cartões (Gestão de Cartões 44863): cartões salvos em serviços do SENAI e do SESI ({apelido} e 1234 no Figma)
 export const cartoesIniciais: { senai: CartaoSalvo[]; sesi: CartaoSalvo[] } = {
   senai: [{ id: 's1', apelido: 'Cartão pessoal', final: '1234' }, { id: 's2', apelido: 'Cartão da empresa', final: '5678' }, { id: 's3', apelido: 'Cartão do responsável', final: '9012' }],

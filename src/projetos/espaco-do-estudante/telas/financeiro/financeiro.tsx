@@ -6,11 +6,14 @@ import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import IconBaixar from '~icons/material-symbols/download-rounded'
 import IconFiltro from '~icons/material-symbols/filter-list-rounded'
-import { AbasPilula } from '../../design-system/componentes/abas'
+import { toast } from 'sonner'
+import { Skeleton } from '@/components/ui/skeleton'
+import { AbasM3 } from '../../design-system/componentes/abas-m3'
+import { ErroCarregar } from '../../design-system/componentes/home-desktop'
 import { ChipFiltro } from '../../design-system/componentes/chips'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { BarraAcoes, BotaoCheio, CampoSelecao, VisualizadorBoletim } from '../../design-system/componentes/desempenho-conteudo'
-import { AvisoInfo, CaixaSelecao, CartaoCobranca, CartaoContrato, DialogoExcluirCartao, DialogoQrCode, FolhaCartaoVinculado, FolhaNovoCartao, GrupoCartoes, ResumoCobrancas, type AcaoCobranca, type CartaoSalvo } from '../../design-system/componentes/financeiro'
+import { AvisoInfo, CaixaSelecao, CartaoCobranca, CartaoComunicado, CartaoContrato, DialogoExcluirCartao, DialogoPagarComCartao, DialogoQrCode, FolhaCartaoVinculado, FolhaNovoCartao, GrupoCartoes, ResumoCobrancas, type AcaoCobranca, type CartaoSalvo } from '../../design-system/componentes/financeiro'
 import { Marca } from '../../design-system/marca/marca'
 import { salvarCartoes, useCartoes } from './cartoes'
 import { DialogoConfirmacao } from '../../design-system/componentes/desempenho-regime'
@@ -21,17 +24,19 @@ import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { RodapeEstudante } from '../navegacao-estudante'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
-import { cartaoPadrao, cobrancas, contratos, codigoBoleto, filtrarCobrancas, filtroPadrao, opcoesAno, opcoesCursos, opcoesExibir, opcoesMetodo, qtdFiltros, resumo, type CobrancaFin, type FiltroFinanceiro } from './dados'
+import { cartaoPadrao, cobrancas, comunicado, contratos, codigoBoleto, filtrarCobrancas, filtroPadrao, opcoesAno, opcoesCursos, opcoesExibir, opcoesMetodo, qtdFiltros, resumo, type CobrancaFin, type FiltroFinanceiro } from './dados'
 import { FaixaContexto } from '../faixa-contexto'
 import { cobrancasDoDependente, useDependenteAtual, useViaDependente } from '../dependentes/dados'
 // Financeiro (Figma ↳ Estudante › Financeiro - NOVO: Financeiro 44807, Filtro aplicado 44839, folhas Filtrar 45047 /
-// 45076, menu de cursos 45030, dica 45105). Topo branco com Voltar (sai pela direita para a Home), abas em pílula
-// Cobranças · Meus cartões · Contratos vigentes (trocam na hora), IRPF e Filtrar, seleção das cobranças, Resumo, aviso e
-// as cobranças. O filtro filtra de verdade; "Filtrar (n)" mostra quantos critérios estão ativos.
-// Endereço: /financeiro?aba=cobrancas|cartoes|contratos · estado de preview "vazio": sem cobranças.
-const abas = [{ id: 'cobrancas', rotulo: 'Cobranças' }, { id: 'cartoes', rotulo: 'Meus cartões' }, { id: 'contratos', rotulo: 'Contratos vigentes' }]
+// 45076, menu de cursos 45030, dica 45105). Topo branco com Voltar (sai pela direita para a Home), abas do app (TabBar
+// M3) Cobranças · Meus Cartões · Contratos vigentes (trocam na hora), IRPF e Filtrar, seleção das cobranças, Resumo, aviso
+// e as cobranças. O filtro filtra de verdade; "Filtrar (n)" mostra quantos critérios estão ativos. "Baixar selecionados"
+// avisa por toast (sucesso, parcial ou erro) como no app. Ações da cobrança seguem o Figma (ícones), com "Pagar agora" do app.
+// Endereço: /financeiro?aba=cobrancas|cartoes|contratos · estados de preview: vazio, sem-contratos, carregando e erro.
+const abas = [{ id: 'cobrancas', rotulo: 'Cobranças' }, { id: 'cartoes', rotulo: 'Meus Cartões' }, { id: 'contratos', rotulo: 'Contratos vigentes' }]
 export default function Financeiro() {
   const navegar = useNavegarComTransicao()
+  const status = useScreenStatus()
   const [params] = useSearchParams()
   const [aba, setAba] = useState(abas.some((a) => a.id === params.get('aba')) ? params.get('aba')! : 'cobrancas')
   return <>
@@ -39,8 +44,10 @@ export default function Financeiro() {
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={<RodapeEstudante ativo="financeiro" />}>
       <BarraTopoApp titulo="Financeiro" cor="branca" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
       <FaixaContexto />
-      <div className="bg-white px-4 py-2"><AbasPilula abas={abas} valor={aba} onChange={setAba} rotulo="Seções do financeiro" className="-mx-4 px-4" /></div>
-      {aba === 'cobrancas' ? <Cobrancas />
+      <AbasM3 abas={abas} valor={aba} onChange={setAba} rotulo="Seções do financeiro" className="bg-white" />
+      {status === 'carregando' ? <div role="status" aria-label="Carregando" className="flex flex-col gap-2 p-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28 w-full rounded-xl bg-[#DADBDD]" />)}</div>
+        : status === 'erro' ? <ErroCarregar className="p-8" />
+        : aba === 'cobrancas' ? <Cobrancas />
         : aba === 'cartoes' ? <MeusCartoes />
         : <Contratos />}
     </TelaMobile>
@@ -62,8 +69,16 @@ function Cobrancas() {
   const [acao, setAcao] = useState<{ tipo: AcaoCobranca; cobranca: CobrancaFin } | undefined>()
   const [ultima, setUltima] = useState<{ tipo: AcaoCobranca; cobranca: CobrancaFin }>({ tipo: 'boleto', cobranca: cobrancas[0] })
   const abrir = (tipo: AcaoCobranca, cobranca: CobrancaFin) => { setUltima({ tipo, cobranca }); setAcao({ tipo, cobranca }) }
-  const [aviso, setAviso] = useState<number | undefined>()
   const qtdMarcadas = lista.filter((c) => selecionadas.has(c.id)).length
+  const cartoesSalvos = useCartoes()
+  // App (cobrancas_tab): só cobranças com boleto entram no arquivo; toasts de sucesso, download parcial e erro
+  const baixarSelecionados = () => {
+    const marcadas = lista.filter((c) => selecionadas.has(c.id))
+    const boletos = marcadas.filter((c) => c.via === 'Boleto')
+    if (!boletos.length) toast.error('Erro', { description: 'Não foi possível baixar os boletos selecionados.' })
+    else if (boletos.length < marcadas.length) toast.warning('Download parcial', { description: `${boletos.length} de ${marcadas.length} boletos foram incluídos no arquivo.` })
+    else toast.success('Sucesso', { description: 'Boletos baixados em boletos.zip.' })
+  }
   const marcar = (id: string, v: boolean) => setSelecionadas((s) => { const r = new Set(s); if (v) r.add(id); else r.delete(id); return r })
   return <>
     {/* IRPF (sem destino no Figma) e Filtrar */}
@@ -77,7 +92,7 @@ function Cobrancas() {
           <CaixaSelecao marcado={todasMarcadas} parcial={algumaMarcada} rotulo="Selecionar todos" onChange={(v) => setSelecionadas(v ? new Set(lista.map((c) => c.id)) : new Set())} />
           <span aria-hidden>Selecionar todos</span>
         </label>
-        <Button variant="outline" size="sm" onClick={() => setAviso(qtdMarcadas)} className="min-w-[160px] shrink-0 whitespace-nowrap">Baixar selecionados</Button>
+        <Button variant="outline" size="sm" disabled={!qtdMarcadas} onClick={baixarSelecionados} className="min-w-[160px] shrink-0 whitespace-nowrap">Baixar selecionados</Button>
       </div>
       <ResumoCobrancas {...resumo(todas)} />
       <AvisoInfo titulo="Alterações na forma de pagamento apenas na versão web." texto="Acesse pelo navegador para continuar." />
@@ -87,10 +102,10 @@ function Cobrancas() {
     </div>
     {/* Ações da cobrança: boleto (44991), QR-code (45015) e cartão vinculado (45106) */}
     <VisualizadorBoletim aberto={acao?.tipo === 'boleto'} onFechar={() => setAcao(undefined)} titulo={codigoBoleto} imagem={imagemBoleto} documento="boleto" />
-    <DialogoQrCode aberto={acao?.tipo === 'qrcode'} onFechar={() => setAcao(undefined)} imagem={imagemQr} codigo={ultima.cobranca.linha} />
+    <DialogoQrCode aberto={acao?.tipo === 'qrcode'} onFechar={() => setAcao(undefined)} imagem={imagemQr} codigo={ultima.cobranca.linha} valor={ultima.cobranca.valor} />
+    <DialogoPagarComCartao aberto={acao?.tipo === 'pagar'} onFechar={() => setAcao(undefined)} cartoes={[...cartoesSalvos.senai, ...cartoesSalvos.sesi]} valor={ultima.cobranca.valor} onPagar={() => { setAcao(undefined); toast.success('Pagamento lançado, aguarde atualização no sistema!') }} />
     <FolhaCartaoVinculado aberto={acao?.tipo === 'cartao'} onFechar={() => setAcao(undefined)} vencimento={ultima.cobranca.vencimento} parcela={ultima.cobranca.valor} cartao={cartaoPadrao} />
-    {/* Baixar selecionados (sem destino no Figma): aviso do download, ou pede para selecionar */}
-    <DialogoConfirmacao aberto={aviso !== undefined} onFechar={() => setAviso(undefined)} tipo={aviso ? 'positivo' : 'negativo'} titulo={aviso ? `Download de ${aviso} ${aviso === 1 ? 'cobrança iniciado' : 'cobranças iniciado'}` : 'Selecione ao menos uma cobrança para baixar'} />
+
     <FolhaFiltro key={String(folha)} aberto={folha} valor={filtro} onFechar={() => setFolha(false)} onAplicar={(f) => { setFiltro(f); setSelecionadas(new Set()); setFolha(false) }} />
   </>
 }
@@ -100,10 +115,10 @@ function Cobrancas() {
 function Contratos() {
   const navegar = useNavegarComTransicao()
   if (useScreenStatus() === 'sem-contratos') return <div className="flex flex-col items-center gap-4 p-8"><Ilustracao nome="vazio-registro" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum contrato vigente disponível</p></div>
-  return <div className="flex flex-col gap-2 p-4">{contratos.map((c) => <CartaoContrato key={c.id} instituicao={c.instituicao} turma={`${c.curso} - ${c.turma}`} matricula={c.matricula} onClick={() => navegar(`${rotasEstudante.financeiroContrato}?id=${c.id}`, 'entrar')} />)}</div>
+  return <div className="flex flex-col gap-2 p-4"><CartaoComunicado dataEnvio={comunicado.dataEnvio} enviadoPara={comunicado.enviadoPara} />{contratos.map((c) => <CartaoContrato key={c.id} instituicao={c.instituicao} turma={`${c.curso} - ${c.turma}`} matricula={c.matricula} onClick={() => navegar(`${rotasEstudante.financeiroContrato}?id=${c.id}`, 'entrar')} />)}</div>
 }
 
-// Meus cartões (Gestão de Cartões 44863 / 44878): grupos SENAI e SESI; "Excluir" confirma no diálogo 44995 e "Novo
+// Meus cartões (Gestão de Cartões 44863 / 44878): grupos SENAI e SESI; "Inativar" (app; Figma: "Excluir") confirma no diálogo 44995 e "Novo
 // cartão" abre a folha 44992 (o cartão salvo entra no grupo de onde a folha foi aberta). Os cartões ficam guardados
 // enquanto o protótipo está aberto.
 function MeusCartoes() {
@@ -111,12 +126,14 @@ function MeusCartoes() {
   const [novo, setNovo] = useState<'senai' | 'sesi' | undefined>()
   const [excluir, setExcluir] = useState<{ grupo: 'senai' | 'sesi'; cartao: CartaoSalvo } | undefined>()
   const [vez, setVez] = useState(0) // recria a folha (campos limpos) a cada abertura
+  const [cadastrado, setCadastrado] = useState(false)
   const abrirNovo = (g: 'senai' | 'sesi') => { setVez((v) => v + 1); setNovo(g) }
   const atualizar = salvarCartoes
   return <div className="flex flex-col gap-2 p-4">
     <GrupoCartoes instituicao="SENAI" logo={<Marca nome="senai" altura={22} />} cartoes={cartoes.senai} onExcluir={(cartao) => setExcluir({ grupo: 'senai', cartao })} onNovo={() => abrirNovo('senai')} />
     <GrupoCartoes instituicao="SESI" logo={<Marca nome="sesi" altura={24} />} cartoes={cartoes.sesi} onExcluir={(cartao) => setExcluir({ grupo: 'sesi', cartao })} onNovo={() => abrirNovo('sesi')} />
-    <FolhaNovoCartao key={vez} aberto={!!novo} onFechar={() => setNovo(undefined)} onSalvar={(c) => { if (novo) atualizar({ ...cartoes, [novo]: [...cartoes[novo], { id: `n${Date.now()}`, ...c }] }); setNovo(undefined) }} />
+    <FolhaNovoCartao key={vez} aberto={!!novo} onFechar={() => setNovo(undefined)} onSalvar={(c) => { if (novo) atualizar({ ...cartoes, [novo]: [...cartoes[novo], { id: `n${Date.now()}`, ...c }] }); setNovo(undefined); setCadastrado(true) }} />
+    <DialogoConfirmacao aberto={cadastrado} onFechar={() => setCadastrado(false)} titulo="Cartão cadastrado" texto="O cartão foi cadastrado com sucesso." />
     <DialogoExcluirCartao cartao={excluir?.cartao} onFechar={() => setExcluir(undefined)} onExcluir={() => { if (excluir) atualizar({ ...cartoes, [excluir.grupo]: cartoes[excluir.grupo].filter((c) => c.id !== excluir.cartao.id) }); setExcluir(undefined) }} />
   </div>
 }
@@ -130,7 +147,7 @@ function FolhaFiltro({ aberto, valor, onFechar, onAplicar }: { aberto: boolean; 
   </div>
   return <FolhaModal aberto={aberto} onFechar={onFechar} titulo="Filtrar" divisoria className="rounded-t-2xl"
     rodape={<BarraAcoes>
-      <Button variant="outline" onClick={() => onAplicar(filtroPadrao)}>Limpar filtro</Button>
+      <Button variant="outline" onClick={() => onAplicar(filtroPadrao)}>Limpar Filtro</Button>
       <BotaoCheio onClick={() => onAplicar(f)}>Aplicar</BotaoCheio>
     </BarraAcoes>}>
     <div className="flex flex-col gap-4 p-4">

@@ -1,11 +1,14 @@
 import { Alerta } from '@/components/ui/alert'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { toast } from 'sonner'
 import { CaixaSelecao } from './caixa-selecao'
 import IconCopiar from '~icons/material-symbols/content-copy-rounded'
 import IconCopiado from '~icons/material-symbols/check-rounded'
 import IconInfo from '~icons/material-symbols/info-rounded'
 import IconQr from '~icons/material-symbols/qr-code-rounded'
+import IconCartao from '~icons/material-symbols/credit-card-outline'
+import IconEstrela from '~icons/material-symbols/star-rounded'
 import IconBaixar from '~icons/material-symbols/download-rounded'
 import IconVer from '~icons/material-symbols/visibility-rounded'
 import IconAdicionar from '~icons/material-symbols/add-rounded'
@@ -29,14 +32,15 @@ import { FolhaModal } from './folha-modal'
 
 export { CaixaSelecao }
 
-export const coresCobranca = { pagos: '#27862C', vencido: '#D41F1F', aVencer: '#BB6401' } as const
-export function ResumoCobrancas({ pagos, vencidos, aVencer }: { pagos: number; vencidos: number; aVencer: number }) {
-  const total = pagos + vencidos + aVencer || 1
+export const coresCobranca = { pagos: '#27862C', vencido: '#D41F1F', aVencer: '#BB6401', aguardando: 'var(--edu-p-600)' } as const
+/** App (resumo_widget): só entram na barra e na legenda as situações que têm cobrança; "Aguardando" é separada de "A vencer". */
+export function ResumoCobrancas({ pagos, vencidos, aVencer, aguardando = 0 }: { pagos: number; vencidos: number; aVencer: number; aguardando?: number }) {
+  const total = pagos + vencidos + aVencer + aguardando || 1
   const dd = (n: number) => String(n).padStart(2, '0') // Figma: "10 Pagos", "03 Vencido", "02 A vencer"
-  const itens = [{ n: pagos, rotulo: 'Pagos', cor: coresCobranca.pagos, num: dd(pagos) }, { n: vencidos, rotulo: 'Vencido', cor: coresCobranca.vencido, num: dd(vencidos) }, { n: aVencer, rotulo: 'A vencer', cor: coresCobranca.aVencer, num: dd(aVencer) }]
+  const itens = [{ n: pagos, rotulo: 'Pagos', cor: coresCobranca.pagos, num: dd(pagos) }, { n: aVencer, rotulo: 'A vencer', cor: coresCobranca.aVencer, num: dd(aVencer) }, { n: aguardando, rotulo: 'Aguardando', cor: coresCobranca.aguardando, num: dd(aguardando) }, { n: vencidos, rotulo: 'Vencido', cor: coresCobranca.vencido, num: dd(vencidos) }].filter((i) => i.n > 0)
   return <section className="flex flex-col gap-3 rounded-xl bg-white px-4 py-2">
     <h2 className="text-sm leading-5 !font-normal tracking-[0.25px] !text-[#15161F]">Resumo</h2>
-    <div className="flex h-2 overflow-hidden rounded-full" role="img" aria-label={`${pagos} pagos, ${vencidos} vencidos, ${aVencer} a vencer`}>{itens.map((i) => <span key={i.rotulo} style={{ width: `${(i.n / total) * 100}%`, background: i.cor }} />)}</div>
+    <div className="flex h-2 overflow-hidden rounded-full" role="img" aria-label={`${pagos} pagos, ${vencidos} vencidos, ${aVencer} a vencer, ${aguardando} aguardando`}>{itens.map((i) => <span key={i.rotulo} style={{ width: `${(i.n / total) * 100}%`, background: i.cor }} />)}</div>
     <div className="flex items-center justify-between gap-3 text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{itens.map((i) => <span key={i.rotulo} className="flex items-center gap-1"><span aria-hidden className="size-2 rounded-full" style={{ background: i.cor }} />{i.num} {i.rotulo}</span>)}</div>
   </section>
 }
@@ -67,14 +71,22 @@ export function DicaCurso({ texto, children }: { texto: string; children: (abrir
 
 export type SituacaoCobranca = 'A vencer' | 'Aguardando' | 'Vencida' | 'Pago' | 'Cancelado'
 export const esquemaCobranca: Record<SituacaoCobranca, EsquemaEtiqueta> = { 'A vencer': 'aviso', Aguardando: 'marca', Vencida: 'perigo', Pago: 'positivo', Cancelado: 'neutro' }
-export type AcaoCobranca = 'cartao' | 'qrcode' | 'boleto'
-export type Cobranca = { id: string; situacao: SituacaoCobranca; parcela: string; linha: string; vencimento: string; prazo?: string; valor: string; via: string; curso: string; acoes: AcaoCobranca[] }
-const iconeAcao = { cartao: IconVer, qrcode: IconQr, boleto: IconBaixar }
-const rotuloAcao = { cartao: 'Ver cartão vinculado', qrcode: 'Pagar com QR-code', boleto: 'Ver boleto' }
+export type AcaoCobranca = 'pagar' | 'cartao' | 'qrcode' | 'boleto'
+/** `desconto`: selo "Pague até {vencimento} e ganhe {desconto} de desconto"; `alteracaoPendente`: ações de pagamento desabilitadas (app). */
+export type Cobranca = { id: string; situacao: SituacaoCobranca; parcela: string; linha: string; vencimento: string; prazo?: string; valor: string; via: string; curso: string; acoes: AcaoCobranca[]; desconto?: string; alteracaoPendente?: boolean }
+const iconeAcao = { pagar: IconCartao, cartao: IconVer, qrcode: IconQr, boleto: IconBaixar }
+const rotuloAcao = { pagar: 'Pagar agora', cartao: 'Ver cartão vinculado', qrcode: 'Pagar com QR-code', boleto: 'Ver boleto' }
+const dicaPendente = 'Pagamento indisponível enquanto a alteração da forma de pagamento estiver pendente'
 
 export function CartaoCobranca({ cobranca: c, selecionada, onSelecionar, onAcao, onVerValor }: { cobranca: Cobranca; selecionada: boolean; onSelecionar: (v: boolean) => void; onAcao?: (acao: AcaoCobranca) => void; onVerValor?: () => void }) {
   const [copiado, setCopiado] = useState(false)
-  const copiar = () => { navigator.clipboard?.writeText(c.linha).catch(() => undefined); setCopiado(true); setTimeout(() => setCopiado(false), 1500) }
+  // App (cobranca_widget): toast de cópia conforme a forma de pagamento
+  const copiar = () => {
+    navigator.clipboard?.writeText(c.linha).catch(() => undefined); setCopiado(true); setTimeout(() => setCopiado(false), 1500)
+    if (c.via === 'Boleto') toast.success('Código do boleto copiado', { description: 'O código do boleto foi copiado para a área de transferência.' })
+    else if (c.via === 'Pix') toast.success('Código Pix copiado', { description: 'O código Pix foi copiado para a área de transferência.' })
+    else toast.success('Código copiado', { description: 'O número do documento foi copiado para a área de transferência.' })
+  }
   return <article className="flex flex-col rounded-xl bg-white">
     <div className="flex flex-col gap-3 border-b border-[#E1E7F8] p-3">
       <div className="flex h-5 items-center justify-between gap-3">
@@ -94,19 +106,20 @@ export function CartaoCobranca({ cobranca: c, selecionada, onSelecionar, onAcao,
         </span>
         <button type="button" onClick={onVerValor} className="shrink-0 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F]">{c.valor}</button>
       </div>
+      {c.desconto && <p className="flex items-center gap-1 rounded-full bg-[#D0FFD2] px-2 py-1 text-xs leading-4 font-medium tracking-[0.4px] text-[#27862C]"><IconEstrela className="size-4 shrink-0" aria-hidden />Pague até {c.vencimento} e ganhe {c.desconto} de desconto</p>}
     </div>
     <div className="flex items-center justify-between gap-2 px-3 pt-2 pb-3">
-      <span className="flex flex-col gap-1 text-xs leading-4"><span className="tracking-[0.4px] text-[#444655]">Pagamento via:</span><span className="font-medium tracking-[0.5px] text-[#15161F]">{c.via}</span></span>
-      <span className="flex gap-2">{c.acoes.map((a) => { const Icone = iconeAcao[a]; return <button key={a} type="button" aria-label={rotuloAcao[a]} title={rotuloAcao[a]} onClick={() => onAcao?.(a)} className="grid h-[30px] w-[50px] place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-800)] active:bg-[#F2F4F6]"><Icone className="size-[18px]" /></button> })}</span>
+      <span className="flex flex-col gap-1 text-xs leading-4"><span className="tracking-[0.4px] text-[#444655]">Pagamento via:</span><span className="font-medium tracking-[0.5px] text-[#15161F]">{c.via}</span>{c.alteracaoPendente && <span className="tracking-[0.4px] text-[#BB6401]">Alteração da forma de pagamento já solicitada</span>}</span>
+      <span className="flex gap-2">{c.acoes.map((a) => { const Icone = iconeAcao[a]; const bloqueada = !!c.alteracaoPendente && a !== 'cartao'; return <button key={a} type="button" aria-label={rotuloAcao[a]} title={bloqueada ? dicaPendente : rotuloAcao[a]} disabled={bloqueada} onClick={() => onAcao?.(a)} className="grid h-[30px] w-[50px] place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-800)] active:bg-[#F2F4F6] disabled:cursor-not-allowed disabled:opacity-40"><Icone className="size-[18px]" /></button> })}</span>
     </div>
   </article>
 }
 
 /** Modal - pagar com qr code (45015): diálogo centrado 328px, raio 18, QR com contorno, instrução, copiar e compartilhar. */
-export function DialogoQrCode({ aberto, onFechar, imagem, codigo }: { aberto: boolean; onFechar: () => void; imagem: string; codigo: string }) {
+export function DialogoQrCode({ aberto, onFechar, imagem, codigo, valor }: { aberto: boolean; onFechar: () => void; imagem: string; codigo: string; /** App: "Valor: R$ …" abaixo do título. */ valor?: string }) {
   const caixa = useRef<HTMLDivElement>(null)
   const [copiado, setCopiado] = useState(false)
-  const copiar = () => { navigator.clipboard?.writeText(codigo).catch(() => undefined); setCopiado(true); setTimeout(() => setCopiado(false), 1500) }
+  const copiar = () => { navigator.clipboard?.writeText(codigo).catch(() => undefined); setCopiado(true); setTimeout(() => setCopiado(false), 1500); toast.success('Código Pix copiado', { description: 'O código Pix foi copiado para a área de transferência.' }) }
   const compartilhar = () => { if (navigator.share) navigator.share({ title: 'Código de pagamento', text: codigo }).catch(() => undefined); else copiar() }
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
@@ -115,10 +128,11 @@ export function DialogoQrCode({ aberto, onFechar, imagem, codigo }: { aberto: bo
         className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-6 rounded-[18px] bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
         <FabFechar className="absolute top-0 right-0.5" onClick={onFechar} />
         <DialogPrimitive.Title className="w-full px-6 text-center text-[22px] leading-7 !font-bold !text-[#15161F]">Pagar com QR-code</DialogPrimitive.Title>
+        {valor && <p className="-mt-3 text-sm leading-5 tracking-[0.25px]">Valor: {valor}</p>}
         <div className="grid size-[246px] place-items-center rounded-xl border border-[#E1E7F8] bg-white p-6"><img src={imagem} alt="QR-Code para pagamento" className="size-[198px]" /></div>
         <p className="text-center text-sm leading-5 tracking-[0.25px]">Aponte a câmera do seu celular para o QR-Code a cima para efetuar o pagamento direto pelo aplicativo do seu banco.</p>
         <div className="flex w-full flex-col gap-2">
-          <BotaoContorno className="w-full" icone={copiado ? <IconCopiado aria-hidden /> : <IconCopiar aria-hidden />} onClick={copiar}>{copiado ? 'Código copiado' : 'Copiar código de barras'}</BotaoContorno>
+          <BotaoContorno className="w-full" icone={copiado ? <IconCopiado aria-hidden /> : <IconCopiar aria-hidden />} onClick={copiar}>{copiado ? 'Código Pix copiado' : 'Copiar código Pix'}</BotaoContorno>
           <BotaoContorno className="w-full" onClick={compartilhar}>Compartilhar</BotaoContorno>
         </div>
       </DialogPrimitive.Popup>
@@ -155,12 +169,12 @@ export function FolhaCartaoVinculado({ aberto, onFechar, vencimento, parcela, ca
 
 // ── Meus cartões (Gestão de Cartões 44863 / 44878, ModalSheet - Credit_Card 44992, Modal - excluir cartão 44995) ──
 export type CartaoSalvo = { id: string; apelido: string; final: string }
-/** List_Card_Line: bandeira, "apelido • **** **** final" 14/20 e "Excluir" 14/20 Medium #D41F1F. */
+/** List_Card_Line: bandeira, "apelido • **** **** final" 14/20 e "Inativar" (app; Figma: "Excluir") 14/20 Medium #D41F1F. */
 function LinhaCartaoSalvo({ cartao, onExcluir }: { cartao: CartaoSalvo; onExcluir: () => void }) {
   return <li className="flex items-center gap-3 py-2 pr-4 pl-2">
     <BandeiraMastercard />
     <span className="flex min-w-0 flex-1 items-center gap-2 text-sm leading-5 tracking-[0.25px] text-[#15161F]"><span className="truncate">{cartao.apelido}</span><span aria-hidden>•</span><span className="flex shrink-0 gap-1"><span>****</span><span>****</span><span>{cartao.final}</span></span></span>
-    <button type="button" onClick={onExcluir} aria-label={`Excluir ${cartao.apelido}`} className="shrink-0 text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F]">Excluir</button>
+    <button type="button" onClick={onExcluir} aria-label={`Inativar ${cartao.apelido}`} className="shrink-0 text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F]">Inativar</button>
   </li>
 }
 /** List_Card_SENAI_SESI: "Meus cartões" 14/20 Bold na cor principal com o logo, aviso 12/16, lista com contorno e "Novo cartão". */
@@ -201,10 +215,10 @@ export function FolhaNovoCartao({ aberto, onFechar, onSalvar }: { aberto: boolea
   const escanear = () => { setLendo(true); setTimeout(() => { setNumero('5234 8812 4410 7790'); setValidade('08/29'); setNome('Talya Fernandes'); setErros({}); setLendo(false) }, 900) }
   const salvar = () => {
     const e: Record<string, string> = {}
-    if (soDigitos(numero, 16).length < 16) e.numero = 'Informe os 16 números do cartão'
-    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(validade)) e.validade = 'Validade inválida'
-    if (cvv.length < 3) e.cvv = 'CVV inválido'
-    if (!nome.trim()) e.nome = 'Informe o nome no cartão'
+    if (soDigitos(numero, 16).length < 16) e.numero = 'Informe um número de cartão válido'
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(validade)) e.validade = !validade ? 'Informe a validade (MM/AA)' : !/^\d{2}\/\d{2}$/.test(validade) ? 'Informe a validade (MM/AA)' : 'Mês inválido'
+    if (cvv.length < 3) e.cvv = 'Informe o CVV'
+    if (nome.trim().split(/\s+/).length < 2) e.nome = 'Informe nome e sobrenome'
     setErros(e)
     if (!Object.keys(e).length) onSalvar({ apelido: apelido.trim() || 'Cartão de crédito', final: soDigitos(numero, 16).slice(-4) })
   }
@@ -225,14 +239,14 @@ export function FolhaNovoCartao({ aberto, onFechar, onSalvar }: { aberto: boolea
           <CampoCartao className="flex-1" rotulo="Validade" valor={validade} onChange={(v) => setValidade(mascaraValidade(v))} placeholder="11/25" modo="numeric" erro={erros.validade} />
           <CampoCartao className="flex-1" rotulo="CVV" valor={cvv} onChange={(v) => setCvv(soDigitos(v, 3))} placeholder="123" modo="numeric" erro={erros.cvv} />
         </div>
-        <CampoCartao rotulo="Nome no cartão" valor={nome} onChange={setNome} placeholder="Luiz André Amaro" erro={erros.nome} />
+        <CampoCartao rotulo="Nome impresso no cartão" valor={nome} onChange={setNome} placeholder="Luiz André Amaro" erro={erros.nome} />
         <CampoCartao rotulo="Apelido do cartão (opcional)" valor={apelido} onChange={setApelido} soRotulo />
       </div>
     </div>
   </FolhaModal>
 }
 
-/** Modal - excluir cartão (44995): título 22/28 Bold, o cartão, "Excluir" (#D41F1F) e "Cancelar". */
+/** Modal - excluir cartão (44995; app: "Inativar cartão"): título 22/28 Bold, o cartão, "Inativar" (#D41F1F) e "Cancelar". */
 export function DialogoExcluirCartao({ cartao, onFechar, onExcluir }: { cartao?: CartaoSalvo; onFechar: () => void; onExcluir: () => void }) {
   const caixa = useRef<HTMLDivElement>(null)
   const [ultimo, setUltimo] = useState(cartao)
@@ -242,10 +256,36 @@ export function DialogoExcluirCartao({ cartao, onFechar, onExcluir }: { cartao?:
       <DialogPrimitive.Backdrop data-slot="dialogo-excluir-cartao-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="dialogo-excluir-cartao"
         className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-6 rounded-[18px] bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
-        <DialogPrimitive.Title className="text-[22px] leading-7 !font-bold !text-[#15161F]">Você está preste a excluir um cartão</DialogPrimitive.Title>
+        <DialogPrimitive.Title className="text-[22px] leading-7 !font-bold !text-[#15161F]">Inativar cartão</DialogPrimitive.Title>
+        <p className="-mt-3 text-sm leading-5 tracking-[0.25px]">Você está preste a inativar um cartão</p>
         {ultimo && <p className="flex items-center gap-3 text-sm leading-5 tracking-[0.25px]"><BandeiraMastercard /><span className="flex min-w-0 items-center gap-1"><span className="truncate">{ultimo.apelido}</span><span aria-hidden>•</span><span>****</span><span>{ultimo.final}</span></span></p>}
         <div className="flex flex-col gap-2">
-          <button type="button" onClick={onExcluir} className="h-10 rounded-full bg-[#D41F1F] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#F2F4F6] active:opacity-90">Excluir</button>
+          <button type="button" onClick={onExcluir} className="h-10 rounded-full bg-[#D41F1F] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#F2F4F6] active:opacity-90">Inativar</button>
+          <BotaoContorno className="w-full" onClick={onFechar}>Cancelar</BotaoContorno>
+        </div>
+      </DialogPrimitive.Popup>
+    </DialogPrimitive.Portal>
+  </DialogPrimitive.Root>
+}
+
+/** "Pagar agora" (pagar_com_cartao_dialog do app): escolhe um cartão salvo; o valor é lançado no cartão, sujeito ao limite e à operadora. */
+export function DialogoPagarComCartao({ aberto, onFechar, cartoes, valor, onPagar }: { aberto: boolean; onFechar: () => void; cartoes: CartaoSalvo[]; valor: string; onPagar: (cartao: CartaoSalvo) => void }) {
+  const caixa = useRef<HTMLDivElement>(null)
+  const [escolhido, setEscolhido] = useState<string | undefined>()
+  const atual = cartoes.find((c) => c.id === escolhido) ?? cartoes[0]
+  return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Backdrop data-slot="dialogo-pagar-cartao-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="dialogo-pagar-cartao"
+        className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-[18px] bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
+        <DialogPrimitive.Title className="text-[22px] leading-7 !font-bold !text-[#15161F]">Deseja pagar agora?</DialogPrimitive.Title>
+        <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px]">O valor será lançado no cartão selecionado, mas a confirmação depende do limite ou aprovação da operadora.</DialogPrimitive.Description>
+        <p className="text-base leading-6 font-medium tracking-[0.15px]">{valor}</p>
+        {cartoes.length
+          ? <div role="radiogroup" aria-label="Cartão para pagamento" className="flex flex-col gap-2">{cartoes.map((c) => <button key={c.id} type="button" role="radio" aria-checked={atual?.id === c.id} onClick={() => setEscolhido(c.id)} className={cn('rounded-lg text-left', atual?.id === c.id ? 'ring-2 ring-[var(--edu-p-600)]' : 'ring-1 ring-[#E1E7F8]')}><LinhaCartao cartao={c} /></button>)}</div>
+          : <p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum cartão cadastrado.</p>}
+        <div className="flex flex-col gap-2">
+          <BotaoCheio className="w-full" onClick={() => { if (atual) onPagar(atual) }}>Pagar agora</BotaoCheio>
           <BotaoContorno className="w-full" onClick={onFechar}>Cancelar</BotaoContorno>
         </div>
       </DialogPrimitive.Popup>
@@ -254,6 +294,16 @@ export function DialogoExcluirCartao({ cartao, onFechar, onExcluir }: { cartao?:
 }
 
 // ── Contratos vigentes (44893, detalhe 44929, vazio 44908) ──
+/** comunicado_prorrogacao_widget do app: "Data de Envio", "Enviado para" e "Ver Comunicado". */
+export function CartaoComunicado({ dataEnvio, enviadoPara, onVer }: { dataEnvio: string; enviadoPara: string; onVer?: () => void }) {
+  return <div className="flex flex-col gap-2 rounded-xl bg-white px-4 py-3">
+    <dl className="flex flex-col gap-1 text-xs leading-4">
+      <div className="flex items-center justify-between gap-1.5"><dt className="tracking-[0.4px] text-[#444655]">Data de Envio</dt><dd className="font-medium tracking-[0.5px] text-[#15161F]">{dataEnvio}</dd></div>
+      <div className="flex items-center justify-between gap-1.5"><dt className="tracking-[0.4px] text-[#444655]">Enviado para</dt><dd className="min-w-0 truncate text-right font-medium tracking-[0.5px] text-[#15161F]">{enviadoPara}</dd></div>
+    </dl>
+    <BotaoContorno className="h-8 w-full" onClick={onVer}>Ver Comunicado</BotaoContorno>
+  </div>
+}
 /** Card_UC_Action_Status_Title-Sub: instituição (Tag sm marca), turma 14/20 Medium, matrícula 12/16 e seta. */
 export function CartaoContrato({ instituicao, turma, matricula, onClick }: { instituicao: string; turma: string; matricula: string; onClick?: () => void }) {
   return <button type="button" onClick={onClick} className="flex w-full flex-col gap-1 rounded-xl bg-white px-4 py-3 text-left active:bg-[#F8FAFC]">

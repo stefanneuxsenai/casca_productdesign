@@ -105,7 +105,7 @@ export function CaixaCiencia({ marcado, onChange, desativado, children }: { marc
   </label>
 }
 
-export function DialogoConfirmacao({ aberto, onFechar, tipo = 'positivo', titulo }: { aberto: boolean; onFechar: () => void; tipo?: 'positivo' | 'negativo'; titulo: string }) {
+export function DialogoConfirmacao({ aberto, onFechar, tipo = 'positivo', titulo, texto }: { aberto: boolean; onFechar: () => void; tipo?: 'positivo' | 'negativo'; titulo: string; /** Descrição abaixo do título (ex.: toasts do app com título e texto). */ texto?: string }) {
   const caixa = useRef<HTMLDivElement>(null)
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
@@ -114,6 +114,7 @@ export function DialogoConfirmacao({ aberto, onFechar, tipo = 'positivo', titulo
         className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 rounded-xl bg-white p-6 text-center text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
         <Ilustracao nome={tipo === 'positivo' ? 'feedback-positivo' : 'feedback-negativo'} tamanho={72} />
         <DialogPrimitive.Title className="w-full text-[22px] leading-7 !font-bold !text-[#15161F]">{titulo}</DialogPrimitive.Title>
+        {texto && <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">{texto}</DialogPrimitive.Description>}
         <BotaoContorno className="w-full" onClick={onFechar}>OK</BotaoContorno>
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
