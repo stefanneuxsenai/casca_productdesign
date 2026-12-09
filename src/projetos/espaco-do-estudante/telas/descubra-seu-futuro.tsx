@@ -82,7 +82,7 @@ export default function DescubraSeuFuturo() {
         <div className="relative h-[90px] rounded-2xl bg-white">
           <div className="absolute top-[11px] left-[23px] flex h-[68px] w-[141px] flex-col justify-center gap-1 tracking-[0.4px] text-[#444655]">
             <p className="text-xs leading-4">Não perca essa oportunidade de investir no seu futuro!</p>
-            <p className="text-[10px] leading-3">Valido até 24/12</p>
+            <p className="text-xsmall">Valido até 24/12</p>
           </div>
           <img src={resultadoCupons} alt="" aria-hidden draggable={false} className="pointer-events-none absolute top-[-18px] left-[181px] h-[108px] w-[131px] max-w-none" />
         </div>

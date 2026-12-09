@@ -49,7 +49,7 @@ export function FiltroConversas({ rotulo, opcoes, valor, onValor, naoLidas, onNa
       <Popover.Trigger className="flex h-8 items-center rounded-full pl-1 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F] active:bg-[#F2F4F6]">{rotulo}<IconSeta className="size-6" aria-hidden /></Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner side="bottom" align="start" sideOffset={4} className="z-50">
-          <Popover.Popup data-slot="menu-filtro-conversas" className="w-[216px] rounded bg-[#F2F4F6] py-2 shadow-[0_2px_6px_2px_rgba(0,0,0,0.15),0_1px_2px_0_rgba(0,0,0,0.3)] outline-none">
+          <Popover.Popup data-slot="menu-filtro-conversas" className="w-[216px] rounded bg-[#F2F4F6] py-2 shadow-(--edu-elevacao-2) outline-none">
             <div role="listbox" aria-label="Filtrar conversas">
               {opcoes.map((o) => <button key={o.id} type="button" role="option" aria-selected={o.id === valor} onClick={() => { onValor(o.id); setAberto(false) }} className={cn('flex h-12 w-full items-center px-3 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]', o.id === valor && 'bg-[#15161F]/[0.06]')}>{o.rotulo}</button>)}
             </div>
@@ -82,7 +82,7 @@ export function CabecalhoConversa({ avatar, titulo, apoio, onVoltar, onDetalhes 
   return <header data-barra-topo className="sticky top-0 z-20 flex items-center gap-2 bg-white px-2 pt-1 pb-4 shadow-[0_1px_0_#FFFFFF]">
     <button type="button" onClick={onVoltar} aria-label="Voltar" className="grid size-10 shrink-0 place-items-center rounded-full text-[#15161F] active:bg-[#15161F]/10"><IconVoltar className="size-5" aria-hidden /></button>
     <AvatarConversa tipo={avatar} />
-    <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-base leading-6 font-medium tracking-[0.15px] text-[#15161F]">{titulo}</span><span className="text-[10px] leading-3 tracking-[0.5px] text-[#444655]">{apoio}</span></span>
+    <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-base leading-6 font-medium tracking-[0.15px] text-[#15161F]">{titulo}</span><span className="text-xsmall tracking-[0.5px] text-[#444655]">{apoio}</span></span>
     {onDetalhes && <button type="button" onClick={onDetalhes} className="h-10 shrink-0 rounded-full px-2 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]">Ver detalhes</button>}
   </header>
 }

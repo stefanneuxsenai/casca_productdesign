@@ -193,7 +193,7 @@ export function CalendarioMes({ mes, selecionado, hoje, eventosDoDia, onMes, onS
         <Popover.Trigger className="flex h-8 items-center gap-2 rounded-full border border-[#E1E7F8] bg-[#EDF0FF] px-3 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)]"><IconCalendario className="size-[18px]" aria-hidden />{nomesMes[m]}<IconSeta className="-mr-2 size-6" aria-hidden /></Popover.Trigger>
         <Popover.Portal>
           <Popover.Positioner side="bottom" align="start" sideOffset={4} className="z-50">
-            <Popover.Popup data-slot="menu-mes-quadro" className="max-h-[320px] w-[216px] overflow-y-auto rounded bg-[#F2F4F6] py-2 shadow-[0_2px_6px_2px_rgba(0,0,0,0.15),0_1px_2px_0_rgba(0,0,0,0.3)] outline-none">
+            <Popover.Popup data-slot="menu-mes-quadro" className="max-h-[320px] w-[216px] overflow-y-auto rounded bg-[#F2F4F6] py-2 shadow-(--edu-elevacao-2) outline-none">
               <div role="listbox" aria-label={`Meses de ${ano}`}>
                 {nomesMes.map((n, i) => <button key={n} type="button" role="option" aria-selected={i === m} onClick={() => { onMes(new Date(ano, i, 1)); setMenu(false) }} className={cn('flex h-10 w-full items-center px-3 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]', i === m && 'bg-[#15161F]/[0.06]')}>{n} {ano}</button>)}
               </div>
@@ -213,7 +213,7 @@ export function CalendarioMes({ mes, selecionado, hoje, eventosDoDia, onMes, onS
         const sel = mesmaData(d, selecionado)
         return <button key={i} type="button" onClick={() => onSelecionar(d)} aria-pressed={sel} aria-label={`${d.getDate()} de ${nomesMes[m]}`} className="flex min-h-[44px] flex-col items-center pt-1 text-sm leading-5 tracking-[0.25px]">
           <span className={cn('grid h-8 min-w-12 place-items-center rounded-full', sel ? 'bg-[var(--edu-p-600)] font-bold text-white' : mesmaData(d, hoje) ? 'font-bold text-[#15161F]' : i === 0 || i === 6 ? 'font-bold text-[#8B8B97]' : 'text-[#15161F]')}>{d.getDate()}</span>
-          {n > 0 && <span className="flex flex-col items-center gap-px"><span aria-hidden className="h-0.5 w-[22px] bg-[#8B8B97]" /><span aria-hidden className="h-0.5 w-[22px] bg-[#8B8B97]" /><span className="text-[10px] leading-3 text-[#8B8B97]">+{n}</span></span>}
+          {n > 0 && <span className="flex flex-col items-center gap-px"><span aria-hidden className="h-0.5 w-[22px] bg-[#8B8B97]" /><span aria-hidden className="h-0.5 w-[22px] bg-[#8B8B97]" /><span className="text-xsmall text-[#8B8B97]">+{n}</span></span>}
         </button>
       })}
     </div>)}

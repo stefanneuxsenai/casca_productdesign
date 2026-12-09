@@ -106,12 +106,28 @@ Os utilitários de formulário do projeto (`text-titulo`, `text-secao`, `text-su
 O tema do perfil vem do `data-tema` no `<html>` e vale para mobile e desktop. Telas e componentes não usam hex de destaque (`#1932D4` etc.), só os tokens:
 
 - Barra do topo, cabeçalho azul, rodapé azul, estado ativo de menu, botões e links de destaque: `--edu-p-600` (hover `--edu-p-500`, pressionado `--edu-p-800`, fundo suave `--edu-p-100`, foco `--edu-p-300`, Primary Container `--edu-p-700`).
-- Card do AVA: `--edu-ava`. Categoria do blog e chips de destaque: `--edu-realce` (Técnico = Aqua.600, Cooperativa = Blue Baby.600).
+- Card do AVA: `--edu-ava`. Categoria do blog e chips de destaque: `--edu-realce` (Técnico = Aqua.600, Corporativa = Blue Baby.600).
 - Paletas fixas, quando a cor não muda com o perfil: `--edu-pal-<família>-<100…1000>`. Papéis M3: `--edu-m3-<papel>` (por exemplo `--edu-m3-primary-container`). Feedback, extras (Agenda Digital, SESI) e opacidades: `--edu-feedback-*`, `--edu-extras-*`, `--edu-opacity-*`.
 - Modo escuro: `html.dark` troca os papéis M3 e, em cada perfil, Tint (500), Primary (600) e Container (700) da escala.
 - Espaçamento, raio e largura de modal: `--edu-gap-*`, `--edu-paddings-*`, `--edu-radius-*` (none 0, xsm 2, sm 4, md 8, df 12, df2 16, xlg 24, full 1000) e `--edu-modal-{sm,md,lg}-width` (328, 432, 570). Os utilitários `rounded-*` do Tailwind não foram trocados por eles.
 - Tipografia: cada `text-<estilo>` da escala M3 recebe também `letter-spacing` e `font-weight` do JSON (por exemplo `text-body-md` = 0.25px e 400; `text-label-lg` = 0.1px e 500). `--edu-text-<estilo>--weight-prominent` guarda o peso em destaque (600).
 - Neutros (`#F2F4F6`, `#15161F`, `#8B8B97`, `#E1E7F8` em bordas) e as cores de feedback podem ficar como hex, porque não mudam com o perfil.
+- Elevação (sombras M3, do app real `shadows.dart`): `shadow-(--edu-elevacao-1…5)`; no escuro, `.dark` troca os valores. Use no lugar de sombras escritas à mão.
+- Texto `text-xsmall` (10/12, tracking 0,4, peso 400, estilo `xsmall` do app real): legendas e eventos do calendário.
+- Modo escuro, ajustes do app real (sobre o export): Background `#15161F` e Outline Variant `#3A3B43` em todos os perfis; Padrão escuro segue o md1 Padrão Dark (Primary `#3449E6`, Tint `#5166FF`, Container `#98A4FF`).
+
+**Tema por tipo de matrícula (regra do app real, `figma_service.dart › mapEnrollmentToFamily`)**
+
+| Tipo de matrícula | Tema (`data-tema`) |
+|---|---|
+| Aprendizagem Industrial | `aprendizagem` (md2) |
+| Aperfeiçoamento / Qualificação profissional | `profissionais` (md4) |
+| Graduação, Pós-graduação e Extensão profissional | `unisenai` (md5) |
+| Curso técnico e Pós-técnico | `tecnico` (md6) |
+| Educação Executiva e Cursos SSI | `corporativa` (md7, Educação Corporativa) |
+| Educação Infantil, Fundamental, Médio (SESI e SENAI), EJA, Educação Continuada, Cultura | Padrão (md1) |
+| Responsável | `responsavel` (md3) |
+| Login do SCTEC | md8 SCTEC (fora do protótipo por enquanto) |
 ### Fundo do protótipo
 Liso, `#F2F4F6` (Schemes/Background). **Sem gradiente no fundo.**
 
@@ -368,12 +384,12 @@ A cor principal do EducaUI muda com o tipo de curso do estudante e com o perfil 
 | Cursos Profissionais | `profissionais` | `#6F3FCF` | tokensEE.json (M3 Light_Profissionais, Primary = Lavender.600) |
 | Uni Senai | `unisenai` | `#005CA9` | M3 Light_Unisenai |
 | Técnico | `tecnico` | `#3A9A87` | md6_tecnico |
-| Educação Cooperativa | `cooperativa` | `#107CD1` | md7_corporativa |
+| Educação Corporativa | `corporativa` | `#107CD1` | md7_corporativa |
 | Responsável | `responsavel` | `#1A9278` | M3 Light_Responsável |
 
 - **No código:** a cor principal vem das variáveis `--edu-p-100` a `--edu-p-1000` em `design-system/educaui.css`. Cada posição corresponde a um papel do M3: 600 Primary, 700 Primary Container, 500 Surface Primary Tint, 200 Inverse Primary, 100 Primary Fixed, 1000 On Primary Fixed, 300 Primary Fixed Dim, 800 On Primary Fixed Variant; 400 e 900 são tons da paleta. Cada tema redefine as dez posições.
 - **Na casca:** o tema vem do perfil (`ProfileDef.tema` em `dados.ts`). O perfil Estudante tem um subperfil por curso; ao trocar o subperfil, o protótipo troca o tema (`data-tema` no `<html>`, aplicado por `src/journey/profile.ts`).
-- **Realce e cartão AVA (Home):** no frame "Cores - Perfis" o Técnico e a Educação Cooperativa usam uma cor de destaque diferente do cabeçalho: a categoria do Blog e o cartão do Ambiente Virtual (AVA) ficam em `#29AD91` (Técnico, cabeçalho `#3A9A87`) e `#2196F3` (Cooperativa, cabeçalho `#107CD1`). Por isso há `--edu-realce` (padrão = `--edu-p-600`) e `--edu-ava` (Padrão = `--edu-p-500`, `#3449E6`; nos demais temas = `--edu-realce`). Os outros temas têm cabeçalho, AVA e destaque na mesma cor. Conferido por amostragem de pixels dos 7 frames e do protótipo.
+- **Realce e cartão AVA (Home):** no frame "Cores - Perfis" o Técnico e a Educação Corporativa usam uma cor de destaque diferente do cabeçalho: a categoria do Blog e o cartão do Ambiente Virtual (AVA) ficam em `#29AD91` (Técnico, cabeçalho `#3A9A87`) e `#2196F3` (Corporativa, cabeçalho `#107CD1`). Por isso há `--edu-realce` (padrão = `--edu-p-600`) e `--edu-ava` (Padrão = `--edu-p-500`, `#3449E6`; nos demais temas = `--edu-realce`). Os outros temas têm cabeçalho, AVA e destaque na mesma cor. Conferido por amostragem de pixels dos 7 frames e do protótipo.
 - **Na vitrine:** botões "Temas por perfil de curso" para pré-visualizar.
 - Cor nova no CSS do EducaUI: use `var(--edu-p-600)` (e demais posições) em vez do hex do azul, para acompanhar o tema.
 - SCTEC (verde, `md8_SCTEC`) existe no Figma só para Login e Recuperar conta; não entrou como tema.

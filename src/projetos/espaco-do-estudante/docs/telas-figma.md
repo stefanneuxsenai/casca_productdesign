@@ -43,7 +43,7 @@ O app é **mobile first**: o mobile tem cerca de 3 vezes mais quadros. O desktop
 | Notificações | 7 | 1 | Pendências, avisos, notícias, detalhe da notícia |
 | Perfil | 11 | 1 | Dados pessoais, contato, endereço, alterar senha, Polo EaD (com vazio), termos |
 | Central de Ajuda | 23 | 1 | Tópicos, entrar em contato (estudante, financeiro, pedagógico, secretaria), conversa aberta/IA/resolvida, transmissão, atendimento |
-| Cores - Perfis | 7 | 6 | Temas por tipo de curso: Padrão, Aprendizagem Industrial, Cursos Profissionais, Uni Senai, Técnico, Educação Cooperativa, Responsável |
+| Cores - Perfis | 7 | 6 | Temas por tipo de curso: Padrão, Aprendizagem Industrial, Cursos Profissionais, Uni Senai, Técnico, Educação Corporativa, Responsável |
 
 ### Responsável
 | Módulo | Mobile | Desktop | Telas e estados |

@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
 export function ChipAssistivo({ rotulo, icone, onClick, elevado, desativado }: { rotulo: string; icone?: ReactNode; onClick?: () => void; elevado?: boolean; desativado?: boolean }) {
   return <button type="button" onClick={onClick} disabled={desativado}
     className={cn('inline-flex h-8 shrink-0 items-center gap-2 rounded-full pr-4 text-sm leading-5 font-medium text-primary transition-colors active:scale-95 disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-[18px]',
-      icone ? 'pl-2' : 'pl-4', elevado ? 'bg-[#F8FAFC] shadow-[0_1px_2px_rgb(0_0_0/0.3),0_1px_3px_1px_rgb(0_0_0/0.15)]' : 'border border-[#E1E7F8] bg-white', 'hover:bg-[var(--edu-p-100)]')}>
+      icone ? 'pl-2' : 'pl-4', elevado ? 'bg-[#F8FAFC] shadow-(--edu-elevacao-1)' : 'border border-[#E1E7F8] bg-white', 'hover:bg-[var(--edu-p-100)]')}>
     {icone}{rotulo}
   </button>
 }

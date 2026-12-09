@@ -154,7 +154,7 @@ export function ListaTelefones({ telefones, onTipo, onEditar }: { telefones: { n
       <button type="button" aria-haspopup="listbox" aria-expanded={aberto === i} aria-label={`Tipo do telefone: ${t.tipo}`} onClick={() => setAberto(aberto === i ? undefined : i)} className="flex h-[30px] w-11 shrink-0 items-center text-[var(--edu-p-600)]">
         {tipo.icone('size-[18px]')}<IconSeta className="-ml-1 size-[30px] text-[#444655]" />
       </button>
-      {aberto === i && <ul role="listbox" aria-label="Tipo de telefone" className="absolute top-full right-0 z-20 mt-1 w-[200px] rounded bg-[#EDEFF1] py-2 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]">
+      {aberto === i && <ul role="listbox" aria-label="Tipo de telefone" className="absolute top-full right-0 z-20 mt-1 w-[200px] rounded bg-[#EDEFF1] py-2 shadow-(--edu-elevacao-2)">
         {tiposTelefone.map((x) => <li key={x.id}><button type="button" role="option" aria-selected={x.id === t.tipo} onClick={() => { onTipo(i, x.id); setAberto(undefined) }} className="flex h-10 w-full items-center gap-3 px-3 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]">{x.icone('size-6 text-[#444655]')}{x.id}</button></li>)}
       </ul>}
     </div> })}

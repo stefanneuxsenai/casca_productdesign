@@ -24,7 +24,7 @@ export const espacoDoEstudante: DadosProjeto = {
     { name: 'Estudante: Cursos Profissionais', grupo: 'Estudante', caixa: 'Cursos Profissionais', tema: 'profissionais', color: '#6F3FCF', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
     { name: 'Estudante: Uni Senai', grupo: 'Estudante', caixa: 'Uni Senai', tema: 'unisenai', color: '#005CA9', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
     { name: 'Estudante: Técnico', grupo: 'Estudante', caixa: 'Técnico', tema: 'tecnico', color: '#3A9A87', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
-    { name: 'Estudante: Educação Cooperativa', grupo: 'Estudante', caixa: 'Educação Cooperativa', tema: 'cooperativa', color: '#107CD1', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
+    { name: 'Estudante: Educação Corporativa', grupo: 'Estudante', caixa: 'Educação Corporativa', tema: 'corporativa', color: '#107CD1', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
     // Responsável: acompanha os dependentes (tema Responsável).
     { name: 'Responsável', grupo: 'Responsável', tema: 'responsavel', color: '#1A9278', user: { nome: 'Marina Fernandes', email: 'marina.fernandes@example.com', cargo: 'Responsável' } },
   ],
@@ -144,16 +144,16 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
-      id: 'educacao-cooperativa',
-      title: 'Educação Cooperativa: app do estudante',
-      description: 'O perfil Educação Cooperativa usa o mesmo app do Estudante (Padrão), no tema azul. Serve para ver as cores do tema (#107CD1).',
-      profile: 'Estudante: Educação Cooperativa',
+      id: 'educacao-corporativa',
+      title: 'Educação Corporativa: app do estudante',
+      description: 'O perfil Educação Corporativa usa o mesmo app do Estudante (Padrão), no tema azul. Serve para ver as cores do tema (#107CD1).',
+      profile: 'Estudante: Educação Corporativa',
       dispositivo: 'mobile',
       steps: [
-        { title: 'Home', path: '/home-estudante-mobile', profile: 'Estudante: Educação Cooperativa', note: 'Home do Padrão no tema azul.', availability: 'simulado' },
-        { title: 'Desempenho', path: '/desempenho', profile: 'Estudante: Educação Cooperativa', note: 'Os 4 cursos do Padrão (técnico, ensino médio, jovem aprendiz, graduação).', availability: 'simulado' },
-        { title: 'Financeiro', path: '/financeiro', profile: 'Estudante: Educação Cooperativa', note: 'Cobranças, cartões e contratos, iguais ao Padrão.', availability: 'simulado' },
-        { title: 'Perfil', path: '/perfil', profile: 'Estudante: Educação Cooperativa', note: 'Perfil do Padrão no tema azul.', availability: 'simulado' },
+        { title: 'Home', path: '/home-estudante-mobile', profile: 'Estudante: Educação Corporativa', note: 'Home do Padrão no tema azul.', availability: 'simulado' },
+        { title: 'Desempenho', path: '/desempenho', profile: 'Estudante: Educação Corporativa', note: 'Os 4 cursos do Padrão (técnico, ensino médio, jovem aprendiz, graduação).', availability: 'simulado' },
+        { title: 'Financeiro', path: '/financeiro', profile: 'Estudante: Educação Corporativa', note: 'Cobranças, cartões e contratos, iguais ao Padrão.', availability: 'simulado' },
+        { title: 'Perfil', path: '/perfil', profile: 'Estudante: Educação Corporativa', note: 'Perfil do Padrão no tema azul.', availability: 'simulado' },
       ],
     },
     {

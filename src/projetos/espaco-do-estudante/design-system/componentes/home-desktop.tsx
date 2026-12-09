@@ -36,7 +36,7 @@ export function CabecalhoHomeEE({ nome, foto, matriculas, matricula, onMatricula
             <p className="text-2xl leading-8 font-bold">{nome}</p>
             <DropdownMenu>
               <DropdownMenuTrigger render={<button type="button" className="inline-flex w-fit items-center text-xs leading-4 text-white" />}>Minhas Matrículas<IconSeta className="size-4" aria-hidden /></DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-[276px] rounded-xl bg-white p-0 py-2 shadow-[0_1px_3px_1px_rgba(0,0,0,0.15),0_1px_2px_rgba(0,0,0,0.3)] ring-0">
+              <DropdownMenuContent align="start" className="w-[276px] rounded-xl bg-white p-0 py-2 shadow-(--edu-elevacao-1) ring-0">
                 {matriculas.map((m) => {
                   const sel = m.id === matricula
                   return <DropdownMenuItem key={m.id} onClick={() => onMatricula(m.id)} className="items-center gap-4 rounded-none px-4 py-2">
@@ -83,7 +83,7 @@ export function WidgetCalendarioEventos({ mes, selecionado, eventos, extras = 0,
   return <section aria-label="Calendário e eventos" className={cn('flex items-center gap-6 rounded-xl bg-white px-4 py-3', className)}>
     <div className="shrink-0">
       <p className="text-sm leading-6 font-bold text-[#15161F]">{nomesMes[m]}</p>
-      <div className="mt-1 grid w-[172px] grid-cols-7 text-center text-[10px] leading-3 tracking-[0.4px]">
+      <div className="mt-1 grid w-[172px] grid-cols-7 text-center text-xsmall">
         {diasSemana.map((d, i) => <span key={i} className="grid h-[22px] place-items-center text-[#8B8B97]">{d}</span>)}
         {celulas.map((n, i) => {
           const fimDeSemana = i % 7 === 0 || i % 7 === 6
@@ -94,7 +94,7 @@ export function WidgetCalendarioEventos({ mes, selecionado, eventos, extras = 0,
     <div className="flex min-w-0 flex-1 flex-col gap-1.5 self-stretch">
       {eventos.map((e) => <article key={e.titulo} className="flex min-h-10 flex-1 py-0.5">
         <span aria-hidden className="w-[5px] shrink-0 rounded-l" style={{ background: e.cor }} />
-        <div className="min-w-0 flex-1 rounded-r-lg border border-l-0 border-[#E1E7F8] bg-[#F8FAFC] py-1 pr-2 pl-1.5 text-[10px] leading-3 tracking-[0.4px]">
+        <div className="min-w-0 flex-1 rounded-r-lg border border-l-0 border-[#E1E7F8] bg-[#F8FAFC] py-1 pr-2 pl-1.5 text-xsmall">
           <p className="truncate font-bold text-[#15161F]">{e.titulo}</p>
           <p className="truncate text-[#8B8B97]">{e.horario} {e.sala}</p>
         </div>

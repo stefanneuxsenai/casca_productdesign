@@ -27,7 +27,7 @@ export function SeletorHorario({ valor = '08:00', onConfirmar, onCancelar, titul
   const doze = formato === '12h'
   const periodo: 'AM' | 'PM' = hora >= 12 ? 'PM' : 'AM'
   const mostrada = doze ? (hora % 12 === 0 ? 12 : hora % 12) : hora
-  return <div className={cn('rounded-[28px] bg-white shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]', doze ? 'w-[328px]' : 'w-[264px]')}>
+  return <div className={cn('rounded-[28px] bg-white shadow-(--edu-elevacao-2)', doze ? 'w-[328px]' : 'w-[264px]')}>
     <p className="px-6 pt-6 pb-5 text-xs leading-4 font-medium text-[#444655]">{titulo}</p>
     <div className={cn('flex items-start gap-0 px-6', doze ? 'justify-between' : 'justify-center')}>
       <div className="flex items-start">

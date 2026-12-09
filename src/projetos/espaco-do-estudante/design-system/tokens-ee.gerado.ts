@@ -229,7 +229,7 @@ export const temasEE: { id?: string; nome: string; cor: string; corEscura: strin
   {
     "nome": "Padrão",
     "cor": "#1932D4",
-    "corEscura": "#1932D4"
+    "corEscura": "#3449E6"
   },
   {
     "id": "aprendizagem",
@@ -256,8 +256,8 @@ export const temasEE: { id?: string; nome: string; cor: string; corEscura: strin
     "corEscura": "#29AD91"
   },
   {
-    "id": "cooperativa",
-    "nome": "Educação Cooperativa",
+    "id": "corporativa",
+    "nome": "Educação Corporativa",
     "cor": "#107CD1",
     "corEscura": "#2196F3"
   },
@@ -599,7 +599,7 @@ export const coresFigmaEE: { name: string; value: string }[] = [
   },
   {
     "name": "Background (escuro)",
-    "value": "#242429"
+    "value": "#15161F"
   },
   {
     "name": "Inverse On Surface (escuro)",
@@ -687,7 +687,7 @@ export const coresFigmaEE: { name: string; value: string }[] = [
   },
   {
     "name": "Outline Variant (escuro)",
-    "value": "#444655"
+    "value": "#3A3B43"
   },
   {
     "name": "Primary (escuro)",

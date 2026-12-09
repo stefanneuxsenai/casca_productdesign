@@ -39,7 +39,7 @@ export function CampoFiltroMultiplo({ rotulo, valor, opcoes, onChange, rotuloTod
   const linha = 'flex min-h-11 w-full items-center gap-3 px-4 py-2 text-left text-sm leading-5 text-[#15161F] hover:bg-[#F2F4F6]'
   return <CampoFiltro rotulo={rotulo} valor={resumo} aberto={aberto} onClick={() => setAberto((v) => !v)} className={className}>
     {aberto && <><Fundo onFechar={() => setAberto(false)} />
-      <div role="menu" aria-label={rotulo} className="absolute top-full right-0 z-20 mt-1 max-h-[300px] w-[240px] max-w-[calc(100vw-32px)] overflow-y-auto rounded-lg bg-white py-2 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]">
+      <div role="menu" aria-label={rotulo} className="absolute top-full right-0 z-20 mt-1 max-h-[300px] w-[240px] max-w-[calc(100vw-32px)] overflow-y-auto rounded-lg bg-white py-2 shadow-(--edu-elevacao-2)">
         <button type="button" role="menuitem" onClick={() => onChange([])} className={linha}><span className="flex-1">{rotuloTodos}</span></button>
         {opcoes.map((o) => <div key={o.id} role="menuitemcheckbox" aria-checked={valor.includes(o.id)} tabIndex={0} onClick={() => alternar(o.id)} onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); alternar(o.id) } }} className={cn(linha, 'cursor-pointer')}>
           <span className="min-w-0 flex-1">{o.rotulo}</span><span onClick={(e) => e.stopPropagation()}><CaixaSelecao marcado={valor.includes(o.id)} onChange={() => alternar(o.id)} rotulo={o.rotulo} /></span></div>)}

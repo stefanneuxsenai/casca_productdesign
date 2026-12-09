@@ -134,7 +134,7 @@ export function HomeEstudante() {
                     Matrícula: {matricula}<IconArrowDropDown className="size-4" aria-hidden />
                   </DropdownMenuTrigger>
                   {/* Dropdown matricula (Figma): 280px, raio 8, sombra M3 nível 1, itens de lista com radio */}
-                  <DropdownMenuContent align="start" className="w-[280px] rounded-lg bg-white p-0 py-2 shadow-[0_1px_3px_1px_rgba(0,0,0,0.15),0_1px_2px_rgba(0,0,0,0.3)] ring-0">
+                  <DropdownMenuContent align="start" className="w-[280px] rounded-lg bg-white p-0 py-2 shadow-(--edu-elevacao-1) ring-0">
                     {matriculas.map((m) => {
                       const sel = m.id === matricula
                       return <DropdownMenuItem key={m.id} onClick={() => setMatricula(m.id)} className="items-center gap-4 rounded-none px-4 py-2">
@@ -213,9 +213,9 @@ export function HomeEstudante() {
                     <span className="truncate text-xs leading-4 font-bold tracking-[0.5px] text-[#15161F]">{n.disciplina}</span>
                   </p>
                   <dl className="flex items-center justify-center gap-2">
-                    <div className="flex w-[79.5px] flex-col-reverse items-center gap-0.5 px-2"><dt className="text-[10px] leading-3 tracking-[0.4px] whitespace-nowrap text-[#8B8B97]">Média parcial</dt><dd className="text-base leading-6 font-bold tracking-[0.2px] text-[#15161F]">{n.media}</dd></div>
+                    <div className="flex w-[79.5px] flex-col-reverse items-center gap-0.5 px-2"><dt className="text-xsmall whitespace-nowrap text-[#8B8B97]">Média parcial</dt><dd className="text-base leading-6 font-bold tracking-[0.2px] text-[#15161F]">{n.media}</dd></div>
                     <span aria-hidden className="h-[38px] w-px rounded-lg bg-[#E1E7F8]" />
-                    <div className="flex w-[79.5px] flex-col-reverse items-center gap-0.5 px-2"><dt className="text-[10px] leading-3 tracking-[0.4px] text-[#8B8B97]">Faltas</dt><dd className="text-base leading-6 font-bold tracking-[0.2px] text-[#15161F]">{n.faltas}</dd></div>
+                    <div className="flex w-[79.5px] flex-col-reverse items-center gap-0.5 px-2"><dt className="text-xsmall text-[#8B8B97]">Faltas</dt><dd className="text-base leading-6 font-bold tracking-[0.2px] text-[#15161F]">{n.faltas}</dd></div>
                   </dl>
                 </article>)}
               </div>

@@ -42,7 +42,7 @@ export function PerfilResponsavelStatus({ nome, situacao, esquema = 'perigo', im
 type EstiloCartao = 'contorno' | 'elevado' | 'preenchido'
 const estilos: Record<EstiloCartao, string> = {
   contorno: 'border border-[#E1E7F8] bg-white',
-  elevado: 'bg-white shadow-[0_1px_3px_1px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]',
+  elevado: 'bg-white shadow-(--edu-elevacao-1)',
   preenchido: 'border border-[#E1E7F8] bg-[#F8FAFC]',
 }
 

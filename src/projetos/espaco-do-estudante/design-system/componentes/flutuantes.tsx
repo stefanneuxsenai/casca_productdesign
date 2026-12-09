@@ -30,7 +30,7 @@ export function Fab({ icone, rotulo, onClick, hierarquia = 'primaria', tamanho =
   estendido?: boolean
   className?: string
 }) {
-  const sombra = 'shadow-[0_1px_3px_0_rgb(0_0_0/0.3),0_4px_8px_3px_rgb(0_0_0/0.15)] hover:shadow-[0_2px_3px_0_rgb(0_0_0/0.3),0_6px_10px_4px_rgb(0_0_0/0.15)]'
+  const sombra = 'shadow-(--edu-elevacao-3) hover:shadow-[0_2px_3px_0_rgb(0_0_0/0.3),0_6px_10px_4px_rgb(0_0_0/0.15)]'
   if (estendido) return <button type="button" onClick={onClick} className={cn('inline-flex h-14 items-center gap-3 rounded-2xl pr-5 pl-4 text-sm leading-5 font-medium transition-[box-shadow,transform] active:scale-95 [&_svg]:size-6', coresFab[hierarquia], sombra, className)}>{icone}{rotulo}</button>
   return <button type="button" aria-label={rotulo} title={rotulo} onClick={onClick} className={cn('grid place-items-center transition-[box-shadow,transform] active:scale-95', coresFab[hierarquia], tamanhosFab[tamanho], sombra, className)}>{icone}</button>
 }
@@ -62,7 +62,7 @@ export function DicaRica({ children, titulo, descricao, acao, estilo = 'destaque
   const seta = destaque && (lado === 'top' || lado === 'bottom') ? cn('absolute size-2 rotate-45 bg-[var(--edu-p-700)]', lado === 'bottom' ? '-top-1' : '-bottom-1', alinhar === 'end' ? 'right-[11px]' : alinhar === 'start' ? 'left-[11px]' : 'left-1/2 -translate-x-1/2') : null
   return <Popover>
     <PopoverTrigger render={children} />
-    <PopoverContent side={lado} align={alinhar} sideOffset={8} className={cn('relative w-80 max-w-[calc(100vw-32px)] gap-1 border-0 p-3 ring-0', destaque ? 'rounded-lg bg-[var(--edu-p-700)] text-white shadow-[0_1px_3px_1px_rgb(0_0_0/0.15)]' : 'rounded-xl bg-[#EDEFF1] px-4 pt-3 pb-2 text-[#444655] shadow-[0_1px_2px_rgb(0_0_0/0.3),0_2px_6px_2px_rgb(0_0_0/0.15)]')}>
+    <PopoverContent side={lado} align={alinhar} sideOffset={8} className={cn('relative w-80 max-w-[calc(100vw-32px)] gap-1 border-0 p-3 ring-0', destaque ? 'rounded-lg bg-[var(--edu-p-700)] text-white shadow-[0_1px_3px_1px_rgb(0_0_0/0.15)]' : 'rounded-xl bg-[#EDEFF1] px-4 pt-3 pb-2 text-[#444655] shadow-(--edu-elevacao-2)')}>
       {seta && <span aria-hidden className={seta} />}
       {titulo && <p className={cn('text-sm leading-5', destaque ? 'font-normal' : 'font-medium')}>{titulo}</p>}
       <div className="text-sm leading-5">{descricao}</div>

@@ -89,7 +89,7 @@ export function SeletorRelogio({ valor = '07:00', formato = '12h', orientacao = 
     </div>
   </div>
   const rotuloTitulo = <p className="pb-5 text-xs leading-4 font-medium text-[#444655]">{titulo}</p>
-  if (horizontal) return <div className="w-[572px] max-w-full rounded-[28px] bg-white p-6 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]">
+  if (horizontal) return <div className="w-[572px] max-w-full rounded-[28px] bg-white p-6 shadow-(--edu-elevacao-2)">
     {rotuloTitulo}
     <div className="flex items-center justify-between gap-6">
       <div className="flex w-[216px] flex-col gap-3">{caixas}{formato === '12h' && <Periodo valor={periodo} onChange={definirPeriodo} horizontal />}</div>
@@ -97,7 +97,7 @@ export function SeletorRelogio({ valor = '07:00', formato = '12h', orientacao = 
     </div>
     {acoes}
   </div>
-  return <div className="w-[328px] max-w-full rounded-[28px] bg-white p-6 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]">
+  return <div className="w-[328px] max-w-full rounded-[28px] bg-white p-6 shadow-(--edu-elevacao-2)">
     {rotuloTitulo}
     <div className="flex items-center justify-between gap-3">{caixas}{formato === '12h' && <Periodo valor={periodo} onChange={definirPeriodo} />}</div>
     <div className="flex justify-center py-5"><Face formato={formato} etapa={etapa} hora={hora} minuto={minuto} onHora={definirHora} onMinuto={setMinuto} /></div>

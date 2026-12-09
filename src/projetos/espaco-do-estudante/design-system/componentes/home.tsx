@@ -64,9 +64,9 @@ export function CartaoDisciplinaNota({ disciplina, cor, media, faltas }: { disci
   return <article className="flex w-48 shrink-0 flex-col gap-2 rounded-xl border border-[#E1E7F8] bg-white p-2">
     <span className="flex h-6 items-center gap-2 rounded-lg px-2 text-xs leading-4 font-bold text-[#15161F]" style={{ background: `color-mix(in srgb, ${cor} 8%, transparent)` }}><IconGrafico className="size-4 shrink-0" style={{ color: cor }} aria-hidden /><span className="truncate">{disciplina}</span></span>
     <span className="flex items-stretch gap-2">
-      <span className="flex flex-1 flex-col gap-0.5 px-2"><b className="text-base leading-6 text-[#15161F]">{media}</b><span className="text-[10px] leading-3 text-[#8B8B97]">Média parcial</span></span>
+      <span className="flex flex-1 flex-col gap-0.5 px-2"><b className="text-base leading-6 text-[#15161F]">{media}</b><span className="text-xsmall text-[#8B8B97]">Média parcial</span></span>
       <span aria-hidden className="w-px rounded-lg bg-[#E1E7F8]" />
-      <span className="flex flex-1 flex-col gap-0.5 px-2"><b className="text-base leading-6 text-[#15161F]">{faltas}</b><span className="text-[10px] leading-3 text-[#8B8B97]">Faltas</span></span>
+      <span className="flex flex-1 flex-col gap-0.5 px-2"><b className="text-base leading-6 text-[#15161F]">{faltas}</b><span className="text-xsmall text-[#8B8B97]">Faltas</span></span>
     </span>
   </article>
 }

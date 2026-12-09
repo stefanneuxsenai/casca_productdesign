@@ -106,7 +106,7 @@ function HomeResponsavelTela({ inicial }: { inicial: Variacao }) {
                     Matrícula: {matriculaAtual.numero}<IconArrowDropDown className="size-4" aria-hidden />
                   </DropdownMenuTrigger>
                   {/* Dropdown matrícula (Figma 96910:71786): Responsável e a matrícula do curso, com radio */}
-                  <DropdownMenuContent align="start" className="w-[280px] rounded-lg bg-white p-0 py-2 shadow-[0_1px_3px_1px_rgba(0,0,0,0.15),0_1px_2px_rgba(0,0,0,0.3)] ring-0">
+                  <DropdownMenuContent align="start" className="w-[280px] rounded-lg bg-white p-0 py-2 shadow-(--edu-elevacao-1) ring-0">
                     {matriculas.map((m) => {
                       const sel = m === matriculaAtual
                       return <DropdownMenuItem key={m.id} onClick={() => setVariacao(m.id === 'resp' ? 'resp' : 'estudante')} className="items-center gap-4 rounded-none px-4 py-2">

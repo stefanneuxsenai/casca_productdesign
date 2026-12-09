@@ -61,7 +61,7 @@ export function CampoSelecionarDetalhado({ valor, opcoes, onChange, rotulo = 'Se
       <span className="min-w-0 flex-1 truncate text-base leading-6 tracking-[0.5px] text-[#15161F]">{atual?.titulo ?? rotulo}</span>
       <IconSeta className="size-6 shrink-0 text-[#444655]" aria-hidden />
     </button>
-    {aberto && <div role="listbox" aria-label={rotulo} className="absolute top-full right-0 left-0 z-30 mt-1 rounded bg-[#F2F4F6] py-2 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]">
+    {aberto && <div role="listbox" aria-label={rotulo} className="absolute top-full right-0 left-0 z-30 mt-1 rounded bg-[#F2F4F6] py-2 shadow-(--edu-elevacao-2)">
       {opcoes.map((o) => <button key={o.id} type="button" role="option" aria-selected={o.id === valor} onClick={() => { onChange(o.id); setAberto(false) }} className="flex w-full flex-col px-4 py-2 text-left active:bg-[#15161F]/[0.08]">
         <span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{o.titulo}</span>
         <span className="text-sm leading-5 tracking-[0.25px] text-[#444655]">{o.descricao}</span>

@@ -114,7 +114,7 @@ export function SelecaoTipo({ valor, opcoes, onChange, desativado }: { valor?: s
       <span className={cn('min-w-0 flex-1 truncate text-base leading-6 tracking-[0.5px]', desativado ? 'text-[#8B8B97]' : 'text-[#15161F]')}>{valor ?? 'Selecione o tipo'}</span>
       <IconSeta className="size-6 shrink-0 text-[#444655]" aria-hidden />
     </button>
-    {aberto && <ul role="listbox" aria-label="Tipo do documento" className="absolute inset-x-0 top-full z-20 mt-1 rounded bg-[#F2F4F6] py-2 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]">
+    {aberto && <ul role="listbox" aria-label="Tipo do documento" className="absolute inset-x-0 top-full z-20 mt-1 rounded bg-[#F2F4F6] py-2 shadow-(--edu-elevacao-2)">
       {opcoes.map((o) => <li key={o}><button type="button" role="option" aria-selected={o === valor} onClick={() => { onChange(o); setAberto(false) }} className="flex h-10 w-full items-center px-3 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]">{o}</button></li>)}
     </ul>}
   </div>

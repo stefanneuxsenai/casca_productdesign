@@ -64,7 +64,7 @@ export function CabecalhoApp({ titulo, subtitulo, tituloGrande, tamanho = 'padra
     : inicio
   const centro = (alinhamento ?? (esquerda ? 'centro' : 'esquerda')) === 'centro'
   const grande = tamanhos[tamanho]
-  return <header data-cabecalho-app className={cn('w-full', elevacao === 'rolagem' && 'bg-white shadow-[0_1px_3px_1px_rgb(0_0_0/0.15),0_1px_2px_0_rgb(0_0_0/0.3)]', elevacao === 'gradiente' && 'bg-gradient-to-b from-black/50 to-transparent', inversa ? 'text-white' : 'text-[#15161F]', className)}>
+  return <header data-cabecalho-app className={cn('w-full', elevacao === 'rolagem' && 'bg-white shadow-(--edu-elevacao-1)', elevacao === 'gradiente' && 'bg-gradient-to-b from-black/50 to-transparent', inversa ? 'text-white' : 'text-[#15161F]', className)}>
     <div className="relative flex min-h-10 items-center gap-1.5 px-4 py-1">
       {esquerda && <div className="flex shrink-0 items-center">{esquerda}</div>}
       {(titulo || subtitulo) && <div className={cn('min-w-0', centro ? 'pointer-events-none absolute inset-x-24 text-center' : 'flex-1')}>

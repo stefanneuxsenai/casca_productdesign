@@ -125,7 +125,7 @@ componentes do DS, ligar as interações do protótipo, comparar com capturas do
 ## 6. Organização por perfil (depois das 8 fases)
 
 - Ponto 1 resolvido misturando perfis e abas: cada perfil de estudante da casca mostra os seus cursos na lista (`cursosDoPerfil` em `telas/desempenho/dados.ts`) e aplica a cor do curso.
-  - Padrão (e Cursos Profissionais / Educação Cooperativa, sem cenário no Figma): os 4 cartões do Figma; o ensino médio reúne RA, PEI, Regime Domiciliar e Acompanhamento como abas (7 abas que deslizam).
+  - Padrão (e Cursos Profissionais / Educação Corporativa, sem cenário no Figma): os 4 cartões do Figma; o ensino médio reúne RA, PEI, Regime Domiciliar e Acompanhamento como abas (7 abas que deslizam).
   - Técnico: `tecnico` (notas, Plano de Ensino), `tecnico-conceito` (Técnico em Eletromecânica, aluno conceito) e e o aluno conceito. Os modelos de Boletim/Notas não se misturam, por isso são cursos separados; no Figma os dois usam o cabeçalho do TDS. A avaliação por competência (Figma 98487:131570, "Avaliação por competência AI") foi para o curso `jovem-aprendiz` (perfil **Aprendizagem Industrial**, um cartão só): abas Boletim, Níveis de desempenho (no lugar das Notas), Frequência, Registros Pedagógicos e Jovem Aprendiz; UCs de logística no Boletim e nos Níveis, instrumentos sem descrição e com datas de 2026. O cenário `competencia` deixou de existir.
   - Uni Senai: `graduacao` e `indice` (Engenharia Mecânica). Aprendizagem Industrial: `jovem-aprendiz` (como os quadros 10394 e 10424, de um curso).
 - O seletor de estado ficou só com variações de tela; uma jornada por perfil em `dados.ts` do projeto.

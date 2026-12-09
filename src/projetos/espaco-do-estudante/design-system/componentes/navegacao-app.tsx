@@ -21,8 +21,8 @@ export function BarraNavegacao({ itens, ativo, onSelect, className }: { itens: I
       const sel = item.id === ativo
       return <Destino key={item.id} item={item} ativo={sel} onSelect={onSelect} className={cn('relative flex min-w-0 flex-1 flex-col items-center gap-1 py-1 transition-transform active:scale-95 [&_svg]:size-5', sel ? 'text-primary' : 'text-[#ABAAB4]')}>
         {sel ? item.iconeAtivo ?? item.icone : item.icone}
-        <span className="max-w-full truncate text-[10px] leading-3 font-bold">{item.rotulo}</span>
-        {item.contador !== undefined && <span className="absolute top-0 left-1/2 ml-1 grid h-4 min-w-4 place-items-center rounded-full bg-[#D41F1F] px-1 text-[10px] leading-3 font-bold text-white">{item.contador}</span>}
+        <span className="max-w-full truncate text-xsmall font-bold">{item.rotulo}</span>
+        {item.contador !== undefined && <span className="absolute top-0 left-1/2 ml-1 grid h-4 min-w-4 place-items-center rounded-full bg-[#D41F1F] px-1 text-xsmall font-bold text-white">{item.contador}</span>}
       </Destino>
     })}
   </nav>
@@ -37,7 +37,7 @@ export function TrilhoNavegacao({ itens, ativo, onSelect, topo, className }: { i
         return <Destino key={item.id} item={item} ativo={sel} onSelect={onSelect} className="group flex w-20 flex-col items-center gap-1 px-0.5 pb-1">
           <span className={cn('relative grid h-8 w-14 place-items-center rounded-full transition-colors [&_svg]:size-6', sel ? 'bg-[var(--edu-p-100)] text-[var(--edu-p-800)]' : 'text-[#444655] group-hover:bg-[#15161F]/[0.08]')}>
             {sel ? item.iconeAtivo ?? item.icone : item.icone}
-            {item.contador !== undefined && <span className="absolute top-0.5 right-3 grid h-4 min-w-4 place-items-center rounded-full bg-[#D41F1F] px-1 text-[10px] leading-3 font-bold text-white">{item.contador}</span>}
+            {item.contador !== undefined && <span className="absolute top-0.5 right-3 grid h-4 min-w-4 place-items-center rounded-full bg-[#D41F1F] px-1 text-xsmall font-bold text-white">{item.contador}</span>}
           </span>
           <span className={cn('max-w-full truncate text-xs leading-4', sel ? 'font-semibold text-[#15161F]' : 'font-medium text-[#444655]')}>{item.rotulo}</span>
         </Destino>

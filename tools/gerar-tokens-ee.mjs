@@ -49,15 +49,19 @@ const ref = (h, fam) => {
 }
 
 // ── temas (um por perfil de curso) ──
+// Ajustes confirmados no app real (referencias/app-redesign-develop, variables.dart), que divergem do export:
+// no escuro, Background = Grey Cool 1000 e Outline Variant = Grey Cool 800, em todos os perfis.
+const ajustesEscuro = { schemesBackground: '#15161F', schemesOutlineVariant: '#3A3B43' }
+for (const [k, s] of Object.entries(d.m3)) if (/^dark/.test(k)) Object.assign(s, ajustesEscuro)
 const lm = d.m3.lightMode
 const dm = d.m3.darkMode
 const temas = [
-  { id: null, nome: 'Padrão', fam: 'blue', claro: [d.md1PadrO.light, lm], escuro: [dm] },
+  { id: null, nome: 'Padrão', fam: 'blue', claro: [d.md1PadrO.light, lm], escuro: [d.md1PadrO.dark, dm] },
   { id: 'aprendizagem', nome: 'Aprendizagem Industrial', fam: 'amber', claro: [d.m3.lightAprendizagem], escuro: [d.m3.darkAprendizagem] },
   { id: 'profissionais', nome: 'Cursos Profissionais', fam: 'lavender', claro: [d.m3.lightProfissionais], escuro: [d.m3.darkProfissionais] },
   { id: 'unisenai', nome: 'Uni Senai', fam: 'blue-baby', claro: [d.m3.lightUnisenai], escuro: [d.m3.darkUnisenai] },
   { id: 'tecnico', nome: 'Técnico', fam: 'aqua', claro: [d.md6Tecnico.light, lm], escuro: [d.md6Tecnico.dark, dm], realce: ['aqua', 600] },
-  { id: 'cooperativa', nome: 'Educação Cooperativa', fam: 'blue-baby', claro: [d.md7Corporativa.light, lm], escuro: [d.md7Corporativa.dark, dm], realce: ['blue-baby', 600] },
+  { id: 'corporativa', nome: 'Educação Corporativa', fam: 'blue-baby', claro: [d.md7Corporativa.light, lm], escuro: [d.md7Corporativa.dark, dm], realce: ['blue-baby', 600] },
   { id: 'responsavel', nome: 'Responsável', fam: 'aqua', claro: [d.m3.lightResponsVel], escuro: [d.m3.darkResposVel] },
 ]
 const papel = (sets, chave) => { for (const s of sets) if (s[chave] !== undefined) return cor(s[chave]); return undefined }
@@ -99,7 +103,13 @@ const base = temas[0]
 L.push('', '/* Perfil Padrão: escala --edu-p-* (Primary = 600), papéis M3 do modo claro, feedback, extras, opacidades e números. */')
 L.push('html.ds-educaui {', '  ' + linhasEscala(base.p, base.fam), '  --edu-realce: var(--edu-p-600); --edu-ava: var(--edu-p-500);')
 L.push(...linhasPapeis([lm]).map((l) => '  ' + l))
-L.push(...linhasNumeros.map((l) => '  ' + l), '}')
+L.push(...linhasNumeros.map((l) => '  ' + l))
+// Elevação M3 do app real (shadows.dart, m3ElevationLight1…5 / m3ElevationDark1…5): o JSON não traz sombras.
+const elevacao = {
+  claro: ['0 1px 3px 1px rgb(0 0 0 / 0.15), 0 1px 2px 0 rgb(0 0 0 / 0.3)', '0 2px 6px 2px rgb(0 0 0 / 0.15), 0 1px 2px 0 rgb(0 0 0 / 0.3)', '0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15)', '0 6px 10px 4px rgb(0 0 0 / 0.15)', '0 12px 16px 6px rgb(0 0 0 / 0.1)'],
+  escuro: ['0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15)', '0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15)', '0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15)', '0 2px 3px 0 rgb(0 0 0 / 0.3), 0 6px 10px 4px rgb(0 0 0 / 0.15)', '0 4px 4px 0 rgb(0 0 0 / 0.3), 0 8px 12px 6px rgb(0 0 0 / 0.15)'],
+}
+L.push(...elevacao.claro.map((s, i) => `  --edu-elevacao-${i + 1}: ${s};`), '}')
 for (const t of temas.slice(1)) {
   L.push('', `/* ${t.nome} (claro) */`)
   const r = t.realce ? `--edu-realce: ${ref(tom(...t.realce), t.fam)};` : ''
@@ -107,12 +117,12 @@ for (const t of temas.slice(1)) {
   L.push(...linhasPapeis(t.claro, [lm]).map((l) => '  ' + l), '}')
 }
 L.push('', '/* Modo escuro: papéis M3 do JSON (Dark_*). Nos perfis, só Tint (500), Primary (600) e Container (700) mudam; o resto da escala segue a do claro. */')
-L.push('html.ds-educaui.dark {', ...linhasPapeis([dm], [lm]).map((l) => '  ' + l), '}')
+L.push('html.ds-educaui.dark {', ...linhasPapeis([dm], [lm]).map((l) => '  ' + l), ...elevacao.escuro.map((s, i) => `  --edu-elevacao-${i + 1}: ${s};`), '}')
 for (const t of temas) {
   const mudou = [500, 600, 700].filter((n) => t.pEscuro[n] !== t.p[n]).map((n) => `--edu-p-${n}: ${ref(t.pEscuro[n], t.fam)};`)
-  const papeis = t.id ? linhasPapeis(t.escuro, [dm]) : []
+  const papeis = linhasPapeis(t.escuro, [dm])
   if (!mudou.length && !papeis.length) continue
-  L.push(`html.ds-educaui.dark${t.id ? `[data-tema="${t.id}"]` : ''} {`, ...(mudou.length ? ['  ' + mudou.join(' ')] : []), ...papeis.map((l) => '  ' + l), '}')
+  L.push(`html.ds-educaui.dark${t.id ? `[data-tema="${t.id}"]` : ':not([data-tema])'} {`, ...(mudou.length ? ['  ' + mudou.join(' ')] : []), ...papeis.map((l) => '  ' + l), '}')
 }
 const cssTokens = L.join('\n')
 
@@ -126,6 +136,8 @@ for (const [k, u] of Object.entries(estilos)) {
   T.push(`--text-${u}--letter-spacing: ${tr === 0 ? '0' : tr + 'px'};`, `--text-${u}--font-weight: ${peso(ts[`${k}Weight`])};`)
   if (ts[`${k}WeightProminent`]) T.push(`--edu-text-${u}--weight-prominent: ${peso(ts[`${k}WeightProminent`])};`)
 }
+// Estilo extra do app real (styles.dart, "xsmall"): legendas e eventos do calendário.
+T.push('--text-xsmall: 0.625rem;', '--text-xsmall--line-height: 0.75rem;', '--text-xsmall--letter-spacing: 0.4px;', '--text-xsmall--font-weight: 400;')
 const cssTipografia = T.map((l, i) => (i ? '    ' : '    ') + l).join('\n')
 
 // ── TS gerado ──

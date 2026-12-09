@@ -68,7 +68,7 @@ export function SeletorMatricula({ opcoes, valor, onChange }: { opcoes: OpcaoMat
     </Popover.Trigger>
     <Popover.Portal>
       <Popover.Positioner side="bottom" align="start" sideOffset={4} className="z-50">
-        <Popover.Popup ref={lista} initialFocus={lista} data-slot="seletor-matricula" className="w-[298px] max-w-[calc(100vw-32px)] rounded-lg bg-white py-2 shadow-[0_2px_6px_2px_rgba(0,0,0,0.15),0_1px_2px_0_rgba(0,0,0,0.3)] outline-none">
+        <Popover.Popup ref={lista} initialFocus={lista} data-slot="seletor-matricula" className="w-[298px] max-w-[calc(100vw-32px)] rounded-lg bg-white py-2 shadow-(--edu-elevacao-2) outline-none">
           <div role="radiogroup" aria-label="Matrícula">
             {opcoes.map((o) => { const sel = o.id === valor; return <button key={o.id} type="button" role="radio" aria-checked={sel} onClick={() => { onChange(o.id); setAberto(false) }}
               className={cn('flex w-full items-center gap-4 px-4 py-2 text-left active:bg-[#15161F]/[0.06]', o.numero ? 'min-h-[72px]' : 'min-h-[56px]')}>

@@ -26,7 +26,7 @@ export function EventoAula({ aula, variante = 'widget' }: { aula: Aula; variante
     </span>
   </span>
   return <span className="block py-0.5">
-    <span className="block h-8 rounded-lg px-2 py-1 text-[10px] leading-3 tracking-[0.4px] text-white" style={{ background: aula.cor }}>
+    <span className="block h-8 rounded-lg px-2 py-1 text-xsmall text-white" style={{ background: aula.cor }}>
       <span className="block truncate font-bold">{aula.titulo}</span>
       <span className="flex justify-between gap-4"><span className="shrink-0">{aula.horario}</span><span className="truncate">{aula.sala}</span></span>
     </span>
@@ -61,7 +61,7 @@ function MiniCalendario({ data }: { data: Date }) {
   const celulas: (number | null)[] = [...Array(inicio).fill(null), ...Array.from({ length: total }, (_, i) => i + 1)]
   return <div className="w-[174px] shrink-0">
     <p className="pb-1 text-sm leading-5 font-bold text-[#15161F]">{meses[mes]}</p>
-    <div className="grid grid-cols-7 text-center text-[10px] leading-3" role="grid" aria-label={`${meses[mes]} de ${ano}`}>
+    <div className="grid grid-cols-7 text-center text-xsmall" role="grid" aria-label={`${meses[mes]} de ${ano}`}>
       {diasSemana.map((d, i) => <span key={`s${i}`} className="grid h-[22px] place-items-center text-[#8B8B97]">{d}</span>)}
       {celulas.map((d, i) => {
         const fimDeSemana = i % 7 === 0 || i % 7 === 6

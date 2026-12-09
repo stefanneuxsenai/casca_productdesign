@@ -98,6 +98,10 @@
     --edu-text-label-md--weight-prominent: 600;
     --text-label-sm--letter-spacing: 0.5px;
     --text-label-sm--font-weight: 500;
+    --text-xsmall: 0.625rem;
+    --text-xsmall--line-height: 0.75rem;
+    --text-xsmall--letter-spacing: 0.4px;
+    --text-xsmall--font-weight: 400;
 /* @tokens-ee:end */
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;

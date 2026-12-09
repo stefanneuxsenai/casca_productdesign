@@ -64,7 +64,7 @@ export function DocumentoAnexado({ nome, tamanho, tipo = 'arquivo', progresso = 
   const Icone = tipo === 'imagem' ? IconImage : tipo === 'video' ? IconMovie : IconDescription
   return <div className={cn('flex items-center gap-2 rounded-lg p-1', fundo === 'branco' ? 'border border-[#E1E7F8] bg-white' : 'bg-black/5', fundo === 'escuro')}>
     <IconeLanding icone={Icone} tipo={tipo === 'imagem' ? 'imagem' : tipo === 'video' ? 'video' : 'documento'} tamanho="sm" />
-    <span className="min-w-0 flex-1 leading-none"><span className={cn('block truncate text-xs leading-4', fundo === 'escuro' ? 'text-white' : 'text-[#15161F]')}>{nome}</span>{tamanho && <span className={cn('block text-[10px] leading-3', fundo === 'escuro' ? 'text-white/60' : 'text-[#8B8B97]')}>{tamanho}</span>}</span>
+    <span className="min-w-0 flex-1 leading-none"><span className={cn('block truncate text-xs leading-4', fundo === 'escuro' ? 'text-white' : 'text-[#15161F]')}>{nome}</span>{tamanho && <span className={cn('block text-xsmall', fundo === 'escuro' ? 'text-white/60' : 'text-[#8B8B97]')}>{tamanho}</span>}</span>
     {progresso < 100 && <ProgressoCircular valor={progresso} />}
     {onBaixar && progresso >= 100 && <button type="button" aria-label={`Baixar ${nome}`} title="Baixar" onClick={onBaixar} className={cn('grid size-[30px] place-items-center rounded-full hover:bg-black/5', fundo === 'escuro' ? 'text-white/70' : 'text-[#444655]')}><IconDownload className="size-[18px]" /></button>}
     {onRemover && <button type="button" aria-label={`Remover ${nome}`} title="Remover" onClick={onRemover} className={cn('grid size-[30px] place-items-center rounded-full hover:bg-black/5', fundo === 'escuro' ? 'text-white/70' : 'text-[#8B8B97]')}><X className="size-4" /></button>}

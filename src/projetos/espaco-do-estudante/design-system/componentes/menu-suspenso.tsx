@@ -29,7 +29,7 @@ export function ListagemDropdown({ texto, icone, fim, divisoria, onClick }: { te
   </button>
 }
 export function MenuSuspenso({ opcoes, densidade = 0, onEscolher, rotulo = 'Menu', className }: { opcoes: OpcaoMenu[]; densidade?: 0 | -2 | -4; onEscolher?: (id: string) => void; rotulo?: string; className?: string }) {
-  return <div role="menu" aria-label={rotulo} className={cn('flex w-[200px] max-w-full flex-col rounded bg-[#EDEFF1] py-2 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]', className)}>
+  return <div role="menu" aria-label={rotulo} className={cn('flex w-[200px] max-w-full flex-col rounded bg-[#EDEFF1] py-2 shadow-(--edu-elevacao-2)', className)}>
     {opcoes.map((o) => <ItemMenu key={o.id} opcao={o} densidade={densidade} onEscolher={onEscolher} />)}
   </div>
 }

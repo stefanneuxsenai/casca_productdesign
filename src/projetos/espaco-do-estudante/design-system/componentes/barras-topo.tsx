@@ -36,9 +36,9 @@ export function BarraTopo({ titulo, subtitulo, voltar, onVoltar, cancelar, onCan
       {iconeInicio && botaoIcone(iconeInicio, 0)}
       {avatar && <span className="relative">{avatar}</span>}
       {tituloAEsquerda && <h1 className="text-sm leading-5 !font-bold !text-[#15161F]">{titulo}</h1>}
-      {avatar && <span className="min-w-0"><span className="block truncate text-sm leading-5 font-bold text-[#15161F]">{titulo}</span>{rotuloAvatar && <span className="block text-[10px] leading-3 text-[#444655]">{rotuloAvatar}</span>}</span>}
+      {avatar && <span className="min-w-0"><span className="block truncate text-sm leading-5 font-bold text-[#15161F]">{titulo}</span>{rotuloAvatar && <span className="block text-xsmall text-[#444655]">{rotuloAvatar}</span>}</span>}
     </div>
-    {!tituloAEsquerda && !avatar && titulo && <div className="pointer-events-none absolute inset-x-24 text-center"><h1 className="truncate text-sm leading-5 !font-bold !text-[#15161F]">{titulo}</h1>{subtitulo && <p className="text-[10px] leading-3 text-[#8B8B97]">{subtitulo}</p>}</div>}
+    {!tituloAEsquerda && !avatar && titulo && <div className="pointer-events-none absolute inset-x-24 text-center"><h1 className="truncate text-sm leading-5 !font-bold !text-[#15161F]">{titulo}</h1>{subtitulo && <p className="text-xsmall text-[#8B8B97]">{subtitulo}</p>}</div>}
     <div className={cn(lado, 'justify-end')}>
       {salvar && <button type="button" onClick={onSalvar} className={texto}>Salvar</button>}
       {publicar && <button type="button" onClick={onPublicar} className="h-8 rounded-full bg-[var(--edu-p-600)] px-4 text-xs leading-4 font-medium text-white">Publicar</button>}
@@ -79,7 +79,7 @@ function AvatarLetra({ letra, tamanho = 40 }: { letra: string; tamanho?: number 
 export function BarraChatMobile({ nome, expediente, onVoltar, onPerfil, className }: { nome: string; expediente?: ExpedienteChat; onVoltar?: () => void; onPerfil?: () => void; className?: string }) {
   return <header className={cn('w-[360px] max-w-full bg-white', className)}>
     <div className="flex items-center gap-2 px-3 py-2"><button type="button" aria-label="Voltar" onClick={onVoltar} className="grid size-8 place-items-center text-[#444655]"><IconChevron className="size-7" /></button>
-      <AvatarLetra letra={nome[0]} /><div className="min-w-0 flex-1"><p className="truncate text-lg leading-6 text-[#15161F]">{nome}</p>{expediente && expediente !== 'fora' && <p className="text-[10px] leading-3 text-[#444655]">{horario[expediente]}</p>}</div>
+      <AvatarLetra letra={nome[0]} /><div className="min-w-0 flex-1"><p className="truncate text-lg leading-6 text-[#15161F]">{nome}</p>{expediente && expediente !== 'fora' && <p className="text-xsmall text-[#444655]">{horario[expediente]}</p>}</div>
       <button type="button" onClick={onPerfil} className="text-sm leading-5 font-bold text-[var(--edu-p-600)]">Ver perfil</button></div>
     {expediente === 'fora' && <p className="flex items-center gap-1.5 bg-[#FFE8CD] px-3 py-1.5 text-[11px] leading-4 font-bold text-[#444655]"><span className="text-[#D41F1F]">!</span>Fora do expediente</p>}
   </header>

@@ -208,7 +208,7 @@ export function CampoSelecao({ rotulo, valor, opcoes, onChange, abrirPara = 'cim
       <span className="flex min-w-0 flex-1 flex-col"><span className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">{rotulo}</span><span className="truncate text-base leading-6 tracking-[0.5px] text-[#15161F]">{valor}</span></span>
       <IconSeta className="size-6 shrink-0 text-[#444655]" aria-hidden />
     </button>
-    {aberto && <ul role="listbox" aria-label={rotulo} className={cn('absolute inset-x-0 z-10 max-h-[200px]', abrirPara === 'cima' ? 'bottom-full mb-1' : 'top-full mt-1', 'overflow-y-auto rounded bg-[#EDEFF1] py-2 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]')}>
+    {aberto && <ul role="listbox" aria-label={rotulo} className={cn('absolute inset-x-0 z-10 max-h-[200px]', abrirPara === 'cima' ? 'bottom-full mb-1' : 'top-full mt-1', 'overflow-y-auto rounded bg-[#EDEFF1] py-2 shadow-(--edu-elevacao-2)')}>
       {opcoes.map((o) => <li key={o}><button type="button" role="option" aria-selected={o === valor} onClick={() => { onChange(o); setAberto(false) }} className="flex min-h-10 w-full items-center px-3 py-2 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]">{o}</button></li>)}
     </ul>}
   </div>

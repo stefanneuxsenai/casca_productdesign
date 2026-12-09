@@ -153,7 +153,7 @@ export function CampoSelecionarLista({ rotulo = 'Selecionar', valor, opcoes, onC
       </span>
       <IconSeta className="size-6 shrink-0 text-[#444655]" aria-hidden />
     </button>
-    {aberto && <div role="listbox" aria-label={rotulo} className="absolute top-full right-0 left-0 z-30 mt-1 max-h-[460px] overflow-y-auto rounded bg-[#F2F4F6] py-2 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]">
+    {aberto && <div role="listbox" aria-label={rotulo} className="absolute top-full right-0 left-0 z-30 mt-1 max-h-[460px] overflow-y-auto rounded bg-[#F2F4F6] py-2 shadow-(--edu-elevacao-2)">
       {opcoes.map((o) => <button key={o} type="button" role="option" aria-selected={o === valor} onClick={() => { onChange(o); setAberto(false) }} className="block w-full px-4 py-2 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]">{o}</button>)}
       <label className="mx-4 mt-1 flex flex-col text-xs leading-4 tracking-[0.4px] text-[#444655]">{rotuloOutros}
         <input value={outros ? valor : ''} placeholder={placeholderOutros} onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && outros) setAberto(false) }} className="w-full bg-transparent py-1 text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#8B8B97]" />

@@ -42,7 +42,7 @@ export function MenuSelecaoAjuda({ rotulo, valor, desativado, children }: { rotu
     <Popover.Trigger disabled={desativado} className={classeCampo}><ConteudoCampo rotulo={rotulo} valor={valor} /></Popover.Trigger>
     <Popover.Portal>
       <Popover.Positioner side="bottom" align="start" sideOffset={4} className="z-50">
-        <Popover.Popup ref={lista} initialFocus={lista} data-slot="menu-selecao-ajuda" className="max-h-[320px] w-[var(--anchor-width)] max-w-[calc(100vw-32px)] overflow-y-auto rounded bg-[#F2F4F6] py-2 shadow-[0_2px_6px_2px_rgba(0,0,0,0.15),0_1px_2px_0_rgba(0,0,0,0.3)] outline-none">
+        <Popover.Popup ref={lista} initialFocus={lista} data-slot="menu-selecao-ajuda" className="max-h-[320px] w-[var(--anchor-width)] max-w-[calc(100vw-32px)] overflow-y-auto rounded bg-[#F2F4F6] py-2 shadow-(--edu-elevacao-2) outline-none">
           <div role="listbox" aria-label={rotulo}>{children(() => setAberto(false))}</div>
         </Popover.Popup>
       </Popover.Positioner>

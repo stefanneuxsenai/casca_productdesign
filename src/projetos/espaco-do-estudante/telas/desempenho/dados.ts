@@ -84,7 +84,7 @@ export const cenarios: Record<IdCenario, Cenario> = {
     abaInicial: 'indice',
   },
 }
-/** Cursos da lista conforme o perfil do estudante na casca. Padrão (e Cursos Profissionais / Educação Cooperativa,
+/** Cursos da lista conforme o perfil do estudante na casca. Padrão (e Cursos Profissionais / Educação Corporativa,
  *  sem cenário próprio no Figma): os 4 cartões do Figma (10090). Uni Senai e Aprendizagem Industrial seguem os quadros
  *  de um curso (10394 e 10424) e ganham os cursos dos seus cenários. */
 export function cursosDoPerfil(perfil: string): IdCenario[] {
