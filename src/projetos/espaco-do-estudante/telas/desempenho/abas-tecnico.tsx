@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { EmptyState } from '@/components/wf'
@@ -147,8 +148,11 @@ export function useFiltroFrequencia() {
 // ── Plano de Ensino ──
 export function AbaPlano({ periodo, onPeriodo }: PropsAba) {
   const navegar = useNavegarComTransicao()
-  const [uc, setUc] = useState<Disciplina | null>(null)
+  // UC aberta fica no endereço (?uc=…, sem nova entrada no histórico): o Voltar das Competências/Funções/Objetivos retorna ao detalhe da UC
+  const [params, setParams] = useSearchParams()
   const ucsPlano = [disciplinas[0], disciplinas[2]]
+  const uc = ucsPlano.find((d) => d.id === params.get('uc')) ?? null
+  const setUc = (d: Disciplina | null) => setParams((atual) => { const p = new URLSearchParams(atual); if (d) p.set('uc', d.id); else p.delete('uc'); return p }, { replace: true })
   if (!uc) return <div className="flex flex-col gap-4">
     <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} />
     <ListaInfo>{ucsPlano.map((d) => <ItemInfo key={d.id} titulo={d.nome} onClick={() => setUc(d)} />)}</ListaInfo>
