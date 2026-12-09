@@ -6,6 +6,7 @@ import { modoMobile } from '@/hooks/use-mobile'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { BarraAcoes, BlocoTexto, BotaoCheio } from '../../design-system/componentes/desempenho-conteudo'
 import { CaixaCiencia, CaixaDatas, CartaoAtividade, DialogoConfirmacao, linhasRegistro, TopoRegistro } from '../../design-system/componentes/desempenho-regime'
+import { toast } from 'sonner'
 import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from '../../design-system/componentes/campos'
 import { FolhaModal } from '../../design-system/componentes/folha-modal'
 import { rotasEstudante } from '../rotas-estudante'
@@ -34,7 +35,13 @@ export function DesempenhoRegimeAtividade() {
   const [descricao, setDescricao] = useState('')
   const [enviada, setEnviada] = useState(false)
   const [historico, setHistorico] = useState(false)
-  const salvar = () => { respostasRegime.set(chave, descricao); setResposta(descricao); setResponder(false); setDescricao(''); setEnviada(true) }
+  const [anexos, setAnexos] = useState(0)
+  // App (home_study_activity_resolution_component): descrição e anexo são obrigatórios; os erros saem como toast
+  const salvar = () => {
+    if (!descricao.trim()) { toast.error('Erro', { description: 'Descrição inválida.' }); return }
+    if (!anexos) { toast.error('Erro', { description: 'É obrigatório adicionar um anexo' }); return }
+    respostasRegime.set(chave, descricao); setResposta(descricao); setResponder(false); setDescricao(''); setAnexos(0); setEnviada(true)
+  }
   return <>
     {!modoMobile && <PageHeader title={`${atividade.titulo} · ${disciplina.nome}`} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]"
@@ -54,8 +61,8 @@ export function DesempenhoRegimeAtividade() {
       <div className="flex flex-col gap-3 p-4">
         <CampoTextoLongo rotulo="Descrição da resolução" valor={descricao} onChange={setDescricao} placeholder="Digite aqui" limite={1000} />
         <div className="flex flex-col gap-3">
-          <p className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">Anexo (obrigatório)</p>
-          <EnvioArquivo formatos="doc, docx, rtf, txt, pdf, wps, jpg, jpeg, png, odt, ods,xls,xlsx. Tamanho máximo permitido é de 10 MB Máximo de 3 arquivos selecionados" rotuloBotao="Escolher arquivo" />
+          <p className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">Anexo (Obrigatório)</p>
+          <EnvioArquivo formatos="doc, docx, rtf, txt, pdf, wps, jpg, jpeg, png, odt, ods,xls,xlsx. Tamanho máximo permitido é de 10 MB Máximo de 3 arquivos selecionados" rotuloBotao="Escolher arquivo" onChange={(a) => setAnexos(a.length)} />
         </div>
       </div>
     </FolhaModal>

@@ -41,7 +41,7 @@ export default function DesempenhoDetalhe() {
     corpo = <>
       <TopoRegistro titulo={avaliacao.titulo} espacoLinhas={12} linhas={[{ icone: IconEscola, rotulo: 'Disciplina:', valor: uc.nome }, { icone: IconCracha, rotulo: 'Docente:', valor: avaliacao.professor }]} />
       <div className="flex flex-col gap-4 p-4">
-        <CartaoHabilidade conceito="A*" texto={lorem} />
+        <CartaoHabilidade rotuloConceito="Conceito 1" conceito="A*" texto={lorem} />
         <BlocoCapacidades capacidades={capacidades} />
       </div>
     </>

@@ -31,10 +31,10 @@ export function PainelIndices({ titulo, linhas }: { titulo: string; linhas: { ti
   </section>
 }
 
-export function CartaoHabilidade({ titulo = 'Habilidade', conceito, esquema = 'positivo', texto }: { titulo?: string; conceito: string; esquema?: EsquemaEtiqueta; texto: string }) {
+export function CartaoHabilidade({ titulo = 'Habilidade', rotuloConceito = 'Conceito', conceito, esquema = 'positivo', texto }: { titulo?: string; /** App (grade_details_list_item): "Conceito 1", "Conceito 2"… quando a avaliação tem várias habilidades. */ rotuloConceito?: string; conceito: string; esquema?: EsquemaEtiqueta; texto: string }) {
   return <section className="flex flex-col gap-4 rounded-xl bg-white p-4">
     <h2 className="text-base leading-6 !font-medium tracking-[0.2px] !text-[#15161F]">{titulo}</h2>
-    <div className="flex items-center gap-4 rounded-xl border border-[#E1E7F8] px-4 py-3"><span className="min-w-0 flex-1 text-base leading-6 font-medium tracking-[0.2px] text-[#15161F]">Conceito</span><Etiqueta tamanho="md" esquema={esquema}>{conceito}</Etiqueta></div>
+    <div className="flex items-center gap-4 rounded-xl border border-[#E1E7F8] px-4 py-3"><span className="min-w-0 flex-1 text-base leading-6 font-medium tracking-[0.2px] text-[#15161F]">{rotuloConceito}</span><Etiqueta tamanho="md" esquema={esquema}>{conceito}</Etiqueta></div>
     <BlocoTexto>{texto}</BlocoTexto>
   </section>
 }

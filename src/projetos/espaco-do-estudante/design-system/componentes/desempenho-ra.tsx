@@ -12,16 +12,20 @@ import { DocumentoAnexado } from './campos'
 //   ConversaRa        = histórico de mensagens: aviso, separadores de data, balões (Message_Type_Balloon) e campo de
 //                       mensagem (Input_Message_Types "Só escrita"), que acrescenta a mensagem enviada.
 //   ResumoEnvio       = Card_Summary_Details Type=Info Requirement: linhas rótulo 14/20 #8B8B97 e valor 14/20 Medium.
-export type HabilidadeRa = { id: string; titulo: string; criadoEm: string; situacao: string; esquema: EsquemaEtiqueta }
+/** periodo: o app (ppe_component_list_widget) agrupa os RA por período e usa "Sem Período" quando não há. */
+export type HabilidadeRa = { id: string; titulo: string; criadoEm: string; situacao: string; esquema: EsquemaEtiqueta; periodo?: string }
 export function CartaoRa({ titulo, habilidades, onAbrir }: { titulo: string; habilidades: HabilidadeRa[]; onAbrir: (id: string) => void }) {
   return <section className="flex flex-col gap-4 rounded-xl bg-white p-4">
     <h2 className="text-base leading-6 font-medium tracking-[0.2px] !text-[#15161F]">{titulo}</h2>
-    <div className="overflow-hidden rounded-xl border border-[#E1E7F8] [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]">
-      {habilidades.map((h) => <button key={h.id} type="button" onClick={() => onAbrir(h.id)} className="flex w-full items-center gap-4 px-4 py-3 text-left active:bg-[#F8FAFC]">
-        <span className="flex min-w-0 flex-1 flex-col"><span className="text-base leading-6 font-medium tracking-[0.2px] text-[#15161F]">{h.titulo}</span><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">Criado em: {h.criadoEm}</span></span>
-        <Etiqueta tamanho="md" esquema={h.esquema}>{h.situacao}</Etiqueta>
-      </button>)}
-    </div>
+    {[...new Set(habilidades.map((h) => h.periodo ?? 'Sem Período'))].map((periodo) => <div key={periodo} className="flex flex-col gap-2">
+      <h3 className="text-sm leading-5 font-bold tracking-[0.3px] !text-[#444655]">{periodo}</h3>
+      <div className="overflow-hidden rounded-xl border border-[#E1E7F8] [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]">
+        {habilidades.filter((h) => (h.periodo ?? 'Sem Período') === periodo).map((h) => <button key={h.id} type="button" onClick={() => onAbrir(h.id)} className="flex w-full items-center gap-4 px-4 py-3 text-left active:bg-[#F8FAFC]">
+          <span className="flex min-w-0 flex-1 flex-col"><span className="text-base leading-6 font-medium tracking-[0.2px] text-[#15161F]">{h.titulo}</span><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">Criado em: {h.criadoEm}</span></span>
+          <Etiqueta tamanho="md" esquema={h.esquema}>{h.situacao}</Etiqueta>
+        </button>)}
+      </div>
+    </div>)}
   </section>
 }
 

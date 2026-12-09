@@ -13,7 +13,7 @@ import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 // Ensino médio: programas RA (Recomposição de Aprendizagem, antigo PPE — Figma RA 10497, vazio 10749) e PEI (Plano
 // Educacional Individualizado — PEI 1 10506, PEI 2 10527). A habilidade abre em /desempenho/habilidade.
-export const habilidadesRa: HabilidadeRa[] = [{ id: 'h1', titulo: 'Habilidade H1', criadoEm: '10/09/2024', situacao: 'Em andamento', esquema: 'aviso' }]
+export const habilidadesRa: HabilidadeRa[] = [{ id: 'h1', titulo: 'Habilidade H1', criadoEm: '10/09/2024', situacao: 'Em andamento', esquema: 'aviso', periodo: '1º período' }]
 export const enunciadoRa = 'O(A) aluno(a) deve produzir um trabalho escrito a mão e a caneta preta ou azul, onde deve apresentar a definição de fração e porcentagem, bem como sua aplicabilidade e importância no dia a dia , e dar exemplos, com a finalidade de destacar a existência de variadas situações em que as utilizamos. Esse relatório deve conter no mínimo 2 páginas (frente e verso) e deve apresentar também a resolução de 5 questões variadas dos temas. Precisa estar com letra legível, limpo e bem apresentado. Capricho e criatividade serão levados em conta, bem como a abordagem clara e de fácil entendimento. Faça o relatório no caderno de Matemática (Professora Myrelle) e encaminhe a foto das páginas com o máximo de qualidade possível no Portfólio (Aba PPE) . Bons estudos e até mais :)'
 export const mensagensRa: MensagemRa[] = [
   { id: 'm1', data: 'Quarta-feira', autor: 'José dos Santos', papel: 'Docente', texto: 'Olá Allan, envie o arquivo para que eu possa avaliar', hora: '15:00', lado: 'esquerda' },
