@@ -72,9 +72,12 @@ export function CursoAprendizDesktop({ cenario, abaInicial }: { cenario: Cenario
   const c = cenario.cabecalho
   const propsAba = { periodo: periodo.periodo, periodos: cenario.periodos.itens, onPeriodo: periodo.abrir }
   return <PaginaDesktop titulo="Desempenho" onVoltar={() => navigate(rotasEstudante.desempenho)}>
-    <CabecalhoDesempenhoDesktop className="rounded-2xl p-6" situacao={c.situacao} curso={c.curso}
-      linhas={[{ icone: <IconInfo />, texto: c.turma }, { icone: <IconEscola />, texto: c.tipo }, { icone: <IconPessoa />, texto: c.matricula }]}
-      abas={abasDesktop.map((a) => a.rotulo)} aba={abasDesktop.find((a) => a.id === aba)!.rotulo} onAba={(r) => setAba(abasDesktop.find((a) => a.rotulo === r)!.id)} />
+    {/* Card do curso: dados do CabecalhoDesempenhoDesktop e as mesmas abas (AbasPrimarias clara) do card da UC */}
+    <section className="flex flex-col gap-3 rounded-2xl bg-white px-6 pt-6">
+      <CabecalhoDesempenhoDesktop className="!p-0" situacao={c.situacao} curso={c.curso}
+        linhas={[{ icone: <IconInfo />, texto: c.turma }, { icone: <IconEscola />, texto: c.tipo }, { icone: <IconPessoa />, texto: c.matricula }]} abas={[]} aba="" onAba={() => undefined} />
+      <AbasPrimarias cor="clara" compacta abas={abasDesktop} valor={aba} onChange={setAba} rotulo="Seções do desempenho" />
+    </section>
     {aba === 'boletim' && <AbaBoletim {...propsAba} rotuloBaixar="Baixar boletim do período" ucs={ucsAprendiz} desktop />}
     {aba === 'niveis' && <AbaNiveis {...propsAba} />}
     {aba === 'frequencia' && <AbaFrequencia {...propsAba} filtro={frequencia.filtro} />}

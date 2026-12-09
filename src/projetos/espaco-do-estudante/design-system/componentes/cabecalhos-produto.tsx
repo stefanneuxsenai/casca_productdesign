@@ -120,7 +120,7 @@ export function CabecalhoDesempenhoDesktop({ situacao, curso, linhas, abas, aba,
     <div className="flex items-center justify-between">{situacao ? <Etiqueta esquema="info">{situacao}</Etiqueta> : <span />}{link && <button type="button" onClick={link.onClick} className="text-sm leading-5 text-[#1932D4]">{link.rotulo}</button>}</div>
     <h1 className="text-[22px] leading-7 !font-bold !text-[#15161F]">{curso}</h1>
     {linhas.map((l, i) => <LinhaIcone key={i} icone={l.icone}>{l.texto}</LinhaIcone>)}
-    <div className="mt-2 px-2"><Abas abas={abas} aba={aba} onAba={onAba} /></div>
+    {abas.length > 0 && <div className="mt-2 px-2"><Abas abas={abas} aba={aba} onAba={onAba} /></div>}
   </header>
 }
 export function CabecalhoHomeDesktop({ tema = 'estudante', nome, src, matriculas, atalhos = [], notificacoes, onVerTudo, className }: {
