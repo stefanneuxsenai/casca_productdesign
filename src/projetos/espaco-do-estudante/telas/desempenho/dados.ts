@@ -49,7 +49,8 @@ export const cenarios: Record<IdCenario, Cenario> = {
       { id: 'ra', rotulo: 'RA', figma: 'Desempenho - RA (10497)', fase: 5 },
       { id: 'pei', rotulo: 'PEI', figma: 'Desempenho - PEI 1 (10506)', fase: 5 },
       { id: 'regime', rotulo: 'Regime Domiciliar', figma: 'Desempenho - Regime Domiciliar (10793)', fase: 6 },
-      { id: 'acompanhamento', rotulo: 'Acompanhamento', figma: 'Desempenho - Acompanhamento pedagógico (10817)', fase: 6 },
+      { id: 'parecer', rotulo: 'Parecer Descritivo', figma: 'Parecer descritivo (app real, sem quadro no Figma)', fase: 9 },
+      { id: 'acompanhamento', rotulo: 'Acompanhamento Pedagógico', figma: 'Desempenho - Acompanhamento pedagógico (10817)', fase: 6 },
     ],
     periodos: { titulo: 'Período', itens: ['1º período', '2º período'] },
     abaInicial: 'ra',
@@ -72,7 +73,7 @@ export const cenarios: Record<IdCenario, Cenario> = {
     id: 'graduacao',
     resumo: { situacao, curso: 'Superior de Tecnologia em Análise e Desenvolvimento de Sistemas', modalidade: 'Graduação', matricula: '1141766' },
     cabecalho: { situacao, curso: 'Superior de Tecnologia em Análise e Desenvolvimento de Sistemas', turma: 'Turma - ST SADS 2009/2 N1', tipo: 'Graduação', matricula: 'Matrícula 1141766' },
-    abas: [...abasBase('Desempenho - boletin (10280)', 'Desempenho - notas (10295)', 'Desempenho - frequencia (10308)', 3), { id: 'aac', rotulo: 'AAC/TCC/Estágio', figma: 'Desempenho - AAC/TCC/Estágio (10383)', fase: 3 }],
+    abas: [...abasBase('Desempenho - boletin (10280)', 'Desempenho - notas (10295)', 'Desempenho - frequencia (10308)', 3), { id: 'aac', rotulo: 'AAC/TCC/Estágio', figma: 'Desempenho - AAC/TCC/Estágio (10383)', fase: 3 }, { id: 'parecer', rotulo: 'Parecer Descritivo', figma: 'Parecer descritivo (app real, sem quadro no Figma)', fase: 9 }],
     periodos: { titulo: 'Semestre', itens: ['1º Semestre', '2º Semestre', '3º Semestre', '4º Semestre', '5º Semestre', '6º Semestre'] },
   },
   indice: {

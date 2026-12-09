@@ -4,6 +4,8 @@ import { FolhaModal } from '../../design-system/componentes/folha-modal'
 import { CartaoAcompanhamento, CartaoAtividade, ItemDisciplina, type AtividadeRegime } from '../../design-system/componentes/desempenho-regime'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { SeletorPeriodo } from '../../design-system/componentes/desempenho'
+import { ItemInfo, ListaInfo, VisualizadorBoletim } from '../../design-system/componentes/desempenho-conteudo'
+import imagemParecer from '../../design-system/ilustracoes/img/desempenho/boletim.png'
 import { CartaoRa, type HabilidadeRa, type MensagemRa } from '../../design-system/componentes/desempenho-ra'
 import { DocumentoAnexado } from '../../design-system/componentes/campos'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
@@ -63,6 +65,18 @@ export function AbaRegime({ periodo, onPeriodo }: { periodo?: string; onPeriodo:
   </div>
 }
 
+// Parecer Descritivo (app: descriptive_opinion_component): lista "Parecer Descritivo - {período}" que abre o arquivo; vazio "Nenhum parecer descritivo disponível".
+const pareceres = ['1º Trimestre', '2º Trimestre']
+export function AbaParecer() {
+  const [aberto, setAberto] = useState<string | null>(null)
+  if (useScreenStatus() === 'parecer-vazio') return <div className="flex flex-col items-center justify-center gap-4 p-4">
+    <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-dados" tamanho={106} />} title="" description={<span className="text-sm leading-5 tracking-[0.3px] text-[#8B8B97]">Nenhum parecer descritivo disponível</span>} />
+  </div>
+  return <div className="flex flex-col gap-4">
+    <ListaInfo>{pareceres.map((p) => <ItemInfo key={p} titulo={`Parecer Descritivo - ${p}`} apoio="Arquivo" onClick={() => setAberto(p)} />)}</ListaInfo>
+    <VisualizadorBoletim aberto={!!aberto} onFechar={() => setAberto(null)} titulo={aberto ? `Parecer Descritivo - ${aberto}` : ''} imagem={imagemParecer} documento="parecer" />
+  </div>
+}
 // Acompanhamento pedagógico (10817): registro "Ciências da Natureza" pendente; abre /desempenho/acompanhamento.
 // Depois de confirmar a visualização, o registro fica "Visualizado" enquanto o protótipo está aberto.
 export const registroAcompanhamento = { disciplina: 'Ciências da Natureza', data: '15/10/2024', criadoPor: 'Mariana Alves Pereira', responsavel: 'Mariana Alves Pereira', motivo: 'Dificuldade de aprendizagem', visualizado: false }
@@ -80,8 +94,10 @@ export function AbaPei({ periodo, onPeriodo }: { periodo?: string; onPeriodo: ()
   return <div className="flex flex-col gap-4">
     <div className="flex h-5 items-center"><SeletorPeriodo rotulo={periodo ?? 'Período'} onClick={onPeriodo} /></div>
     <section className="flex flex-col gap-4 rounded-xl bg-white px-4 py-3">
-      <h2 className="text-sm leading-5 font-bold tracking-[0.3px] !text-[#15161F]">{periodo ? 'PEI Disponivel' : 'PEI disponível'}</h2>
-      {periodo
+      <h2 className="text-sm leading-5 font-bold tracking-[0.3px] !text-[#15161F]">PEI disponível</h2>
+      {useScreenStatus() === 'pei-vazio'
+        ? <p className="-mt-3 px-0 py-3 text-sm leading-5 tracking-[0.3px] text-[#8B8B97]">Nenhum PEI disponível</p>
+        : periodo
         ? <div className="flex flex-col gap-3 rounded-xl border border-[#E1E7F8] p-3"><p className="text-sm leading-5 font-bold tracking-[0.3px] text-[#15161F]">Turma - EM EMDS 2024/1 M2</p><DocumentoAnexado nome={`PEI - ${periodo}.pdf`} tamanho="320 KB" /></div>
         : <p className="-mt-3 px-0 py-3 text-sm leading-5 tracking-[0.3px] text-[#8B8B97]">Selecione um período</p>}
     </section>

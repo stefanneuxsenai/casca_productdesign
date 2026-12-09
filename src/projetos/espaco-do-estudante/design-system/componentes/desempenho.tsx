@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { cn } from '@/lib/utils'
 import IconVoltar from '~icons/material-symbols/arrow-back-ios-rounded'
@@ -21,7 +21,7 @@ import { FolhaModal } from './folha-modal'
 //                        matrícula com Icon_Circle, e as abas M3 (Primary tabs, Color=Inverse) que deslizam.
 //   AbasPrimarias      = Building Blocks/Primary tabs/Label only (Inverse): 48px, rótulo 14/20 Medium branco, inativas a 60%,
 //                        indicador de 3px com cantos de cima arredondados.
-//   SeletorPeriodo     = pílula "Período ▾" (Hierarquia=Neutral, Tamanho=md): 14/20 Medium #444655 + arrow_drop_down.
+//   SeletorPeriodo     = pílula "Período ▾" (Hierarquia=Neutral, Tamanho=md): 14/20 Medium #444655 + arrow_drop_down; na tela do curso abre o menu suspenso do app.
 //   FolhaPeriodo       = Modal sheet - Período: FolhaModal com raio 16, título e divisória, itens de 56px com radio.
 //   DialogoPeriodo     = Modal - Período: diálogo central 328px, raio 18, padding 24, "Selecione o período" 22/28 Bold e
 //                        itens de 56px com arrow_right (ex.: baixar o boletim do período).
@@ -92,9 +92,27 @@ export function CabecalhoDesempenho({ curso, abas = [], aba = '', onAba = () => 
   </div>
 }
 
-/** Pílula "Período ▾" que abre a folha de períodos; mostra o período escolhido. */
+/** Períodos disponíveis para o SeletorPeriodo. Dentro do provider (tela do curso) o seletor vira menu suspenso, como o `PeriodDropdown` do app. */
+export const PeriodoContexto = createContext<{ periodo?: string; periodos: string[]; escolher: (periodo: string) => void } | null>(null)
+/** Pílula "Período ▾". Com `PeriodoContexto` abre um menu suspenso (app); sem ele chama `onClick` (folha de períodos do Figma). */
 export function SeletorPeriodo({ rotulo = 'Período', onClick }: { rotulo?: string; onClick: () => void }) {
-  return <button type="button" onClick={onClick} className="flex h-5 items-center text-sm leading-5 font-medium tracking-[0.1px] text-[#444655]">{rotulo}<IconSeta className="size-5" aria-hidden /></button>
+  const ctx = useContext(PeriodoContexto)
+  const [aberto, setAberto] = useState(false)
+  const caixa = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (!aberto) return
+    const fora = (e: PointerEvent) => { if (!caixa.current?.contains(e.target as Node)) setAberto(false) }
+    document.addEventListener('pointerdown', fora)
+    return () => document.removeEventListener('pointerdown', fora)
+  }, [aberto])
+  const botao = 'flex h-5 items-center text-sm leading-5 font-medium tracking-[0.1px] text-[#444655]'
+  if (!ctx) return <button type="button" onClick={onClick} className={botao}>{rotulo}<IconSeta className="size-5" aria-hidden /></button>
+  return <span ref={caixa} className="relative inline-flex">
+    <button type="button" aria-haspopup="listbox" aria-expanded={aberto} onClick={() => setAberto((v) => !v)} className={botao}>{rotulo}<IconSeta className="size-5" aria-hidden /></button>
+    {aberto && <ul role="listbox" aria-label="Período" className="absolute top-full left-0 z-30 mt-1 max-h-[240px] min-w-[200px] overflow-y-auto rounded bg-[#EDEFF1] py-2 shadow-(--edu-elevacao-2)">
+      {ctx.periodos.map((p) => <li key={p}><button type="button" role="option" aria-selected={p === ctx.periodo} onClick={() => { ctx.escolher(p); setAberto(false) }} className={cn('flex min-h-10 w-full items-center px-3 py-2 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]', p === ctx.periodo && 'font-bold')}>{p}</button></li>)}
+    </ul>}
+  </span>
 }
 
 /** Folha "Período" (Modal sheet - Período): escolha do período por radio; fecha ao escolher. */

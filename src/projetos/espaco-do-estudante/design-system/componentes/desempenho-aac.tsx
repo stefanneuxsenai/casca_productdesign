@@ -13,7 +13,7 @@ export function CaixaValores({ linhas, larguraRotulo }: { linhas: { rotulo: stri
   </dl>
 }
 
-export function CartaoAac({ titulo, situacao, linhas, faltante, onVisualizar }: { titulo: string; situacao: string; linhas: { rotulo: string; valor: string }[]; faltante: string; onVisualizar?: () => void }) {
+export function CartaoAac({ titulo, situacao, linhas, faltante, excedente, onVisualizar }: { titulo: string; situacao: string; linhas: { rotulo: string; valor: string }[]; faltante: string; /** App: "CH Excedente" aparece quando a carga realizada passa da necessária. */ excedente?: string; onVisualizar?: () => void }) {
   return <section className="flex flex-col gap-4 rounded-xl bg-white p-4">
     <h2 className="text-base leading-6 font-medium tracking-[0.2px] !text-[#15161F]">{titulo}</h2>
     <div className="overflow-hidden rounded-xl border border-[#E1E7F8] bg-white">
@@ -23,6 +23,7 @@ export function CartaoAac({ titulo, situacao, linhas, faltante, onVisualizar }: 
       </div>
       <div className="px-3 pt-1 pb-3"><CaixaValores linhas={linhas} /></div>
       <div className="flex items-center justify-between gap-2 border-t border-[#E1E7F8] px-4 pt-2 pb-3"><span className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">CH Faltante</span><Etiqueta tamanho="md" esquema="marca">{faltante}</Etiqueta></div>
+      {excedente && <div className="flex items-center justify-between gap-2 border-t border-[#E1E7F8] px-4 pt-2 pb-3"><span className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">CH Excedente</span><Etiqueta tamanho="md" esquema="positivo">{excedente}</Etiqueta></div>}
     </div>
   </section>
 }

@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { EmptyState } from '@/components/wf'
@@ -25,14 +26,25 @@ function LinhaPeriodo({ periodo, onPeriodo, acao }: { periodo?: string; onPeriod
 }
 
 // ── Boletim ──
-export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixar boletim do período', ucs = disciplinas, criteriosUc = criterios, desktop }: PropsAba & { /** Layout desktop das linhas de UC (CartaoDisciplina desktop). */ desktop?: boolean; rotuloBaixar?: string; ucs?: Disciplina[]; criteriosUc?: { rotulo: string; valor: string }[] }) {
+export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Acessar boletim', ucs = disciplinas, criteriosUc = criterios, desktop }: PropsAba & { /** Layout desktop das linhas de UC (CartaoDisciplina desktop). */ desktop?: boolean; rotuloBaixar?: string; ucs?: Disciplina[]; criteriosUc?: { rotulo: string; valor: string }[] }) {
   const comIndices = useScreenStatus() === 'boletim-indices'
   const [aberta, setAberta] = useState<Disciplina | null>(null)
   const [ultima, setUltima] = useState<Disciplina>(ucs[0])
   const [escolher, setEscolher] = useState(false)
+  const [passo, setPasso] = useState<'tipos' | 'trimestres'>('tipos')
   const [boletim, setBoletim] = useState<string | null>(null)
+  // App (report_tab): "Acessar boletim" baixa e abre o PDF. Com trimestres, o diálogo "Selecione o período" oferece
+  // Boletim Detalhado (que abre os trimestres) e Boletim Simplificado; sem trimestres abre direto.
+  const trimestral = periodos.some((p) => /trimestre/i.test(p))
+  const abrirBoletim = (titulo: string) => { toast.success('Baixando boletim', { description: 'Aguarde o download ser concluído' }); setTimeout(() => setBoletim(titulo), 600) }
+  const acessar = () => { if (trimestral) { setPasso('tipos'); setEscolher(true) } else abrirBoletim(periodo ?? 'Boletim') }
+  const escolhido = (p: string) => {
+    if (passo === 'tipos' && p === 'Boletim Detalhado') { setPasso('trimestres'); return }
+    setEscolher(false)
+    abrirBoletim(passo === 'tipos' ? p : `Boletim Detalhado - ${p}`)
+  }
   return <div className="flex flex-col gap-4">
-    <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} acao={<Button variant="outline" size="sm" onClick={() => setEscolher(true)} className="shrink-0">{rotuloBaixar}</Button>} />
+    <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} acao={<Button variant="outline" size="sm" onClick={acessar} className="shrink-0">{rotuloBaixar}</Button>} />
     {comIndices && <div className="flex flex-col overflow-hidden rounded-xl border border-[#E1E7F8] bg-white [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]">
       {indices.map((i) => <div key={i.rotulo} className="flex items-center gap-4 px-4 py-3"><span className="min-w-0 flex-1 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F]">{i.rotulo}</span><Etiqueta tamanho="md">{i.valor}</Etiqueta></div>)}
     </div>}
@@ -42,7 +54,7 @@ export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixa
       <div className="flex items-center gap-4 border-y border-[#E1E7F8] px-4 py-3"><p className="min-w-0 flex-1 text-[22px] leading-7 text-[#15161F]">{ultima.nome}</p><Etiqueta esquema={ultima.esquema}>{ultima.situacao}</Etiqueta></div>
       <div className="p-4"><ListaInfo className="border border-[#E1E7F8]">{criteriosUc.map((c) => <ItemInfo key={c.rotulo} titulo={c.rotulo} fim={<Etiqueta tamanho="md" esquema={c.valor === '-' ? 'neutro' : 'marca'}>{c.valor}</Etiqueta>} />)}</ListaInfo></div>
     </FolhaModal>
-    <DialogoPeriodo aberto={escolher} onFechar={() => setEscolher(false)} periodos={periodos} onEscolher={(p) => { setEscolher(false); setBoletim(p) }} />
+    <DialogoPeriodo aberto={escolher} onFechar={() => setEscolher(false)} periodos={passo === 'tipos' ? ['Boletim Detalhado', 'Boletim Simplificado'] : periodos} onEscolher={escolhido} />
     <VisualizadorBoletim aberto={!!boletim} onFechar={() => setBoletim(null)} titulo={boletim ?? ''} imagem={imagemBoletim} />
   </div>
 }
@@ -115,7 +127,7 @@ export function AbaFrequencia({ periodo, onPeriodo, filtro, filtroNoTopo }: Prop
       : visiveis.length
         ? <div className="flex flex-col overflow-hidden rounded-xl bg-white [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]">
             {visiveis.map((r) => <CartaoFrequencia key={r.id} dia={r.dia} semana={r.semana} titulo={r.uc} apoio={r.horario} tipo={r.tipo} prova={r.prova}
-              onClick={r.tipo === 'Falta' ? () => navegar(detalhe('aula', 'mundo-do-trabalho'), 'entrar') : undefined}
+              onClick={() => navegar(detalhe('aula', 'mundo-do-trabalho'), 'entrar')}
               onSegundaChamada={() => navegar(rotasEstudante.requerimentos, 'entrar')} />)}
           </div>
         : <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-calendario" tamanho={96} />} title="Nenhum registro de frequência" description="Troque os filtros para ver outros registros." />}
@@ -132,13 +144,13 @@ export function useFiltroFrequencia() {
   const abrir = () => { setRascunho(valor); setAberto(true) }
   const limpo = rascunho.exibir === 'Todos' && rascunho.uc === ucsFiltro[0] && rascunho.mes === 'Todos'
   const folha = <FolhaModal aberto={aberto} onFechar={() => setAberto(false)} titulo="Filtrar" divisoria className="rounded-t-2xl"
-    rodape={<BarraAcoes><BotaoContorno disabled={limpo} onClick={() => setRascunho({ ...rascunho, exibir: 'Todos', uc: ucsFiltro[0], mes: 'Todos' })}>Limpar filtro</BotaoContorno><BotaoCheio onClick={() => { setValor({ ...rascunho, aplicado: true }); setAberto(false) }}>Aplicar</BotaoCheio></BarraAcoes>}>
+    rodape={<BarraAcoes><BotaoContorno disabled={limpo} onClick={() => setRascunho({ ...rascunho, exibir: 'Todos', uc: ucsFiltro[0], mes: 'Todos' })}>Limpar Filtro</BotaoContorno><BotaoCheio onClick={() => { setValor({ ...rascunho, aplicado: true }); setAberto(false) }}>Aplicar</BotaoCheio></BarraAcoes>}>
     <div className="flex flex-col gap-4 p-4">
       <fieldset className="flex flex-col gap-3"><legend className="mb-3 text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">Exibir</legend>
         <div className="flex flex-wrap gap-3">{['Todos', 'Presença', 'Falta', 'Justificada'].map((e) => <ChipFiltro key={e} rotulo={e} selecionado={rascunho.exibir === e} onChange={() => setRascunho({ ...rascunho, exibir: e })} />)}</div>
       </fieldset>
       <CampoSelecao rotulo="Unidade Curricular" valor={rascunho.uc === ucsFiltro[0] ? 'Todos' : rascunho.uc} opcoes={ucsFiltro} onChange={(uc) => setRascunho({ ...rascunho, uc })} />
-      <CampoSelecao rotulo="Mês/Ano" valor={rascunho.mes} opcoes={mesesFiltro} onChange={(mes) => setRascunho({ ...rascunho, mes })} />
+      <CampoSelecao rotulo="Mês" valor={rascunho.mes} opcoes={mesesFiltro} onChange={(mes) => setRascunho({ ...rascunho, mes })} />
     </div>
   </FolhaModal>
   const barra = <BarraAcoes><BotaoContorno icone={<IconFiltro aria-hidden />} onClick={abrir}>Filtrar</BotaoContorno></BarraAcoes>

@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
-import { AlertaAcao, BlocoTexto, CartaoDisciplina, CartaoFrequencia, ChipMes, Etiqueta, ItemInfo, ListaInfo, meses, Paginacao, PainelInfo, PercentualFaltas, SeletorMes } from '../../design-system/componentes/desempenho-conteudo'
+import { BlocoTexto, CartaoDisciplina, CartaoFrequencia, ChipMes, Etiqueta, ItemInfo, ListaInfo, meses, Paginacao, PainelInfo, PercentualFaltas, SeletorMes } from '../../design-system/componentes/desempenho-conteudo'
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
 import { avaliacoesConceito, capacidades, criteriosIndice, disciplinas, faltasUc, itensPlano, lorem, loremLongo, semestresIndice, type UcIndice } from './dados-tecnico'
@@ -69,7 +69,7 @@ export default function DesempenhoDetalhe() {
     corpo = <>
       <div className="mt-[5px] flex flex-col gap-2 bg-white p-4">
         <PercentualFaltas presenca={80} limite={75} />
-        <AlertaAcao texto="Para enviar sua justificativa de falta, acesse o menu de Requerimentos." acao="Ir para Requerimentos" onAcao={() => navegar(rotasEstudante.requerimentos, 'entrar')} />
+
       </div>
       <div className="flex flex-col gap-4 p-4">
         <div className="flex items-center justify-between gap-4"><h2 className="text-base leading-6 font-bold tracking-[0.2px] !text-[#15161F]">Faltas Registradas</h2><ChipMes rotulo={meses[mes]} onClick={() => setSeletor(true)} /></div>
