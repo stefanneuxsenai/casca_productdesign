@@ -28,7 +28,7 @@ const matriculas: MatriculaHome[] = matriculasApp.map((m) => ({ ...m, basica: /e
 const avisos: AvisoHome[] = [
   { id: 'a1', titulo: 'Biblioteca Blumenau - AVISO DE HORÁRIO PARA O DIA 03/10', tempo: '1 dia', data: '02/10/2025', texto: 'A biblioteca funcionará das 8h às 12h no dia 03/10. Devoluções podem ser feitas na caixa de autoatendimento.' },
   { id: 'a2', titulo: 'Biblioteca Blumenau - AVISO DE HORÁRIO PARA O DIA 03/10', tempo: '1 dia', data: '02/10/2025', texto: 'No dia 03/10 o atendimento do balcão será das 13h às 18h.' },
-  { id: 'a3', titulo: 'Atualização do Aplicativo Espaço do Estudante', tempo: '1 dia', data: '02/10/2025', texto: 'Uma nova versão do Espaço do Estudante está disponível, com melhorias no Quadro de horários e nas Notificações.' },
+  { id: 'a3', titulo: 'Atualização do Aplicativo Espaço do Estudante', tempo: '1 dia', data: '02/10/2025', texto: 'Uma nova versão do Espaço do Estudante está disponível, com melhorias no Quadro de horários e nas Notificações. Veja as novidades em blog.sesisenai.org.br.' },
 ]
 const noticias = [
   { id: 'n1', mes: 'Out', dia: '14', titulo: 'Vem aí 8º Encontro do nosso Clube de Leitura online', tempo: 'Há 3 horas', data: '14/10/2025', imagem: fotoNoticia, texto: 'O Clube de Leitura online chega ao 8º encontro. Inscreva-se pela biblioteca e participe da conversa sobre o livro do mês.' },
@@ -106,7 +106,7 @@ export function HomeEstudanteDesktop() {
     <RodapeInstitucional variante="claro" className="mt-8" />
     <MenuMaisOpcoes key={menu ? 'aberto' : 'fechado'} aberto={menu} onFechar={() => setMenu(false)} />
     <PainelNotificacoesDesktop aberto={painel} onFechar={() => setPainel(false)}>
-      <ConteudoNotificacoes semVazio={semAvisos} onConfigurar={() => navigate(rotasEstudante.configNotificacoes)}
+      <ConteudoNotificacoes semCabecalho semVazio={semAvisos} carregando={cargaGeral === 'carregando'} onConfigurar={() => navigate(rotasEstudante.configNotificacoes)}
         onAbrirAviso={(a) => setAviso({ titulo: a.titulo, quando: a.quando, texto: a.texto })}
         onAbrirNoticia={(n) => setPopup({ inicial: 0, lista: [{ id: n.id, titulo: n.titulo, data: n.quando, imagem: fotoNoticia }] })} />
     </PainelNotificacoesDesktop>

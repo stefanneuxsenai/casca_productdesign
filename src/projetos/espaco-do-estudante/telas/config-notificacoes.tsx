@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
+import { useScreenStatus } from '@/hooks/use-screen-status'
 import IconEmail from '~icons/material-symbols/mail-rounded'
 import IconChat from '~icons/material-symbols/chat-rounded'
 import { BotaoLinkPerfil } from '../design-system/componentes/acoes'
@@ -14,7 +15,7 @@ import { comTransicao, useNavegarComTransicao } from './transicao'
 // via e-mail 6891; via WhatsApp 6904). Fundo #F2F4F6 com grupos brancos (raio 16) de itens com título 14/20, descrição
 // 12/16 #8B8B97 e o interruptor. "Manter todas as notificações" liga/desliga todas as push (6805 ↔ 6835). E-mail e
 // WhatsApp entram pela direita a partir de "Outros tipos de notificações". As escolhas ficam guardadas enquanto o
-// protótipo está aberto.
+// protótipo está aberto. Estado de preview "carregando" (app real): itens "Carregando..." pulsando no lugar das push.
 type Item = { id: string; titulo: string; descricao: string }
 const push = {
   gerais: [
@@ -73,18 +74,21 @@ function TelaConfig({ titulo, voltarPara, children }: { titulo: string; voltarPa
     </TelaMobile>
   </>
 }
-const Grupo = ({ itens, l }: { itens: Item[]; l: ReturnType<typeof useLigadas> }) => <GrupoLinks>{itens.map((i) => <ItemInterruptor key={i.id} item={i} ligado={l.estado.has(i.id)} onChange={(v) => l.alternar(i.id, v)} />)}</GrupoLinks>
+const Grupo = ({ itens, l, carregando }: { itens: Item[]; l: ReturnType<typeof useLigadas>; carregando?: boolean }) => carregando
+  ? <div className="animate-pulse" aria-busy="true"><GrupoLinks>{itens.map((i) => <ItemInterruptor key={i.id} item={{ id: i.id, titulo: 'Carregando...', descricao: 'Carregando...' }} ligado={false} onChange={() => {}} />)}</GrupoLinks></div>
+  : <GrupoLinks>{itens.map((i) => <ItemInterruptor key={i.id} item={i} ligado={l.estado.has(i.id)} onChange={(v) => l.alternar(i.id, v)} />)}</GrupoLinks>
 
 export default function ConfigNotificacoes() {
   const navegar = useNavegarComTransicao()
   const l = useLigadas()
+  const carregando = useScreenStatus() === 'carregando'
   const todas = pushIds.every((id) => l.estado.has(id))
   const manter = (v: boolean) => { const s = new Set(l.estado); pushIds.forEach((id) => (v ? s.add(id) : s.delete(id))); l.atualizar(s) }
   return <TelaConfig titulo="Notificações Push" voltarPara={rotasEstudante.notificacoes}>
     <GrupoLinks><ItemInterruptor item={{ id: 'todas', titulo: 'Manter todas as notificações ', descricao: 'Desative ou ative todas as notificações push. Ainda é possível encontrar as notificações dentro do app.' }} ligado={todas} onChange={manter} /></GrupoLinks>
-    <Grupo itens={push.gerais} l={l} />
+    <Grupo itens={push.gerais} l={l} carregando={carregando} />
     <Titulo>Notificações específicas </Titulo>
-    <Grupo itens={push.especificas} l={l} />
+    <Grupo itens={push.especificas} l={l} carregando={carregando} />
     <Titulo>Outros tipos de notificações</Titulo>
     <GrupoLinks><BotaoLinkPerfil rotulo="Notificações via e-mail" icone={<IconEmail />} onClick={() => navegar(rotasEstudante.configNotificacoesEmail, 'entrar')} /></GrupoLinks>
     <GrupoLinks><BotaoLinkPerfil rotulo="Notificações via Whatsapp" icone={<IconChat />} onClick={() => navegar(rotasEstudante.configNotificacoesWhatsapp, 'entrar')} /></GrupoLinks>

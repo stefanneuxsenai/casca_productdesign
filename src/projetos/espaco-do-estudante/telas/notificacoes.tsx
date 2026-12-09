@@ -6,9 +6,11 @@ import { EmptyState, PageHeader, TelaMobile } from '@/components/wf'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { modoMobile } from '@/hooks/use-mobile'
 import { cn } from '@/lib/utils'
-import IconCampaign from '~icons/material-symbols/campaign'
 import IconReceipt from '~icons/material-symbols/receipt-long'
 import IconDocumento from '~icons/material-symbols/assignment-add'
+import IconContrato from '~icons/material-symbols/contract-rounded'
+import { Skeleton } from '@/components/ui/skeleton'
+import imagemAviso from '../design-system/ilustracoes/img/home/aviso-notificacao.png'
 import { AbasPilula } from '../design-system/componentes/abas'
 import { IconeCabecalho } from '../design-system/componentes/cabecalhos'
 import { Ilustracao } from '../design-system/ilustracoes/ilustracao'
@@ -22,16 +24,21 @@ import { useNavegarComTransicao } from './transicao'
 // abas Pendências, Avisos e Notícias (abre sempre em Pendências); aviso abre em folha, notícia abre em folha com imagem. Dados fictícios.
 // Estado de preview "vazio" (seletor da casca) mostra os estados vazios com as ilustrações do EducaUI.
 // ConteudoNotificacoes = título, abas e listas, sem a moldura: usado aqui (mobile) e no painel lateral da Home desktop
-// (PainelNotificacoesDesktop), que abre o aviso e a notícia nos próprios diálogos.
+// (PainelNotificacoesDesktop), que abre o aviso e a notícia nos próprios diálogos. Regras do app real (notification_screen):
+// aviso com a imagem de notificação e título 16 Bold; "Marcar como lidas" só com aviso não lido; rematrícula (aviso ou
+// pendência) vai direto ao edital; número da matrícula sem pontos; estado "carregando" com esqueletos.
 export type Aba = 'pendencias' | 'avisos' | 'noticias'
-export type AvisoNotificacao = { id: string; titulo: string; quando: string; texto: string; lido: boolean }
+export type AvisoNotificacao = { id: string; titulo: string; quando: string; texto: string; lido: boolean; tipo?: 'rematricula' }
 export type NoticiaNotificacao = { id: string; mes: string; dia: string; titulo: string; quando: string }
 // Pendências (6761 e Especificações 77569): documentação da matrícula (abre a Pendência de Documentação) e o boleto
 // (abre o Financeiro)
 const pendencias = [
   { id: 'p0', texto: 'Regularize as pendências de documentação para sua matrícula', quando: 'Há 3 horas', destino: rotasEstudante.pendencias, documento: true },
   { id: 'p1', texto: 'Seu boleto está próximo do vencimento. Faça o pagamento para evitar encargos.', quando: 'Há 3 horas', destino: rotasEstudante.financeiro, documento: false },
+  { id: 'p2', texto: 'Rematrícula online disponível para a Matrícula: 123.321', quando: '1 dia', destino: rotasEstudante.rematriculaEdital, documento: true, rematricula: true },
 ]
+// Como no app (PendingNotificationWidget._formatTitle): tira os pontos do número da matrícula.
+const formatarTitulo = (texto: string) => texto.replace(/(Matrícula:\s*)([\d.]+)/g, (_, p: string, n: string) => p + n.replace(/\./g, ''))
 const avisosIniciais: AvisoNotificacao[] = [
   { id: 'a1', titulo: 'Biblioteca Blumenau - AVISO DE HORÁRIO PARA O DIA 03/01', quando: 'Há 3 horas', texto: 'A biblioteca funcionará das 8h às 12h no dia 03/01. Devoluções podem ser feitas na caixa de autoatendimento.', lido: false },
   { id: 'a2', titulo: 'Biblioteca Blumenau - AVISO DE HORÁRIO PARA O DIA 10/01', quando: '1 dia', texto: 'No dia 10/01 a biblioteca abre às 13h.', lido: true },
@@ -47,53 +54,64 @@ const vazio: Record<Aba, { ilustracao: NomeIlustracao; texto: string }> = {
   noticias: { ilustracao: 'vazio-registro', texto: 'Nenhuma notícia disponível' },
 }
 
-export function ConteudoNotificacoes({ onAbrirAviso, onAbrirNoticia, onConfigurar, abaInicial = 'pendencias', semVazio, className }: {
+export function ConteudoNotificacoes({ onAbrirAviso, onAbrirNoticia, onConfigurar, abaInicial = 'pendencias', semVazio, carregando, semCabecalho, className }: {
   onAbrirAviso: (a: AvisoNotificacao) => void
   onAbrirNoticia: (n: NoticiaNotificacao) => void
   onConfigurar: () => void
   abaInicial?: Aba
   /** Força as listas vazias (estado de preview da tela que hospeda o conteúdo). */
   semVazio?: boolean
+  /** Esqueletos no lugar das listas (estado de preview). */
+  carregando?: boolean
+  /** Sem o título e a engrenagem (o painel desktop traz o próprio cabeçalho, como no app). */
+  semCabecalho?: boolean
   className?: string
 }) {
   const navegar = useNavegarComTransicao()
-  const semDados = useScreenStatus() === 'vazio' || !!semVazio
+  const status = useScreenStatus()
+  const semDados = status === 'vazio' || !!semVazio
+  const emCarga = status === 'carregando' || !!carregando
   const [aba, setAba] = useState<Aba>(abaInicial)
   const [avisos, setAvisos] = useState(avisosIniciais)
   const listaPendencias = semDados ? [] : pendencias
   const listaAvisos = semDados ? [] : avisos
   const listaNoticias = semDados ? [] : noticias
-  const abrirAviso = (a: AvisoNotificacao) => { onAbrirAviso(a); setAvisos((lista) => lista.map((x) => x.id === a.id ? { ...x, lido: true } : x)) }
-  const vazia = (aba === 'pendencias' && !listaPendencias.length) || (aba === 'avisos' && !listaAvisos.length) || (aba === 'noticias' && !listaNoticias.length)
+  const abrirAviso = (a: AvisoNotificacao) => {
+    setAvisos((lista) => lista.map((x) => x.id === a.id ? { ...x, lido: true } : x))
+    if (a.tipo === 'rematricula') return navegar(rotasEstudante.rematriculaEdital, 'entrar')
+    onAbrirAviso(a)
+  }
+  const vazia = !emCarga && (aba === 'pendencias' && !listaPendencias.length) || (aba === 'avisos' && !listaAvisos.length) || (aba === 'noticias' && !listaNoticias.length)
   return <div className={className}>
-    <div className="flex items-center justify-between px-4 pt-2">
+    {!semCabecalho && <div className="flex items-center justify-between px-4 pt-2">
       <h1 className="text-[22px] leading-7 font-semibold !text-[#15161F]">Notificações</h1>
       <IconeCabecalho rotulo="Configurar notificações" onClick={onConfigurar}><Settings /></IconeCabecalho>
-    </div>
+    </div>}
     <AbasPilula className="px-4 py-3 [&>button]:flex-1 [&>button]:justify-center" rotulo="Tipos de notificação" valor={aba} onChange={(id) => setAba(id as Aba)} abas={[
       { id: 'pendencias', rotulo: 'Pendências', aviso: listaPendencias.length > 0 },
       { id: 'avisos', rotulo: 'Avisos', aviso: listaAvisos.some((a) => !a.lido) },
       { id: 'noticias', rotulo: 'Notícias' },
     ]} />
+    {emCarga && <div className="space-y-2 px-4" aria-busy="true" aria-label="Carregando notificações">{[0, 1, 2].map((i) => <Skeleton key={i} className={cn('w-full rounded-xl', aba === 'pendencias' ? 'h-14' : aba === 'avisos' ? 'h-[72px]' : 'h-[74px]')} />)}</div>}
     {vazia && <EmptyState semBorda ilustracao={<Ilustracao nome={vazio[aba].ilustracao} tamanho={96} />} title={vazio[aba].texto} />}
 
-    {aba === 'pendencias' && <ul className="space-y-2 px-4">{listaPendencias.map((p) => <li key={p.id}><button type="button" onClick={() => navegar(p.destino, 'entrar')} className="flex w-full gap-4 rounded-xl bg-[#F2F4F6] p-3 text-left transition-colors active:bg-[#E1E7F8]">
-      {p.documento ? <IconDocumento className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : <IconReceipt className="mt-1 size-6 shrink-0 text-primary" aria-hidden />}
-      <span><span className="block text-sm leading-5 text-[#15161F]">{p.texto}</span><span className="mt-1 block text-xs leading-4 text-[#8B8B97]">{p.quando}</span></span>
+    {!emCarga && aba === 'pendencias' && <ul className="space-y-2 px-4">{listaPendencias.map((p) => <li key={p.id}><button type="button" onClick={() => navegar(p.destino, 'entrar')} className="flex w-full gap-4 rounded-xl bg-[#F2F4F6] p-3 text-left transition-colors active:bg-[#E1E7F8]">
+      {'rematricula' in p ? <IconContrato className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : p.documento ? <IconDocumento className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : <IconReceipt className="mt-1 size-6 shrink-0 text-primary" aria-hidden />}
+      <span><span className="block text-sm leading-5 text-[#15161F]">{formatarTitulo(p.texto)}</span><span className="mt-1 block text-xs leading-4 text-[#8B8B97]">{p.quando}</span></span>
     </button></li>)}</ul>}
 
-    {aba === 'avisos' && listaAvisos.length > 0 && <>
-      <button type="button" onClick={() => setAvisos((lista) => lista.map((a) => ({ ...a, lido: true })))} className="px-4 pb-3 text-sm leading-5 font-medium text-primary">Marcar como lidas</button>
+    {!emCarga && aba === 'avisos' && listaAvisos.length > 0 && <>
+      {listaAvisos.some((a) => !a.lido) && <button type="button" onClick={() => setAvisos((lista) => lista.map((a) => ({ ...a, lido: true })))} className="px-4 pb-3 text-sm leading-5 font-medium text-primary">Marcar como lidas</button>}
       <ul>{listaAvisos.map((a) => <li key={a.id}><button type="button" onClick={() => abrirAviso(a)} className={cn('relative flex w-full gap-4 px-4 py-4 text-left transition-colors active:bg-[#15161F]/[0.08]', !a.lido && 'bg-[#F2F4F6]')}>
         {!a.lido && <span className="absolute top-1/2 left-1.5 size-1.5 -translate-y-1/2 rounded-full bg-primary" aria-label="não lido" />}
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#F86EAB] text-white"><IconCampaign className="size-6" aria-hidden /></span>
-        <span className="min-w-0 flex-1 text-sm leading-5 font-bold text-[#15161F]">{a.titulo}</span>
+        <span className="size-10 shrink-0 overflow-hidden rounded-full border border-(--edu-m3-outline-variant)"><img src={imagemAviso} alt="" className="size-full object-cover" /></span>
+        <span className="min-w-0 flex-1 text-body-lg !font-bold text-[#15161F]">{a.titulo}</span>
         <span className="shrink-0 text-xs leading-4 text-[#8B8B97]">{a.quando}</span>
       </button></li>)}</ul>
     </>}
 
-    {aba === 'noticias' && <ul className="space-y-2 px-4 pt-1">{listaNoticias.map((n) => <li key={n.id}><button type="button" onClick={() => onAbrirNoticia(n)} className="flex w-full items-center gap-3 rounded-xl border border-[#E1E7F8] bg-white p-2 text-left transition-colors active:bg-[#15161F]/[0.04]">
-      <span className="grid h-[58px] w-12 shrink-0 place-content-center rounded-lg bg-[#F9E0F1] text-center text-[#F86EAB]"><span className="text-sm leading-5 font-medium">{n.mes}</span><span className="text-xl leading-6">{n.dia}</span></span>
+    {!emCarga && aba === 'noticias' && <ul className="space-y-2 px-4 pt-1">{listaNoticias.map((n) => <li key={n.id}><button type="button" onClick={() => onAbrirNoticia(n)} className="flex w-full items-center gap-3 rounded-xl border border-[#E1E7F8] bg-white p-2 text-left transition-colors active:bg-[#15161F]/[0.04]">
+      <span className="grid h-[58px] w-[49px] shrink-0 place-content-center rounded-lg bg-(--edu-m3-secondary-fixed) text-center text-(--edu-m3-secondary)"><span className="text-body-md">{n.mes}</span><span className="text-title-lg">{n.dia}</span></span>
       <span className="min-w-0"><span className="block text-sm leading-5 font-medium text-[#15161F]">{n.titulo}</span><span className="mt-0.5 block text-xs leading-4 text-[#8B8B97]">{n.quando}</span></span>
     </button></li>)}</ul>}
   </div>

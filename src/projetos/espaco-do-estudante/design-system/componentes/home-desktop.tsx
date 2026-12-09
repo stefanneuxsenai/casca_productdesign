@@ -225,36 +225,49 @@ export function PainelNotificacoesDesktop({ aberto, onFechar, children }: { aber
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop className={scrim} />
       <DialogPrimitive.Popup aria-label="Notificações" className="fixed inset-y-0 right-0 z-50 flex w-[432px] max-w-full flex-col overflow-y-auto bg-white pb-6 outline-none duration-300 data-open:animate-in data-open:slide-in-from-right data-closed:animate-out data-closed:slide-out-to-right">
-        <DialogPrimitive.Title className="sr-only">Notificações</DialogPrimitive.Title>
-        <div className="flex justify-end px-2 pt-2"><DialogPrimitive.Close aria-label="Fechar" className="grid size-10 place-items-center rounded-full text-[#444655] hover:bg-[#F2F4F6]"><IconFechar className="size-6" /></DialogPrimitive.Close></div>
+        {/* SenaiHeaderModalSheet (desktop): título 16 Bold e fechar redondo, sem a engrenagem do mobile */}
+        <div className="mb-4 flex items-center justify-between px-6 py-3">
+          <DialogPrimitive.Title className="text-title-md !font-bold !text-[#15161F]">Notificações</DialogPrimitive.Title>
+          <DialogPrimitive.Close aria-label="Fechar" className="grid size-[30px] place-items-center rounded-full bg-[#F2F4F6] text-[#8B8B97] hover:brightness-95"><IconFechar className="size-[18px]" /></DialogPrimitive.Close>
+        </div>
         {children}
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
   </DialogPrimitive.Root>
 }
-/** Moldura de 570 px dos diálogos de aviso e notícias: título 16 Bold, fechar redondo e linha embaixo. */
-function DialogoDesktop({ aberto, onFechar, titulo, altura, fundo = 'bg-white', children, rodape }: { aberto: boolean; onFechar: () => void; titulo: string; altura?: string; fundo?: string; children: ReactNode; rodape?: ReactNode }) {
+/** Moldura de 570 px dos diálogos de aviso e notícias (NoticeDetailsDialog / NewsDetailsDialog): cabeçalho branco com título 16 Bold e
+ *  fechar redondo; corpo em Background com uma linha em cima. */
+function DialogoDesktop({ aberto, onFechar, titulo, altura, children, rodape }: { aberto: boolean; onFechar: () => void; titulo: string; altura?: string; children: ReactNode; rodape?: ReactNode }) {
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop className={scrim} />
-      <DialogPrimitive.Popup className={cn('fixed top-1/2 left-1/2 z-50 flex w-[570px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0', fundo, altura)}>
-        <div className="flex items-center justify-between px-6 py-3">
+      <DialogPrimitive.Popup className={cn('fixed top-1/2 left-1/2 z-50 flex w-[570px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl bg-white text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0', altura)}>
+        <div className="flex items-center justify-between px-4 py-3">
           <DialogPrimitive.Title className="text-title-md !font-bold !text-[#15161F]">{titulo}</DialogPrimitive.Title>
           <DialogPrimitive.Close aria-label="Fechar" className="grid size-[30px] place-items-center rounded-full bg-[#F2F4F6] text-[#8B8B97] hover:brightness-95"><IconFechar className="size-[18px]" /></DialogPrimitive.Close>
         </div>
-        <div className="h-px bg-[#E1E7F8]" />
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-8">{children}</div>
-        {rodape}
+        <div className="flex min-h-0 flex-1 flex-col border-t border-[#E1E7F8] bg-(--edu-m3-background)">
+          <div className="min-h-0 flex-1 overflow-y-auto p-4 pb-8">{children}</div>
+          {rodape}
+        </div>
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
   </DialogPrimitive.Root>
 }
+/** Texto com links clicáveis (NoticeDetailsDialog._buildTextWithLinks): endereços viram link azul sublinhado, abrindo em nova aba. */
+const reUrl = /((?:https?:\/\/)?[\w-]+(?:\.[\w-]+)+\.?(?:\/[\w\-._~:/?#[\]@!$&()*+,;=%]*)?)/gi
+export function TextoComLinks({ texto, className }: { texto: string; className?: string }) {
+  const partes = texto.split(reUrl)
+  return <p className={className}>{partes.map((p, i) => i % 2 === 1
+    ? <a key={i} href={p.startsWith('http') ? p : `https://${p}`} target="_blank" rel="noreferrer" className="text-[#2196F3] underline">{p}</a>
+    : p)}</p>
+}
 export function DialogoDetalheAviso({ aviso, onFechar }: { aviso: { titulo: string; quando: string; texto?: string } | null; onFechar: () => void }) {
-  return <DialogoDesktop aberto={!!aviso} onFechar={onFechar} titulo="Aviso">
-    {aviso && <div className="px-2">
+  return <DialogoDesktop aberto={!!aviso} onFechar={onFechar} titulo="Avisos">
+    {aviso && <div>
       <p className="text-title-lg">{aviso.titulo}</p>
       <p className="mt-1 text-body-md text-[#8B8B97]">{aviso.quando}</p>
-      {aviso.texto && <p className="mt-6 text-body-md">{aviso.texto}</p>}
+      {aviso.texto && <TextoComLinks texto={aviso.texto} className="mt-6 text-body-md" />}
     </div>}
   </DialogoDesktop>
 }
@@ -264,17 +277,17 @@ export function DialogoNoticiasDesktop({ noticias, inicial = 0, aberto, onFechar
   const [atual, setAtual] = useState(inicial)
   const n = noticias[atual]
   const total = noticias.length
-  return <DialogoDesktop aberto={aberto && !!n} onFechar={onFechar} titulo="Notícias" altura="h-[534px] max-h-[calc(100dvh-32px)]" fundo="bg-[#F2F4F6]"
+  return <DialogoDesktop aberto={aberto && !!n} onFechar={onFechar} titulo="Notícias" altura="h-[534px] max-h-[calc(100dvh-32px)]"
     rodape={total > 1 && <div className="flex items-center justify-end gap-1 px-4 py-2 text-body-md text-[#444655]">
       <button type="button" aria-label="Notícia anterior" disabled={atual === 0} onClick={() => setAtual(atual - 1)} className="grid size-8 place-items-center rounded-full hover:bg-black/5 disabled:opacity-40"><IconAnterior className="size-6" /></button>
       <span aria-live="polite">{atual + 1}/{total}</span>
       <button type="button" aria-label="Próxima notícia" disabled={atual === total - 1} onClick={() => setAtual(atual + 1)} className="grid size-8 place-items-center rounded-full hover:bg-black/5 disabled:opacity-40"><IconProximo className="size-6" /></button>
     </div>}>
     {n && <div>
-      {n.imagem && <div className="overflow-hidden rounded-xl border border-[#E1E7F8] bg-[#F2F4F6]"><img src={n.imagem} alt="" className="max-h-[220px] w-full object-cover" /></div>}
-      <p className="mt-4 text-title-lg">{n.titulo}</p>
+      {n.imagem && <div className="mb-6 overflow-hidden rounded-xl border border-[#E1E7F8] bg-[#F2F4F6]"><img src={n.imagem} alt="" className="max-h-[220px] w-full object-cover" /></div>}
+      <p className="text-title-lg">{n.titulo}</p>
       <p className="mt-1 text-body-md text-[#8B8B97]">{n.data}</p>
-      {n.texto && <p className="mt-6 text-body-md">{n.texto}</p>}
+      {n.texto && <TextoComLinks texto={n.texto} className="mt-6 text-body-md" />}
     </div>}
   </DialogoDesktop>
 }
