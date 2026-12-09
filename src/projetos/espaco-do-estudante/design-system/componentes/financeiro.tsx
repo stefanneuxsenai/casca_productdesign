@@ -320,11 +320,11 @@ export function CartaoFormaPagamento({ cartao }: { cartao: CartaoPagamento }) {
   </div>
 }
 /** Card_Summary_Details (#F2F4F6, raio 8): porcentagem, total, divisória e "Você ira pagar" 16/24 Medium. */
-export function ResumoValores({ porcentagem, total, pagar }: { porcentagem: string; total: string; pagar: string }) {
+export function ResumoValores({ porcentagem, total, pagar, rotuloPorcentagem = 'Porcentagem', rotuloPagar = 'Você ira pagar' }: { porcentagem: string; total: string; pagar: string; /** App (rematrícula): "Desconto (-50%)" com o valor descontado. */ rotuloPorcentagem?: string; rotuloPagar?: string }) {
   return <dl className="flex flex-col gap-2 rounded-lg bg-[#F2F4F6] px-4 py-3 text-[#15161F]">
-    <div className="flex items-center justify-between text-xs leading-4"><dt className="tracking-[0.4px]">Porcentagem</dt><dd className="font-medium tracking-[0.5px]">{porcentagem}</dd></div>
+    <div className="flex items-center justify-between text-xs leading-4"><dt className="tracking-[0.4px]">{rotuloPorcentagem}</dt><dd className="font-medium tracking-[0.5px]">{porcentagem}</dd></div>
     <div className="flex items-center justify-between border-b border-[#E1E7F8] pb-2 text-xs leading-4"><dt className="tracking-[0.4px]">Total</dt><dd className="font-medium tracking-[0.5px]">{total}</dd></div>
-    <div className="flex items-center justify-between"><dt className="text-sm leading-5 font-medium tracking-[0.1px]">Você ira pagar</dt><dd className="text-base leading-6 font-medium tracking-[0.15px]">{pagar}</dd></div>
+    <div className="flex items-center justify-between"><dt className="text-sm leading-5 font-medium tracking-[0.1px]">{rotuloPagar}</dt><dd className="text-base leading-6 font-medium tracking-[0.15px]">{pagar}</dd></div>
   </dl>
 }
 /** Diálogo de aviso (base do Modal - confirmação): título 22/28 Bold, texto 14/20 e OK. */

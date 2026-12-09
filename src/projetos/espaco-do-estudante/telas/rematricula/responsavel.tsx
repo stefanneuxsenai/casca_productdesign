@@ -52,9 +52,9 @@ export default function ResponsavelRematricula() {
     </TelaMobile>
     <FolhaResponsaveis aberto={folha} onFechar={() => setFolha(false)} opcoes={responsaveisCadastrados} marcados={w.adicionais} onSalvar={(ids) => { salvarResponsaveis(ids); setFolha(false) }} />
     <DialogoCentral aberto={confirmar} onFechar={() => setConfirmar(false)} titulo="A forma de pagamento deverá ser definida pelo responsável">
-      <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">Somente o responsável pode concluir o processo de rematrícula.</DialogPrimitive.Description>
+      <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">A forma de pagamento será definida pelo responsável financeiro. Em seguida, assine o contrato.</DialogPrimitive.Description>
       <div className="flex flex-col gap-2">
-        <Button onClick={() => { setConfirmar(false); marcarEmAndamento('2025-1'); navegar(`${rotasEstudante.rematriculaConcluida}?status=nao-responsavel`, 'entrar', { replace: true }) }} className="w-full">Confirmar</Button>
+        <Button onClick={() => { setConfirmar(false); marcarEmAndamento('2025-1'); navegar(`${rotasEstudante.rematriculaConcluida}?status=nao-responsavel`, 'entrar', { replace: true }) }} className="w-full">Estou ciente</Button>
         <Button variant="destructive-outline" onClick={() => setConfirmar(false)} className="w-full">Cancelar</Button>
       </div>
     </DialogoCentral>

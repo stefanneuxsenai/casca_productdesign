@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button'
+import { toast } from 'sonner'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { ItemMenuAjuda, MenuSelecaoAjuda } from '../../design-system/componentes/central-ajuda-contato'
@@ -22,12 +23,22 @@ export default function ContratoRematricula() {
   const n = quantidadeParcelas(c)
   const valorMetodo = c.metodo ? `${n}x ${brl(meu / n)}` : undefined
   const completo = !!c.vencimento && !!c.metodo && (!c.politica || !!c.arquivo)
+  // App (informacoes_contrato_component): o Próximo valida e avisa por toast; o método exige o vencimento antes
+  const proximo = () => {
+    if (!c.vencimento || !c.metodo) { toast.error('Erro ao avançar', { description: 'Preencha todas as informações do contrato.' }); return }
+    if (c.politica && !c.arquivo) { toast.error('Anexo obrigatório', { description: 'Anexe o comprovante para a política de desconto selecionada.' }); return }
+    navegar(rotasEstudante.rematriculaAssinatura, 'entrar')
+  }
+  const escolherMetodo = () => {
+    if (!c.vencimento) { toast.error('Erro ao avançar', { description: 'Selecione a data de vencimento e a quantidade de parcelas antes de escolher o método de pagamento.' }); return }
+    navegar(rotasEstudante.rematriculaMetodo, 'entrar')
+  }
   const rotulo = (t: string) => <p className="text-base leading-6 tracking-[0.5px] text-[#15161F]">{t}</p>
   return <>
     {!modoMobile && <PageHeader title="Rematrícula · Informações de Contrato" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
       rodape={<><ResumoCargaHoraria minima={`${cargaMinima} horas`} maxima={`${cargaMaxima} horas`} total={`${r.horas || 300} horas`} valor={brl(meu)} />
-        <BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(rotasEstudante.rematriculaResponsavel, 'sair')} onProximo={() => navegar(rotasEstudante.rematriculaAssinatura, 'entrar')} progresso={completo ? 0.75 : 0.6} desativado={!completo} /></>}>
+        <BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(rotasEstudante.rematriculaResponsavel, 'sair')} onProximo={proximo} progresso={completo ? 0.75 : 0.6} /></>}>
       <div data-barra-topo className="sticky top-0 z-20 bg-white pt-1 pb-2 shadow-[0_1px_0_#FFFFFF]">
         <div className="relative">
           <Button variant="ghost" size="sm" onClick={() => { reiniciarWizard(); navegar(rotasEstudante.rematricula, 'sair') }} className="absolute top-0 left-4 text-primary">Cancelar</Button>
@@ -47,7 +58,8 @@ export default function ContratoRematricula() {
         </div>}
         <div className="flex flex-col gap-2">
           <h3 className="text-base leading-6 !font-bold !text-[#15161F]">Método de Pagamento</h3>
-          <LinhaMetodoContrato metodo={c.metodo} valor={valorMetodo} onClick={() => navegar(rotasEstudante.rematriculaMetodo, 'entrar')} />
+          <LinhaMetodoContrato metodo={c.metodo} valor={valorMetodo} onClick={escolherMetodo} />
+          <p className="text-xs leading-4 tracking-[0.4px] text-[#444655]">Se preferir utilizar outra forma de pagamento, por favor, entre em contato com a nossa Central de Atendimento: Telefone 0800-644-1646, WhatsApp (48) 3332-3230.</p>
         </div>
         <div className="flex flex-col gap-2">
           <h3 className="text-base leading-6 !font-bold !text-[#15161F]">Política de Desconto</h3>

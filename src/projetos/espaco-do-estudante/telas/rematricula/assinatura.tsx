@@ -1,5 +1,8 @@
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
+import { toast } from 'sonner'
+import { Alerta } from '@/components/ui/alert'
+import { useScreenStatus } from '@/hooks/use-screen-status'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { DialogoSucesso } from '../../design-system/componentes/assinaturas'
@@ -18,6 +21,8 @@ export default function AssinaturaRematricula() {
   const w = useWizardRematricula()
   const cartoes = useCartoes()
   const [aceito, setAceito] = useState(false)
+  const status = useScreenStatus()
+  const pj = status === 'responsavel-pj'
   const [aviso, setAviso] = useState<string>()
   const cartao = [...cartoes.senai, ...cartoes.sesi].find((c) => c.id === w.contrato.cartaoId)
   const baixar = () => {
@@ -27,13 +32,18 @@ export default function AssinaturaRematricula() {
     document.body.appendChild(a)
     a.click()
     a.remove()
-    setAviso('Contrato baixado')
+    toast.success('Arquivo Salvo', { description: 'O Arquivo foi salvo com sucesso em Downloads' })
   }
-  const concluir = () => { concluirRematricula('2025-1', cartao?.final); navegar(rotasEstudante.rematriculaConcluida, 'entrar', { replace: true }) }
+  // App (assinatura_contrato_component): sem aceite o Concluir avisa; responsável PJ imprime o contrato e entrega na secretaria
+  const concluir = () => {
+    if (!pj && !aceito) { toast.error('Erro', { description: 'Você precisa aceitar os termos e condições.' }); return }
+    if (status === 'erro-assinatura') { toast.error('Erro', { description: 'Erro ao assinar o contrato.' }); return }
+    concluirRematricula('2025-1', cartao?.final); navegar(rotasEstudante.rematriculaConcluida, 'entrar', { replace: true })
+  }
   return <>
     {!modoMobile && <PageHeader title="Rematrícula · Assinatura do Contrato" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
-      rodape={<BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(rotasEstudante.rematriculaContrato, 'sair')} onProximo={concluir} progresso={1} proximoRotulo="Concluir" desativado={!aceito} />}>
+      rodape={<BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(rotasEstudante.rematriculaContrato, 'sair')} onProximo={concluir} progresso={1} proximoRotulo="Concluir" />}>
       <div data-barra-topo className="sticky top-0 z-20 bg-white pt-1 pb-2 shadow-[0_1px_0_#FFFFFF]">
         <div className="relative">
           <Button variant="ghost" size="sm" onClick={() => { reiniciarWizard(); navegar(rotasEstudante.rematricula, 'sair') }} className="absolute top-0 left-4 text-primary">Cancelar</Button>
@@ -48,7 +58,8 @@ export default function AssinaturaRematricula() {
         </div>
         <div className="-mx-4 bg-[#F2F4F6] p-4"><div className="h-[325px] overflow-hidden rounded bg-white"><img src={termo} alt="Termo de aceite da rematrícula" draggable={false} className="-mt-[144px] block w-full" /></div></div>
         <div className="flex gap-4"><Button variant="outline" onClick={baixar} className="flex-1">Baixar</Button><Button variant="outline" onClick={() => setAviso('Contrato enviado por e-mail')} className="flex-1">Enviar via e-mail</Button></div>
-        <label className="flex cursor-pointer items-start gap-3 text-base leading-6 tracking-[0.5px] text-[#15161F]"><CaixaSelecao marcado={aceito} onChange={setAceito} rotulo="Aceito os termos e condições da rematrícula" /><span>Aceito os termos e condições da rematrícula aqui descritos.*</span></label>
+        {pj && <Alerta tipo="warning" titulo="A rematrícula tem responsável(is) financeiro(s) PJ.">Por favor, imprima o contrato e entregue-o na Secretaria Acadêmica/Escolar, juntamente com a autorização de faturamento devidamente assinada pelas pessoas responsáveis.</Alerta>}
+        {!pj && <label className="flex cursor-pointer items-start gap-3 text-base leading-6 tracking-[0.5px] text-[#15161F]"><CaixaSelecao marcado={aceito} onChange={setAceito} rotulo="Aceito os termos e condições da rematrícula" /><span>Aceito os termos e condições da rematrícula aqui descritos.*</span></label>}
       </div>
     </TelaMobile>
     <DialogoSucesso aberto={!!aviso} onFechar={() => setAviso(undefined)} titulo={aviso ?? ''} />

@@ -22,6 +22,8 @@ export type Edital = {
   pagamento: PagamentoEdital
   /** Orientações da folha "Ajustes necessários" (edital em ajustes). */
   orientacoes?: string
+  /** Arquivo "Termo de Compromisso" do detalhe (app: rematricula_attachment_widget). */
+  termo?: string
 }
 const periodosA: PeriodoUcs[] = [
   { periodo: 'Período 1', ucs: [{ nome: 'Testes e Qualidade de Software', valor: 'R$ 333,00' }, { nome: 'Redes de Computadores', valor: 'R$ 333,00' }, { nome: 'Fundamentos de Programação', valor: 'R$ 333,00' }] },
@@ -43,6 +45,12 @@ const editaisIniciais: Edital[] = [
   { ...base, id: '2024-2-aprovacao', edital: '2024/2', situacao: 'Em aprovação', curso: 'Técnico em Desenvolvimento de Sistemas', status: [{ titulo: 'Em aprovação', data: '19/09/2024 às 09:15', situacao: 'atual' }, { titulo: 'Rematrícula enviada', data: '18/09/2024 às 17:30', situacao: 'concluida' }], periodos: periodosA, pagamento: pagamento('Em análise') },
   { ...base, id: '2024-2-ajustes', edital: '2024/2', situacao: 'Em ajustes', curso: 'Técnico em Desenvolvimento de Sistemas', status: [{ titulo: 'Em ajustes', data: '20/09/2024 às 10:40', situacao: 'atual' }, { titulo: 'Em aprovação', data: '19/09/2024 às 09:15', situacao: 'concluida' }, { titulo: 'Rematrícula enviada', data: '18/09/2024 às 17:30', situacao: 'concluida' }], periodos: periodosA, pagamento: pagamento('Em análise'), orientacoes: 'Anexe o comprovante de residência atualizado e confirme com a Secretaria o responsável financeiro da matrícula.' },
   { ...base, id: '2023-1', edital: '2023/1', situacao: 'Aprovado', curso: 'Técnico em Eletromecânica', status: [{ titulo: 'Aguardando Secretária', data: '18/09/2024 às 18:30', situacao: 'atual' }, { titulo: 'Em aprovação', data: '18/09/2024 às 17:30', situacao: 'concluida' }, { titulo: 'Rematrícula enviada', data: '18/09/2024 às 17:00', situacao: 'concluida' }], periodos: periodosB, pagamento: pagamento('Pagamento aprovado') },
+]
+/** Situações que só existem no app (aguardando assinatura/aceite, rematrícula confirmada, em elaboração): aparecem no estado de preview "situacoes-app" da lista. 	ermo mostra o Termo de Compromisso no detalhe. */
+export const editaisApp: Edital[] = [
+  { ...base, id: '2025-1-assinatura', edital: '2025/1', situacao: 'Aguardando assinatura/aceite', curso: 'Técnico em Desenvolvimento de Sistemas', status: [{ titulo: 'Aguardando assinatura/aceite', data: '21/09/2024 às 08:20', situacao: 'atual' }, { titulo: 'Rematrícula enviada', data: '20/09/2024 às 17:30', situacao: 'concluida' }], periodos: periodosA, pagamento: pagamento('Em análise'), termo: 'Termo de Compromisso' },
+  { ...base, id: '2025-1-confirmada', edital: '2025/1', situacao: 'Rematrícula confirmada', curso: 'Técnico em Eletromecânica', status: [{ titulo: 'Rematrícula confirmada', data: '22/09/2024 às 10:00', situacao: 'atual' }, { titulo: 'Aguardando assinatura/aceite', data: '21/09/2024 às 08:20', situacao: 'concluida' }], periodos: periodosB, pagamento: pagamento('Pagamento aprovado'), termo: 'Termo de Compromisso' },
+  { ...base, id: '2025-1-elaboracao', edital: '2025/1', situacao: 'Em elaboração', curso: 'Técnico em Desenvolvimento de Sistemas', status: [{ titulo: 'Em elaboração', data: '22/09/2024 às 11:00', situacao: 'atual' }], periodos: periodosA, pagamento: pagamento('Em análise') },
 ]
 let editais: Edital[] = editaisIniciais
 const ouvintes = new Set<() => void>()
@@ -69,19 +77,21 @@ export const filtrosEditais: { id: string; rotulo: string; situacao?: SituacaoEd
 // Três grupos como no Figma (46939). Só "Unidade Curricular da Turma" tem opções; os outros dois mostram o vazio do Figma
 // (98405:58401 e 98405:58475). O contador dos grupos vazios segue o Figma (0/3). A seleção fica guardada no store enquanto o
 // protótipo está aberto. Próximo libera quando todas as UCs da turma estão marcadas.
-export type GrupoUc = { id: 'turma' | 'iguais' | 'equivalentes' | 'pendentes'; desabilitado?: boolean; titulo: string; tituloLista: string; contadorTotal: number; ucs: UnidadeCurricular[] }
+export type GrupoUc = { id: 'turma' | 'iguais' | 'equivalentes' | 'relancamento' | 'pendentes'; desabilitado?: boolean; titulo: string; tituloLista: string; contadorTotal: number; ucs: UnidadeCurricular[] }
 const uc = (id: string, nome: string, ch: string, turno: string): UnidadeCurricular => ({ id, nome, tipo: 'Regular', turma: 'T DESI 2024/1 N1', ch, periodo: '04', turno, prerequisito: 'Nenhum', valor: 'R$ 198,00' })
 export const gruposUc: GrupoUc[] = [
   { id: 'turma', titulo: 'Unidade Curricular da Turma', tituloLista: 'Unidades Curriculares da Turma', contadorTotal: 3, ucs: [uc('java', 'Programação em Java', '100 horas', 'Noite'), uc('estruturas', 'Estruturas de Dados', '100 horas', 'Noite'), uc('teste', 'Teste de Software', '100 horas', 'Noite')] },
   { id: 'iguais', titulo: 'Unidades Curriculares Iguais em Turmas Diferentes', tituloLista: 'Unidades Curriculares Iguais em Turmas Diferentes', contadorTotal: 3, ucs: [] },
   { id: 'equivalentes', titulo: 'Unidades Curriculares Equivalentes', tituloLista: 'Unidades Curriculares Equivalentes', contadorTotal: 3, ucs: [] },
+  // App (rematricula_curricular_unit_selection_component): grupo "Unidades Curriculares de Relançamento" (sem quadro no Figma; vazio)
+  { id: 'relancamento', desabilitado: true, titulo: 'Unidades Curriculares de Relançamento', tituloLista: 'Unidades Curriculares de Relançamento', contadorTotal: 0, ucs: [] },
 ]
 export const cargaMinima = 300
 export const cargaMaxima = 380
 export type MetodoPagamento = 'boleto' | 'pix' | 'cartao' | 'recorrente'
 export type ContratoRematricula = { vencimento?: string; parcelas?: string; metodo?: MetodoPagamento; cartaoId?: string; politica?: string; arquivo?: string }
 type Wizard = { selecao: Record<GrupoUc['id'], string[]>; adicionais: string[]; percentual: number; contrato: ContratoRematricula }
-const vazio = (): Wizard => ({ selecao: { turma: [], iguais: [], equivalentes: [], pendentes: [] }, adicionais: [], percentual: 100, contrato: {} })
+const vazio = (): Wizard => ({ selecao: { turma: [], iguais: [], equivalentes: [], relancamento: [], pendentes: [] }, adicionais: [], percentual: 100, contrato: {} })
 let wizard: Wizard = vazio()
 const numero = (s: string) => Number(s.replace(/[^\d,]/g, '').replace(',', '.'))
 export const brl = (n: number) => `R$ ${n.toFixed(2).replace('.', ',')}`

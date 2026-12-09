@@ -44,7 +44,7 @@ export default function ListaUcsRematricula() {
       {vazio
         ? <div className="flex flex-col gap-4 px-4 pt-3">
             <div className="flex items-center justify-between gap-2 text-sm leading-5 tracking-[0.25px] text-[#15161F]"><span>{g.tituloLista}</span>{contador}</div>
-            <div className="flex flex-col items-center gap-4 px-4 pt-4 text-center"><Ilustracao nome="vazio-registro" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Não há opções disponíveis para rematrícula no momento. Para saber mais, entre em contato com a secretaria da sua unidade.</p></div>
+            <div className="flex flex-col items-center gap-4 px-4 pt-4 text-center"><Ilustracao nome="vazio-registro" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Não há unidades curriculares disponíveis para rematrícula no momento. Para mais informações, entre em contato com a Secretaria Acadêmica do seu Campus.</p></div>
           </div>
         : <>
             <div className="px-4 pt-3 pb-2">

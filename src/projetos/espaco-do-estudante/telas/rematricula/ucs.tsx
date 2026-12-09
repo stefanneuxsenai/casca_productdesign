@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
+import { toast } from 'sonner'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { AvisoUcsPendentes, BarraRematricula, LinhaGrupoUc, PassosRematricula, ResumoCargaHoraria } from '../../design-system/componentes/rematricula'
@@ -18,11 +19,17 @@ export default function UcsRematricula() {
   const sufixo = basica ? '&status=educacao-basica' : ''
   const r = resumoWizard(w, grupos)
   const completo = passo1Completo(w, grupos)
+  // App (rematricula_curricular_unit_selection_component): o Próximo valida e avisa por toast
+  const proximo = () => {
+    if (!r.marcadas) { toast.error('Nenhuma Unidade Curricular selecionada', { description: 'É necessário selecionar ao menos uma unidade curricular.' }); return }
+    if (r.horas < cargaMinima) { toast.error('Carga horária mínima não atingida', { description: `A carga horária mínima é de ${cargaMinima} horas` }); return }
+    navegar(rotasEstudante.rematriculaResponsavel, 'entrar')
+  }
   return <>
     {!modoMobile && <PageHeader title="Rematrícula · Unidades Curriculares" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
       rodape={<><ResumoCargaHoraria minima={`${cargaMinima} horas`} maxima={`${cargaMaxima} horas`} total={`${r.horas} horas`} valor={r.marcadas ? brl(r.valor) : 'R$ 000,00'} />
-        <BarraRematricula rotuloEsquerda="Cancelar" onEsquerda={() => { reiniciarWizard(); navegar(rotasEstudante.rematricula, 'sair') }} onProximo={() => navegar(rotasEstudante.rematriculaResponsavel, 'entrar')} progresso={completo ? 0.25 : 0} desativado={!completo} /></>}>
+        <BarraRematricula rotuloEsquerda="Cancelar" onEsquerda={() => { reiniciarWizard(); navegar(rotasEstudante.rematricula, 'sair') }} onProximo={proximo} progresso={completo ? 0.25 : 0} /></>}>
       <div data-barra-topo className="sticky top-0 z-20 bg-white pt-1 pb-2 shadow-[0_1px_0_#FFFFFF]">
         <h1 className="py-1 text-center text-base leading-6 !font-bold !text-[#15161F]">Rematrícula</h1>
         <PassosRematricula atual={1} />

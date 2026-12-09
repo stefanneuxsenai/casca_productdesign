@@ -34,8 +34,8 @@ import { LinhaDoTempo, type StatusEtapa } from './etapas'
 //   SecaoFormaPagamento   = "Forma de pagamento": bandeira, parcelas, titular e situação do pagamento + ResumoValores.
 //   DialogoExcluirRematricula = Modal_Delete: título 22/28 Bold, "Edital 2023/1 • turma", Excluir (vermelho cheio) e Cancelar.
 //   FolhaAjustes          = Modal sheet - Ajustes: "Será necessário ajustar a rematrícula com as seguintes orientações".
-export type SituacaoEdital = 'Aguardando rematrícula' | 'Em andamento' | 'Em aprovação' | 'Em ajustes' | 'Aprovado' | 'Cancelado' | 'Concluído'
-export const esquemaEdital: Record<SituacaoEdital, EsquemaEtiqueta> = { 'Aguardando rematrícula': 'aviso', 'Em andamento': 'info', 'Em aprovação': 'info', 'Em ajustes': 'info', Aprovado: 'positivo', Cancelado: 'perigo', Concluído: 'neutro' }
+export type SituacaoEdital = 'Aguardando rematrícula' | 'Em andamento' | 'Em aprovação' | 'Em ajustes' | 'Aprovado' | 'Cancelado' | 'Concluído' | 'Rematrícula confirmada' | 'Em elaboração' | 'Aguardando assinatura/aceite'
+export const esquemaEdital: Record<SituacaoEdital, EsquemaEtiqueta> = { 'Aguardando rematrícula': 'aviso', 'Aguardando assinatura/aceite': 'aviso', 'Em andamento': 'info', 'Em aprovação': 'info', 'Em ajustes': 'info', 'Em elaboração': 'info', Aprovado: 'positivo', 'Rematrícula confirmada': 'positivo', Cancelado: 'perigo', Concluído: 'neutro' }
 export function CartaoEdital({ edital, situacao, curso, turma, onClick }: { edital: string; situacao: SituacaoEdital; curso: string; turma: string; onClick?: () => void }) {
   return <button type="button" onClick={onClick} className="flex w-full items-center gap-3 rounded-xl bg-white p-2 text-left active:bg-[#F8FAFC]">
     <span aria-hidden className="grid h-16 w-[73px] shrink-0 place-items-center rounded-lg bg-[#FFD9D2] text-center text-xs leading-4 font-bold text-[#FF7352]">Edital<br />{edital}</span>
@@ -94,8 +94,20 @@ export function SecaoFormaPagamento({ pagamento: p }: { pagamento: PagamentoEdit
       {p.metodo === 'boleto' || p.metodo === 'pix' ? <IconeMetodo metodo={p.metodo} /> : <span className="grid h-9 w-11 shrink-0 place-items-center rounded border border-[#E1E7F8]"><BandeiraMastercard /></span>}
       <span className="flex flex-col text-sm leading-5 tracking-[0.25px] text-[#15161F]"><span>{p.parcelas}</span><span>{p.metodo === 'boleto' || p.metodo === 'pix' ? rotuloMetodo[p.metodo] : `${p.titular} • **** **** ${p.final}`}</span><span className={cn('text-xs leading-4 tracking-[0.4px]', p.situacao === 'Pagamento aprovado' ? 'text-[#27862C]' : 'text-[#BB6401]')}>{p.situacao}</span></span>
     </div>
-    <ResumoValores porcentagem={p.porcentagem} total={p.total} pagar={p.pagar} />
+    <ResumoValores rotuloPorcentagem={`Desconto (${p.porcentagem})`} porcentagem={`-R$ ${(Number(p.total.replace(/[^\d,]/g, '').replace(',', '.')) - Number(p.pagar.replace(/[^\d,]/g, '').replace(',', '.'))).toFixed(2).replace('.', ',')}`} total={p.total} pagar={p.pagar} rotuloPagar="Você irá pagar" />
   </section>
+}
+/** App (rematricula_assinatura_widget): bloco "Aguardando assinatura" por responsável; com responsável PJ, a orientação de imprimir o contrato. */
+export function SecaoAssinatura({ responsaveis, pj }: { responsaveis: ResponsavelPagamento[]; pj?: boolean }) {
+  return <section className={cartao}>
+    <h3 className={titulo}>Assinatura do Contrato</h3>
+    {pj && <Alerta tipo="warning" titulo="A rematrícula tem responsável(is) financeiro(s) PJ.">Por favor, imprima o contrato e entregue-o na Secretaria Acadêmica/Escolar, juntamente com a autorização de faturamento devidamente assinada pelas pessoas responsáveis.</Alerta>}
+    {responsaveis.map((r) => <div key={r.nome} className="flex items-center justify-between gap-3 text-sm leading-5 tracking-[0.25px] text-[#15161F]"><span>{r.nome}</span><Etiqueta esquema="aviso">Aguardando assinatura</Etiqueta></div>)}
+  </section>
+}
+/** App (rematricula_attachment_widget): arquivo "Termo de Compromisso". */
+export function SecaoTermoCompromisso({ tamanho }: { tamanho: string }) {
+  return <section className={cartao}><h3 className={titulo}>Termo de Compromisso</h3><DocumentoAnexado nome="Termo de Compromisso" tamanho={tamanho} /></section>
 }
 export function DialogoExcluirRematricula({ aberto, onFechar, onExcluir, edital, turma }: { aberto: boolean; onFechar: () => void; onExcluir: () => void; edital: string; turma: string }) {
   return <DialogoCentral aberto={aberto} onFechar={onFechar} titulo="Você está prestes a excluir esta rematrícula">
@@ -118,7 +130,8 @@ export function DialogoCargaHoraria({ aberto, onFechar, onConfirmar, horas }: { 
 }
 /** Aviso laranja de UCs pendentes ou reprovadas (Figma 12845). */
 export function AvisoUcsPendentes() {
-  return <Alerta tipo="warning" titulo="Você possui Unidades Curriculares pendentes ou reprovadas de outros períodos.">A confirmação da rematrícula dependerá da análise da Coordenação e da definição das turmas pela Secretaria. Aguarde novas orientações.</Alerta>
+  // Texto do app (Rematricula sob análise), com a grafia corrigida
+  return <Alerta tipo="warning" titulo="Rematrícula sob análise.">Você possui Unidades Curriculares a cursar, pendentes ou reprovadas de períodos anteriores e/ou futuros. A confirmação da sua rematrícula dependerá da análise da coordenação/supervisão. Favor prosseguir com a solicitação.</Alerta>
 }
 // RegimePermanencia = Card_UC_Details_Price_Selectable do Figma 12925: título 16 Bold, caixa de seleção, "Turma:", horário e faixa "Valor"
 //                     (cinza #EDEFF1; azul com texto branco quando marcado). A opção Integral tem "Período Completo" e "Ver atividades".
@@ -265,7 +278,7 @@ export function FolhaResponsaveis({ aberto, onFechar, opcoes, marcados, onSalvar
         <span className="min-w-0 flex-1">{o.nome}</span>
         <input type="checkbox" checked={sel.includes(o.id)} onChange={(e) => setSel((s) => (e.target.checked ? [...s, o.id] : s.filter((x) => x !== o.id)))} className="size-5 shrink-0 accent-[var(--edu-p-600)]" />
       </label>)}
-      <div role="note" className="flex gap-3 rounded-lg bg-[#FFE8CD] px-3 py-3 text-base leading-6 tracking-[0.5px] text-[#15161F]"><IconInfo className="size-6 shrink-0 text-[#BB6401]" aria-hidden />Para adicionar um novo responsável, entre em contato com a secretaria.</div>
+      <div role="note" className="flex gap-3 rounded-lg bg-[#FFE8CD] px-3 py-3 text-base leading-6 tracking-[0.5px] text-[#15161F]"><IconInfo className="size-6 shrink-0 text-[#BB6401]" aria-hidden />Para remover ou adicionar um novo responsável, entre em contato com a secretaria escolar/acadêmica.</div>
     </div>
   </FolhaModal>
 }
@@ -290,8 +303,10 @@ export function LinhaMetodoContrato({ metodo, valor, onClick }: { metodo?: Metod
     <IconSetaDireita className="size-5 shrink-0 text-[var(--edu-p-600)]" aria-hidden />
   </button>
 }
-export function ListaMetodosPagamento({ cartoes, aberto, onAbrir, onMetodo, onCartao, onNovoCartao }: {
+export function ListaMetodosPagamento({ cartoes, aberto, onAbrir, onMetodo, onCartao, onNovoCartao, cartaoIndisponivel }: {
   cartoes: CartaoSalvo[]
+  /** App: cartão de crédito indisponível quando há mais de um responsável financeiro. */
+  cartaoIndisponivel?: boolean
   aberto?: MetodoPagamentoId
   onAbrir: (m?: MetodoPagamentoId) => void
   onMetodo: (m: 'boleto' | 'pix') => void
@@ -301,7 +316,7 @@ export function ListaMetodosPagamento({ cartoes, aberto, onAbrir, onMetodo, onCa
   const linha = (m: MetodoPagamentoId) => {
     const expande = m === 'cartao' || m === 'recorrente'
     const Seta = !expande ? IconSetaDireita : aberto === m ? IconCimaGrande : IconBaixoGrande
-    return <button type="button" onClick={() => (expande ? onAbrir(aberto === m ? undefined : m) : onMetodo(m as 'boleto' | 'pix'))} aria-expanded={expande ? aberto === m : undefined} className="flex w-full items-center gap-3 px-2 py-2 text-left active:bg-[#F8FAFC]">
+    return <button type="button" disabled={expande && cartaoIndisponivel} onClick={() => (expande ? onAbrir(aberto === m ? undefined : m) : onMetodo(m as 'boleto' | 'pix'))} aria-expanded={expande ? aberto === m : undefined} className="flex w-full items-center gap-3 px-2 py-2 text-left active:bg-[#F8FAFC] disabled:opacity-40">
       <IconeMetodo metodo={m} /><span className="min-w-0 flex-1 text-base leading-6 tracking-[0.5px] text-[#15161F]">{rotuloMetodo[m]}</span><Seta className={cn('shrink-0 text-[var(--edu-p-600)]', expande ? 'mr-1 size-6' : 'mr-1 size-5')} aria-hidden />
     </button>
   }
@@ -313,11 +328,15 @@ export function ListaMetodosPagamento({ cartoes, aberto, onAbrir, onMetodo, onCa
       {cartoes.map((c) => <li key={c.id}><button type="button" onClick={() => onCartao(m, c)} className="flex w-full items-center gap-3 px-2 py-3 text-left active:bg-[#F8FAFC]"><BandeiraMastercard />
         <span className="flex min-w-0 flex-1 items-center gap-1.5 text-sm leading-5 tracking-[0.25px] text-[#15161F]"><span className="truncate">{c.apelido}</span><span aria-hidden>•</span><span className="shrink-0">**** **** {c.final}</span></span><IconSetaDireita className="size-5 shrink-0 text-[var(--edu-p-600)]" aria-hidden /></button></li>)}
     </ul>}
+    {cartoes.length === 0 && <p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum cartão salvo</p>}
     <button type="button" onClick={onNovoCartao} className="mx-auto flex h-6 items-center gap-1 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)]"><IconMaisPequeno className="size-5" aria-hidden />Novo cartão</button>
   </div>
   const ordem: MetodoPagamentoId[] = ['boleto', 'pix', 'cartao', 'recorrente']
-  return <div className="overflow-hidden rounded-xl border border-[#E1E7F8] bg-white [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]">
-    {ordem.map((m) => <div key={m}>{linha(m)}{aberto === m && (m === 'cartao' || m === 'recorrente') && cartoesDe(m)}</div>)}
+  return <div className="flex flex-col gap-3">
+    <div className="overflow-hidden rounded-xl border border-[#E1E7F8] bg-white [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]">
+      {ordem.map((m) => <div key={m}>{linha(m)}{aberto === m && !cartaoIndisponivel && (m === 'cartao' || m === 'recorrente') && cartoesDe(m)}</div>)}
+    </div>
+    {cartaoIndisponivel && <p role="note" className="rounded-lg bg-[#FFE8CD] px-3 py-2 text-xs leading-4 tracking-[0.4px] text-[#15161F]">O pagamento por cartão de crédito não está disponível para contratos que possuem mais de um responsável financeiro.</p>}
   </div>
 }
 export function ResumoMetodoParcelas({ metodo, cartao }: { metodo: MetodoPagamentoId; cartao?: { apelido: string; final: string } }) {
@@ -330,7 +349,7 @@ export function CartaoParcelas({ nome, parcela, vencimento, total }: { nome: str
   return <section className="flex flex-col gap-3 rounded-xl bg-[#F8FAFC] p-4">
     <div className="flex items-center gap-3"><AvatarEdu tamanho="sm" letra={nome} /><h3 className="text-base leading-6 !font-bold !text-[#15161F]">{nome}</h3></div>
     <div className="overflow-hidden rounded-lg border border-[#E1E7F8] bg-white text-xs leading-4 tracking-[0.4px] text-[#15161F]">
-      <div className="grid grid-cols-3 bg-[#F2F4F6] py-2 text-center text-sm leading-5 font-bold"><span>Parcela</span><span>Vencimento</span><span>Total</span></div>
+      <div className="grid grid-cols-3 bg-[#F2F4F6] py-2 text-center text-sm leading-5 font-bold"><span>Parcela</span><span>Primeiro Vencimento</span><span>Total</span></div>
       <div className="grid grid-cols-3 border-t border-[#E1E7F8] py-2 text-center"><span>{parcela}</span><span>{vencimento}</span><span>{total}</span></div>
     </div>
   </section>
