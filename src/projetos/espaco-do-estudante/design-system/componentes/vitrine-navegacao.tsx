@@ -54,7 +54,7 @@ export function VitrineEtapas() {
   return <div className="flex flex-wrap gap-4">
     <Tela rotulo="BarraEtapas atual={2} total={5} (Step_Line)"><BarraEtapas atual={2} total={5} /></Tela>
     <Tela rotulo="MarcadoresEtapas total={4} atual={2}"><MarcadoresEtapas total={4} atual={2} /></Tela>
-    <Tela rotulo="LinhaDoTempo"><LinhaDoTempo itens={[{ titulo: 'Aguardando Secretaria', data: '18/09/2024 às 18:30', situacao: 'atual' }, { titulo: 'Em análise', data: '17/09/2024 às 10:12', situacao: 'concluida' }, { titulo: 'Requerimento criado', data: '16/09/2024 às 09:00', situacao: 'concluida' }]} /></Tela>
-    <Tela rotulo="LinhaDoTempo recolhivel (Line_Status_Step_Item)"><LinhaDoTempo recolhivel itens={[{ titulo: 'Aguardando Secretaria', data: '18/09/2024 às 18:30', situacao: 'atual' }, { titulo: 'Requerimento criado', data: '16/09/2024 às 09:00', situacao: 'concluida' }]} /></Tela>
+    <Tela rotulo="LinhaDoTempo"><LinhaDoTempo itens={[{ titulo: 'Aguardando Retorno', data: '18/09/2024 às 18:30', situacao: 'atual' }, { titulo: 'Em Análise', data: '17/09/2024 às 10:12', situacao: 'concluida' }, { titulo: 'Requerimento criado', data: '16/09/2024 às 09:00', situacao: 'concluida' }]} /></Tela>
+    <Tela rotulo="LinhaDoTempo recolhivel (Line_Status_Step_Item)"><LinhaDoTempo recolhivel itens={[{ titulo: 'Aguardando Retorno', data: '18/09/2024 às 18:30', situacao: 'atual' }, { titulo: 'Requerimento criado', data: '16/09/2024 às 09:00', situacao: 'concluida' }]} /></Tela>
   </div>
 }

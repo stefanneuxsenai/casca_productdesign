@@ -39,7 +39,7 @@ export default function NovoRequerimento() {
         {t?.categoria === 'Serviço' && !t.servico && <div className="pb-3"><AvisoTipo>Este tipo de requerimento ainda não está disponível no protótipo.</AvisoTipo></div>}
         <div className={`flex flex-col gap-3 border-b border-[#E1E7F8] py-3 ${!t ? 'text-[#8B8B97]' : ''}`}>
           <div className="flex flex-col gap-1"><span className={`text-base leading-6 !font-bold tracking-[0.15px] ${t ? 'text-[#15161F]' : 'text-[#8B8B97]'}`}>E-mail de Contato</span><span className="text-base leading-6 tracking-[0.5px]">Em qual e-mail você deseja receber as informações?</span></div>
-          <CampoSuspenso rotulo="E-mail de Contato" valor={r.email} placeholder="Selecione" desabilitado={!t}>
+          <CampoSuspenso rotulo="E-mail de Contato" valor={r.email} placeholder="Selecione um e-mail" desabilitado={!t}>
             {(fechar) => <>{emails.map((e) => <OpcaoSuspensa key={e} rotulo={e} selecionada={r.email === e} onClick={() => { atualizarRascunho({ email: e }); fechar() }} />)}
               <NovoEmail onAdicionar={(e) => { atualizarRascunho({ email: e }); fechar() }} /></>}
           </CampoSuspenso>
@@ -47,7 +47,7 @@ export default function NovoRequerimento() {
         </div>
         {(!t || t.formatos.length > 0) && <div className="flex flex-col gap-3 py-3">
           <div className="flex items-center justify-between"><span className={`text-base leading-6 !font-bold tracking-[0.15px] ${t ? 'text-[#15161F]' : 'text-[#8B8B97]'}`}>Formato</span>{t && <BotaoInfoFormato aberto={infoFormato} onClick={() => setInfoFormato((v) => !v)} />}</div>
-          {infoFormato && <p role="note" className="rounded-lg bg-[#D6EDFF] p-3 text-xs leading-4 tracking-[0.4px] text-[#003C6B]">Digital: o documento é enviado por e-mail e fica disponível em Documentos. Impresso: a retirada é feita na secretaria da sua unidade.</p>}
+          {infoFormato && <p role="note" className="rounded-lg bg-[#D6EDFF] p-3 text-xs leading-4 tracking-[0.4px] text-[#003C6B]">Digital: emissão eletrônica que pode ser gerado automaticamente ou enviado pela equipe conforme o fluxo. Impresso: emissão física com retirada presencial na secretaria.</p>}
           <span className={`text-base leading-6 tracking-[0.5px] ${t ? 'text-[#15161F]' : 'text-[#8B8B97]'}`}>Selecione como receber o documento</span>
           <CampoSuspenso rotulo="Formato" valor={r.formato} placeholder="Selecione" desabilitado={!t || formatoUnico}>
             {(fechar) => <>{(t?.formatos ?? []).map((f) => <OpcaoSuspensa key={f} rotulo={f} selecionada={r.formato === f} onClick={() => { atualizarRascunho({ formato: f }); fechar() }} />)}</>}

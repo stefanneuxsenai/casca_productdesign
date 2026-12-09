@@ -32,6 +32,7 @@ export const rotasEstudante = {
   requerimentoInformacoes: '/requerimentos/novo/informacoes',
   requerimentoUcs: '/requerimentos/novo/ucs',
   requerimentoDados: '/requerimentos/novo/dados',
+  requerimentoExtras: '/requerimentos/novo/extras',
   certificados: '/certificados',
   assinaturas: '/assinatura-documentos',
   assinaturasDocumento: '/assinatura-documentos/documento',

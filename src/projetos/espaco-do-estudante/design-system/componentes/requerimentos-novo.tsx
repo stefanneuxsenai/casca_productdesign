@@ -55,9 +55,11 @@ export function OpcaoSuspensa({ rotulo, selecionada, onClick }: { rotulo: string
 export function NovoEmail({ onAdicionar }: { onAdicionar: (email: string) => void }) {
   const [texto, setTexto] = useState('')
   const valido = /^\S+@\S+\.\S+$/.test(texto.trim())
-  return <form className="flex flex-col px-2 pt-1" onSubmit={(e) => { e.preventDefault(); if (valido) { onAdicionar(texto.trim()); setTexto('') } }}>
+  const [erro, setErro] = useState(false)
+  return <form className="flex flex-col px-2 pt-1" onSubmit={(e) => { e.preventDefault(); if (valido) { setErro(false); onAdicionar(texto.trim()); setTexto('') } else setErro(true) }}>
     <label className="text-xs leading-4 tracking-[0.4px] text-[#444655]" htmlFor="novo-email">Adicionar novo e-mail</label>
-    <input id="novo-email" type="email" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Digite aqui..." enterKeyHint="done" className="h-8 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#444655]" />
+    <input id="novo-email" type="email" value={texto} onChange={(e) => { setTexto(e.target.value); setErro(false) }} placeholder="Digite aqui..." enterKeyHint="done" aria-invalid={erro} className="h-8 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#444655]" />
+    {erro && <span role="alert" className="text-xs leading-4 tracking-[0.4px] text-[#D41F1F]">Informe um e-mail válido</span>}
   </form>
 }
 export function CaixaMarcar({ rotulo, marcada, desabilitada, onChange }: { rotulo: string; marcada: boolean; desabilitada?: boolean; onChange: (v: boolean) => void }) {
@@ -81,7 +83,7 @@ export function FolhaTiposRequerimento({ aberto, onFechar, tipos, selecionado, o
       <div className="px-4"><label className="flex h-10 items-center gap-3 rounded-full bg-[#E8EDF2] px-4"><IconBusca className="size-5 shrink-0 text-[var(--edu-p-600)]" aria-hidden /><input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar" aria-label="Buscar tipo de requerimento" className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#444655] [&::-webkit-search-cancel-button]:hidden" /></label></div>
       <AbasPilula abas={[{ id: 'todos', rotulo: 'Todos' }, { id: 'documentos', rotulo: 'Documentos' }, { id: 'servicos', rotulo: 'Serviço' }]} valor={filtro} onChange={setFiltro} rotulo="Categoria" className="px-4" />
       <ul className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pb-4">
-        {lista.length === 0 && <li className="py-6 text-center text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum tipo encontrado.</li>}
+        {lista.length === 0 && <li className="py-6 text-center text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">{tipos.length === 0 ? 'Nenhum tipo de requerimento disponível' : 'Nenhum tipo de requerimento encontrado'}</li>}
         {lista.map((t) => <li key={t.id}><button type="button" onClick={() => onEscolher(t.id)} aria-current={selecionado === t.id} className="flex w-full flex-col py-3 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#F2F4F6]"><span className={cn(selecionado === t.id && 'font-bold text-[var(--edu-p-600)]')}>{t.nome}</span><span className="text-xs leading-4 tracking-[0.4px] text-[#444655]">{t.subtitulo}</span></button></li>)}
       </ul>
     </div>
@@ -94,7 +96,7 @@ export function FolhaMatriculas({ aberto, onFechar, matriculas, situacoes, selec
     <div className="flex min-h-[260px] flex-col gap-3 pt-3">
       <AbasPilula abas={situacoes.map((s) => ({ id: s, rotulo: s }))} valor={filtro} onChange={setFiltro} rotulo="Situação da matrícula" className="px-4" />
       <ul className="flex flex-col px-4 pb-4">
-        {lista.length === 0 && <li className="py-6 text-center text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhuma matrícula nesta situação.</li>}
+        {lista.length === 0 && <li className="py-6 text-center text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">{matriculas.length === 0 ? 'Nenhuma matrícula disponível' : 'Nenhuma matrícula nesta situação.'}</li>}
         {lista.map((m) => <li key={m.id}><button type="button" onClick={() => onEscolher(m.id)} aria-current={selecionada === m.id} className="flex w-full flex-col py-3 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#F2F4F6]"><span className={cn(selecionada === m.id && 'font-bold text-[var(--edu-p-600)]')}>{m.curso}</span><span className="text-xs leading-4 tracking-[0.4px] text-[#444655]">Matrícula - {m.numero}</span></button></li>)}
       </ul>
     </div>

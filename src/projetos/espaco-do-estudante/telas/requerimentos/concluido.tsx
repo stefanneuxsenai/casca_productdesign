@@ -23,7 +23,7 @@ export default function ConclusaoRequerimento() {
       <div className="flex min-h-[640px] flex-col justify-center gap-6 p-4">
         <Ilustracao nome="confirmacao" tamanho={256} className="mx-auto" />
         <div className="flex flex-col gap-3 text-center text-[#15161F]">
-          <h2 className="text-[22px] leading-7 !font-normal !text-[#15161F]">{r.imediato ? 'Tudo certo por aqui!' : emitidoEmCertificados ? 'Recebemos sua solicitação!' : 'Agora é a nossa vez!'}</h2>
+          <h2 className="text-[22px] leading-7 !font-normal !text-[#15161F]">{r.imediato ? 'Tudo certo por aqui!' : emitidoEmCertificados ? 'Recebemos sua solicitação!' : 'Agora é nossa vez!'}</h2>
           <p className="text-base leading-6 tracking-[0.5px]">{r.imediato ? 'Requerimento emitido, disponível no e-mail e nos requerimentos.' : emitidoEmCertificados ? 'Requerimento em análise. Após a emissão, disponível no e-mail e em Certificados.' : 'Solicitação em análise, acompanhe via e-mail e nos Requerimentos!'}</p>
         </div>
         <dl className="flex flex-col gap-2 rounded-lg bg-[#F2F4F6] px-4 py-3 text-sm leading-5 tracking-[0.25px]">

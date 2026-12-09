@@ -58,17 +58,22 @@ export function LinhaUcsSelecionadas({ rotulo, contador, completo, onClick }: { 
     <span className={cn('rounded-full px-2 py-0.5 text-xs leading-4 font-medium tracking-[0.4px]', completo ? 'bg-[var(--edu-p-600)] text-white' : 'bg-[#E1E7F8] text-[#444655]')}>{contador}</span>
     <IconSetaDireita className="size-5 shrink-0 text-[var(--edu-p-600)]" aria-hidden /></button>
 }
-export function CampoObservacao({ valor, onChange }: { valor: string; onChange: (v: string) => void }) {
-  return <div className="flex flex-col gap-1"><textarea value={valor} maxLength={300} onChange={(e) => onChange(e.target.value)} placeholder="Digite aqui..." aria-label="Observação" className="h-[180px] w-full resize-none rounded-lg bg-[#F2F4F6] px-3 py-2 text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#8B8B97]" />
-    <p className="text-right text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{valor.length}/300</p></div>
+/** Observação (observacao_field_widget do app): obrigatória mostra "Mínimo de N caracteres" e, ao sair com menos, "A observação deve conter no mínimo N caracteres". */
+export const observacaoMinimo = 10
+export function CampoObservacao({ valor, onChange, obrigatoria }: { valor: string; onChange: (v: string) => void; obrigatoria?: boolean }) {
+  const [tocou, setTocou] = useState(false)
+  const curta = !!obrigatoria && tocou && valor.trim().length < observacaoMinimo
+  return <div className="flex flex-col gap-1"><textarea value={valor} maxLength={300} onChange={(e) => onChange(e.target.value)} onBlur={() => setTocou(true)} aria-invalid={curta} placeholder="Digite aqui..." aria-label="Observação" className="h-[180px] w-full resize-none rounded-lg bg-[#F2F4F6] px-3 py-2 text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#8B8B97]" />
+    <div className="flex justify-between gap-3 text-xs leading-4 tracking-[0.4px]"><span role={curta ? 'alert' : undefined} className={curta ? 'text-[#D41F1F]' : 'text-[#8B8B97]'}>{curta ? valor.trim() ? `A observação deve conter no mínimo ${observacaoMinimo} caracteres` : 'Campo obrigatório' : obrigatoria ? `Mínimo de ${observacaoMinimo} caracteres` : ''}</span><span className="text-[#8B8B97]">{valor.length}/300</span></div></div>
 }
 export function CampoArquivo({ rotulo, arquivo, onChange, limiteMb = 2 }: { rotulo: string; arquivo?: { nome: string; tamanho: string }; onChange: (a?: { nome: string; tamanho: string }) => void; limiteMb?: number }) {
   const [erro, setErro] = useState<string>()
   const escolher = (f?: File | null) => {
     if (!f) return
     const ext = f.name.split('.').pop()?.toLowerCase() ?? ''
-    if (!formatosAnexo.includes(ext)) { setErro(`"${f.name}": formato não permitido.`); return }
-    if (f.size > limiteMb * 1024 * 1024) { setErro(`"${f.name}": maior que ${limiteMb} MB.`); return }
+    // App (anexo_field_widget): mensagens de erro do anexo
+    if (!formatosAnexo.includes(ext)) { setErro('Não foi possível carregar o arquivo. Tente novamente.'); return }
+    if (f.size > limiteMb * 1024 * 1024) { setErro(`O arquivo excede o tamanho máximo de ${limiteMb} MB.`); return }
     setErro(undefined)
     onChange({ nome: f.name, tamanho: f.size >= 1024 * 1024 ? `${(f.size / 1024 / 1024).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(f.size / 1024))} KB` })
   }

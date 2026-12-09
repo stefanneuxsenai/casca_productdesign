@@ -39,6 +39,7 @@ import TermosRequerimento from './telas/requerimentos/termos'
 import InformacoesRequerimento from './telas/requerimentos/informacoes'
 import UcsRequerimento from './telas/requerimentos/ucs'
 import DadosCadastraisRequerimento from './telas/requerimentos/dados-cadastrais'
+import ExtrasRequerimento from './telas/requerimentos/extras'
 import ConclusaoRequerimento from './telas/requerimentos/concluido'
 import RegimeRematricula from './telas/rematricula/regime'
 import ResponsavelRematricula from './telas/rematricula/responsavel'
@@ -111,6 +112,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.requerimentoNovo, title: 'Novo requerimento', group: 'Telas', icon: Smartphone, component: NovoRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.requerimentoInformacoes, title: 'Novo requerimento: informações', group: 'Telas', icon: Smartphone, component: InformacoesRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.requerimentoDados, title: 'Novo requerimento: dados cadastrais', group: 'Telas', icon: Smartphone, component: DadosCadastraisRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.requerimentoExtras, title: 'Novo requerimento: informações extras', group: 'Telas', icon: Smartphone, component: ExtrasRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.requerimentoUcs, title: 'Novo requerimento: unidades curriculares', group: 'Telas', icon: Smartphone, component: UcsRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.requerimentoTermos, title: 'Novo requerimento: termos', group: 'Telas', icon: Smartphone, component: TermosRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.requerimentoConcluido, title: 'Novo requerimento: conclusão', group: 'Telas', icon: Smartphone, component: ConclusaoRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },

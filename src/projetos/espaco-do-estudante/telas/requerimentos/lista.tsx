@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useScreenStatus } from '@/hooks/use-screen-status'
+import { ErroCarregar } from '../../design-system/componentes/home-desktop'
 import IconVoltar from '~icons/material-symbols/chevron-left-rounded'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
@@ -22,6 +25,7 @@ export default function ListaRequerimentos() {
   const todos = useRequerimentos()
   const [filtro, setFiltro] = useState('todos')
   const [busca, setBusca] = useState('')
+  const status = useScreenStatus()
   const [verBoleto, setVerBoleto] = useState<Requerimento>()
   const [baixando, setBaixando] = useState<Requerimento>()
   const [aviso, setAviso] = useState<string>()
@@ -44,8 +48,11 @@ export default function ListaRequerimentos() {
         <div className="px-4"><CampoBuscaRequerimentos valor={busca} onChange={setBusca} /></div>
         <AbasPilula abas={filtrosRequerimentos.map((f) => ({ id: f.id, rotulo: f.rotulo }))} valor={filtro} onChange={setFiltro} rotulo="Situação do requerimento" className="px-4" />
       </div>
-      {lista.length === 0
-        ? <div className="flex flex-col items-center gap-3 px-8 pt-10"><Ilustracao nome="vazio-arquivo" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum requerimento disponível</p></div>
+      {status === 'carregando'
+        ? <div role="status" aria-label="Carregando" className="flex flex-col gap-2 px-4 pb-4">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-[132px] w-full rounded-xl bg-[#DADBDD]" />)}</div>
+        : status === 'erro' ? <ErroCarregar className="p-8" />
+        : lista.length === 0
+        ? <div className="flex flex-col items-center gap-3 px-8 pt-10"><Ilustracao nome="vazio-arquivo" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum requerimento</p></div>
         : <div className="flex flex-col gap-2 px-4 pb-4">{lista.map((r) => <CartaoRequerimento key={r.id} id={r.id} titulo={r.titulo} situacao={r.situacao} contato={r.contato} solicitadoEm={r.solicitadoEm}
             resultado={r.resultado} boletoVencido={r.boleto === 'vencido'} naoLidas={r.naoLidas} onClick={() => abrir(r)} onBoleto={() => setVerBoleto(r)} onDocumento={() => setBaixando(r)} />)}</div>}
     </TelaMobile>

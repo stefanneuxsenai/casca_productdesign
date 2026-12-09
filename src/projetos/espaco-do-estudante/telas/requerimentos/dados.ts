@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import type { StatusEtapa } from '../../design-system/componentes/etapas'
 // Requerimentos (Figma ↳ Requerimento - NOVO, nó 96862:51230), fase 1: lista e detalhes. O estado fica num store de módulo
 // enquanto o protótipo está aberto (cancelar, ler mensagens e enviar mensagens persistem entre as telas).
-export type SituacaoRequerimento = 'Aguardando seu Retorno' | 'Aguardando Secretaria' | 'Em análise' | 'Concluído' | 'Reprovado' | 'Cancelado'
+export type SituacaoRequerimento = 'Aguardando Retorno Cliente' | 'Aguardando Retorno' | 'Em Análise' | 'Aprovado' | 'Reprovado' | 'Cancelado'
 export type MensagemRequerimento = { id: string; dia: string; de: 'eu' | 'outro'; nome?: string; setor?: string; hora: string; texto?: string; arquivo?: { nome: string; tamanho: string } }
 export type Requerimento = {
   id: string
@@ -39,9 +39,9 @@ const agora = () => { const d = new Date(); return `${z(d.getDate())}/${z(d.getM
 const horaAgora = () => { const d = new Date(); return `${z(d.getHours())}:${z(d.getMinutes())}` }
 let requerimentos: Requerimento[] = [
   {
-    id: '382456', titulo: 'Plano de Curso (Ementa)', situacao: 'Aguardando seu Retorno', contato: emailContato, solicitadoEm: '18/09/2024', solicitadoEmDetalhe: '18/04 às 16:30',
+    id: '382456', titulo: 'Plano de Curso (Ementa)', situacao: 'Aguardando Retorno Cliente', contato: emailContato, solicitadoEm: '18/09/2024', solicitadoEmDetalhe: '18/04 às 16:30',
     matricula: '1809590', curso, naoLidas: 3, anexos: [], resultado: { boleto: true },
-    historico: [{ titulo: 'Aguardando seu retorno', data: '18/09/2024 às 18:30', situacao: 'atual' }, { titulo: 'Aguardando Secretaria', data: '18/09/2024 às 18:30', situacao: 'concluida' }],
+    historico: [{ titulo: 'Aguardando Retorno Cliente', data: '18/09/2024 às 18:30', situacao: 'atual' }, { titulo: 'Aguardando Retorno', data: '18/09/2024 às 18:30', situacao: 'concluida' }],
     periodos: [{ periodo: 'Período 1', ucs: ucs(basicas) }, { periodo: 'Período 2', ucs: ucs(['Programação Orientada a Objetos (POO)', 'Desenvolvimento Mobile', 'Segurança da Informação']) }],
     observacao: 'Quero um plano de curso com ementa para ter uma visão clara dos conteúdos abordados, objetivos de aprendizagem e a estrutura do curso.',
     mensagens: [
@@ -50,24 +50,24 @@ let requerimentos: Requerimento[] = [
     ],
   },
   {
-    id: '618542', titulo: 'Validação de Competências', situacao: 'Aguardando Secretaria', contato: emailContato, solicitadoEm: '18/09/2024', solicitadoEmDetalhe: '18/09 às 18:30',
+    id: '618542', titulo: 'Validação de Competências', situacao: 'Aguardando Retorno', contato: emailContato, solicitadoEm: '18/09/2024', solicitadoEmDetalhe: '18/09 às 18:30',
     matricula: '1809590', curso, naoLidas: 0, valor: 'R$ 45,00', boleto: 'indisponivel', periodos: [], anexos: [{ nome: 'Atestado', tamanho: '100 KB' }], mensagens: [],
-    historico: [{ titulo: 'Aguardando Secretaria', data: '18/09/2024 às 18:30', situacao: 'atual' }],
+    historico: [{ titulo: 'Aguardando Retorno', data: '18/09/2024 às 18:30', situacao: 'atual' }],
   },
   {
-    id: '846811', titulo: 'Prova em 2ª chamada', situacao: 'Concluído', contato: emailContato, solicitadoEm: '18/09/2024', solicitadoEmDetalhe: '18/04 às 16:30',
+    id: '846811', titulo: 'Prova em 2ª chamada', situacao: 'Aprovado', contato: emailContato, solicitadoEm: '18/09/2024', solicitadoEmDetalhe: '18/04 às 16:30',
     matricula: '1809590', curso, naoLidas: 0, valor: 'R$ 37,00', boleto: 'disponivel', resultado: { boleto: true, documento: 'prova-em-2a-chamada' },
     periodos: [{ periodo: 'Período 1', ucs: ucs(basicas) }], anexos: [{ nome: 'Atestado', tamanho: '100 KB' }],
-    historico: [{ titulo: 'Concluído', data: '18/09/2024 às 18:30', situacao: 'atual' }, { titulo: 'Aguardando Secretaria', data: '18/09/2024 às 10:12', situacao: 'concluida' }],
+    historico: [{ titulo: 'Aprovado', data: '18/09/2024 às 18:30', situacao: 'atual' }, { titulo: 'Aguardando Retorno', data: '18/09/2024 às 10:12', situacao: 'concluida' }],
     mensagens: [
       { id: 'm1', dia: 'Ontem', de: 'eu', hora: '12:00', arquivo: { nome: 'boleto.pdf', tamanho: '100 KB' } },
       { id: 'm2', dia: 'Hoje', de: 'outro', nome: 'Luiza Moura', setor: 'Colaborador(a)', hora: '15:00', texto: 'Ok, fico no aguardo' },
     ],
   },
   {
-    id: '392710', titulo: 'Plano de Curso (Ementa)', situacao: 'Concluído', contato: emailContato, solicitadoEm: '18/09/2024', solicitadoEmDetalhe: '18/04 às 16:30',
+    id: '392710', titulo: 'Plano de Curso (Ementa)', situacao: 'Aprovado', contato: emailContato, solicitadoEm: '18/09/2024', solicitadoEmDetalhe: '18/04 às 16:30',
     matricula: '1809590', curso, naoLidas: 0, valor: 'R$ 37,00', boleto: 'vencido', resultado: { boleto: true }, periodos: [{ periodo: 'Período 1', ucs: ucs(basicas) }], anexos: [{ nome: 'Atestado', tamanho: '100 KB' }], mensagens: [],
-    historico: [{ titulo: 'Concluído', data: '18/09/2024 às 18:30', situacao: 'atual' }, { titulo: 'Aguardando Secretaria', data: '18/09/2024 às 10:12', situacao: 'concluida' }],
+    historico: [{ titulo: 'Aprovado', data: '18/09/2024 às 18:30', situacao: 'atual' }, { titulo: 'Aguardando Retorno', data: '18/09/2024 às 10:12', situacao: 'concluida' }],
   },
 ]
 export const requerimentosAtuais = () => requerimentos
@@ -78,26 +78,26 @@ export const useRequerimentos = () => useSyncExternalStore((o) => { ouvintes.add
 /** Filtros em pílula da lista (Figma 51405): "Em análise" reúne tudo que ainda está em andamento. */
 export const filtrosRequerimentos: { id: string; rotulo: string; situacoes?: SituacaoRequerimento[] }[] = [
   { id: 'todos', rotulo: 'Todos' },
-  { id: 'analise', rotulo: 'Em análise', situacoes: ['Em análise', 'Aguardando Secretaria', 'Aguardando seu Retorno'] },
-  { id: 'concluidos', rotulo: 'Concluídos', situacoes: ['Concluído'] },
+  { id: 'analise', rotulo: 'Em análise', situacoes: ['Em Análise', 'Aguardando Retorno', 'Aguardando Retorno Cliente'] },
+  { id: 'concluidos', rotulo: 'Concluídos', situacoes: ['Aprovado'] },
   { id: 'reprovado', rotulo: 'Reprovado', situacoes: ['Reprovado'] },
   { id: 'cancelado', rotulo: 'Cancelado', situacoes: ['Cancelado'] },
 ]
-export const podeCancelarRequerimento = (r: Requerimento) => r.situacao === 'Aguardando Secretaria' || r.situacao === 'Aguardando seu Retorno'
+export const podeCancelarRequerimento = (r: Requerimento) => r.situacao === 'Aguardando Retorno' || r.situacao === 'Aguardando Retorno Cliente'
 
 /** Novo requerimento enviado (fluxo "Novo requerimento"): entra no topo da lista como "Aguardando Secretaria". */
 export function adicionarRequerimento(p: { titulo: string; contato: string; matricula: string; curso: string; valor?: string; periodos?: Requerimento['periodos']; observacao?: string; anexos?: Requerimento['anexos']; detalhes?: Requerimento['detalhes']; /** Documento digital emitido na hora (Figma "Tudo certo por aqui!"). */ emitido?: boolean }): Requerimento {
   const d = new Date()
   const novo: Requerimento = {
-    id: String(100000 + Math.floor(Math.random() * 900000)), titulo: p.titulo, situacao: 'Aguardando Secretaria', contato: p.contato,
+    id: String(100000 + Math.floor(Math.random() * 900000)), titulo: p.titulo, situacao: 'Aguardando Retorno', contato: p.contato,
     solicitadoEm: `${z(d.getDate())}/${z(d.getMonth() + 1)}/${d.getFullYear()}`, solicitadoEmDetalhe: `${z(d.getDate())}/${z(d.getMonth() + 1)} às ${horaAgora()}`,
     matricula: p.matricula, curso: p.curso, naoLidas: 0, periodos: p.periodos ?? [], anexos: p.anexos ?? [], mensagens: [], observacao: p.observacao, detalhes: p.detalhes, valor: p.valor, boleto: p.valor ? 'indisponivel' : undefined,
-    historico: [{ titulo: 'Aguardando Secretaria', data: agora(), situacao: 'atual' }],
+    historico: [{ titulo: 'Aguardando Retorno', data: agora(), situacao: 'atual' }],
   }
   if (p.emitido) {
-    novo.situacao = 'Concluído'
+    novo.situacao = 'Aprovado'
     novo.resultado = { documento: 'documento-emitido' }
-    novo.historico = [{ titulo: 'Concluído', data: agora(), situacao: 'atual' }, { titulo: 'Aguardando Secretaria', data: agora(), situacao: 'concluida' }]
+    novo.historico = [{ titulo: 'Aprovado', data: agora(), situacao: 'atual' }, { titulo: 'Aguardando Retorno', data: agora(), situacao: 'concluida' }]
   }
   atualizar((l) => [novo, ...l])
   return novo

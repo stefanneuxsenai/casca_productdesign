@@ -29,7 +29,7 @@ import { FolhaModal } from './folha-modal'
 //   SecaoDetalhesSolicitacao, SecaoUcsSelecionadas, SecaoObservacao, SecaoAnexos = cartões brancos da aba Geral.
 //   CabecalhoAtendimento, AnexoMensagem = faixa "Atendimento de Trâmites" com o aviso do chat e o arquivo dentro da bolha.
 //   FolhaTipoArquivo, FolhaCancelarRequerimento = folhas "Tipo do arquivo" (51765) e "Cancelar requerimento" (56836).
-export const esquemaRequerimento: Record<string, EsquemaEtiqueta> = { 'Aguardando seu Retorno': 'perigo', 'Aguardando Secretaria': 'aviso', 'Em análise': 'info', Concluído: 'positivo', Reprovado: 'perigo', Cancelado: 'neutro' }
+export const esquemaRequerimento: Record<string, EsquemaEtiqueta> = { 'Aguardando Retorno Cliente': 'perigo', 'Aguardando Retorno': 'aviso', 'Aguardando Assinatura Digital': 'aviso', 'Em Análise': 'info', 'Transferência de Unidade': 'info', Aprovado: 'positivo', Reprovado: 'perigo', Cancelado: 'neutro' }
 export function IconeRequerimentos() {
   return <svg width="36" height="42" viewBox="0 0 36 42" aria-hidden><path d="M0 6a6 6 0 0 1 6-6h14l16 16v20a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#9AA4FF" /><path d="M20 0l16 16h-10a6 6 0 0 1-6-6z" fill="var(--edu-p-600)" /></svg>
 }

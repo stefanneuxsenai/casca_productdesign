@@ -1,4 +1,9 @@
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useScreenStatus } from '@/hooks/use-screen-status'
+import { AvisoInfo } from '../../design-system/componentes/financeiro'
+import { DialogoConfirmacao } from '../../design-system/componentes/desempenho-regime'
+import { ErroCarregar } from '../../design-system/componentes/home-desktop'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
@@ -29,6 +34,9 @@ export default function DetalheRequerimento() {
   const [verBoleto, setVerBoleto] = useState(false)
   const [tipoArquivo, setTipoArquivo] = useState(false)
   const [cancelar, setCancelar] = useState(false)
+  const [cancelamentoEnviado, setCancelamentoEnviado] = useState(false)
+  const status = useScreenStatus()
+  // App (mensagem_input_widget): requerimento encerrado não aceita mensagens
   const [aviso, setAviso] = useState<string>()
   const entrada = useRef<HTMLInputElement>(null)
   const fim = useRef<HTMLDivElement>(null)
@@ -53,26 +61,33 @@ export default function DetalheRequerimento() {
   const enviarArquivo = (f?: File) => { if (f) enviarMensagemRequerimento(r.id, { arquivo: { nome: f.name, tamanho: tamanho(f.size) } }) }
   const baixarNaMensagem = () => setAviso('Arquivo baixado!')
   const chat = aba === 'mensagens'
+  const semEnvio = r.situacao === 'Cancelado' || r.situacao === 'Reprovado'
   return <>
     {!modoMobile && <PageHeader title={`Requerimento ${r.id}`} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]"
-      rodape={chat && r.mensagens.length > 0 ? <CampoMensagem onEnviar={(texto) => enviarMensagemRequerimento(r.id, { texto })} onAnexar={() => setTipoArquivo(true)} /> : undefined}>
+      rodape={chat && r.mensagens.length > 0 ? (semEnvio ? <p role="note" className="bg-white px-4 py-3 text-center text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Não é possível enviar mensagens para este requerimento.</p> : <CampoMensagem onEnviar={(texto) => enviarMensagemRequerimento(r.id, { texto })} onAnexar={() => setTipoArquivo(true)} />) : undefined}>
       <BarraTopoApp titulo="Detalhes do requerimento" cor="inversa" onVoltar={() => navegar(rotasEstudante.requerimentos, 'sair')} />
       <CabecalhoRequerimento titulo={r.titulo} id={r.id} curso={r.curso} matricula={r.matricula} historico={r.historico} valor={r.valor} boleto={r.boleto === 'vencido' ? undefined : r.boleto}
         alerta={r.boleto === 'vencido' ? <><b className="block">Boleto vencido ou cancelado</b>Para dar continuidade à solicitação, realize um novo requerimento para gerar um novo boleto.</> : undefined}
         aba={aba} onAba={setAba} mensagensNovas={temNaoLidas} onBoleto={() => setVerBoleto(true)} />
-      {!chat
+      {status === 'carregando'
+        ? <div role="status" aria-label="Carregando" className="flex flex-col gap-3 p-4">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-24 w-full rounded-xl bg-[#DADBDD]" />)}</div>
+        : status === 'erro' ? <ErroCarregar className="p-8" />
+        : !chat
         ? <div className="flex flex-col gap-4 p-4">
             <SecaoDetalhesSolicitacao solicitadoEm={r.solicitadoEmDetalhe} email={r.contato} extras={r.detalhes} />
             {r.periodos.length > 0 && <SecaoUcsSelecionadas periodos={r.periodos} />}
             {r.observacao && <SecaoObservacao texto={r.observacao} />}
             {r.anexos.length > 0 && <SecaoAnexos anexos={r.anexos} />}
-            {podeCancelarRequerimento(r) && <Button variant="destructive-outline" onClick={() => setCancelar(true)} className="w-full">Cancelar</Button>}
+            {podeCancelarRequerimento(r)
+              ? <Button variant="destructive-outline" onClick={() => setCancelar(true)} className="w-full">Cancelar</Button>
+              : <AvisoInfo esquema="aviso" titulo="Cancelamento não permitido" texto="Este requerimento não pode ser cancelado." />}
           </div>
         : r.mensagens.length === 0
           ? <div className="flex flex-col items-center gap-3 px-8 pt-16"><Ilustracao nome="vazio-mensagem" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhuma mensagem</p></div>
           : <div className="flex flex-col gap-4 pb-4">
               <CabecalhoAtendimento />
+              {status === 'aviso-importante' && <div className="px-4"><AvisoInfo esquema="aviso" titulo="Aviso importante: Documento pendente" texto="Envie o documento solicitado pela secretaria para dar continuidade." /></div>}
               <div className="flex flex-col gap-4 px-4">
                 {r.mensagens.map((m, i) => <Fragment key={m.id}>
                   {(i === 0 || r.mensagens[i - 1].dia !== m.dia) && <MarcaConversa cor="dia">{m.dia}</MarcaConversa>}
@@ -84,7 +99,8 @@ export default function DetalheRequerimento() {
     </TelaMobile>
     <input ref={entrada} type="file" hidden aria-hidden tabIndex={-1} onChange={(e) => enviarArquivo(e.target.files?.[0])} />
     <FolhaTipoArquivo aberto={tipoArquivo} onFechar={() => setTipoArquivo(false)} onEscolher={escolherArquivo} />
-    <FolhaCancelarRequerimento aberto={cancelar} onFechar={() => setCancelar(false)} onCancelar={(motivo) => { cancelarRequerimento(r.id, motivo); setCancelar(false); setAviso('Requerimento cancelado') }} />
+    <FolhaCancelarRequerimento aberto={cancelar} onFechar={() => setCancelar(false)} onCancelar={(motivo) => { cancelarRequerimento(r.id, motivo); setCancelar(false); setCancelamentoEnviado(true) }} />
+    <DialogoConfirmacao aberto={cancelamentoEnviado} onFechar={() => setCancelamentoEnviado(false)} titulo="Solicitação enviada" texto="A solicitação de cancelamento foi enviada com sucesso." />
     <VisualizadorArquivo arquivo={verBoleto ? { titulo: `Boleto ${r.id}`, imagem: boleto, nomeDownload: `boleto-${r.id}.png` } : undefined} ajuste="contain" onFechar={() => setVerBoleto(false)}
       aoBaixar={() => setAviso('Arquivo baixado!')} acao={{ rotulo: 'Enviar por e-mail', onClick: () => { setVerBoleto(false); setAviso(`Boleto enviado para ${r.contato}`) } }} />
     <DialogoSucesso aberto={!!aviso} onFechar={() => setAviso(undefined)} titulo={aviso ?? ''} />
