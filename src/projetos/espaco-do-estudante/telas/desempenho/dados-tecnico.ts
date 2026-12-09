@@ -141,3 +141,13 @@ export const registrosPedagogicos = [
   { id: 'r1', titulo: 'Atitude / Capacidade social, organizativa e metodológica', situacao: 'Em acompanhamento', periodo: '21/10/2024' },
   { id: 'r2', titulo: 'Frequência', situacao: 'Em acompanhamento', periodo: '18/10/2024' },
 ]
+/** Histórico de status de um instrumento: a última alteração de cada capacidade, da mais recente à mais antiga (dados fictícios). */
+export function historicoDoInstrumento(i: Instrumento) {
+  const horas = ['18:30', '18:30', '09:40', '08:20', '13:00']
+  return i.capacidades.slice(0, 5).map((c, n, todas) => ({
+    titulo: `C${todas.length - n} - ${i.titulo}`,
+    destaque: { texto: c.nivel, cor: significadoNiveis.find((s) => s.nivel === c.nivel)?.cor ?? '#15161F' },
+    data: `${i.data} às ${horas[n]}`,
+    situacao: (n === 0 ? 'atual' : 'concluida') as 'atual' | 'concluida',
+  }))
+}

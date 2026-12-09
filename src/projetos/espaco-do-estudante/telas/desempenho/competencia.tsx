@@ -12,9 +12,9 @@ import { FolhaModal } from '../../design-system/componentes/folha-modal'
 import imagemBoletim from '../../design-system/ilustracoes/img/desempenho/boletim.png'
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
-import { DesempenhoNiveisDesktop } from './competencia-desktop'
+import { DesempenhoInstrumentoDesktop, DesempenhoNiveisDesktop } from './competencia-desktop'
 import { useAbaNaUrl } from './use-aba-url'
-import { complementares, descricaoCapacidade, instrumentos, niveisDesempenho, significadoNiveis, registrosPedagogicos, ucsCompetencia, type Instrumento } from './dados-tecnico'
+import { complementares, descricaoCapacidade, instrumentos, niveisDesempenho, significadoNiveis, registrosPedagogicos, ucsCompetencia, historicoDoInstrumento } from './dados-tecnico'
 // Avaliação por competência (Figma ↳ Estudante › Desempenho › seção "Avaliação por competência AI" 98487:131570, perfil
 // Aprendizagem Industrial; antes eram as seções "Avaliação por competência (AI)", "Níveis de desempenho" e "Registros Pedagógicos"):
 //   AbaNiveis    = Níveis de desempenho (96807): período, "Baixar Relatório" (Modal - Período 93015 e o relatório) e as UCs
@@ -83,16 +83,7 @@ function DesempenhoNiveisMobile() {
   </>
 }
 
-/** Histórico de status de um instrumento: a última alteração de cada capacidade, da mais recente à mais antiga (dados fictícios). */
-export function historicoDoInstrumento(i: Instrumento) {
-  const horas = ['18:30', '18:30', '09:40', '08:20', '13:00']
-  return i.capacidades.slice(0, 5).map((c, n, todas) => ({
-    titulo: `C${todas.length - n} - ${i.titulo}`,
-    destaque: { texto: c.nivel, cor: significadoNiveis.find((s) => s.nivel === c.nivel)?.cor ?? '#15161F' },
-    data: `${i.data} às ${horas[n]}`,
-    situacao: (n === 0 ? 'atual' : 'concluida') as 'atual' | 'concluida',
-  }))
-}
+
 
 // Níveis de desempenho do instrumento (Figma 98646:108257 recolhido e 98646:108632 aberto): topo branco com o cartão do
 // instrumento (sem "Visualizar") e o histórico de status, que abre recolhido; embaixo, "Capacidades avaliadas (N)".
@@ -105,8 +96,8 @@ export function DesempenhoInstrumento() {
   const instrumento = todos.find((i) => i.id === params.get('id')) ?? instrumentos[0]
   const complementar = complementares.some((c) => c.id === instrumento.id)
   const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(`${rotasEstudante.desempenhoNiveis}?uc=${params.get('uc') ?? 'logistica'}${complementar ? '&tipo=complementar' : ''}`, 'sair'))
+  if (!modoMobile) return <DesempenhoInstrumentoDesktop instrumento={instrumento} voltar={voltar} />
   return <>
-    {!modoMobile && <PageHeader title={`Níveis de desempenho · ${instrumento.titulo}`} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
       <BarraTopoApp titulo="Níveis de desempenho" cor="branca" onVoltar={voltar} />
       {/* Topo fixo: cartão do instrumento e histórico ficam presos abaixo da barra; só as capacidades rolam */}
