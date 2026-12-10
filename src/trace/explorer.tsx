@@ -63,6 +63,7 @@ export function TraceExplorer({ model, requirementsSource, screenPath, framePath
   const [focusId, setFocusId] = useState<string | null>(() => model.nodes.keys().next().value ?? null)
   const [query, setQuery] = useState('')
   const [processToolbarTarget, setProcessToolbarTarget] = useState<HTMLDivElement | null>(null)
+  const [emailToolbarTarget, setEmailToolbarTarget] = useState<HTMLDivElement | null>(null)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [kindFilter, setKindFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
@@ -122,13 +123,14 @@ export function TraceExplorer({ model, requirementsSource, screenPath, framePath
     <header className="flex flex-wrap items-center gap-3 border-b px-4 py-3">
       {view !== 'nucleo' && <div className="flex size-8 items-center justify-center rounded-lg bg-muted"><Activity className="size-4" /></div>}
       <div className={cn('min-w-0', view === 'nucleo' ? 'shrink-0' : 'flex-1')}><h2 className="text-sm font-semibold">{viewTitles[view]}</h2>{view !== 'nucleo' && <p className="text-[11px] text-muted-foreground">{view === 'mapa' ? 'Encontre um item, veja suas conexões e abra a tela relacionada.' : view === 'emails' ? 'Textos de referência para os envios previstos nas etapas do processo.' : `${model.resumo.arquivos} arquivos · ${model.nodes.size} nós · ${model.edges.length} relações`}</p>}</div>
+      {view === 'emails' && <div ref={setEmailToolbarTarget} className="ml-auto flex shrink-0 items-center" aria-label="Tipo de e-mail" />}
       {view === 'nucleo' && <div ref={setProcessToolbarTarget} className="ml-auto flex min-w-0 flex-wrap justify-end" aria-label="Controles do mapa de processos" />}
       {view === 'requisitos-tela' && <Button type="button" size="icon-sm" variant="ghost" aria-label="Fechar painel de requisitos" tooltip="Fechar painel de requisitos" title="Fechar painel" onClick={onClose}><X /></Button>}
     </header>
     <div className="flex min-h-0 flex-1 flex-col">
       {view === 'requisitos' && <RequirementsPanel source={requirementsSource} />}
       {view === 'requisitos-tela' && <ScreenRequirementsPanel model={model} screenPath={screenPath} framePath={framePath ?? screenPath} requirementsSource={requirementsSource} onHighlight={onTraceHighlight} onOpenState={onOpenState} />}
-      {view === 'emails' && <EmailTemplatesPanel />}
+      {view === 'emails' && <EmailTemplatesPanel toolbarTarget={emailToolbarTarget} />}
       {view === 'nucleo' && <TruthCorePanel profile={profile} toolbarTarget={processToolbarTarget} />}
       {(view === 'mapa' || view === 'lacunas' || view === 'cobertura' || view === 'regras') && <>
         <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2">

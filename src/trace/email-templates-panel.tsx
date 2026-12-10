@@ -1,9 +1,12 @@
 import { useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Archive, ArrowLeft, Bell, Check, Copy, Download, ChevronDown, CircleHelp, Clock3, Ellipsis, ExternalLink, FileText, Flag, Grid2X2, Inbox, Mail, Menu, Monitor, PenLine, Printer, Reply, Search, Send, Settings, SlidersHorizontal, Smile, Smartphone, Star, Trash2, type LucideIcon } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { projetoAtivo } from '@/projetos/registro'
 import { LogoWordmark } from '@/components/wf/logo-wordmark'
 import { PreviewDeviceFrame } from '@/components/wf/preview-device-frame'
 import { cn } from '@/lib/utils'
@@ -12,8 +15,8 @@ import { buildCentralV4Html, CENTRAL_V4_SUBJECT } from './email-templates/centra
 // Templates de e-mail de exemplo (conteúdo placeholder). Troque pelos e-mails reais do seu processo;
 // o mecanismo (prévia no estilo Gmail, desktop/mobile) continua funcionando sem alterações.
 export type ModeloEmailId = 'central-relacionamento-v4' | 'aprovacao-pendente' | 'tarefa-concluida' | 'processo-finalizado'
-export const modelosEmail: { id: ModeloEmailId; nome: string; destinatario: string; momento: string; assunto: string; html?: (assetsBase?: string) => string }[] = [
-  { id: 'central-relacionamento-v4', nome: 'Central de Relacionamento v4', destinatario: 'Alunos(as) do SESI SENAI/SC', momento: 'Lançamento da nova Central de Relacionamento no Espaço do Estudante.', assunto: CENTRAL_V4_SUBJECT, html: buildCentralV4Html },
+export const modelosEmail: { id: ModeloEmailId; nome: string; destinatario: string; momento: string; assunto: string; html?: (assetsBase?: string) => string; projeto?: string }[] = [
+  { id: 'central-relacionamento-v4', nome: 'Central de Relacionamento v4', destinatario: 'Alunos(as) do SESI SENAI/SC', momento: 'Lançamento da nova Central de Relacionamento no Espaço do Estudante.', assunto: CENTRAL_V4_SUBJECT, html: buildCentralV4Html, projeto: 'espaco-do-estudante' },
   { id: 'aprovacao-pendente', nome: 'Aprovação pendente', destinatario: 'Perfil Exemplo B: Caixa 1', momento: 'Quando um item de exemplo aguarda revisão.', assunto: 'Um item de exemplo aguarda sua aprovação' },
   { id: 'tarefa-concluida', nome: 'Tarefa concluída', destinatario: 'Perfil Exemplo A', momento: 'Quando a execução de um item de exemplo termina.', assunto: 'Sua tarefa de exemplo foi concluída' },
   { id: 'processo-finalizado', nome: 'Processo finalizado', destinatario: 'Administrador', momento: 'Quando o processo de exemplo chega ao fim.', assunto: 'Processo de exemplo finalizado' },
@@ -122,6 +125,9 @@ export function EmailTemplateDialog({ templateId, onClose }: { templateId: Model
   </Dialog>
 }
 
+// Projeto com template proprio mostra so os dele; sem template proprio, ficam os e-mails de exemplo da casca.
+const templatesDoProjeto = modelosEmail.filter((item) => item.projeto === projetoAtivo.id)
+const templates = templatesDoProjeto.length ? templatesDoProjeto : modelosEmail.filter((item) => !item.projeto)
 function EmailHtmlFrame({ html, title }: { html: string; title: string }) {
   const ref = useRef<HTMLIFrameElement>(null)
   const fit = () => { const doc = ref.current?.contentDocument; if (doc && ref.current) ref.current.style.height = `${doc.documentElement.scrollHeight}px` }
@@ -145,9 +151,9 @@ const downloadBlob = (blob: Blob, fileName: string) => {
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
-export function EmailTemplatesPanel() {
-  const [selected, setSelected] = useState<ModeloEmailId | null>(modelosEmail[0]?.id ?? null)
-  const template = modelosEmail.find((item) => item.id === selected) ?? modelosEmail[0]
+export function EmailTemplatesPanel({ toolbarTarget }: { toolbarTarget?: HTMLElement | null }) {
+  const [selected, setSelected] = useState<ModeloEmailId | null>(templates[0]?.id ?? null)
+  const template = templates.find((item) => item.id === selected) ?? templates[0]
   const [viewMode, setViewMode] = useState<ViewMode>('web')
   const [feedback, setFeedback] = useState<ExportAction | null>(null)
   const flash = (action: ExportAction) => { setFeedback(action); setTimeout(() => setFeedback(null), 2000) }
@@ -172,17 +178,10 @@ export function EmailTemplatesPanel() {
     setTimeout(() => URL.revokeObjectURL(url), 60000)
   }
   return <div className="flex min-h-0 flex-1 overflow-hidden">
-    <nav aria-label="Tipos de template de e-mail" className="flex w-60 shrink-0 flex-col border-r bg-muted/20 max-sm:w-44">
-      <div className="border-b px-3 py-3"><h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Tipos de e-mail</h3></div>
-      <ScrollArea className="min-h-0 flex-1">
-        <div className="grid gap-1 p-2">
-          {modelosEmail.map((item) => <button key={item.id} type="button" aria-current={selected === item.id ? 'page' : undefined} onClick={() => setSelected(item.id)} className={`rounded-lg border px-3 py-2.5 text-left transition-colors ${selected === item.id ? 'border-primary/30 bg-primary/10' : 'border-transparent hover:bg-muted'}`}>
-            <span className="flex items-center gap-2 text-xs font-semibold"><Mail className="size-3.5 shrink-0" />{item.nome}</span>
-            <span className="mt-1 block pl-5 text-[10px] leading-relaxed text-muted-foreground">Para: {item.destinatario}</span>
-          </button>)}
-        </div>
-      </ScrollArea>
-    </nav>
+    {toolbarTarget && createPortal(<Select value={template?.id ?? ''} onValueChange={(value) => setSelected(value as ModeloEmailId)}>
+      <SelectTrigger size="sm" aria-label="Tipo de e-mail" className="w-64 max-w-[40vw]"><Mail className="size-3.5 shrink-0" /><SelectValue>{() => template?.nome ?? 'Selecione'}</SelectValue></SelectTrigger>
+      <SelectContent align="end">{templates.map((item) => <SelectItem key={item.id} value={item.id}>{item.nome}</SelectItem>)}</SelectContent>
+    </Select>, toolbarTarget)}
     <ScrollArea className="min-h-0 min-w-0 flex-1">
       {template ? <div className="mx-auto w-full max-w-7xl space-y-3 p-4 sm:p-6">
         <div>
