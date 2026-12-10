@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Archive, ArrowLeft, Bell, ChevronDown, CircleHelp, Clock3, Ellipsis, ExternalLink, FileText, Flag, Grid2X2, Inbox, Mail, Menu, Monitor, PenLine, Printer, Reply, Search, Send, Settings, SlidersHorizontal, Smile, Smartphone, Star, Trash2, type LucideIcon } from '@/components/icons'
+import { useRef, useState } from 'react'
+import { Archive, ArrowLeft, Bell, Check, Copy, Download, ChevronDown, CircleHelp, Clock3, Ellipsis, ExternalLink, FileText, Flag, Grid2X2, Inbox, Mail, Menu, Monitor, PenLine, Printer, Reply, Search, Send, Settings, SlidersHorizontal, Smile, Smartphone, Star, Trash2, type LucideIcon } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
@@ -7,11 +7,13 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { LogoWordmark } from '@/components/wf/logo-wordmark'
 import { PreviewDeviceFrame } from '@/components/wf/preview-device-frame'
 import { cn } from '@/lib/utils'
+import { buildCentralV4Html, CENTRAL_V4_SUBJECT } from './email-templates/central-relacionamento-v4'
 
 // Templates de e-mail de exemplo (conteúdo placeholder). Troque pelos e-mails reais do seu processo;
 // o mecanismo (prévia no estilo Gmail, desktop/mobile) continua funcionando sem alterações.
-export type ModeloEmailId = 'aprovacao-pendente' | 'tarefa-concluida' | 'processo-finalizado'
-export const modelosEmail: { id: ModeloEmailId; nome: string; destinatario: string; momento: string; assunto: string }[] = [
+export type ModeloEmailId = 'central-relacionamento-v4' | 'aprovacao-pendente' | 'tarefa-concluida' | 'processo-finalizado'
+export const modelosEmail: { id: ModeloEmailId; nome: string; destinatario: string; momento: string; assunto: string; html?: (assetsBase?: string) => string }[] = [
+  { id: 'central-relacionamento-v4', nome: 'Central de Relacionamento v4', destinatario: 'Alunos(as) do SESI SENAI/SC', momento: 'Lançamento da nova Central de Relacionamento no Espaço do Estudante.', assunto: CENTRAL_V4_SUBJECT, html: buildCentralV4Html },
   { id: 'aprovacao-pendente', nome: 'Aprovação pendente', destinatario: 'Perfil Exemplo B: Caixa 1', momento: 'Quando um item de exemplo aguarda revisão.', assunto: 'Um item de exemplo aguarda sua aprovação' },
   { id: 'tarefa-concluida', nome: 'Tarefa concluída', destinatario: 'Perfil Exemplo A', momento: 'Quando a execução de um item de exemplo termina.', assunto: 'Sua tarefa de exemplo foi concluída' },
   { id: 'processo-finalizado', nome: 'Processo finalizado', destinatario: 'Administrador', momento: 'Quando o processo de exemplo chega ao fim.', assunto: 'Processo de exemplo finalizado' },
@@ -99,7 +101,7 @@ function GmailPreview({ template, embedded = false }: { template: (typeof modelo
               <div className="hidden items-center gap-1 text-slate-500 @min-[640px]:flex"><span className="mr-2 text-xs">Prévia</span><IconAction icon={Star} label="Com estrela" /><IconAction icon={Smile} label="Adicionar reação" /><IconAction icon={Reply} label="Responder" /><IconAction icon={Ellipsis} label="Mais opções" /></div>
             </div>
           </div>
-          <div className="px-3 pb-8 pt-6 @min-[640px]:px-8 @min-[640px]:pl-[72px]"><EmailBody template={template} /></div>
+          <div className="px-3 pb-8 pt-6 @min-[640px]:px-8 @min-[640px]:pl-[72px]">{template.html ? <EmailHtmlFrame html={template.html(assetsUrl())} title={template.assunto} /> : <EmailBody template={template} />}</div>
         </div>
       </main>
       <aside aria-label="Complementos do Gmail de demonstração" className="hidden w-12 shrink-0 flex-col items-center gap-5 border-l border-slate-200 py-5 @min-[1280px]:flex"><span className="text-sm font-bold text-blue-500">31</span><span className="text-lg text-amber-500">✦</span><Bell className="size-4 text-blue-500" /><span className="size-2 rounded-full bg-blue-500" /><span className="mt-auto text-xl text-slate-500">＋</span></aside>
@@ -120,10 +122,55 @@ export function EmailTemplateDialog({ templateId, onClose }: { templateId: Model
   </Dialog>
 }
 
+function EmailHtmlFrame({ html, title }: { html: string; title: string }) {
+  const ref = useRef<HTMLIFrameElement>(null)
+  const fit = () => { const doc = ref.current?.contentDocument; if (doc && ref.current) ref.current.style.height = `${doc.documentElement.scrollHeight}px` }
+  return <iframe ref={ref} title={title} srcDoc={html} sandbox="allow-same-origin" onLoad={() => { fit(); const body = ref.current?.contentDocument?.body; if (body) new ResizeObserver(fit).observe(body) }} className="block w-full border-0 bg-transparent" style={{ height: 1200 }} />
+}
+type ViewMode = 'web' | 'mobile'
+const viewModes: { id: ViewMode; label: string; icon: LucideIcon }[] = [
+  { id: 'web', label: 'Gmail web', icon: Monitor },
+  { id: 'mobile', label: 'Gmail no celular', icon: Smartphone },
+]
+type ExportAction = 'gmail' | 'html'
+// A casca usa base './' (GitHub Pages em subpasta): resolve a pasta de imagens a partir da URL real da página.
+const assetsUrl = () => new URL(`${import.meta.env.BASE_URL}images/email/central-v4`, window.location.href).href
+// Imagens do e-mail precisam de URL absoluta para funcionar fora da casca (colado no Gmail, arquivo baixado, nova aba).
+const exportHtml = (template: (typeof modelosEmail)[number]) => template.html?.(assetsUrl()) ?? ''
+const downloadBlob = (blob: Blob, fileName: string) => {
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = fileName
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
 export function EmailTemplatesPanel() {
   const [selected, setSelected] = useState<ModeloEmailId | null>(modelosEmail[0]?.id ?? null)
-  const [previewWidth, setPreviewWidth] = useState<'desktop' | 'mobile'>('desktop')
   const template = modelosEmail.find((item) => item.id === selected) ?? modelosEmail[0]
+  const [viewMode, setViewMode] = useState<ViewMode>('web')
+  const [feedback, setFeedback] = useState<ExportAction | null>(null)
+  const flash = (action: ExportAction) => { setFeedback(action); setTimeout(() => setFeedback(null), 2000) }
+  const canExport = !!template?.html
+  const copyHtml = async () => {
+    if (!template) return
+    await navigator.clipboard.writeText(exportHtml(template))
+    flash('html')
+  }
+  const copyToGmail = async () => {
+    if (!template) return
+    const html = exportHtml(template)
+    if (typeof ClipboardItem === 'undefined') await navigator.clipboard.writeText(html)
+    else await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([template.assunto], { type: 'text/plain' }) })])
+    flash('gmail')
+  }
+  const downloadHtml = () => { if (template) downloadBlob(new Blob([exportHtml(template)], { type: 'text/html;charset=utf-8' }), `${template.id}.html`) }
+  const openOnlyEmail = () => {
+    if (!template) return
+    const url = URL.createObjectURL(new Blob([exportHtml(template)], { type: 'text/html;charset=utf-8' }))
+    window.open(url, '_blank')
+    setTimeout(() => URL.revokeObjectURL(url), 60000)
+  }
   return <div className="flex min-h-0 flex-1 overflow-hidden">
     <nav aria-label="Tipos de template de e-mail" className="flex w-60 shrink-0 flex-col border-r bg-muted/20 max-sm:w-44">
       <div className="border-b px-3 py-3"><h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Tipos de e-mail</h3></div>
@@ -138,14 +185,24 @@ export function EmailTemplatesPanel() {
     </nav>
     <ScrollArea className="min-h-0 min-w-0 flex-1">
       {template ? <div className="mx-auto w-full max-w-7xl space-y-3 p-4 sm:p-6">
-        <div className="flex items-start justify-between gap-4">
-          <div><h3 className="text-sm font-semibold">{template.nome}</h3><p className="mt-1 text-xs text-muted-foreground">{template.momento}</p></div>
-          <div role="group" aria-label="Largura da prévia" className="flex shrink-0 items-center rounded-lg border border-border bg-background p-0.5">
-            <Button type="button" variant="ghost" size="icon-sm" aria-label="Visualizar em desktop" aria-pressed={previewWidth === 'desktop'} tooltip="Desktop" className={previewWidth === 'desktop' ? 'bg-primary/10 text-primary' : 'text-muted-foreground'} onClick={() => setPreviewWidth('desktop')}><Monitor /></Button>
-            <Button type="button" variant="ghost" size="icon-sm" aria-label="Visualizar em mobile" aria-pressed={previewWidth === 'mobile'} tooltip="Mobile" className={previewWidth === 'mobile' ? 'bg-primary/10 text-primary' : 'text-muted-foreground'} onClick={() => setPreviewWidth('mobile')}><Smartphone /></Button>
+        <div>
+          <h3 className="text-sm font-semibold">{template.nome}</h3><p className="mt-1 text-xs text-muted-foreground">{template.momento}</p>
+        </div>
+        <div role="toolbar" aria-label="Visualização e exportação do e-mail" className="flex flex-wrap items-center justify-between gap-3">
+          <div role="group" aria-label="Modo de visualização" className="flex shrink-0 items-center rounded-lg border border-border bg-background p-0.5">
+            {viewModes.map(({ id, label, icon: Icon }) => <Button key={id} type="button" variant="ghost" size="sm" aria-pressed={viewMode === id} className={viewMode === id ? 'bg-primary/10 text-primary' : 'text-muted-foreground'} onClick={() => setViewMode(id)}><Icon />{label}</Button>)}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="button" variant="outline" size="sm" disabled={!canExport} onClick={copyToGmail}>{feedback === 'gmail' ? <Check /> : <Copy />}{feedback === 'gmail' ? 'Copiado!' : 'Copiar para o Gmail'}</Button>
+            <Button type="button" variant="outline" size="sm" disabled={!canExport} onClick={copyHtml}>{feedback === 'html' ? <Check /> : <Copy />}{feedback === 'html' ? 'Copiado!' : 'Copiar HTML'}</Button>
+            <Button type="button" variant="outline" size="sm" disabled={!canExport} onClick={downloadHtml}><Download />Baixar</Button>
+            <Button type="button" variant="outline" size="sm" disabled={!canExport} onClick={openOnlyEmail}><ExternalLink />Abrir só o email</Button>
           </div>
         </div>
-        <PreviewDeviceFrame device={previewWidth} address="mail.google.com" className={previewWidth === 'desktop' ? 'w-full' : undefined}><GmailPreview template={template} embedded /></PreviewDeviceFrame>
+        <div>
+          {viewMode === 'web' && <PreviewDeviceFrame device="desktop" address="mail.google.com" className="w-full"><GmailPreview template={template} embedded /></PreviewDeviceFrame>}
+          {viewMode === 'mobile' && <PreviewDeviceFrame device="mobile" address="mail.google.com"><GmailPreview template={template} embedded /></PreviewDeviceFrame>}
+        </div>
       </div> : <div className="p-6 text-sm text-muted-foreground">Nenhum template disponível.</div>}
     </ScrollArea>
   </div>
