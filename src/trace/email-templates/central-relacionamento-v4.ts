@@ -35,6 +35,11 @@ function selo(texto: string, bg: string, cor: string) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td bgcolor="${bg}" style="background-color:${bg};border-radius:20px;padding:6px 16px;font-family:${FONT};font-size:11px;line-height:15px;font-weight:700;letter-spacing:0.5px;color:${cor};text-align:center;">${texto}</td></tr></table>`
 }
 
+// GIF pronto (205 x 427: aparelho recortado rente à borda, alinhado ao padding da faixa; altura = 427 do Figma) com o mockup do celular embutido e fundo da faixa Hero (#E8ECFB). Clientes sem animação mostram o primeiro quadro.
+function gif(base: string, arquivo: string, alt: string) {
+  return `<table role="presentation" class="gif-wrap" cellpadding="0" cellspacing="0" border="0" width="205" style="width:205px;max-width:100%;margin:0 0 0 auto;"><tr><td style="font-size:0;line-height:0;">${img(`${base}/${arquivo}`, 205, 427, alt, 'max-width:100%;height:auto;')}</td></tr></table>`
+}
+
 // Espaço reservado para GIFs (Figma: "INSERIR GIF"). Troque o conteúdo da célula por <img src="...gif" width="240">.
 function midia(rotulo: string, bg: string, corTitulo: string, corNota: string) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="240" align="center" style="width:240px;max-width:100%;margin:0 auto;"><tr><td class="midia" bgcolor="${bg}" height="427" align="center" valign="middle" style="background-color:${bg};border-radius:16px;height:427px;padding:0 16px;font-family:${FONT};text-align:center;"><div style="font-size:13px;line-height:18px;font-weight:700;color:${corTitulo};">[INSERIR GIF: ${rotulo}]</div><div style="margin-top:6px;font-size:11px;line-height:15px;color:${corNota};">Mobile 9:16 · 240 × 427 px</div></td></tr></table>`
@@ -76,6 +81,7 @@ export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH):
     .px{padding-left:20px !important;padding-right:20px !important;}
     .stack{display:block !important;box-sizing:border-box !important;width:100% !important;max-width:100% !important;padding:0 0 20px 0 !important;text-align:center !important;}
     .stack-left{text-align:left !important;}
+    .gif-wrap{margin:0 auto !important;}
     .capa-desktop{display:none !important;}
     .capa-mobile{display:block !important;max-height:none !important;overflow:visible !important;}
     .midia-wrap{display:block !important;width:100% !important;padding:0 0 20px 0 !important;}
@@ -126,7 +132,7 @@ export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH):
             <div class="h1" style="font-size:24px;line-height:30px;font-weight:700;color:${AZUL_ESCURO};">Encontre a Central direto na Home</div>
             <div style="margin-top:12px;font-size:16px;line-height:22px;color:${AZUL_TEXTO};">Abra o Espaço do Estudante no celular, toque em Ajuda e escolha Atendimento e Suporte. Você será atendido(a) primeiro pela EducaIA e, se precisar, por um operador da nossa equipe.</div>
           </td>
-          <td class="stack" width="240" valign="middle" align="center" style="width:240px;">${midia('Acesso pela Home no celular', '#EEF1FC', AZUL, '#5B6389')}</td>
+          <td class="stack" width="240" valign="middle" align="center" style="width:240px;">${gif(b, 'gif-acesso-home.gif', 'Como acessar a Central: na Home do app, toque em Ajuda e escolha Atendimento e Suporte')}</td>
         </tr></table>
       </td></tr>
 
