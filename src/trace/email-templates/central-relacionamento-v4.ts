@@ -76,8 +76,8 @@ export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH):
     .px{padding-left:20px !important;padding-right:20px !important;}
     .stack{display:block !important;box-sizing:border-box !important;width:100% !important;max-width:100% !important;padding:0 0 20px 0 !important;text-align:center !important;}
     .stack-left{text-align:left !important;}
-    .capa-text{padding:28px 20px 8px 20px !important;}
-    .capa-img{width:180px !important;height:auto !important;margin:0 auto !important;}
+    .capa-desktop{display:none !important;}
+    .capa-mobile{display:block !important;max-height:none !important;overflow:visible !important;}
     .midia-wrap{display:block !important;width:100% !important;padding:0 0 20px 0 !important;}
     .h1{font-size:22px !important;line-height:27px !important;}
     .h2{font-size:22px !important;line-height:30px !important;}
@@ -103,18 +103,21 @@ export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH):
   <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-radius:12px 12px 0 0;overflow:hidden;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
 
-      <!-- Capa -->
-      <tr><td bgcolor="#E4EBFB" style="background-color:#E4EBFB;background-image:linear-gradient(90deg,#F6F8FE 0%,#E4EBFB 42%,#5A74E6 72%,#1932D4 100%);border-radius:12px 12px 0 0;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
-          <td class="stack stack-left capa-text" valign="middle" style="padding:32px 0 32px 32px;font-family:${FONT};">
-            ${img(`${b}/logo-espaco-do-estudante.png`, 187, 25, 'Espaço do Estudante')}
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;"><tr><td bgcolor="${AZUL}" style="background-color:${AZUL};border-radius:12px;padding:4px 10px;font-size:9px;line-height:12px;font-weight:700;letter-spacing:0.5px;color:#FFFFFF;">CHEGOU NOVIDADE!</td></tr></table>
-            <div class="h1" style="margin-top:12px;font-size:24px;line-height:29px;font-weight:700;color:${AZUL_ESCURO};">${CENTRAL_V4_SUBJECT}</div>
-            <div style="margin-top:8px;font-size:14px;line-height:18px;color:${AZUL_TEXTO};">Atendimento e suporte reunidos em um só lugar, junto da Central de Ajuda.</div>
-          </td>
-          <td class="stack" width="220" align="right" valign="middle" style="width:220px;padding:0 12px 0 0;">${img(`${b}/capa-visual.png`, 210, 'auto', 'Central de ajuda no celular', 'max-width:100%;').replace('style="', 'class="capa-img" style="')}</td>
-        </tr></table>
+      <!-- Capa (banner 608x320 do Figma: fundo e celular em PNG, textos ao vivo; no celular entra a imagem completa) -->
+      <tr><td class="capa-desktop" bgcolor="#E4EBFB" background="${b}/capa-bg.png" width="608" height="320" valign="top" style="width:608px;height:320px;background-color:#E4EBFB;background-image:url('${b}/capa-bg.png');background-size:608px 320px;background-repeat:no-repeat;background-position:right top;border-radius:12px 12px 0 0;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="608" height="320" style="width:608px;height:320px;">
+          <tr><td valign="top" style="padding:26px 0 0 32px;font-size:0;line-height:0;">${img(`${b}/logo-espaco-do-estudante.png`, 187, 25, 'Espaço do Estudante')}</td></tr>
+          <tr><td valign="middle" style="padding:0 0 0 32px;font-family:${FONT};">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="300" style="width:300px;">
+              <tr><td style="padding:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${AZUL}" style="background-color:${AZUL};border-radius:100px;padding:5px 12px;font-family:${FONT};font-size:9px;line-height:12px;font-weight:700;color:#FFFFFF;">CHEGOU NOVIDADE!</td></tr></table></td></tr>
+              <tr><td style="padding:12px 0 0 0;font-family:${FONT};font-size:24px;line-height:29px;font-weight:700;color:${AZUL_ESCURO};">${CENTRAL_V4_SUBJECT}</td></tr>
+              <tr><td style="padding:12px 38px 0 0;font-family:${FONT};font-size:14px;line-height:18px;color:${AZUL_TEXTO};">Atendimento e suporte reunidos em um só lugar, junto da Central de Ajuda.</td></tr>
+            </table>
+          </td></tr>
+          <tr><td height="51" style="height:51px;font-size:0;line-height:0;">&nbsp;</td></tr>
+        </table>
       </td></tr>
+      <tr><td class="capa-mobile" style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:0;line-height:0;">${img(`${b}/capa-completa.png`, 608, 'auto', `${CENTRAL_V4_SUBJECT}. Atendimento e suporte reunidos em um só lugar, junto da Central de Ajuda.`, 'width:100%;max-width:608px;height:auto;border-radius:12px 12px 0 0;')}</td></tr>
 
       <!-- Hero (faixa clara) -->
       <tr><td class="px" bgcolor="#E8ECFB" style="background-color:#E8ECFB;padding:40px 32px;">
