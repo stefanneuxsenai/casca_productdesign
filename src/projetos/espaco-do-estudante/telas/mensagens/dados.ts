@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import type { AnexoMensagem } from '../../design-system/componentes/mensagens-desktop'
 import { dependentes } from '../dependentes/dados'
 // Dados fictícios de Mensagens do Responsável (Figma ↳ Responsável › Mensagens, seção 96950:108500). As conversas são
 // com docentes e coordenação dos três dependentes da Home (Luiza M., Marcos A., Mateus A.). O estado fica em módulo,
@@ -7,7 +8,7 @@ import { dependentes } from '../dependentes/dados'
 export type Docente = { id: string; nome: string; cargo: string; dependentes: string[]; foraExpediente?: boolean }
 export type Conversa = { id: string; docenteId: string; hora: string; naoLidas: number }
 // `dia` agrupa as mensagens sob "Hoje", "Ontem" etc.; `visto` vale só para as enviadas (check simples → check duplo)
-export type Mensagem = { id: string; de: 'eu' | 'outro'; texto: string; hora: string; dia: string; visto?: boolean; editada?: boolean; oculta?: boolean; reacao?: string }
+export type Mensagem = { id: string; de: 'eu' | 'outro'; texto: string; hora: string; dia: string; visto?: boolean; editada?: boolean; oculta?: boolean; reacao?: string; anexo?: AnexoMensagem }
 export const docentes: Docente[] = [
   { id: 'pedro', nome: 'Pedro dos Santos', cargo: 'Docente', dependentes: ['luiza'] },
   { id: 'maria', nome: 'Maria Vicentina', cargo: 'Docente', dependentes: ['mateus', 'marcos'] },
@@ -33,6 +34,8 @@ let mensagens: Record<string, Mensagem[]> = {
   maria: [
     { id: 'm1', de: 'eu', texto: 'Olá, Maria! O Mateus vai faltar amanhã por causa de uma consulta médica.', hora: '15:20', dia: 'Ontem', visto: true },
     { id: 'm2', de: 'outro', texto: 'Tudo bem, obrigada por avisar! Envio o conteúdo da aula pelo AVA.', hora: '15:42', dia: 'Ontem' },
+    { id: 'm2a', de: 'outro', texto: 'Segue o material da aula de amanhã.', hora: '15:43', dia: 'Ontem', anexo: { tipo: 'arquivo', nome: 'Material-aula-12.pdf', tamanho: '1,2 MB' } },
+    { id: 'm2b', de: 'outro', texto: '', hora: '15:44', dia: 'Ontem', anexo: { tipo: 'audio', duracao: '0:42' } },
     { id: 'm3', de: 'eu', texto: 'Obrigada!', hora: '15:45', dia: 'Ontem', visto: true },
   ],
   ana: [

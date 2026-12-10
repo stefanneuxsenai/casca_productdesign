@@ -1,6 +1,10 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
+import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
+import IconBaixar from '~icons/material-symbols/download-rounded'
+import IconPlay from '~icons/material-symbols/play-arrow-rounded'
+import IconPausa from '~icons/material-symbols/pause-rounded'
 import IconFechar from '~icons/material-symbols/close-rounded'
 import IconLida from '~icons/material-symbols/done-all-rounded'
 import IconEditar from '~icons/material-symbols/border-color-rounded'
@@ -16,6 +20,8 @@ import IconAviso from '~icons/material-symbols/error-rounded'
 import { Ilustracao } from '../ilustracoes/ilustracao'
 import { AvatarEdu } from './avatar'
 import { BadgeReacaoEmoji, BotaoMaisPontos, MenuReacoesEmoji } from './reacoes'
+import { ModalDesktop } from './modais-extras'
+import grafismoEscola from '../ilustracoes/img/grafismo-escola.svg'
 // Peças da tela Mensagens do Responsável na versão desktop (Figma ↳ Responsável › Mensagens, seção 96950:108500, quadros 1440x960):
 //   ChipPilulaFiltro      = Assistive_Chip da lista: pílula de 32px com contorno #E1E7F8 e rótulo 14/20 Medium na cor principal; ligado (State=Pressed)
 //                           ganha o fundo `--edu-p-100`.
@@ -105,9 +111,35 @@ export function CampoMensagemDesktop({ valor, onChange, onEnviar, editando, onCa
 // texto 16/24, rodapé com hora 12/16 (recebida #8B8B97, enviada branca a 70%). "Editada" vem antes da hora. Enviada mostra check (enviada) ou
 // check duplo (lida), como no app real. Ao passar o mouse (ou focar) aparecem a reação (Badge_React_Emoji) e, nas enviadas, "Mais opções" (Editar e
 // Ocultar, 206px). A reação escolhida fica na borda de baixo do balão. Mensagem oculta vira "Esta mensagem foi ocultada".
-export const emojisMensagem = ['❤', '😂', '😍', '🎉', '😮']
-export function BalaoMensagem({ lado, texto, hora, visto, editada, oculta, reacao, onReagir, onEditar, onOcultar }: {
-  lado: 'esquerda' | 'direita'; texto: string; hora: string; visto?: boolean; editada?: boolean; oculta?: boolean; reacao?: string
+// Anexos do balão (app real: chat_bubble_file_message e chat_bubble_audio_message): cartão do arquivo com ícone, nome, tamanho e baixar;
+// áudio com play/pausa, barra de progresso e duração. Só visuais: baixar mostra um aviso e o play apenas anima a barra.
+export type AnexoMensagem = { tipo: 'arquivo'; nome: string; tamanho: string; formato?: 'pdf' | 'imagem' } | { tipo: 'audio'; duracao: string }
+const segundos = (d: string) => { const [m, s] = d.split(':').map(Number); return (m || 0) * 60 + (s || 0) }
+function AudioMensagem({ duracao, direita }: { duracao: string; direita: boolean }) {
+  const [tocando, setTocando] = useState(false)
+  const [progresso, setProgresso] = useState(0)
+  const total = Math.max(1, segundos(duracao))
+  useEffect(() => {
+    if (!tocando) return
+    const id = window.setInterval(() => setProgresso((p) => { if (p + 1 >= total) { setTocando(false); return 0 } return p + 1 }), 1000)
+    return () => window.clearInterval(id)
+  }, [tocando, total])
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+  return <div className="flex min-w-[260px] items-center gap-3 py-1">
+    <button type="button" aria-label={tocando ? 'Pausar áudio' : 'Ouvir áudio'} onClick={() => setTocando((t) => !t)} className={cn('grid size-10 shrink-0 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]', direita ? 'bg-white text-[var(--edu-p-600)]' : 'bg-[var(--edu-p-600)] text-white')}>{tocando ? <IconPausa className="size-6" aria-hidden /> : <IconPlay className="size-6" aria-hidden />}</button>
+    <div className="min-w-0 flex-1"><div role="progressbar" aria-label="Progresso do áudio" aria-valuemin={0} aria-valuemax={total} aria-valuenow={progresso} className={cn('h-1 rounded-full', direita ? 'bg-white/30' : 'bg-[#E1E7F8]')}><div className={cn('h-full rounded-full transition-[width] duration-1000 ease-linear', direita ? 'bg-white' : 'bg-[var(--edu-p-600)]')} style={{ width: `${(progresso / total) * 100}%` }} /></div></div>
+    <span className="w-10 shrink-0 text-right text-sm leading-5 tabular-nums">{tocando || progresso ? fmt(progresso) : duracao}</span>
+  </div>
+}
+function ArquivoMensagem({ nome, tamanho, formato = 'pdf', direita }: { nome: string; tamanho: string; formato?: 'pdf' | 'imagem'; direita: boolean }) {
+  return <div className={cn('flex min-w-[260px] items-center gap-3 rounded-lg border p-2', direita ? 'border-white/30 bg-white/10' : 'border-[#E1E7F8] bg-[#F8FAFC]')}>
+    <span className={cn('grid size-10 shrink-0 place-items-center rounded-lg', direita ? 'bg-white text-[var(--edu-p-600)]' : 'bg-[var(--edu-p-100)] text-[var(--edu-p-600)]')}>{formato === 'pdf' ? <IconPdf className="size-6" aria-hidden /> : <IconImagem className="size-6" aria-hidden />}</span>
+    <span className="min-w-0 flex-1"><span className="block truncate text-sm leading-5 font-medium">{nome}</span><span className={cn('block text-xs leading-4', direita ? 'text-white/70' : 'text-[#8B8B97]')}>{tamanho}</span></span>
+    <button type="button" aria-label={`Baixar ${nome}`} onClick={() => toast.success('Download simulado', { description: nome })} className="grid size-8 shrink-0 place-items-center rounded-full outline-none hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]"><IconBaixar className="size-5" aria-hidden /></button>
+  </div>
+}export const emojisMensagem = ['❤', '😂', '😍', '🎉', '😮']
+export function BalaoMensagem({ lado, texto, hora, visto, editada, oculta, reacao, anexo, onReagir, onEditar, onOcultar }: {
+  lado: 'esquerda' | 'direita'; texto: string; hora: string; visto?: boolean; editada?: boolean; oculta?: boolean; reacao?: string; anexo?: AnexoMensagem
   onReagir?: (emoji: string) => void; onEditar?: () => void; onOcultar?: () => void
 }) {
   const direita = lado === 'direita'
@@ -122,9 +154,11 @@ export function BalaoMensagem({ lado, texto, hora, visto, editada, oculta, reaca
     return () => { document.removeEventListener('mousedown', fora); document.removeEventListener('keydown', tecla) }
   }, [painel])
   const pode = !oculta
+  const editavel = direita && !anexo
   return <div ref={raiz} data-lado={lado} className={cn('group/msg relative flex max-w-[78%] items-center gap-2', direita ? 'flex-row-reverse self-end' : 'self-start', reacao && 'mb-3')}>
     <div className={cn('relative flex min-w-[96px] flex-col gap-1 p-2', direita ? 'rounded-[12px_12px_4px_12px] bg-[var(--edu-p-600)] text-white' : 'rounded-[12px_12px_12px_4px] bg-white text-[#15161F]', oculta && '!bg-[#E1E3E5] !text-[#444655] italic')}>
-      <p className="text-base leading-6 break-words whitespace-pre-wrap">{oculta ? <span className="flex items-center gap-2"><IconOculta className="size-5 shrink-0" aria-hidden />Esta mensagem foi ocultada</span> : texto}</p>
+      {anexo && !oculta && (anexo.tipo === 'audio' ? <AudioMensagem duracao={anexo.duracao} direita={direita} /> : <ArquivoMensagem nome={anexo.nome} tamanho={anexo.tamanho} formato={anexo.formato} direita={direita} />)}
+      {(oculta || texto) && <p className="text-base leading-6 break-words whitespace-pre-wrap">{oculta ? <span className="flex items-center gap-2"><IconOculta className="size-5 shrink-0" aria-hidden />Esta mensagem foi ocultada</span> : texto}</p>}
       <div className="flex items-center justify-between gap-3 text-xs leading-4">
         <span className={direita ? 'text-white/70' : 'text-[#8B8B97]'}>{editada && !oculta ? 'Editada · ' : ''}{hora}</span>
         {direita && !oculta && (visto ? <IconLida className="size-4 text-white" aria-label="Lida" /> : <IconCerto className="size-4 text-white/70" aria-label="Enviada" />)}
@@ -133,7 +167,7 @@ export function BalaoMensagem({ lado, texto, hora, visto, editada, oculta, reaca
     </div>
     {pode && <div className={cn('flex items-center gap-1 transition-opacity', painel ? 'opacity-100' : 'opacity-0 group-hover/msg:opacity-100 group-focus-within/msg:opacity-100')}>
       <BadgeReacaoEmoji onClick={() => setPainel((p) => (p === 'reacao' ? null : 'reacao'))} rotulo="Reagir à mensagem" />
-      {direita && <BotaoMaisPontos onClick={() => setPainel((p) => (p === 'opcoes' ? null : 'opcoes'))} rotulo="Mais opções da mensagem" />}
+      {editavel && <BotaoMaisPontos onClick={() => setPainel((p) => (p === 'opcoes' ? null : 'opcoes'))} rotulo="Mais opções da mensagem" />}
     </div>}
     {painel === 'reacao' && <MenuReacoesEmoji emojis={emojisMensagem} onEscolher={(e) => { onReagir?.(e); setPainel(null) }} className={cn('absolute bottom-full z-20 mb-2', direita ? 'right-0' : 'left-0')} />}
     {painel === 'opcoes' && <ul role="menu" aria-label="Opções da mensagem" className="absolute top-full right-0 z-20 mt-1 w-[206px] rounded bg-[#EDEFF1] py-2 shadow-[0_2px_6px_2px_rgba(0,0,0,0.15),0_1px_2px_rgba(0,0,0,0.3)]">
@@ -161,4 +195,21 @@ export function ModalConfirmarDesktop({ aberto, titulo, texto, rotuloConfirmar, 
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
   </DialogPrimitive.Root>
+}
+// ModalPerfilDocente = Modal "Compartilhar/Perfil" (Figma 96950:108581): 570px com o cabeçalho "Perfil" e o botão fechar, faixa em degradê com o
+// Grafismo_Escola a 50%, avatar de 74px com borda branca, nome 32/40 Bold, tag do cargo (#1A1B23 a 8%, raio 4) e "ESTUDANTES n" com um cartão
+// #F2F4F6 (raio 16) listando os dependentes que o docente atende (avatar de 32px e nome 16/24 Bold).
+export function ModalPerfilDocente({ aberto, onFechar, nome, cargo, foto, estudantes }: { aberto: boolean; onFechar: () => void; nome: string; cargo: string; foto?: string; estudantes: { nome: string; src?: string }[] }) {
+  return <ModalDesktop aberto={aberto} onFechar={onFechar} titulo="Perfil" tamanho="grande" className="relative flex flex-col gap-6 overflow-hidden !p-4">
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[115px] bg-gradient-to-b from-[var(--edu-p-200)] to-transparent" />
+    <img src={grafismoEscola} alt="" aria-hidden className="pointer-events-none absolute -top-[101px] right-[-100px] size-[325px] opacity-50" />
+    <div className="relative flex items-center gap-4">
+      <AvatarEdu tamanho="lg" tipo={foto ? 'imagem' : 'letra'} src={foto} letra={nome} alt={nome} borda />
+      <div className="flex min-w-0 flex-col items-start gap-1"><p className="text-[32px] leading-10 font-bold text-[#15161F]">{nome}</p><span className="rounded bg-[rgba(26,27,35,0.08)] px-1 py-0.5 text-xs leading-4 text-[#444655]">{cargo}</span></div>
+    </div>
+    <section className="relative flex flex-col gap-3" aria-label="Estudantes">
+      <div className="flex items-center gap-2 text-xs"><h2 className="font-bold text-[#15161F] uppercase">Estudantes</h2><span className="leading-4 text-[#444655]">{estudantes.length}</span></div>
+      <ul className="flex flex-col gap-2.5 rounded-2xl bg-[#F2F4F6] px-4 py-2">{estudantes.map((e) => <li key={e.nome} className="flex h-8 items-center gap-3"><AvatarEdu tamanho="sm" tipo={e.src ? 'imagem' : 'letra'} src={e.src} letra={e.nome} alt={e.nome} /><span className="text-base leading-6 font-bold text-[#15161F]">{e.nome}</span></li>)}</ul>
+    </section>
+  </ModalDesktop>
 }

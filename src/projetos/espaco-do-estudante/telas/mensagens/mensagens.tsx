@@ -7,7 +7,7 @@ import { NavTopoEE } from '../../design-system/componentes/nav-desktop'
 import { BarraBusca } from '../../design-system/componentes/busca-educaui'
 import { ItemMensagemPerfil } from '../../design-system/componentes/mensagens-lista'
 import { MarcaConversa } from '../../design-system/componentes/central-ajuda-conversa'
-import { AreaMensagensVazia, BalaoMensagem, CabecalhoChatDesktop, CampoMensagemDesktop, ChipPilulaFiltro, FiltroDependente, ItemContatoConversa, ModalConfirmarDesktop, TituloListaConversas } from '../../design-system/componentes/mensagens-desktop'
+import { AreaMensagensVazia, BalaoMensagem, CabecalhoChatDesktop, CampoMensagemDesktop, ChipPilulaFiltro, FiltroDependente, ItemContatoConversa, ModalConfirmarDesktop, ModalPerfilDocente, TituloListaConversas } from '../../design-system/componentes/mensagens-desktop'
 import avatarThays from '../../design-system/ilustracoes/img/responsavel/avatar-thays.png'
 import { dependentes } from '../dependentes/dados'
 import { criarTelaEmConstrucao } from '../em-construcao'
@@ -44,6 +44,7 @@ function MensagensDesktop() {
   const [texto, setTexto] = useState('')
   const [editando, setEditando] = useState<string | null>(null) // id da mensagem em edição
   const [ocultando, setOcultando] = useState<string | null>(null) // id da mensagem a ocultar (confirmação)
+  const [perfil, setPerfil] = useState(false)
   const fimChat = useRef<HTMLDivElement>(null)
   const buscando = busca.trim() !== ''
   const docenteAberto = aberto ? docentePorId(aberto) : undefined
@@ -65,7 +66,7 @@ function MensagensDesktop() {
     const rota = (rotasEstudante as Record<string, string>)[id]
     if (rota) navigate(rota)
   }
-  const trocarConversa = (id: string | null) => { setAberto(id); setTexto(''); setEditando(null); setOcultando(null) }
+  const trocarConversa = (id: string | null) => { setPerfil(false); setAberto(id); setTexto(''); setEditando(null); setOcultando(null) }
   const abrirNova = () => { setNova(true); setBusca(''); trocarConversa(null) }
   const voltarDaNova = () => { setNova(false); setBusca('') }
   const abrirConversa = (docenteId: string, conversaId: string) => { marcarLida(conversaId); trocarConversa(docenteId) }
@@ -107,13 +108,13 @@ function MensagensDesktop() {
       <main className="flex min-w-0 flex-1 flex-col px-8 py-6">
         {docenteAberto
           ? <section aria-label={`Conversa com ${docenteAberto.nome}`} className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-white">
-            <CabecalhoChatDesktop nome={docenteAberto.nome} cargo={docenteAberto.cargo} foraExpediente={docenteAberto.foraExpediente} onVerPerfil={() => undefined} />
+            <CabecalhoChatDesktop nome={docenteAberto.nome} cargo={docenteAberto.cargo} foraExpediente={docenteAberto.foraExpediente} onVerPerfil={() => setPerfil(true)} />
             <div className="mx-2 flex min-h-0 flex-1 flex-col overflow-y-auto rounded-2xl bg-[#F2F4F6] px-4 py-3">
               <div className="mt-auto flex flex-col gap-3">
                 {mensagens.length === 0 && <p className="px-4 pt-2 text-center text-sm leading-5 text-[#444655]">Inicie uma conversa com {docenteAberto.nome}</p>}
                 {mensagens.map((m, i) => <Fragment key={m.id}>
                   {m.dia !== mensagens[i - 1]?.dia && <MarcaConversa cor="dia">{m.dia}</MarcaConversa>}
-                  <BalaoMensagem lado={m.de === 'eu' ? 'direita' : 'esquerda'} texto={m.texto} hora={m.hora} visto={m.visto} editada={m.editada} oculta={m.oculta} reacao={m.reacao}
+                  <BalaoMensagem lado={m.de === 'eu' ? 'direita' : 'esquerda'} texto={m.texto} hora={m.hora} visto={m.visto} editada={m.editada} oculta={m.oculta} reacao={m.reacao} anexo={m.anexo}
                     onReagir={(e) => reagirMensagem(docenteAberto.id, m.id, e)} onEditar={() => comecarEdicao(m.id, m.texto)} onOcultar={() => setOcultando(m.id)} />
                 </Fragment>)}
                 <div ref={fimChat} />
@@ -124,6 +125,7 @@ function MensagensDesktop() {
           : <AreaMensagensVazia tipo={soNaoLidas && lista.length === 0 && !nova ? 'sem-nao-lidas' : 'sem-selecao'} />}
       </main>
     </div>
+    {docenteAberto && <ModalPerfilDocente aberto={perfil} onFechar={() => setPerfil(false)} nome={docenteAberto.nome} cargo={docenteAberto.cargo} estudantes={filhosDe(docenteAberto)} />}
     <ModalConfirmarDesktop aberto={!!ocultando} titulo="Ocultar" texto="Você deseja realmente ocultar esta mensagem?" rotuloConfirmar="Ocultar" onFechar={() => setOcultando(null)}
       onConfirmar={() => { if (aberto && ocultando) ocultarMensagem(aberto, ocultando); setOcultando(null) }} />
     <MenuMaisOpcoes key={menu ? 'aberto' : 'fechado'} aberto={menu} onFechar={() => setMenu(false)} responsavel />
