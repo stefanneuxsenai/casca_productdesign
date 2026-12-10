@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import IconVoltar from '~icons/material-symbols/arrow-back-rounded'
 import IconNova from '~icons/material-symbols/add-rounded'
@@ -6,7 +6,8 @@ import { modoMobile } from '@/hooks/use-mobile'
 import { NavTopoEE } from '../../design-system/componentes/nav-desktop'
 import { BarraBusca } from '../../design-system/componentes/busca-educaui'
 import { ItemMensagemPerfil } from '../../design-system/componentes/mensagens-lista'
-import { AreaMensagensVazia, CabecalhoChatDesktop, CampoMensagemDesktop, ChipPilulaFiltro, FiltroDependente, ItemContatoConversa, TituloListaConversas } from '../../design-system/componentes/mensagens-desktop'
+import { MarcaConversa } from '../../design-system/componentes/central-ajuda-conversa'
+import { AreaMensagensVazia, BalaoMensagem, CabecalhoChatDesktop, CampoMensagemDesktop, ChipPilulaFiltro, FiltroDependente, ItemContatoConversa, ModalConfirmarDesktop, TituloListaConversas } from '../../design-system/componentes/mensagens-desktop'
 import avatarThays from '../../design-system/ilustracoes/img/responsavel/avatar-thays.png'
 import { dependentes } from '../dependentes/dados'
 import { criarTelaEmConstrucao } from '../em-construcao'
@@ -14,7 +15,7 @@ import { MenuMaisOpcoes } from '../home-extras'
 import { itensTopoResponsavel } from '../itens-topo-desktop'
 import { rotasEstudante } from '../rotas-estudante'
 import { TelaCheiaDesktop } from '../tela-cheia-desktop'
-import { docentePorId, docentes, filhosDe, marcarLida, useConversas } from './dados'
+import { definirDocenteAberto, docentePorId, docentes, editarMensagem, enviarMensagem, filhosDe, marcarLida, ocultarMensagem, reagirMensagem, useConversas, useMensagens } from './dados'
 // Mensagens do Responsável (Figma ↳ Responsável › Mensagens, seção 96950:108500, quadros Desktop 1440x960; app real: messages_screen_web.dart).
 // Desktop: painel de 396px com a busca, o filtro "Todos dependentes", os chips Todas / Não lidas, a lista de conversas e o botão "Nova conversa";
 // ao lado, o chat (ou "Nenhuma conversa selecionada"). "Nova conversa" troca o painel pela busca de docentes e abre o chat vazio do docente.
@@ -41,8 +42,15 @@ function MensagensDesktop() {
   const [soNaoLidas, setSoNaoLidas] = useState(false)
   const [aberto, setAberto] = useState<string | null>(null) // id do docente da conversa aberta
   const [texto, setTexto] = useState('')
+  const [editando, setEditando] = useState<string | null>(null) // id da mensagem em edição
+  const [ocultando, setOcultando] = useState<string | null>(null) // id da mensagem a ocultar (confirmação)
+  const fimChat = useRef<HTMLDivElement>(null)
   const buscando = busca.trim() !== ''
   const docenteAberto = aberto ? docentePorId(aberto) : undefined
+  const mensagens = useMensagens(aberto ?? undefined)
+  useEffect(() => { definirDocenteAberto(aberto); return () => definirDocenteAberto(null) }, [aberto])
+  // Mantém o fim da conversa à vista ao abrir e a cada mensagem nova
+  useEffect(() => { fimChat.current?.scrollIntoView({ block: 'end' }) }, [aberto, mensagens.length])
   const lista = useMemo(() => conversas.flatMap((c) => {
     const d = docentePorId(c.docenteId)
     if (!d) return []
@@ -57,9 +65,18 @@ function MensagensDesktop() {
     const rota = (rotasEstudante as Record<string, string>)[id]
     if (rota) navigate(rota)
   }
-  const abrirNova = () => { setNova(true); setBusca(''); setAberto(null) }
+  const trocarConversa = (id: string | null) => { setAberto(id); setTexto(''); setEditando(null); setOcultando(null) }
+  const abrirNova = () => { setNova(true); setBusca(''); trocarConversa(null) }
   const voltarDaNova = () => { setNova(false); setBusca('') }
-  const abrirConversa = (docenteId: string, conversaId: string) => { marcarLida(conversaId); setAberto(docenteId); setTexto('') }
+  const abrirConversa = (docenteId: string, conversaId: string) => { marcarLida(conversaId); trocarConversa(docenteId) }
+  const comecarEdicao = (id: string, atual: string) => { setEditando(id); setTexto(atual) }
+  const cancelarEdicao = () => { setEditando(null); setTexto('') }
+  const enviar = () => {
+    if (!aberto || !texto.trim()) return
+    if (editando) editarMensagem(aberto, editando, texto)
+    else enviarMensagem(aberto, texto)
+    setEditando(null); setTexto('')
+  }
   return <TelaCheiaDesktop className="flex flex-col overflow-hidden">
     <NavTopoEE itens={itensTopoResponsavel} ativo="mensagens" onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)} usuario={{ src: avatarThays, onClick: () => navigate(rotasEstudante.perfil) }} />
     <div className="flex min-h-0 flex-1">
@@ -70,7 +87,7 @@ function MensagensDesktop() {
           <div className="mt-6 min-h-0 flex-1 overflow-y-auto">
             <TituloListaConversas titulo="Resultados" />
             {contatos.length === 0 ? <p className="px-4 py-4 text-sm leading-5 text-[#444655]">Nenhum docente encontrado</p>
-              : contatos.map((d) => <ItemContatoConversa key={d.id} nome={d.nome} filhos={filhosDe(d)} selecionado={aberto === d.id} onClick={() => setAberto(d.id)} />)}
+              : contatos.map((d) => <ItemContatoConversa key={d.id} nome={d.nome} filhos={filhosDe(d)} selecionado={aberto === d.id} onClick={() => trocarConversa(d.id)} />)}
           </div>
         </> : <>
           <CampoBusca valor={busca} onChange={setBusca} placeholder="Buscar docente" />
@@ -91,12 +108,24 @@ function MensagensDesktop() {
         {docenteAberto
           ? <section aria-label={`Conversa com ${docenteAberto.nome}`} className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-white">
             <CabecalhoChatDesktop nome={docenteAberto.nome} cargo={docenteAberto.cargo} foraExpediente={docenteAberto.foraExpediente} onVerPerfil={() => undefined} />
-            <div className="mx-2 flex min-h-0 flex-1 flex-col justify-end overflow-y-auto rounded-2xl bg-[#F2F4F6] px-4 py-3"><p className="px-4 pt-2 text-center text-sm leading-5 text-[#444655]">Inicie uma conversa com {docenteAberto.nome}</p></div>
-            <CampoMensagemDesktop valor={texto} onChange={setTexto} onEnviar={() => undefined} />
+            <div className="mx-2 flex min-h-0 flex-1 flex-col overflow-y-auto rounded-2xl bg-[#F2F4F6] px-4 py-3">
+              <div className="mt-auto flex flex-col gap-3">
+                {mensagens.length === 0 && <p className="px-4 pt-2 text-center text-sm leading-5 text-[#444655]">Inicie uma conversa com {docenteAberto.nome}</p>}
+                {mensagens.map((m, i) => <Fragment key={m.id}>
+                  {m.dia !== mensagens[i - 1]?.dia && <MarcaConversa cor="dia">{m.dia}</MarcaConversa>}
+                  <BalaoMensagem lado={m.de === 'eu' ? 'direita' : 'esquerda'} texto={m.texto} hora={m.hora} visto={m.visto} editada={m.editada} oculta={m.oculta} reacao={m.reacao}
+                    onReagir={(e) => reagirMensagem(docenteAberto.id, m.id, e)} onEditar={() => comecarEdicao(m.id, m.texto)} onOcultar={() => setOcultando(m.id)} />
+                </Fragment>)}
+                <div ref={fimChat} />
+              </div>
+            </div>
+            <CampoMensagemDesktop valor={texto} onChange={setTexto} onEnviar={enviar} editando={!!editando} onCancelarEdicao={cancelarEdicao} />
           </section>
           : <AreaMensagensVazia tipo={soNaoLidas && lista.length === 0 && !nova ? 'sem-nao-lidas' : 'sem-selecao'} />}
       </main>
     </div>
+    <ModalConfirmarDesktop aberto={!!ocultando} titulo="Ocultar" texto="Você deseja realmente ocultar esta mensagem?" rotuloConfirmar="Ocultar" onFechar={() => setOcultando(null)}
+      onConfirmar={() => { if (aberto && ocultando) ocultarMensagem(aberto, ocultando); setOcultando(null) }} />
     <MenuMaisOpcoes key={menu ? 'aberto' : 'fechado'} aberto={menu} onFechar={() => setMenu(false)} responsavel />
   </TelaCheiaDesktop>
 }
