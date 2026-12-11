@@ -16,7 +16,7 @@ import { buildCentralV4Html, CENTRAL_V4_SUBJECT } from './email-templates/centra
 // o mecanismo (prévia no estilo Gmail, desktop/mobile) continua funcionando sem alterações.
 export type ModeloEmailId = 'central-relacionamento-v4' | 'aprovacao-pendente' | 'tarefa-concluida' | 'processo-finalizado'
 export const modelosEmail: { id: ModeloEmailId; nome: string; destinatario: string; momento: string; assunto: string; html?: (assetsBase?: string) => string; projeto?: string }[] = [
-  { id: 'central-relacionamento-v4', nome: 'Central de Relacionamento v4', destinatario: 'Alunos(as) do SESI SENAI/SC', momento: 'Lançamento da nova Central de Relacionamento no Espaço do Estudante.', assunto: CENTRAL_V4_SUBJECT, html: buildCentralV4Html, projeto: 'espaco-do-estudante' },
+  { id: 'central-relacionamento-v4', nome: 'Central de Relacionamento - Estudante', destinatario: 'Alunos(as) do SESI SENAI/SC', momento: 'Lançamento da nova Central de Relacionamento no Espaço do Estudante.', assunto: CENTRAL_V4_SUBJECT, html: buildCentralV4Html, projeto: 'espaco-do-estudante' },
   { id: 'aprovacao-pendente', nome: 'Aprovação pendente', destinatario: 'Perfil Exemplo B: Caixa 1', momento: 'Quando um item de exemplo aguarda revisão.', assunto: 'Um item de exemplo aguarda sua aprovação' },
   { id: 'tarefa-concluida', nome: 'Tarefa concluída', destinatario: 'Perfil Exemplo A', momento: 'Quando a execução de um item de exemplo termina.', assunto: 'Sua tarefa de exemplo foi concluída' },
   { id: 'processo-finalizado', nome: 'Processo finalizado', destinatario: 'Administrador', momento: 'Quando o processo de exemplo chega ao fim.', assunto: 'Processo de exemplo finalizado' },
