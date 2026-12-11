@@ -15,11 +15,11 @@ const TINTA = '#15161F'
 const CINZA_TEXTO = '#4A4B5C'
 const CINZA_RODAPE = '#ABAAB4'
 
-// Variáveis do template (substituídas pelo sistema de envio).
+// Links do e-mail.
 const LINK = {
-  acesso: '{{link_espaco_do_estudante}}',
-  apple: '{{link_apple_store}}',
-  google: '{{link_google_play}}',
+  acesso: 'https://estudante.sesisenai.org.br/',
+  apple: 'https://apps.apple.com/br/app/espa%C3%A7o-do-estudante-sesi-senai/id1474992119',
+  google: 'https://play.google.com/store/apps/details?id=br.senai.sc.appespacoestudante&amp;hl=pt_BR',
 }
 
 function img(src: string, w: number, h: number | 'auto', alt: string, extra = '') {
