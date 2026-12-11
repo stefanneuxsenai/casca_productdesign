@@ -179,7 +179,7 @@ export function EmailTemplatesPanel({ toolbarTarget }: { toolbarTarget?: HTMLEle
   }
   return <div className="flex min-h-0 flex-1 overflow-hidden">
     {toolbarTarget && createPortal(<Select value={template?.id ?? ''} onValueChange={(value) => setSelected(value as ModeloEmailId)}>
-      <SelectTrigger size="sm" aria-label="Tipo de e-mail" className="w-64 max-w-[40vw]"><Mail className="size-3.5 shrink-0" /><SelectValue>{() => template?.nome ?? 'Selecione'}</SelectValue></SelectTrigger>
+      <SelectTrigger size="sm" aria-label="Tipo de e-mail" className="w-80 max-w-[40vw]"><Mail className="size-3.5 shrink-0" /><SelectValue>{() => template?.nome ?? 'Selecione'}</SelectValue></SelectTrigger>
       <SelectContent align="end">{templates.map((item) => <SelectItem key={item.id} value={item.id}>{item.nome}</SelectItem>)}</SelectContent>
     </Select>, toolbarTarget)}
     <ScrollArea className="min-h-0 min-w-0 flex-1">

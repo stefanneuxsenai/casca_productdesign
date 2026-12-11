@@ -20,8 +20,6 @@ const LINK = {
   acesso: '{{link_espaco_do_estudante}}',
   apple: '{{link_apple_store}}',
   google: '{{link_google_play}}',
-  blog: '{{link_blog}}',
-  redes: ['{{link_rede_1}}', '{{link_rede_2}}', '{{link_rede_3}}', '{{link_rede_4}}'],
 }
 
 function img(src: string, w: number, h: number | 'auto', alt: string, extra = '') {
@@ -189,14 +187,6 @@ export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH):
       <td style="padding:0 6px;"><a href="${LINK.apple}" target="_blank">${img(`${b}/btn-apple-store.png`, 145, 51, 'Baixar na Apple Store')}</a></td>
       <td style="padding:0 6px;"><a href="${LINK.google}" target="_blank">${img(`${b}/btn-google-play.png`, 144, 51, 'Baixar no Google Play')}</a></td>
     </tr></table>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:16px auto 0 auto;"><tr>
-      <td style="padding:0 10px;font-size:11px;line-height:16px;font-weight:700;color:${CINZA_RODAPE};"><a href="${LINK.blog}" style="color:${CINZA_RODAPE};text-decoration:none;">Blog</a></td>
-      <td style="padding:0 10px;"><a href="${LINK.redes[0]}">${img(`${b}/social-1.png`, 14, 14, 'Instagram')}</a></td>
-      <td style="padding:0 10px;"><a href="${LINK.redes[1]}">${img(`${b}/social-2.png`, 8, 18, 'Facebook')}</a></td>
-      <td style="padding:0 10px;"><a href="${LINK.redes[2]}">${img(`${b}/social-3.png`, 17, 16, 'X')}</a></td>
-      <td style="padding:0 10px;"><a href="${LINK.redes[3]}">${img(`${b}/social-4.png`, 18, 16, 'YouTube')}</a></td>
-    </tr></table>
-    <div style="margin:16px auto 0 auto;max-width:400px;font-size:12px;line-height:16px;color:${CINZA_RODAPE};">Você recebeu este e-mail por ser aluno(a) do SESI SENAI/SC. Para deixar de receber comunicados, cancele sua inscrição.</div>
     <div style="margin-top:16px;font-size:12px;line-height:16px;color:${CINZA_RODAPE};">© 2025 Espaço do Estudante. Todos os direitos reservados.</div>
   </td></tr>
 
