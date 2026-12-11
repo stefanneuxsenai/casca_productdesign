@@ -11,13 +11,15 @@ import { LogoWordmark } from '@/components/wf/logo-wordmark'
 import { PreviewDeviceFrame } from '@/components/wf/preview-device-frame'
 import { cn } from '@/lib/utils'
 import { buildCentralV4Html, CENTRAL_V4_SUBJECT } from './email-templates/central-relacionamento-v4'
+import { buildOperadoresGestoresHtml, OPERADORES_SUBJECT } from './email-templates/operadores-gestores'
 import { linkEmailIsolado } from './email-templates/isolado'
 
 // Templates de e-mail de exemplo (conteúdo placeholder). Troque pelos e-mails reais do seu processo;
 // o mecanismo (prévia no estilo Gmail, desktop/mobile) continua funcionando sem alterações.
-export type ModeloEmailId = 'central-relacionamento-v4' | 'aprovacao-pendente' | 'tarefa-concluida' | 'processo-finalizado'
+export type ModeloEmailId = 'central-relacionamento-v4' | 'central-relacionamento-operadores-gestores' | 'aprovacao-pendente' | 'tarefa-concluida' | 'processo-finalizado'
 export const modelosEmail: { id: ModeloEmailId; nome: string; destinatario: string; momento: string; assunto: string; html?: (assetsBase?: string) => string; projeto?: string }[] = [
   { id: 'central-relacionamento-v4', nome: 'Central de Relacionamento - Estudante', destinatario: 'Alunos(as) do SESI SENAI/SC', momento: 'Lançamento da nova Central de Relacionamento no Espaço do Estudante.', assunto: CENTRAL_V4_SUBJECT, html: buildCentralV4Html, projeto: 'espaco-do-estudante' },
+  { id: 'central-relacionamento-operadores-gestores', nome: 'Central de Relacionamento - Operadores e Gestores', destinatario: 'Operadores(as) e gestores(as)', momento: 'Lançamento do novo módulo de atendimento e gestão da Central de Relacionamento.', assunto: OPERADORES_SUBJECT, html: buildOperadoresGestoresHtml, projeto: 'espaco-do-estudante' },
   { id: 'aprovacao-pendente', nome: 'Aprovação pendente', destinatario: 'Perfil Exemplo B: Caixa 1', momento: 'Quando um item de exemplo aguarda revisão.', assunto: 'Um item de exemplo aguarda sua aprovação' },
   { id: 'tarefa-concluida', nome: 'Tarefa concluída', destinatario: 'Perfil Exemplo A', momento: 'Quando a execução de um item de exemplo termina.', assunto: 'Sua tarefa de exemplo foi concluída' },
   { id: 'processo-finalizado', nome: 'Processo finalizado', destinatario: 'Administrador', momento: 'Quando o processo de exemplo chega ao fim.', assunto: 'Processo de exemplo finalizado' },
@@ -141,7 +143,7 @@ const viewModes: { id: ViewMode; label: string; icon: LucideIcon }[] = [
 ]
 type ExportAction = 'gmail' | 'html' | 'link'
 // A casca usa base './' (GitHub Pages em subpasta): resolve a pasta de imagens a partir da URL real da página.
-const assetsUrl = () => new URL(`${import.meta.env.BASE_URL}images/email/central-v4`, window.location.href).href
+const assetsUrl = () => new URL(`${import.meta.env.BASE_URL}images/email`, window.location.href).href
 // Imagens do e-mail precisam de URL absoluta para funcionar fora da casca (colado no Gmail, arquivo baixado, nova aba).
 const exportHtml = (template: (typeof modelosEmail)[number]) => template.html?.(assetsUrl()) ?? ''
 const downloadBlob = (blob: Blob, fileName: string) => {

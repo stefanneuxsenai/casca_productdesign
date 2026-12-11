@@ -4,41 +4,9 @@
 // (Gmail web/app aceita <style> no <head>; ao colar no compositor o Gmail ignora e mantém o layout desktop).
 // Imagens: PNG em /public/images/email/central-v4. Em produção, troque `assetsBase` por uma URL absoluta pública.
 
-export const CENTRAL_V4_ASSETS_PATH = '/images/email/central-v4'
+import { AZUL, AZUL_ESCURO, AZUL_TEXTO, CINZA_TEXTO, EMAIL_ASSETS_ROOT, FONT, LINK, TINTA, beneficio, gif, htmlDocumento, img, selo } from './comum'
+
 export const CENTRAL_V4_SUBJECT = 'Conheça a nova Central de Relacionamento'
-
-const FONT = "Roboto,Arial,Helvetica,sans-serif"
-const AZUL = '#1932D4'
-const AZUL_ESCURO = '#0B1166'
-const AZUL_TEXTO = '#2F3C8C'
-const TINTA = '#15161F'
-const CINZA_TEXTO = '#4A4B5C'
-const CINZA_RODAPE = '#ABAAB4'
-
-// Links do e-mail.
-const LINK = {
-  acesso: 'https://estudante.sesisenai.org.br/',
-  apple: 'https://apps.apple.com/br/app/espa%C3%A7o-do-estudante-sesi-senai/id1474992119',
-  google: 'https://play.google.com/store/apps/details?id=br.senai.sc.appespacoestudante&amp;hl=pt_BR',
-}
-
-function img(src: string, w: number, h: number | 'auto', alt: string, extra = '') {
-  return `<img src="${src}" width="${w}" ${h === 'auto' ? '' : `height="${h}"`} alt="${alt}" style="display:block;border:0;outline:none;text-decoration:none;${h === 'auto' ? 'height:auto;' : ''}${extra}">`
-}
-
-function selo(texto: string, bg: string, cor: string) {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td bgcolor="${bg}" style="background-color:${bg};border-radius:20px;padding:6px 16px;font-family:${FONT};font-size:11px;line-height:15px;font-weight:700;letter-spacing:0.5px;color:${cor};text-align:center;">${texto}</td></tr></table>`
-}
-
-// GIF da jornada (240 x 427, proporção 9:16 do Figma) com o mockup do celular e fundo transparente.
-// Clientes sem animação (Outlook desktop) mostram o primeiro quadro.
-function gif(base: string, arquivo: string, alt: string) {
-  return `<table role="presentation" class="gif-wrap" cellpadding="0" cellspacing="0" border="0" width="240" style="width:240px;max-width:100%;margin:0 auto;"><tr><td style="font-size:0;line-height:0;">${img(`${base}/${arquivo}`, 240, 427, alt, 'max-width:100%;height:auto;')}</td></tr></table>`
-}
-
-function beneficio(base: string, texto: string) {
-  return `<tr><td width="26" valign="top" style="padding:0 0 12px 0;">${img(`${base}/icon-check.png`, 18, 18, '', 'margin-top:1px;')}</td><td valign="top" style="padding:0 0 12px 0;font-family:${FONT};font-size:14px;line-height:19px;color:#FFFFFF;">${texto}</td></tr>`
-}
 
 function funcionalidade(titulo: string, texto: string, arquivo: string, alt: string, midiaNaEsquerda: boolean, base: string) {
   const colMidia = (pad: string) => `<td class="stack" width="240" valign="middle" align="center" style="width:240px;${pad}">${gif(base, arquivo, alt)}</td>`
@@ -53,55 +21,9 @@ function cardCell(titulo: string, texto: string) {
   return `<td class="card-cell stack-left" width="264" valign="top" bgcolor="#F2F4F6" style="width:264px;background-color:#F2F4F6;border-radius:12px;padding:20px;font-family:${FONT};"><div style="font-size:16px;line-height:22px;font-weight:700;color:${TINTA};">${titulo}</div><div style="margin-top:6px;font-size:14px;line-height:19px;color:${CINZA_TEXTO};">${texto}</div></td>`
 }
 
-export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH): string {
-  const b = assetsBase.replace(/\/$/, '')
-  return `<!doctype html>
-<html lang="pt-BR" xmlns="http://www.w3.org/1999/xhtml">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="x-apple-disable-message-reformatting">
-<title>${CENTRAL_V4_SUBJECT}</title>
-<style>
-  body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
-  table,td{mso-table-lspace:0pt;mso-table-rspace:0pt;}
-  img{-ms-interpolation-mode:bicubic;}
-  @media only screen and (max-width:620px){
-    .container{width:100% !important;}
-    .px{padding-left:20px !important;padding-right:20px !important;}
-    .stack{display:block !important;box-sizing:border-box !important;width:100% !important;max-width:100% !important;padding:0 0 20px 0 !important;text-align:center !important;}
-    .stack-left{text-align:left !important;}
-    .gif-wrap{margin:0 auto !important;}
-    .card-cell{display:block !important;width:100% !important;box-sizing:border-box !important;}
-    .card-gap{display:block !important;width:100% !important;height:12px !important;}
-    .capa-desktop{display:none !important;}
-    .capa-mobile{display:block !important;max-height:none !important;overflow:visible !important;}
-    .midia-wrap{display:block !important;width:100% !important;padding:0 0 20px 0 !important;}
-    .h1{font-size:22px !important;line-height:27px !important;}
-    .h2{font-size:22px !important;line-height:30px !important;}
-  }
-</style>
-</head>
-<body style="margin:0;padding:0;background-color:#F2F4F6;">
-<!-- Pré-cabeçalho (texto de prévia na caixa de entrada) -->
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F2F4F6;font-size:1px;line-height:1px;">Atendimento e suporte reunidos em um só lugar, junto da Central de Ajuda.</div>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#F2F4F6" style="background-color:#F2F4F6;">
-<tr><td align="center" style="padding:0;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="608" class="container" style="width:608px;max-width:608px;">
-
-  <!-- Cabeçalho -->
-  <tr><td align="center" style="padding:28px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-      <td style="padding-right:8px;">${img(`${b}/logo-sesi.png`, 68, 25, 'SESI')}</td>
-      <td>${img(`${b}/logo-senai.png`, 96, 25, 'SENAI')}</td>
-    </tr></table>
-  </td></tr>
-
-  <!-- Corpo -->
-  <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-radius:12px 12px 0 0;overflow:hidden;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-
+export function buildCentralV4Html(assetsRoot: string = EMAIL_ASSETS_ROOT): string {
+  const b = `${assetsRoot.replace(/\/$/, '')}/central-v4`
+  const corpo = `
       <!-- Capa (banner 608x320 do Figma: fundo e celular em PNG, textos ao vivo; no celular entra a imagem completa) -->
       <tr><td class="capa-desktop" bgcolor="#E4EBFB" background="${b}/capa-bg.png" width="608" height="320" valign="top" style="width:608px;height:320px;background-color:#E4EBFB;background-image:url('${b}/capa-bg.png');background-size:608px 320px;background-repeat:no-repeat;background-position:right top;border-radius:12px 12px 0 0;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="608" height="320" style="width:608px;height:320px;">
@@ -175,24 +97,6 @@ export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH):
         <div style="margin-top:16px;font-size:16px;line-height:22px;color:#DCE3FF;">Acesse o Espaço do Estudante e converse com a EducaIA ou com a nossa equipe.</div>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:16px auto 0 auto;"><tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-radius:12px;"><a href="${LINK.acesso}" target="_blank" style="display:inline-block;padding:14px 32px;font-family:${FONT};font-size:15px;line-height:20px;font-weight:700;color:${AZUL_ESCURO};text-decoration:none;">Acessar Espaço do Estudante</a></td></tr></table>
         <div style="margin-top:16px;font-size:13px;line-height:18px;color:#DCE3FF;">Para mais informações, procure a secretaria do SESI SENAI ou ligue 0800-048-1212</div>
-      </td></tr>
-
-    </table>
-  </td></tr>
-
-  <!-- Rodapé -->
-  <tr><td align="center" style="padding:16px 24px 32px 24px;font-family:${FONT};text-align:center;">
-    <div style="font-size:14px;line-height:20px;font-weight:700;color:${CINZA_RODAPE};">Baixe nosso app</div>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:8px auto 0 auto;"><tr>
-      <td style="padding:0 6px;"><a href="${LINK.apple}" target="_blank">${img(`${b}/btn-apple-store.png`, 145, 51, 'Baixar na Apple Store')}</a></td>
-      <td style="padding:0 6px;"><a href="${LINK.google}" target="_blank">${img(`${b}/btn-google-play.png`, 144, 51, 'Baixar no Google Play')}</a></td>
-    </tr></table>
-    <div style="margin-top:16px;font-size:12px;line-height:16px;color:${CINZA_RODAPE};">© 2025 Espaço do Estudante. Todos os direitos reservados.</div>
-  </td></tr>
-
-</table>
-</td></tr>
-</table>
-</body>
-</html>`
+      </td></tr>`
+  return htmlDocumento({ titulo: CENTRAL_V4_SUBJECT, preheader: 'Atendimento e suporte reunidos em um só lugar, junto da Central de Ajuda.', sh: b, corpo })
 }
