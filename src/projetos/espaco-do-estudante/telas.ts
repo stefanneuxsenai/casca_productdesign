@@ -61,6 +61,7 @@ import RecuperarConta from './telas/acesso/recuperar'
 import VerificacaoIdentidade from './telas/acesso/identidade'
 import AlterarSenhaAcesso from './telas/acesso/redefinir'
 import QrCodePagamento from './telas/acesso/qrcode'
+import { TelaErro404, TelaErroGeral, TelaManutencao } from './telas/erros/erros'
 import ResponsaveisDependente from './telas/dependentes/responsaveis'
 import SaidaAntecipadaDependente from './telas/dependentes/saida-antecipada'
 import { ContatoDependente, DadosDependente, EnderecoDependente, MeusDependentes, PerfilDependente } from './telas/dependentes/dependentes'
@@ -143,6 +144,9 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.entrarRecuperar, title: 'Recuperar conta', group: 'Telas', icon: Smartphone, component: RecuperarConta, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.entrarIdentidade, title: 'Verificação de identidade', group: 'Telas', icon: Smartphone, component: VerificacaoIdentidade, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.entrarRedefinir, title: 'Alterar senha (acesso)', group: 'Telas', icon: Smartphone, component: AlterarSenhaAcesso, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.erro404, title: 'Erro 404', group: 'Telas', icon: Smartphone, component: TelaErro404, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.erroGeral, title: 'Erro geral', group: 'Telas', icon: Smartphone, component: TelaErroGeral, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.manutencao, title: 'Sistema em manutenção', group: 'Telas', icon: Smartphone, component: TelaManutencao, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.pagamentoQrcode, title: 'Pagamento por QR Code', group: 'Telas', icon: Smartphone, component: QrCodePagamento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.mensagens, title: 'Mensagens', group: 'Telas', icon: Smartphone, component: Mensagens, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.dependentes, title: 'Meus dependentes', group: 'Telas', icon: Smartphone, component: MeusDependentes, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },

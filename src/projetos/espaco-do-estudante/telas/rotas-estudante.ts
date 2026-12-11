@@ -85,6 +85,9 @@ export const rotasEstudante = {
   entrarIdentidade: '/entrar/identidade',
   entrarRedefinir: '/entrar/redefinir',
   pagamentoQrcode: '/pagamento/qrcode',
+  erro404: '/404',
+  erroGeral: '/erro',
+  manutencao: '/manutencao',
 } as const
 export type DestinoEstudante = keyof typeof rotasEstudante
 

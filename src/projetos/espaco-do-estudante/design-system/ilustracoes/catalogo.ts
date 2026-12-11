@@ -21,5 +21,10 @@ export const ilustracoes = {
   'alerta-tempo': { figma: 'Warning Time', largura: 65, altura: 66, uso: 'Prazo ou tempo esgotado' },
   'feedback-positivo': { figma: 'Feedback_Positive', largura: 72, altura: 72, uso: 'Resposta positiva (sucesso)' },
   'feedback-negativo': { figma: 'Feedback_Negative', largura: 72, altura: 72, uso: 'Resposta negativa (erro)' },
+  'erro-404': { figma: 'Erro 404 (Illustration)', largura: 291, altura: 291, uso: 'Página não encontrada (Desktop)' },
+  'erro-busca': { figma: 'Erro de busca (Illustration)', largura: 292, altura: 294, uso: 'Página não encontrada após uma busca (Desktop)' },
+  'erro-geral': { figma: 'Erro Geral (Illustration)', largura: 292, altura: 294, uso: 'Algo deu errado (Desktop)' },
+  'erro-manutencao': { figma: 'Sistema em Manutenção (Illustration)', largura: 344, altura: 228, uso: 'Sistema em manutenção (Desktop)' },
+  'erro-fora-do-ar': { figma: 'Sistema fora do Ar (Illustration)', largura: 360, altura: 271, uso: 'Sistema fora do ar (Desktop)' },
 } as const
 export type NomeIlustracao = keyof typeof ilustracoes
