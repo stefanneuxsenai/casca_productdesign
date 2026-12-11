@@ -91,8 +91,7 @@ export function buildOperadoresGestoresHtml(assetsRoot: string = EMAIL_ASSETS_RO
         <div class="h2" style="margin:22px 0 36px 0;font-family:${FONT};font-size:26px;line-height:36px;font-weight:700;color:${TINTA};text-align:center;">Visão completa da operação</div>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
           ${funcionalidade('Acompanhe todos os tickets', 'Veja tickets por setor (Financeiro, Pedagógico, Secretaria), status, tempo e operador responsável, com busca e filtros.', 'gif-gestao-atendimentos.gif', 'Tela de acompanhamento com os tickets de todos os setores, busca e filtros', true, b)}
-          ${funcionalidade('Gerencie sua equipe', 'Consulte operadores online ou offline, tickets ativos e resolvidos, e habilite setores e operadores.', 'gif-gestao-operadores.gif', 'Gestão de operadores: habilitar setores e entidades de cada operador', false, b)}
-          ${funcionalidade('Acompanhe as métricas', 'O Dashboard reúne indicadores de tickets, assuntos mais frequentes e desempenho dos operadores.', 'gif-dashboard-metricas.gif', 'Dashboard com indicadores de tickets e desempenho dos operadores', true, b, true)}
+          ${funcionalidade('Gerencie sua equipe', 'Consulte operadores online ou offline, tickets ativos e resolvidos, e habilite setores e operadores.', 'gif-gestao-operadores.gif', 'Gestão de operadores: habilitar setores e entidades de cada operador', false, b, true)}
         </table>
       </td></tr>
 
