@@ -20,9 +20,6 @@ const LINK = {
   acesso: '{{link_espaco_do_estudante}}',
   apple: '{{link_apple_store}}',
   google: '{{link_google_play}}',
-  termos: '{{link_termos}}',
-  privacidade: '{{link_privacidade}}',
-  cancelar: '{{link_cancelar_inscricao}}',
   blog: '{{link_blog}}',
   redes: ['{{link_rede_1}}', '{{link_rede_2}}', '{{link_rede_3}}', '{{link_rede_4}}'],
 }
@@ -53,8 +50,9 @@ function funcionalidade(titulo: string, texto: string, arquivo: string, alt: str
   }</tr></table></td></tr>`
 }
 
-function card(titulo: string, texto: string) {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td bgcolor="#F2F4F6" style="background-color:#F2F4F6;border-radius:12px;padding:20px;font-family:${FONT};"><div style="font-size:16px;line-height:22px;font-weight:700;color:${TINTA};">${titulo}</div><div style="margin-top:6px;font-size:14px;line-height:19px;color:${CINZA_TEXTO};">${texto}</div></td></tr></table>`
+// Célula de cartão: as duas células ficam na mesma linha da tabela, então têm sempre a mesma altura.
+function cardCell(titulo: string, texto: string) {
+  return `<td class="card-cell stack-left" width="264" valign="top" bgcolor="#F2F4F6" style="width:264px;background-color:#F2F4F6;border-radius:12px;padding:20px;font-family:${FONT};"><div style="font-size:16px;line-height:22px;font-weight:700;color:${TINTA};">${titulo}</div><div style="margin-top:6px;font-size:14px;line-height:19px;color:${CINZA_TEXTO};">${texto}</div></td>`
 }
 
 export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH): string {
@@ -77,6 +75,8 @@ export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH):
     .stack{display:block !important;box-sizing:border-box !important;width:100% !important;max-width:100% !important;padding:0 0 20px 0 !important;text-align:center !important;}
     .stack-left{text-align:left !important;}
     .gif-wrap{margin:0 auto !important;}
+    .card-cell{display:block !important;width:100% !important;box-sizing:border-box !important;}
+    .card-gap{display:block !important;width:100% !important;height:12px !important;}
     .capa-desktop{display:none !important;}
     .capa-mobile{display:block !important;max-height:none !important;overflow:visible !important;}
     .midia-wrap{display:block !important;width:100% !important;padding:0 0 20px 0 !important;}
@@ -167,8 +167,7 @@ export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH):
       <!-- Mais detalhes (faixa branca) -->
       <tr><td class="px" bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:16px 32px 48px 32px;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
-          <td class="stack stack-left" width="50%" valign="top" style="padding:0 8px 0 0;">${card('Cada assunto no setor certo', 'Financeiro, Pedagógico, Secretaria e outros: sua conversa chega a quem pode ajudar.')}</td>
-          <td class="stack stack-left" width="50%" valign="top" style="padding:0 0 0 8px;">${card('Avisos no app', 'Ative as notificações e saiba assim que a equipe responder.')}</td>
+          ${cardCell('Cada assunto no setor certo', 'Financeiro, Pedagógico, Secretaria e outros: sua conversa chega a quem pode ajudar.')}<td class="card-gap" width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>${cardCell('Avisos no app', 'Ative as notificações e saiba assim que a equipe responder.')}
         </tr></table>
       </td></tr>
 
@@ -190,7 +189,6 @@ export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH):
       <td style="padding:0 6px;"><a href="${LINK.apple}" target="_blank">${img(`${b}/btn-apple-store.png`, 145, 51, 'Baixar na Apple Store')}</a></td>
       <td style="padding:0 6px;"><a href="${LINK.google}" target="_blank">${img(`${b}/btn-google-play.png`, 144, 51, 'Baixar no Google Play')}</a></td>
     </tr></table>
-    <div style="margin-top:16px;font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.5px;color:${CINZA_RODAPE};"><a href="${LINK.termos}" style="color:${CINZA_RODAPE};text-decoration:none;">Termos e Condições</a> | <a href="${LINK.privacidade}" style="color:${CINZA_RODAPE};text-decoration:none;">Política de Privacidade</a> | <a href="${LINK.cancelar}" style="color:${CINZA_RODAPE};text-decoration:none;">Cancelar inscrição</a></div>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:16px auto 0 auto;"><tr>
       <td style="padding:0 10px;font-size:11px;line-height:16px;font-weight:700;color:${CINZA_RODAPE};"><a href="${LINK.blog}" style="color:${CINZA_RODAPE};text-decoration:none;">Blog</a></td>
       <td style="padding:0 10px;"><a href="${LINK.redes[0]}">${img(`${b}/social-1.png`, 14, 14, 'Instagram')}</a></td>
