@@ -35,23 +35,18 @@ function selo(texto: string, bg: string, cor: string) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td bgcolor="${bg}" style="background-color:${bg};border-radius:20px;padding:6px 16px;font-family:${FONT};font-size:11px;line-height:15px;font-weight:700;letter-spacing:0.5px;color:${cor};text-align:center;">${texto}</td></tr></table>`
 }
 
-// GIF pronto (205 x 427: aparelho recortado rente à borda, alinhado ao padding da faixa; altura = 427 do Figma) com o mockup do celular embutido e fundo da faixa Hero (#E8ECFB). Clientes sem animação mostram o primeiro quadro.
+// GIF da jornada (240 x 427, proporção 9:16 do Figma) com o mockup do celular e fundo transparente.
+// Clientes sem animação (Outlook desktop) mostram o primeiro quadro.
 function gif(base: string, arquivo: string, alt: string) {
-  return `<table role="presentation" class="gif-wrap" cellpadding="0" cellspacing="0" border="0" width="205" style="width:205px;max-width:100%;margin:0 0 0 auto;"><tr><td style="font-size:0;line-height:0;">${img(`${base}/${arquivo}`, 205, 427, alt, 'max-width:100%;height:auto;')}</td></tr></table>`
-}
-
-// Espaço reservado para GIFs (Figma: "INSERIR GIF"). Troque o conteúdo da célula por <img src="...gif" width="240">.
-function midia(rotulo: string, bg: string, corTitulo: string, corNota: string) {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="240" align="center" style="width:240px;max-width:100%;margin:0 auto;"><tr><td class="midia" bgcolor="${bg}" height="427" align="center" valign="middle" style="background-color:${bg};border-radius:16px;height:427px;padding:0 16px;font-family:${FONT};text-align:center;"><div style="font-size:13px;line-height:18px;font-weight:700;color:${corTitulo};">[INSERIR GIF: ${rotulo}]</div><div style="margin-top:6px;font-size:11px;line-height:15px;color:${corNota};">Mobile 9:16 · 240 × 427 px</div></td></tr></table>`
+  return `<table role="presentation" class="gif-wrap" cellpadding="0" cellspacing="0" border="0" width="240" style="width:240px;max-width:100%;margin:0 auto;"><tr><td style="font-size:0;line-height:0;">${img(`${base}/${arquivo}`, 240, 427, alt, 'max-width:100%;height:auto;')}</td></tr></table>`
 }
 
 function beneficio(base: string, texto: string) {
   return `<tr><td width="26" valign="top" style="padding:0 0 12px 0;">${img(`${base}/icon-check.png`, 18, 18, '', 'margin-top:1px;')}</td><td valign="top" style="padding:0 0 12px 0;font-family:${FONT};font-size:14px;line-height:19px;color:#FFFFFF;">${texto}</td></tr>`
 }
 
-function funcionalidade(titulo: string, texto: string, rotulo: string, midiaNaEsquerda: boolean, base: string) {
-  void base
-  const colMidia = (pad: string) => `<td class="stack" width="240" valign="middle" align="center" style="width:240px;${pad}">${midia(rotulo, '#EEF1FC', AZUL, '#5B6389')}</td>`
+function funcionalidade(titulo: string, texto: string, arquivo: string, alt: string, midiaNaEsquerda: boolean, base: string) {
+  const colMidia = (pad: string) => `<td class="stack" width="240" valign="middle" align="center" style="width:240px;${pad}">${gif(base, arquivo, alt)}</td>`
   const colTexto = (pad: string) => `<td class="stack" valign="middle" style="${pad}font-family:${FONT};"><div style="font-size:20px;line-height:27px;font-weight:700;color:${TINTA};">${titulo}</div><div style="margin-top:8px;font-size:15px;line-height:20px;color:${CINZA_TEXTO};">${texto}</div></td>`
   return `<tr><td style="padding:0 0 32px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>${
     midiaNaEsquerda ? colMidia('padding:0 16px 0 0;') + colTexto('padding:0 0 0 16px;') : colTexto('padding:0 16px 0 0;') + colMidia('padding:0 0 0 16px;')
@@ -141,8 +136,8 @@ export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH):
         ${selo('COMO É O ATENDIMENTO', '#4D86FF', '#FFFFFF')}
         <div class="h2" style="margin-top:22px;font-family:${FONT};font-size:26px;line-height:35px;color:#FFFFFF;text-align:center;">Primeiro a EducaIA, depois a nossa equipe</div>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:22px;"><tr>
-          <td class="midia-wrap" width="50%" align="center" style="padding:0 8px 0 0;">${midia('Conversa com a EducaIA', '#1B2580', '#FFFFFF', '#B9C3F5')}</td>
-          <td class="midia-wrap" width="50%" align="center" style="padding:0 0 0 8px;">${midia('Conversa com o operador', '#1B2580', '#FFFFFF', '#B9C3F5')}</td>
+          <td class="midia-wrap" width="50%" align="center" style="padding:0 8px 0 0;">${gif(b, 'gif-conversa-educaia.gif', 'Conversa com a EducaIA no Espaço do Estudante')}</td>
+          <td class="midia-wrap" width="50%" align="center" style="padding:0 0 0 8px;">${gif(b, 'gif-conversa-operador.gif', 'Conversa com o operador do setor no Espaço do Estudante')}</td>
         </tr></table>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:22px;"><tr><td bgcolor="#232C7C" style="background-color:#232C7C;border-radius:12px;padding:20px 20px 8px 20px;">
           <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
@@ -163,9 +158,9 @@ export function buildCentralV4Html(assetsBase: string = CENTRAL_V4_ASSETS_PATH):
         ${selo('NA PRÁTICA', '#E8ECFB', AZUL)}
         <div class="h2" style="margin:22px 0 32px 0;font-family:${FONT};font-size:26px;line-height:35px;font-weight:700;color:${TINTA};text-align:center;">Veja como funciona</div>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-          ${funcionalidade('Abra uma conversa', 'Escolha o setor e o assunto e conte o que precisa.', 'Abertura de conversa', true, b)}
-          ${funcionalidade('Converse com a EducaIA', 'Receba orientações imediatas. Se não resolver, o atendimento segue com um operador.', 'Conversa com a EducaIA e operador', false, b)}
-          ${funcionalidade('Acompanhe até resolver', 'Veja status, respostas e o histórico dos atendimentos, inclusive os já resolvidos.', 'Acompanhamento e conversa resolvida', true, b)}
+          ${funcionalidade('Abra uma conversa', 'Escolha o setor e o assunto e conte o que precisa.', 'gif-abertura-conversa.gif', 'Abertura de uma conversa: escolha o setor e o assunto', true, b)}
+          ${funcionalidade('Converse com a EducaIA', 'Receba orientações imediatas. Se não resolver, o atendimento segue com um operador.', 'gif-educaia-e-operador.gif', 'Conversa com a EducaIA que segue com um operador quando necessário', false, b)}
+          ${funcionalidade('Acompanhe até resolver', 'Veja status, respostas e o histórico dos atendimentos, inclusive os já resolvidos.', 'gif-acompanhamento-resolvida.gif', 'Acompanhamento do atendimento até a conversa resolvida', true, b)}
         </table>
       </td></tr>
 
