@@ -50,6 +50,7 @@ import IconMoreHoriz from '~icons/material-symbols/more-horiz'
 import IconMoreVert from '~icons/material-symbols/more-vert'
 import IconInkEraserOutline from '~icons/material-symbols/ink-eraser-outline'
 import IconOpenInNew from '~icons/material-symbols/open-in-new'
+import IconLink from '~icons/material-symbols/link'
 import IconVisibilityOutline from '~icons/material-symbols/visibility-outline'
 import IconTaskOutline from '~icons/material-symbols/task-outline'
 import IconNoteAddOutline from '~icons/material-symbols/note-add-outline'
@@ -188,6 +189,7 @@ export {
   IconMoreVert as EllipsisVertical,
   IconInkEraserOutline as Eraser,
   IconOpenInNew as ExternalLink,
+  IconLink as Link,
   IconVisibilityOutline as Eye,
   IconTaskOutline as FileCheck2,
   IconNoteAddOutline as FilePlus2,

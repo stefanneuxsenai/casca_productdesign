@@ -1,0 +1,26 @@
+// Visualização isolada do e-mail (sem a casca): abre em `?email=<id>`, para compartilhar o link com quem não usa a casca.
+import { buildCentralV4Html } from './central-relacionamento-v4'
+
+const emails: Record<string, (assetsBase: string) => string> = {
+  'central-relacionamento-v4': buildCentralV4Html,
+}
+
+// A casca usa base './' (hospedagem em subpasta): resolve a pasta de imagens a partir da URL real da página.
+const assetsUrl = () => new URL(`${import.meta.env.BASE_URL}images/email/central-v4`, window.location.href).href
+
+export const emailIsoladoExiste = (id: string) => id in emails
+
+export function linkEmailIsolado(id: string) {
+  const url = new URL(window.location.href)
+  url.hash = ''
+  url.search = `?email=${encodeURIComponent(id)}`
+  return url.href
+}
+
+export function mostrarEmailIsolado(id: string) {
+  const html = emails[id]?.(assetsUrl())
+  if (!html) { document.body.textContent = 'E-mail não encontrado.'; return }
+  document.open()
+  document.write(html)
+  document.close()
+}

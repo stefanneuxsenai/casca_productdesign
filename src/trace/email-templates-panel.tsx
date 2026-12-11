@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Archive, ArrowLeft, Bell, Check, Copy, Download, ChevronDown, CircleHelp, Clock3, Ellipsis, ExternalLink, FileText, Flag, Grid2X2, Inbox, Mail, Menu, Monitor, PenLine, Printer, Reply, Search, Send, Settings, SlidersHorizontal, Smile, Smartphone, Star, Trash2, type LucideIcon } from '@/components/icons'
+import { Archive, ArrowLeft, Bell, Check, Copy, Download, Link, ChevronDown, CircleHelp, Clock3, Ellipsis, ExternalLink, FileText, Flag, Grid2X2, Inbox, Mail, Menu, Monitor, PenLine, Printer, Reply, Search, Send, Settings, SlidersHorizontal, Smile, Smartphone, Star, Trash2, type LucideIcon } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
@@ -11,6 +11,7 @@ import { LogoWordmark } from '@/components/wf/logo-wordmark'
 import { PreviewDeviceFrame } from '@/components/wf/preview-device-frame'
 import { cn } from '@/lib/utils'
 import { buildCentralV4Html, CENTRAL_V4_SUBJECT } from './email-templates/central-relacionamento-v4'
+import { linkEmailIsolado } from './email-templates/isolado'
 
 // Templates de e-mail de exemplo (conteúdo placeholder). Troque pelos e-mails reais do seu processo;
 // o mecanismo (prévia no estilo Gmail, desktop/mobile) continua funcionando sem alterações.
@@ -138,7 +139,7 @@ const viewModes: { id: ViewMode; label: string; icon: LucideIcon }[] = [
   { id: 'web', label: 'Gmail web', icon: Monitor },
   { id: 'mobile', label: 'Gmail no celular', icon: Smartphone },
 ]
-type ExportAction = 'gmail' | 'html'
+type ExportAction = 'gmail' | 'html' | 'link'
 // A casca usa base './' (GitHub Pages em subpasta): resolve a pasta de imagens a partir da URL real da página.
 const assetsUrl = () => new URL(`${import.meta.env.BASE_URL}images/email/central-v4`, window.location.href).href
 // Imagens do e-mail precisam de URL absoluta para funcionar fora da casca (colado no Gmail, arquivo baixado, nova aba).
@@ -170,6 +171,11 @@ export function EmailTemplatesPanel({ toolbarTarget }: { toolbarTarget?: HTMLEle
     else await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([template.assunto], { type: 'text/plain' }) })])
     flash('gmail')
   }
+  const copyLink = async () => {
+    if (!template) return
+    await navigator.clipboard.writeText(linkEmailIsolado(template.id))
+    flash('link')
+  }
   const downloadHtml = () => { if (template) downloadBlob(new Blob([exportHtml(template)], { type: 'text/html;charset=utf-8' }), `${template.id}.html`) }
   const openOnlyEmail = () => {
     if (!template) return
@@ -195,6 +201,7 @@ export function EmailTemplatesPanel({ toolbarTarget }: { toolbarTarget?: HTMLEle
             <Button type="button" variant="outline" size="sm" disabled={!canExport} onClick={copyToGmail}>{feedback === 'gmail' ? <Check /> : <Copy />}{feedback === 'gmail' ? 'Copiado!' : 'Copiar para o Gmail'}</Button>
             <Button type="button" variant="outline" size="sm" disabled={!canExport} onClick={copyHtml}>{feedback === 'html' ? <Check /> : <Copy />}{feedback === 'html' ? 'Copiado!' : 'Copiar HTML'}</Button>
             <Button type="button" variant="outline" size="sm" disabled={!canExport} onClick={downloadHtml}><Download />Baixar</Button>
+            <Button type="button" variant="outline" size="sm" disabled={!canExport} onClick={copyLink}>{feedback === 'link' ? <Check /> : <Link />}{feedback === 'link' ? 'Copiado!' : 'Copiar link'}</Button>
             <Button type="button" variant="outline" size="sm" disabled={!canExport} onClick={openOnlyEmail}><ExternalLink />Abrir só o email</Button>
           </div>
         </div>

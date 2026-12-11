@@ -22,6 +22,7 @@ import { PrototypeViewer } from '@/journey/prototype-viewer'
 import { aparelhoReal, openPrototypeOnPhone } from '@/journey/phone-entry'
 import { modoApresentacao } from '@/journey/presentation-mode'
 import { PresentationAccess } from '@/journey/presentation-access'
+import { mostrarEmailIsolado } from '@/trace/email-templates/isolado'
 
 // Sem ?frame → casca de jornadas; com ?frame=1 → o protótipo (carregado no iframe da casca).
 const isFrame = new URLSearchParams(location.search).has('frame')
@@ -43,7 +44,10 @@ if (isFrame) {
 }
 
 // Em celular de verdade, a raiz abre o protótipo em tela cheia (src/journey/phone-entry.ts).
-if (!openPrototypeOnPhone()) createRoot(document.getElementById('root')!).render(
+// ?email=<id> → só o e-mail, sem a casca (link para compartilhar).
+const emailIsolado = new URLSearchParams(location.search).get('email')
+if (emailIsolado) mostrarEmailIsolado(emailIsolado)
+else if (!openPrototypeOnPhone()) createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider attribute="class" defaultTheme="light">
       <TooltipProvider>
