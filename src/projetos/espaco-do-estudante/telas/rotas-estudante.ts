@@ -80,6 +80,11 @@ export const rotasEstudante = {
   dependentesSaida: '/meus-dependentes/saida-antecipada',
   agendaDigital: '/agenda-digital',
   mensagens: '/mensagens',
+  entrar: '/entrar',
+  entrarRecuperar: '/entrar/recuperar',
+  entrarIdentidade: '/entrar/identidade',
+  entrarRedefinir: '/entrar/redefinir',
+  pagamentoQrcode: '/pagamento/qrcode',
 } as const
 export type DestinoEstudante = keyof typeof rotasEstudante
 

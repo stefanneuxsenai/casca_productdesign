@@ -30,6 +30,7 @@ import { VitrineIdentificacao } from './espaco-do-estudante/design-system/compon
 import { VitrineCentralAjuda } from './espaco-do-estudante/design-system/componentes/vitrine-central-ajuda'
 import { VitrineQuadroHorarios } from './espaco-do-estudante/design-system/componentes/vitrine-quadro-horarios'
 import { VitrineMensagens } from './espaco-do-estudante/design-system/componentes/vitrine-mensagens'
+import { VitrineAcesso } from './espaco-do-estudante/design-system/componentes/vitrine-acesso'
 
 import { VitrineComposicoesSmartlab, VitrineSenaiComponentes, VitrineSenaiFundamentos } from './smartlab/design-system/vitrine-smartlab'
 export type SecaoVitrine = { id: string; titulo: string; nota?: string; Componente: ComponentType }
@@ -60,6 +61,7 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'pesquisas-educaui', titulo: 'Pesquisas e Feedback', nota: 'Figma ↳ Estudante › Pesquisas de satisfação: Card_Action_Date_Status, Dropdown matricula, grupo sem pesquisa', Componente: VitrinePesquisas },
     { id: 'identificacao-educaui', titulo: 'Identificação Estudantil', nota: 'Figma ↳ Estudante › Identificação estudantil: Card_ID_SESI / SENAI / UNISENAI e Grafismo Identificação, com a animação de abertura', Componente: VitrineIdentificacao },
     { id: 'central-ajuda-educaui', titulo: 'Central de ajuda', nota: 'Figma ↳ Estudante › Central de Ajuda - Novo: faq-nav, List_Action_Interactive, Modal sheet - descrição ajuda', Componente: VitrineCentralAjuda },
+  { id: 'acesso-educaui', titulo: 'Acesso: login e recuperar conta (desktop)', nota: 'Figma ↳ Recuperar conta: cartão de acesso, campo de código, passos da verificação de identidade e estados finais', Componente: VitrineAcesso },
   { id: 'mensagens-educaui', titulo: 'Mensagens (Responsável)', nota: 'Figma ↳ Responsável › Mensagens (desktop): lista de conversas, filtros, balões, campo de mensagem, modal Perfil e confirmação de ocultar', Componente: VitrineMensagens },
   { id: 'quadro-horarios-educaui', titulo: 'Quadro de horários', nota: 'Figma ↳ Estudante › Quadro de horários: cabeçalho com faixa de dias, Card_Events_Types, calendário do mês e Cursos em exibição', Componente: VitrineQuadroHorarios },
     { id: 'carrossel-educaui', titulo: 'Carrossel', nota: 'Figma: Carousel e Dots_Slide', Componente: VitrineCarrossel },

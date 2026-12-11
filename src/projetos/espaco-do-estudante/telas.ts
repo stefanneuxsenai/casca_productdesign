@@ -56,6 +56,11 @@ import { comRedirecionamento } from './telas/faixa-contexto'
 import MedicamentosDependente from './telas/dependentes/medicamentos'
 import AgendaDigital from './telas/agenda-digital/agenda-digital'
 import Mensagens from './telas/mensagens/mensagens'
+import Login from './telas/acesso/login'
+import RecuperarConta from './telas/acesso/recuperar'
+import VerificacaoIdentidade from './telas/acesso/identidade'
+import AlterarSenhaAcesso from './telas/acesso/redefinir'
+import QrCodePagamento from './telas/acesso/qrcode'
 import ResponsaveisDependente from './telas/dependentes/responsaveis'
 import SaidaAntecipadaDependente from './telas/dependentes/saida-antecipada'
 import { ContatoDependente, DadosDependente, EnderecoDependente, MeusDependentes, PerfilDependente } from './telas/dependentes/dependentes'
@@ -133,6 +138,12 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.pesquisasRespostas, title: 'Pesquisas e Feedback: respostas', group: 'Telas', icon: Smartphone, component: RespostasFeedback, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.agendaDigital, title: 'Agenda digital', group: 'Telas', icon: Smartphone, component: AgendaDigital, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
+  // Acesso (desktop, Figma Recuperar conta): telas antes do login, fora do menu e sem barra do Estudante
+  { path: rotasEstudante.entrar, title: 'Entrar', group: 'Telas', icon: Smartphone, component: Login, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.entrarRecuperar, title: 'Recuperar conta', group: 'Telas', icon: Smartphone, component: RecuperarConta, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.entrarIdentidade, title: 'Verificação de identidade', group: 'Telas', icon: Smartphone, component: VerificacaoIdentidade, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.entrarRedefinir, title: 'Alterar senha (acesso)', group: 'Telas', icon: Smartphone, component: AlterarSenhaAcesso, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.pagamentoQrcode, title: 'Pagamento por QR Code', group: 'Telas', icon: Smartphone, component: QrCodePagamento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.mensagens, title: 'Mensagens', group: 'Telas', icon: Smartphone, component: Mensagens, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.dependentes, title: 'Meus dependentes', group: 'Telas', icon: Smartphone, component: MeusDependentes, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.dependentesPerfil, title: 'Meus dependentes: perfil do dependente', group: 'Telas', icon: Smartphone, component: PerfilDependente, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },

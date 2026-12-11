@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch'
 import { cn } from '@/lib/utils'
 import { Skeleton } from '@/components/ui/skeleton'
+import IconRegraErro from '~icons/material-symbols/cancel-outline-rounded'
 import IconCopiar from '~icons/material-symbols/content-copy-rounded'
 import IconCopiado from '~icons/material-symbols/check-rounded'
 import IconCasa from '~icons/material-symbols/home-rounded'
@@ -169,15 +170,15 @@ export function BotaoAdicionar({ rotulo, onClick }: { rotulo: string; onClick: (
 }
 
 /** Campo de senha Fill (48px): rótulo 16/24 enquanto vazio; mostrar/ocultar a senha. */
-export function CampoSenha({ rotulo, valor, onChange }: { rotulo: string; valor: string; onChange: (v: string) => void }) {
+export function CampoSenha({ rotulo, valor, onChange, erro, autoComplete = 'new-password' }: { rotulo: string; valor: string; onChange: (v: string) => void; /** Mensagem de erro abaixo do campo (contorno e texto vermelhos). */ erro?: string; autoComplete?: string }) {
   const [ver, setVer] = useState(false)
-  return <label className="flex h-12 items-center gap-3 rounded-lg bg-[#F2F4F6] px-3 py-2">
+  return <div className="flex flex-col gap-1"><label className={cn('flex h-12 items-center gap-3 rounded-lg bg-[#F2F4F6] px-3 py-2', erro && 'border border-[#D41F1F]')}>
     <span className="flex min-w-0 flex-1 flex-col">
       {valor && <span className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">{rotulo}</span>}
-      <input type={ver ? 'text' : 'password'} value={valor} onChange={(e) => onChange(e.target.value)} placeholder={rotulo} aria-label={rotulo} autoComplete="new-password" className="w-full bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#15161F]" />
+      <input type={ver ? 'text' : 'password'} value={valor} onChange={(e) => onChange(e.target.value)} placeholder={rotulo} aria-label={rotulo} autoComplete={autoComplete} aria-invalid={!!erro || undefined} className="w-full bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#15161F]" />
     </span>
     {valor && <button type="button" onClick={() => setVer((v) => !v)} aria-label={ver ? 'Ocultar senha' : 'Mostrar senha'} className="grid size-6 shrink-0 place-items-center text-[#444655]">{ver ? <IconOcultar className="size-6" /> : <IconVer className="size-6" />}</button>}
-  </label>
+  </label>{erro && <p role="alert" className="text-xs leading-4 tracking-[0.4px] text-[#D41F1F]">{erro}</p>}</div>
 }
 export const regrasSenha = [
   { rotulo: '8 caracteres ou mais', ok: (s: string) => s.length >= 8 },
@@ -186,11 +187,11 @@ export const regrasSenha = [
   { rotulo: 'Não pode conter acentos', ok: (s: string) => s.length > 0 && !/[\u00C0-\u017F]/.test(s) },
 ]
 /** "Sua senha deve conter": marcador (brightness_1) cinza; cada regra cumprida fica verde com check. */
-export function RegrasSenha({ senha }: { senha: string }) {
+export function RegrasSenha({ senha, comErro }: { senha: string; /** Depois de tentar salvar: as regras não cumpridas ficam vermelhas, como no Figma de Alterar senha com erro. */ comErro?: boolean }) {
   return <div className="flex flex-col gap-2 text-sm leading-5 tracking-[0.25px] text-[#15161F]">
     <p>Sua senha deve conter</p>
-    <ul className="flex flex-col gap-2">{regrasSenha.map((r) => { const ok = r.ok(senha); return <li key={r.rotulo} className={cn('flex items-center gap-2', ok && 'text-[#27862C]')}>
-      {ok ? <IconOk className="size-[18px]" aria-label="cumprida" /> : <IconPonto className="size-[18px] text-[#8B8B97]" aria-hidden />}{r.rotulo}
+    <ul className="flex flex-col gap-2">{regrasSenha.map((r) => { const ok = r.ok(senha); return <li key={r.rotulo} className={cn('flex items-center gap-2', ok && 'text-[#27862C]', !ok && comErro && 'text-[#D41F1F]')}>
+      {ok ? <IconOk className="size-[18px]" aria-label="cumprida" /> : comErro ? <IconRegraErro className="size-[18px] text-[#D41F1F]" aria-hidden /> : <IconPonto className="size-[18px] text-[#8B8B97]" aria-hidden />}{r.rotulo}
     </li> })}</ul>
   </div>
 }
