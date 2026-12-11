@@ -18,7 +18,9 @@ import IconPdf from '~icons/material-symbols/picture-as-pdf-outline-rounded'
 import IconEnviar from '~icons/material-symbols/send-rounded'
 import IconAviso from '~icons/material-symbols/error-rounded'
 import { Ilustracao } from '../ilustracoes/ilustracao'
+import { Skeleton } from '@/components/ui/skeleton'
 import { AvatarEdu } from './avatar'
+import { ErroCarregar } from './home-desktop'
 import { BadgeReacaoEmoji, BotaoMaisPontos, MenuReacoesEmoji } from './reacoes'
 import { ModalDesktop } from './modais-extras'
 import grafismoEscola from '../ilustracoes/img/grafismo-escola.svg'
@@ -62,6 +64,11 @@ export function FiltroDependente({ valor, opcoes, onChange }: { valor: string; o
 export function TituloListaConversas({ titulo, numero }: { titulo: string; numero?: number }) {
   return <div className="flex items-center gap-2 px-4 py-2 text-[#444655]"><h2 className="text-xs font-bold uppercase">{titulo}</h2>{numero !== undefined && <span className="text-xs leading-4">{numero}</span>}</div>
 }
+// EsqueletoListaConversas = carregamento da lista (avatar de 40px e duas linhas por conversa, bloco-base Skeleton em #DADBDD). ErroCarregar (Ooops Algo deu errado...) vem da Home.
+export function EsqueletoListaConversas({ linhas = 5 }: { linhas?: number }) {
+  return <div role="status" aria-label="Carregando conversas" className="flex flex-col">{Array.from({ length: linhas }, (_, i) => <div key={i} className="flex items-center gap-4 px-4 py-3"><Skeleton className="size-10 shrink-0 rounded-full bg-[#DADBDD]" /><div className="flex flex-1 flex-col gap-2"><Skeleton className="h-4 w-2/3 bg-[#DADBDD]" /><Skeleton className="h-4 w-1/2 bg-[#DADBDD]" /></div></div>)}</div>
+}
+export { ErroCarregar }
 export function AreaMensagensVazia({ tipo = 'sem-selecao', className }: { tipo?: 'sem-selecao' | 'sem-nao-lidas'; className?: string }) {
   return <div className={cn('flex flex-1 flex-col items-center justify-center gap-4 rounded-xl bg-white py-6', className)}>
     <Ilustracao nome={tipo === 'sem-selecao' ? 'vazio-conversa' : 'vazio-mensagem'} tamanho={tipo === 'sem-selecao' ? 164 : 170} />
