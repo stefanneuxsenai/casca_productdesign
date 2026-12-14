@@ -5,16 +5,13 @@ import IconNova from '~icons/material-symbols/add-rounded'
 import { modoMobile } from '@/hooks/use-mobile'
 import { toast } from 'sonner'
 import { useScreenStatus } from '@/hooks/use-screen-status'
-import { NavTopoEE } from '../../design-system/componentes/nav-desktop'
 import { BarraBusca } from '../../design-system/componentes/busca-educaui'
 import { ItemMensagemPerfil } from '../../design-system/componentes/mensagens-lista'
 import { MarcaConversa } from '../../design-system/componentes/central-ajuda-conversa'
 import { AreaMensagensVazia, BalaoMensagem, CabecalhoChatDesktop, CampoMensagemDesktop, ChipPilulaFiltro, ErroCarregar, EsqueletoListaConversas, FiltroDependente, ItemContatoConversa, ModalConfirmarDesktop, ModalPerfilDocente, TituloListaConversas } from '../../design-system/componentes/mensagens-desktop'
-import avatarThays from '../../design-system/ilustracoes/img/responsavel/avatar-thays.png'
 import { dependentes } from '../dependentes/dados'
 import { criarTelaEmConstrucao } from '../em-construcao'
-import { MenuMaisOpcoes } from '../home-extras'
-import { itensTopoResponsavel } from '../itens-topo-desktop'
+import { BarraTopoDesktop } from '../pagina-desktop'
 import { rotasEstudante } from '../rotas-estudante'
 import { TelaCheiaDesktop } from '../tela-cheia-desktop'
 import { definirDocenteAberto, docentePorId, docentes, editarMensagem, enviarMensagem, filhosDe, marcarLida, ocultarMensagem, reagirMensagem, useConversas, useMensagens } from './dados'
@@ -43,7 +40,6 @@ function MensagensDesktop() {
   const comErro = status === 'erro'
   const erroAcoes = status === 'erro-acoes'
   const conversas = useConversas()
-  const [menu, setMenu] = useState(false)
   const [nova, setNova] = useState(false)
   const [busca, setBusca] = useState('')
   const [filtroDep, setFiltroDep] = useState('todos')
@@ -69,11 +65,6 @@ function MensagensDesktop() {
     return [{ c, d }]
   }), [conversas, busca, buscando, filtroDep, soNaoLidas, status, carregando, comErro])
   const contatos = useMemo(() => docentes.filter((d) => !buscando || normalizar(d.nome).includes(normalizar(busca.trim()))), [busca, buscando])
-  const ir = (id: string) => {
-    if (id === 'mais') return setMenu(true)
-    const rota = (rotasEstudante as Record<string, string>)[id]
-    if (rota) navigate(rota)
-  }
   const trocarConversa = (id: string | null) => { setPerfil(false); setAberto(id); setTexto(''); setEditando(null); setOcultando(null) }
   const abrirNova = () => { setNova(true); setBusca(''); trocarConversa(null) }
   const voltarDaNova = () => { setNova(false); setBusca('') }
@@ -90,7 +81,7 @@ function MensagensDesktop() {
     setEditando(null); setTexto('')
   }
   return <TelaCheiaDesktop className="flex flex-col overflow-hidden">
-    <NavTopoEE itens={itensTopoResponsavel} ativo="mensagens" onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)} usuario={{ src: avatarThays, onClick: () => navigate(rotasEstudante.perfil) }} />
+    <BarraTopoDesktop ativo="mensagens" responsavel />
     <div className="flex min-h-0 flex-1">
       <aside aria-label="Conversas" className="flex w-[396px] shrink-0 flex-col bg-white px-4 pt-6 pb-6">
         {nova ? <>
@@ -142,7 +133,6 @@ function MensagensDesktop() {
     {docenteAberto && <ModalPerfilDocente aberto={perfil} onFechar={() => setPerfil(false)} nome={docenteAberto.nome} cargo={docenteAberto.cargo} estudantes={filhosDe(docenteAberto)} />}
     <ModalConfirmarDesktop aberto={!!ocultando} titulo="Ocultar" texto="Você deseja realmente ocultar esta mensagem?" rotuloConfirmar="Ocultar" onFechar={() => setOcultando(null)}
       onConfirmar={() => { if (aberto && ocultando && !falhou('Erro ao ocultar mensagem.')) ocultarMensagem(aberto, ocultando); setOcultando(null) }} />
-    <MenuMaisOpcoes key={menu ? 'aberto' : 'fechado'} aberto={menu} onFechar={() => setMenu(false)} responsavel />
   </TelaCheiaDesktop>
 }
 export default function Mensagens() {

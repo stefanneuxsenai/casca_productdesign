@@ -52,10 +52,12 @@ const servicosResponsavel: (ServicoMenu & { id: DestinoEstudante })[] = [
   ...ordemResponsavel.map((id) => servicos.find((s) => s.id === id)!).map((s) => (s.id === 'pesquisas' ? { ...s, rotulo: 'Pesquisas e Feedback' } : s)),
   ...servicos.filter((s) => !ordemResponsavel.includes(s.id)),
 ]
-export function MenuMaisOpcoes({ aberto, onFechar, focarBusca, responsavel }: { aberto: boolean; onFechar: () => void; focarBusca?: boolean; responsavel?: boolean }) {
+/** `desktop`: diálogo de 705x466 do app. `onDestino`: chamado antes de navegar; se devolver true, a tela cuida do destino
+ *  (no Desktop, Central de ajuda e Identificação abrem como gaveta em vez de rota). */
+export function MenuMaisOpcoes({ aberto, onFechar, focarBusca, responsavel, desktop, onDestino }: { aberto: boolean; onFechar: () => void; focarBusca?: boolean; responsavel?: boolean; desktop?: boolean; onDestino?: (destino: DestinoEstudante) => boolean | void }) {
   const navigate = useNavigate()
-  const ir = (destino: DestinoEstudante) => { onFechar(); navigate(rotasEstudante[destino]) }
-  return <MenuServicos aberto={aberto} onFechar={onFechar} buscaAtiva={focarBusca} servicos={responsavel ? servicosResponsavel : servicos} emAlta={emAlta}
+  const ir = (destino: DestinoEstudante) => { onFechar(); if (onDestino?.(destino)) return; navigate(rotasEstudante[destino]) }
+  return <MenuServicos desktop={desktop} aberto={aberto} onFechar={onFechar} buscaAtiva={focarBusca} servicos={responsavel ? servicosResponsavel : servicos} emAlta={emAlta}
     onSelecionar={(id) => ir(id as DestinoEstudante)} onSelecionarEmAlta={(id) => { const b = emAlta.find((e) => e.id === id); if (b) ir(b.destino) }} />
 }
 // Modal sheet - detalhes do curso (Figma nó 96862:8762), na FolhaModal do EducaUI: foto de 143px com faixa

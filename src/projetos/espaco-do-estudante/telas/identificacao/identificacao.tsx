@@ -25,9 +25,21 @@ const dados: Record<Instituicao, DadosCarteirinha> = {
 export default function IdentificacaoEstudantil() {
   const navegar = useNavegarComTransicao()
   const vazio = useScreenStatus() === 'vazio'
+  const escuro = temaEscuroLigado()
+  return <>
+    {!modoMobile && <PageHeader title="Identificação Estudantil" />}
+    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName={escuro && !vazio ? 'bg-[#242429]' : 'bg-[#F2F4F6]'}>
+      <ConteudoIdentificacao onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
+    </TelaMobile>
+  </>
+}
+/** Conteúdo da Identificação (topo, grafismo e carteirinha). `gaveta`: dentro da gaveta de 432px do Desktop (o app abre
+ *  a Identificação assim pela barra do topo), ocupando a altura dela, com o fundo próprio. */
+export function ConteudoIdentificacao({ onVoltar, gaveta }: { onVoltar: () => void; gaveta?: boolean }) {
+  const vazio = useScreenStatus() === 'vazio'
   const instituicao = instituicaoDoTema(profileOf(useProfile()).tema)
   const escuro = temaEscuroLigado()
-  const voltar = () => navegar(rotasEstudante.inicio, 'sair')
+  const voltar = onVoltar
   // Animação de abertura (toda vez que a tela abre): abertura (vidro pequeno) → Variante 1 (vidro do tamanho da
   // carteirinha) → 2 (conteúdo entra) → 3 (anel), 0,74 s cada, como o Smart animate "Quick" do protótipo. Com
   // "reduzir movimento" no sistema, mostra direto a carteirinha completa.
@@ -38,15 +50,13 @@ export default function IdentificacaoEstudantil() {
     const ids = [setTimeout(() => setEtapa(1), 150), setTimeout(() => setEtapa(2), 150 + 740), setTimeout(() => setEtapa(3), 150 + 740 * 2)]
     return () => ids.forEach(clearTimeout)
   }, [instituicao, semMovimento])
-  return <>
-    {!modoMobile && <PageHeader title="Identificação Estudantil" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName={escuro && !vazio ? 'bg-[#242429]' : 'bg-[#F2F4F6]'}>
+  return <div className={cn(gaveta && 'flex min-h-full flex-1 flex-col pt-3', gaveta && (escuro && !vazio ? 'bg-[#242429]' : 'bg-[#F2F4F6]'))}>
       {vazio
         ? <>
             <div className="pt-1"><TopoIdentificacao onVoltar={voltar} /></div>
             <div className="flex flex-col items-center gap-4 p-4"><Ilustracao nome="vazio-registro" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhuma identificação estudantil disponível</p></div>
           </>
-        : <div className="relative flex min-h-[calc(100vh-var(--safe-top,0px)-var(--safe-bottom,0px))] flex-col overflow-hidden pt-1">
+        : <div className={cn('relative flex flex-col overflow-hidden pt-1', gaveta ? 'flex-1' : 'min-h-[calc(100vh-var(--safe-top,0px)-var(--safe-bottom,0px))]')}>
             <FundoIdentificacao instituicao={instituicao} escuro={escuro} />
             <TopoIdentificacao escuro={escuro} onVoltar={voltar} />
             {/* 546px de altura com o cartão centrado: a abertura (220×356) fica no meio, como no quadro 8265 */}
@@ -55,6 +65,5 @@ export default function IdentificacaoEstudantil() {
             </div>
             <p className={cn('relative mt-auto px-6 pt-4 pb-4 text-center text-xs leading-4 tracking-[0.4px]', escuro ? 'text-[#F8FAFC]' : 'text-[#15161F]')}>Essa carteirinha é digital e não precisa ser impressa</p>
           </div>}
-    </TelaMobile>
-  </>
+  </div>
 }

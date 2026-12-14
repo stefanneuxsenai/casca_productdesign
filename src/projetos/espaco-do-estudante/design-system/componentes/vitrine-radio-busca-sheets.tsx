@@ -21,7 +21,7 @@ export function VitrineRadioBuscaSheets() {
   const [aberto, setAberto] = useState(false)
   const [q, setQ] = useState('Input text')
   const [q2, setQ2] = useState('')
-  const [m, setM] = useState<null | 'side' | 'bottom'>(null)
+  const [m, setM] = useState<null | 'side' | 'bottom' | 'gaveta'>(null)
   const [priv, setPriv] = useState<NivelPrivacidade>('privada')
   const [sel, setSel] = useState<string[]>(['Lydia Herwitz'])
   const [coments, setComents] = useState<Comentario[]>(comentariosIniciais)
@@ -47,8 +47,9 @@ export function VitrineRadioBuscaSheets() {
         <div className="flex flex-wrap gap-4"><div className="rounded-xl bg-[var(--edu-p-600)] p-4"><BuscaVidro /></div>
           <VisaoBusca valor={q} onChange={setQ} placeholder="Hinted search text" resultados={resultados} /><VisaoBusca variante="tela-cheia" valor="" onChange={() => {}} resultados={resultados} /></div></div>
     </Bloco>
-    <Bloco titulo="Sheets" nota="SideSheet (standard e modal, com voltar e ações), BottomSheet (com e sem alça) e as versões modais">
-      <div className="flex flex-wrap gap-3 rounded-xl bg-white p-4"><BotaoContorno onClick={() => setM('side')}>Side sheet modal</BotaoContorno><BotaoContorno onClick={() => setM('bottom')}>Bottom sheet modal</BotaoContorno></div>
+    <Bloco titulo="Sheets" nota="SideSheet (standard e modal, com voltar e ações), BottomSheet (com e sem alça), as versões modais e a gaveta do Desktop (SideSheetModal com largura 432/500/570/600/692, colada à direita; fecharFora={false} só fecha no X ou Esc)">
+      <div className="flex flex-wrap gap-3 rounded-xl bg-white p-4"><BotaoContorno onClick={() => setM('side')}>Side sheet modal</BotaoContorno><BotaoContorno onClick={() => setM('bottom')}>Bottom sheet modal</BotaoContorno><BotaoContorno onClick={() => setM('gaveta')}>Gaveta desktop 500</BotaoContorno></div>
+      <SideSheetModal aberto={m === 'gaveta'} onFechar={() => setM(null)} titulo="Cancelar requerimento" largura={500} fecharFora={false}><p className="text-sm text-[#444655]">Gaveta do app no Desktop: altura toda, fundo branco, não fecha ao clicar fora.</p></SideSheetModal>
       <SideSheetModal aberto={m === 'side'} onFechar={() => setM(null)} titulo="Título" onVoltar={() => setM(null)} acoes={{ onSalvar: () => setM(null) }}><p className="text-sm text-[#444655]">Conteúdo de apoio à tarefa.</p></SideSheetModal>
       <BottomSheetModal aberto={m === 'bottom'} onFechar={() => setM(null)} titulo="Bottom sheet"><div className="h-48 px-6 text-sm text-[#444655]">Conteúdo ancorado na base.</div></BottomSheetModal>
       <div className="mt-3 flex flex-wrap items-start gap-4 rounded-xl bg-white p-4">

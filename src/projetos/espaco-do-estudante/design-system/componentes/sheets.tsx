@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { cn } from '@/lib/utils'
 import IconFechar from '~icons/material-symbols/close-rounded'
@@ -7,7 +7,7 @@ import IconVoltar from '~icons/material-symbols/arrow-back-rounded'
 //   SideSheet        = Side Sheet 320px: `tipo="standard"` (fundo #F8FAFC, divisória vertical à esquerda) ou `modal` (fundo #F2F4F6, raio 16, sobre o scrim).
 //                      Cabeçalho com título 22/28 e fechar; com `onVoltar` o voltar entra à esquerda (padding 12/12/16/4; sem ele 12/12/16/24).
 //                      `acoes` põe o rodapé com Salvar (pílula azul) e Cancelar (contorno), com linha em cima.
-//   SideSheetModal   = o Side Sheet modal num Dialog ancorado à direita, com scrim `#121010` a 32%.
+//   SideSheetModal   = o Side Sheet modal num Dialog ancorado à direita, com scrim `#121010` a 32%; com `largura` 432/500/570/600/692 vira a gaveta do app no Desktop.
 //   BottomSheet      = Bottom sheet: #F2F4F6 com topo arredondado (28) e alça de 32x4 opcional; `modal` o ancora na base sobre o scrim (BottomSheetModal).
 export function SideSheet({ tipo = 'standard', titulo, onFechar, onVoltar, acoes, children, className }: {
   tipo?: 'standard' | 'modal'; titulo: string; onFechar?: () => void; onVoltar?: () => void; acoes?: { salvar?: string; cancelar?: string; onSalvar?: () => void; onCancelar?: () => void }; children?: ReactNode; className?: string
@@ -25,13 +25,31 @@ export function SideSheet({ tipo = 'standard', titulo, onFechar, onVoltar, acoes
     </div>}
   </aside>
 }
-export function SideSheetModal({ aberto, onFechar, ...props }: { aberto: boolean; onFechar: () => void; titulo: string; onVoltar?: () => void; acoes?: { salvar?: string; cancelar?: string; onSalvar?: () => void; onCancelar?: () => void }; children?: ReactNode }) {
-  return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
+/** Larguras de gaveta: 320 = Side Sheet do Figma; as demais são as gavetas (endDrawer) do app real no Desktop:
+ *  432 Notificações e Identificação, 500 cancelar requerimento e subtelas de dependentes, 570 pesquisas e PPE,
+ *  600 visualizador de documento e termo da carteira, 692 Central de ajuda e comentários da agenda. */
+export type LarguraGaveta = 320 | 432 | 500 | 570 | 600 | 692
+const larguraGaveta: Record<LarguraGaveta, string> = { 320: 'w-[320px]', 432: 'w-[432px]', 500: 'w-[500px]', 570: 'w-[570px]', 600: 'w-[600px]', 692: 'w-[692px]' }
+/** Side Sheet modal à direita.
+ *  `largura` 320 (padrão) = Side Sheet do Figma, solto 12px das bordas, raio 16, scrim #121010 32%.
+ *  Outras larguras = gaveta do app no Desktop: altura toda, colada à direita, fundo branco, scrim preto 50%.
+ *  `fecharFora={false}`: clicar fora não fecha (Novo requerimento e Rematrícula no app); Esc e o X continuam fechando.
+ *  `semCabecalho`: o conteúdo desenha o próprio cabeçalho (ex.: Central de ajuda, Identificação). */
+export function SideSheetModal({ aberto, onFechar, largura = 320, fecharFora = true, semCabecalho, ...props }: {
+  aberto: boolean; onFechar: () => void; titulo: string; largura?: LarguraGaveta; fecharFora?: boolean; semCabecalho?: boolean
+  onVoltar?: () => void; acoes?: { salvar?: string; cancelar?: string; onSalvar?: () => void; onCancelar?: () => void }; children?: ReactNode
+}) {
+  const gaveta = largura !== 320
+  // Foco inicial no próprio painel: sem isso o Base UI foca o primeiro botão (Voltar) e mostra o anel de foco ao abrir.
+  const painel = useRef<HTMLDivElement>(null)
+  return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()} disablePointerDismissal={!fecharFora}>
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-[#121010]/[0.32] duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
-      <DialogPrimitive.Popup className="fixed top-3 right-3 bottom-3 z-50 outline-none duration-200 data-open:animate-in data-open:slide-in-from-right data-closed:animate-out data-closed:slide-out-to-right">
+      <DialogPrimitive.Backdrop data-slot="side-sheet-overlay" className={cn('fixed inset-0 z-50 duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0', gaveta ? 'bg-[rgba(0,0,0,0.5)]' : 'bg-[#121010]/[0.32]')} />
+      <DialogPrimitive.Popup ref={painel} tabIndex={-1} initialFocus={painel} className={cn('fixed z-50 max-w-full outline-none duration-300 data-open:animate-in data-open:slide-in-from-right data-closed:animate-out data-closed:slide-out-to-right', gaveta ? 'inset-y-0 right-0' : 'top-3 right-3 bottom-3')}>
         <DialogPrimitive.Title className="sr-only">{props.titulo}</DialogPrimitive.Title>
-        <SideSheet tipo="modal" onFechar={onFechar} className="h-full" {...props} />
+        {semCabecalho
+          ? <div className={cn('flex h-full max-w-full flex-col overflow-y-auto bg-white', larguraGaveta[largura], !gaveta && 'rounded-2xl')}>{props.children}</div>
+          : <SideSheet tipo="modal" onFechar={onFechar} className={cn('h-full', larguraGaveta[largura], gaveta && 'rounded-none bg-white')} {...props} />}
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
   </DialogPrimitive.Root>

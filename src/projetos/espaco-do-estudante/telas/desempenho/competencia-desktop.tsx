@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import IconInfo from '~icons/material-symbols/info-rounded'
@@ -6,7 +6,6 @@ import IconEscola from '~icons/material-symbols/school-rounded'
 import IconPessoa from '~icons/material-symbols/person-rounded'
 import IconCalendario from '~icons/material-symbols/calendar-month-rounded'
 import { BotaoIcone, FabFechar } from '../../design-system/componentes/acoes'
-import { CabecalhoDesktop } from '../../design-system/componentes/cabecalhos'
 import { CabecalhoDesempenhoDesktop } from '../../design-system/componentes/cabecalhos-produto'
 import { AbasPrimarias, FolhaPeriodo, SeletorPeriodo, usePeriodo } from '../../design-system/componentes/desempenho'
 import { Etiqueta, Paginacao } from '../../design-system/componentes/desempenho-conteudo'
@@ -14,12 +13,9 @@ import { BlocoCapacidades } from '../../design-system/componentes/desempenho-ind
 import { CartaoInstrumento } from '../../design-system/componentes/desempenho-regime'
 import { DialogoCentral } from '../../design-system/componentes/assinaturas'
 import { LinhaDoTempo } from '../../design-system/componentes/etapas'
-import { NavTopoEE } from '../../design-system/componentes/nav-desktop'
-import fotoAvatar from '../../design-system/ilustracoes/img/avatar-talya.png'
-import { itensTopoEstudante } from '../itens-topo-desktop'
 import { IconeCirculo } from '../../design-system/icones/icone-educa'
 import { rotasEstudante } from '../rotas-estudante'
-import { TelaCheiaDesktop } from '../tela-cheia-desktop'
+import { PaginaDesktop } from '../pagina-desktop'
 import { AbaFrequencia, AbaBoletim, AbaPlano, useFiltroFrequencia } from './abas-tecnico'
 import { ucsAprendiz } from './abas-aprendiz'
 import { AbaNiveis, AbaRegistros } from './competencia'
@@ -27,7 +23,7 @@ import type { Cenario } from './dados'
 import { useAbaNaUrl } from './use-aba-url'
 import { complementares, descricaoCapacidade, historicoDoInstrumento, instrumentos, niveisDesempenho, significadoNiveis, ucsCompetencia, type Instrumento } from './dados-tecnico'
 // Avaliação por competência (AI) na versão desktop (Figma ↳ Estudante › Desempenho › seção "Avaliação por competência AI"
-// 98628:107088): barra do topo NavTopoEE (Desempenho ativo), coluna central de 692px sobre #F2F4F6 e, dentro dela, os mesmos
+// 98628:107088): PaginaDesktop (../pagina-desktop.tsx, Desempenho ativo no topo), coluna central de 692px sobre #F2F4F6 e, dentro dela, os mesmos
 // componentes do mobile. É a versão mostrada quando o protótipo não está no modo mobile (`!modoMobile`).
 //   CursoAprendizDesktop     = D1 Boletim, D2 Níveis de desempenho, Frequência, Plano de Ensino e Registros Pedagógicos
 //                              (Registros por último): CabecalhoDesempenhoDesktop + o conteúdo de cada aba.
@@ -36,18 +32,6 @@ import { complementares, descricaoCapacidade, historicoDoInstrumento, instrument
 //                              página) e o botão de informação abre o diálogo "Informação importante".
 const esquema = (nivel: string) => niveisDesempenho[nivel] ?? 'info'
 
-/** Página desktop: NavTopoEE + coluna de 692px com o cabeçalho de página (voltar e título). */
-function PaginaDesktop({ titulo, onVoltar, children }: { titulo: string; onVoltar: () => void; children: ReactNode }) {
-  const navigate = useNavigate()
-  const ir = (id: string) => { const rota = (rotasEstudante as Record<string, string>)[id]; if (rota) navigate(rota) }
-  return <TelaCheiaDesktop>
-    <NavTopoEE itens={itensTopoEstudante} ativo="desempenho" onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)} usuario={{ src: fotoAvatar, onClick: () => navigate(rotasEstudante.perfil) }} />
-    <main className="mx-auto flex w-[692px] max-w-full flex-col gap-4 pt-9 pb-12">
-      <CabecalhoDesktop titulo={titulo} onVoltar={onVoltar} />
-      {children}
-    </main>
-  </TelaCheiaDesktop>
-}
 
 const abasDesktop = [
   { id: 'boletim', rotulo: 'Boletim' }, { id: 'niveis', rotulo: 'Níveis de desempenho' }, { id: 'frequencia', rotulo: 'Frequência' },
@@ -61,7 +45,7 @@ export function CursoAprendizDesktop({ cenario, abaInicial }: { cenario: Cenario
   const frequencia = useFiltroFrequencia()
   const c = cenario.cabecalho
   const propsAba = { periodo: periodo.periodo, periodos: cenario.periodos.itens, onPeriodo: periodo.abrir }
-  return <PaginaDesktop titulo="Desempenho" onVoltar={() => navigate(rotasEstudante.desempenho)}>
+  return <PaginaDesktop ativo="desempenho" titulo="Desempenho" onVoltar={() => navigate(rotasEstudante.desempenho)}>
     {/* Card do curso: dados do CabecalhoDesempenhoDesktop e as mesmas abas (AbasPrimarias clara) do card da UC */}
     <section className="flex flex-col gap-3 rounded-2xl bg-white px-6 pt-6">
       <CabecalhoDesempenhoDesktop className="!p-0" situacao={c.situacao} curso={c.curso}
@@ -88,7 +72,7 @@ export function DesempenhoNiveisDesktop({ ucId }: { ucId: string | null }) {
   const [info, setInfo] = useState(false)
   const lista = aba === 'instrumentos' ? instrumentos : complementares
   const voltarCurso = () => navigate(`${rotasEstudante.desempenhoCurso}?curso=jovem-aprendiz&aba=niveis`)
-  return <PaginaDesktop titulo="Níveis de desempenho" onVoltar={voltarCurso}>
+  return <PaginaDesktop ativo="desempenho" titulo="Níveis de desempenho" onVoltar={voltarCurso}>
     <section className="flex flex-col gap-3 rounded-2xl bg-white px-6 pt-6">
       <div className="flex items-start gap-4">
         <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -122,7 +106,7 @@ export function DesempenhoInstrumentoDesktop({ instrumento, voltar }: { instrume
   const [pagina, setPagina] = useState(1)
   const capacidades = instrumento.capacidades
   const visiveis = capacidades.slice((pagina - 1) * porPagina, pagina * porPagina)
-  return <PaginaDesktop titulo="Níveis de desempenho" onVoltar={voltar}>
+  return <PaginaDesktop ativo="desempenho" titulo="Níveis de desempenho" onVoltar={voltar}>
     <section className="flex flex-col gap-3 rounded-2xl bg-white p-6">
       <div className="flex flex-col gap-1">
         <h2 className="text-[22px] leading-7 !font-bold !text-[#15161F]">{instrumento.titulo}</h2>

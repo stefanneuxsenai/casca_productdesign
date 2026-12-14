@@ -5,15 +5,14 @@ import IconEmail from '~icons/material-symbols/mail-rounded'
 import IconLivro from '~icons/material-symbols/book-rounded'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { storageKey } from '@/lib/storage-key'
-import { NavTopoEE, RodapeInstitucional } from '../design-system/componentes/nav-desktop'
-import { itensTopoEstudante } from './itens-topo-desktop'
+import { RodapeInstitucional } from '../design-system/componentes/nav-desktop'
+import { BarraTopoDesktop } from './pagina-desktop'
 import {
   AreaBanners, BannerOfertasCursos, CabecalhoHomeEE, CartaoNoticiaData, CartaoNotasDesktop, DialogoDetalheAviso, DialogoNoticiasDesktop, ItemBlogDesktop,
   PainelNotificacoesDesktop, TituloSecaoDesktop, WidgetCalendarioEventos, type AtalhoAcesso, type AvisoHome, type EstadoCarga, type EventoDia, type MatriculaHome, type NoticiaDesktop,
 } from '../design-system/componentes/home-desktop'
 import fotoAvatar from '../design-system/ilustracoes/img/avatar-talya.png'
 import fotoNoticia from '../design-system/ilustracoes/img/blog-clube-leitura.png'
-import { MenuMaisOpcoes } from './home-extras'
 import { matriculas as matriculasApp, notas, posts } from './home-estudante-mobile'
 import { ConteudoNotificacoes } from './notificacoes'
 import { rotasEstudante } from './rotas-estudante'
@@ -54,18 +53,11 @@ export function HomeEstudanteDesktop() {
   const semAvisos = status === 'desktop-sem-avisos'
   const cargaGeral: EstadoCarga = status === 'desktop-erro' ? 'erro' : status === 'desktop-carregando' ? 'carregando' : 'ok'
   const [matricula, setMatricula] = useState(matriculas[0].id)
-  const [menu, setMenu] = useState(false)
   const [painel, setPainel] = useState(false)
   const [aviso, setAviso] = useState<{ titulo: string; quando: string; texto?: string } | null>(null)
   // Pop-up de Notícias: abre uma vez por sessão ao entrar na Home; o clique numa notícia reabre na página dela
   const [popup, setPopup] = useState<{ inicial: number; lista: NoticiaDesktop[] } | null>(() => (noticiasJaVistas() || semAvisos ? null : { inicial: 0, lista: noticiasDialogo }))
   const fecharPopup = () => { setPopup(null); try { sessionStorage.setItem(chaveNoticias, '1') } catch { /* sem armazenamento */ } }
-  const ir = (id: string) => {
-    if (id === 'mais') return setMenu(true)
-    if (id === 'notificacoes') return setPainel(true)
-    const rota = (rotasEstudante as Record<string, string>)[id]
-    if (rota) navigate(rota)
-  }
   const abrirAviso = (a: AvisoHome) => {
     if (a.tipo === 'rematricula') return navigate(rotasEstudante.rematriculaEdital)
     setAviso({ titulo: a.titulo, quando: a.data ?? a.tempo, texto: a.texto })
@@ -80,7 +72,7 @@ export function HomeEstudanteDesktop() {
   const estadoEventos: EstadoCarga = status === 'desktop-sem-eventos' ? 'vazio' : cargaGeral
   const estadoNotas: EstadoCarga = status === 'sem-notas' ? 'vazio' : cargaGeral
   return <TelaCheiaDesktop>
-    <NavTopoEE itens={itensTopoEstudante} ativo="inicio" onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)} usuario={{ src: fotoAvatar, onClick: () => navigate(rotasEstudante.perfil) }} />
+    <BarraTopoDesktop ativo="inicio" onNotificacoes={() => setPainel(true)} />
     <CabecalhoHomeEE nome="Seu nome aqui" foto={fotoAvatar} onPerfil={() => navigate(rotasEstudante.perfil)} carregandoMatriculas={cargaGeral === 'carregando'}
       matriculas={semMatricula ? [] : matriculas} matricula={semMatricula ? undefined : matricula} onMatricula={setMatricula}
       atalhos={atalhos} avisos={listaAvisos} onVerTudo={() => setPainel(true)} onAviso={abrirAviso} />
@@ -104,7 +96,6 @@ export function HomeEstudanteDesktop() {
       </div>
     </main>
     <RodapeInstitucional variante="claro" className="mt-8" />
-    <MenuMaisOpcoes key={menu ? 'aberto' : 'fechado'} aberto={menu} onFechar={() => setMenu(false)} />
     <PainelNotificacoesDesktop aberto={painel} onFechar={() => setPainel(false)}>
       <ConteudoNotificacoes semCabecalho semVazio={semAvisos} carregando={cargaGeral === 'carregando'} onConfigurar={() => navigate(rotasEstudante.configNotificacoes)}
         onAbrirAviso={(a) => setAviso({ titulo: a.titulo, quando: a.quando, texto: a.texto })}

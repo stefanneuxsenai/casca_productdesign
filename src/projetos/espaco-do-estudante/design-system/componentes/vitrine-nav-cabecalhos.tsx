@@ -51,7 +51,7 @@ export function VitrineNavDesktop() {
     <Bloco titulo="NavTopoED (Nav_HomeED_Top_Desktop)" nota="barra branca, ativo azul sobre #F2F4F6">
       <Faixa><div className="min-w-[900px]"><NavTopoED itens={itensED} ativo={a3} onSelect={setA3} /></div></Faixa>
     </Bloco>
-    <Bloco titulo="MenuServicos desktop (Nav-Desktop_Menu_Line)" nota="cartão de 520px com os serviços em duas colunas, busca e Em alta">
+    <Bloco titulo="MenuServicos desktop (Mais opções)" nota="diálogo de 705x466 do app real, serviços em duas colunas, busca e Em alta">
       <div className="flex gap-3 rounded-xl bg-white p-4"><BotaoContorno onClick={() => setMenu('lista')}>Abrir menu</BotaoContorno><BotaoContorno onClick={() => setMenu('busca')}>Abrir na pesquisa</BotaoContorno></div>
       <MenuServicos key={menu || 'x'} desktop aberto={!!menu} buscaAtiva={menu === 'busca'} onFechar={() => setMenu(null)} onSelecionar={() => setMenu(null)} servicos={servicos} emAlta={[{ id: 'a', rotulo: 'Atestado de frequências' }, { id: 'b', rotulo: 'Documentos de rematrícula' }]} />
     </Bloco>

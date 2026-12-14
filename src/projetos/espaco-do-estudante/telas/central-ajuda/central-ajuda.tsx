@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { BarraContatoAjuda, CabecalhoCentralAjuda, CabecalhoTopicoAjuda, FolhaRespostaAjuda, ItemPerguntaAjuda, ItemTopicoAjuda, ListaAjuda } from '../../design-system/componentes/central-ajuda'
@@ -36,6 +36,35 @@ export default function CentralAjuda() {
   </>
 }
 
+/** Central de ajuda na gaveta de 692px do Desktop (o app abre "Fale conosco" assim pela barra do topo): tópicos, perguntas
+ *  e busca trocam dentro da gaveta; Voltar fecha. Atendimento e Entrar em contato fecham a gaveta e abrem as telas da área. */
+export function ConteudoCentralAjuda({ onFechar }: { onFechar: () => void }) {
+  const navigate = useNavigate()
+  const [busca, setBusca] = useState('')
+  const [topicoId, setTopicoId] = useState<string>()
+  const [aberta, setAberta] = useState<Aberta>()
+  const naoLidas = totalNaoLidas(useConversas()) > 0
+  const topico = topicosAjuda.find((t) => t.id === topicoId)
+  const resultados = buscarPerguntas(busca)
+  const ir = (rota: string) => { onFechar(); navigate(rota) }
+  return <div className="flex min-h-full flex-1 flex-col bg-[#F2F4F6]">
+    {topico
+      ? <>
+          <CabecalhoTopicoAjuda titulo={topico.titulo} onVoltar={() => setTopicoId(undefined)} />
+          <ListaAjuda>{topico.perguntas.map((q) => <ItemPerguntaAjuda key={q.id} pergunta={q.pergunta} onClick={() => setAberta(q)} />)}</ListaAjuda>
+        </>
+      : <>
+          <CabecalhoCentralAjuda aba="faq" onAba={(a) => a === 'atendimento' && ir(rotasEstudante.atendimento)} busca={busca} onBusca={setBusca} naoLidas={naoLidas} onVoltar={onFechar} />
+          {busca.trim()
+            ? <ListaAjuda vazio={resultados.length ? undefined : 'Nenhuma pergunta encontrada.'}>
+                {resultados.map((q) => <ItemPerguntaAjuda key={`${q.topicoId}-${q.id}`} pergunta={q.pergunta} apoio={q.topico} onClick={() => setAberta({ pergunta: q.pergunta, resposta: q.resposta })} />)}
+              </ListaAjuda>
+            : <ListaAjuda>{topicosAjuda.map((t) => <ItemTopicoAjuda key={t.id} icone={t.icone} titulo={t.titulo} detalhe={t.detalhe} onClick={() => setTopicoId(t.id)} />)}</ListaAjuda>}
+          <div className="sticky bottom-0 mt-auto"><BarraContatoAjuda onClick={() => ir(rotasEstudante.ajudaContato)} /></div>
+        </>}
+    <FolhaRespostaAjuda aberto={!!aberta} pergunta={aberta?.pergunta} resposta={aberta?.resposta} onFechar={() => setAberta(undefined)} />
+  </div>
+}
 /** Perguntas do tópico (Central de ajuda - conta, 49450): voltar sai pela direita para os tópicos. */
 export function CentralAjudaTopico() {
   const navegar = useNavegarComTransicao()

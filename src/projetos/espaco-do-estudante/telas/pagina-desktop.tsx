@@ -1,0 +1,95 @@
+import { useState, type ReactNode } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useProfile } from '@/journey/profile'
+import { cn } from '@/lib/utils'
+import { CabecalhoDesktop } from '../design-system/componentes/cabecalhos'
+import { DialogoDetalheAviso, DialogoNoticiasDesktop, PainelNotificacoesDesktop, type NoticiaDesktop } from '../design-system/componentes/home-desktop'
+import { NavTopoEE, RodapeInstitucional } from '../design-system/componentes/nav-desktop'
+import { SideSheetModal } from '../design-system/componentes/sheets'
+import avatarEstudante from '../design-system/ilustracoes/img/avatar-talya.png'
+import avatarResponsavel from '../design-system/ilustracoes/img/responsavel/avatar-thays.png'
+import fotoNoticia from '../design-system/ilustracoes/img/blog-clube-leitura.png'
+import { ConteudoCentralAjuda } from './central-ajuda/central-ajuda'
+import { MenuMaisOpcoes } from './home-extras'
+import { ConteudoIdentificacao } from './identificacao/identificacao'
+import { itensTopoEstudante, itensTopoResponsavel } from './itens-topo-desktop'
+import { ConteudoNotificacoes } from './notificacoes'
+import { rotasEstudante } from './rotas-estudante'
+import { TelaCheiaDesktop } from './tela-cheia-desktop'
+
+// Base das telas Desktop do Espaço do Estudante, como o app real na web (ui/appbar/tab_navigation.dart e
+// nav_menu_ontap_mixin.dart; relatório .agents/tasks/comparativo-app-real/13-desktop-por-area.md):
+//   BarraTopoDesktop = NavTopoEE do perfil (Estudante ou Responsável) com a navegação do topo inteira:
+//     "Mais opções" abre o diálogo de 705x466 com todos os serviços; Notificações abre a gaveta de 432px;
+//     Central de ajuda (692px) e Identificação estudantil (432px) abrem como gaveta sobre a página atual, pelo topo
+//     ou pelo menu. Enquanto uma gaveta está aberta, o item dela fica marcado no topo (activeDrawerMenuType do app).
+//   PaginaDesktop    = TelaCheiaDesktop + BarraTopoDesktop + coluna central de 692px (maxContentWidth do app) com o
+//     cabeçalho de página (CabecalhoDesktop: voltar circular e título 20/28) + RodapeInstitucional claro.
+type Gaveta = 'notificacoes' | 'ajuda' | 'identificacao'
+const gavetas: string[] = ['notificacoes', 'ajuda', 'identificacao'] satisfies Gaveta[]
+
+/** Barra do topo das telas Desktop. `onNotificacoes`: a tela cuida do painel de notificações (a Home abre o mesmo painel
+ *  pelo "Ver tudo" dos avisos); sem ele, a barra abre o próprio painel. `responsavel`: força a barra do Responsável (Mensagens
+ *  só existe nesse perfil); sem ele, segue o perfil ativo da casca. */
+export function BarraTopoDesktop({ ativo, onNotificacoes, responsavel: forcarResponsavel }: { ativo: string; onNotificacoes?: () => void; responsavel?: boolean }) {
+  const navigate = useNavigate()
+  const perfil = useProfile()
+  const responsavel = forcarResponsavel || perfil === 'Responsável'
+  const [menu, setMenu] = useState(false)
+  const [gaveta, setGaveta] = useState<Gaveta | null>(null)
+  const [aviso, setAviso] = useState<{ titulo: string; quando: string; texto?: string } | null>(null)
+  const [noticia, setNoticia] = useState<NoticiaDesktop | null>(null)
+  const abrirGaveta = (id: string) => {
+    if (!gavetas.includes(id)) return false
+    if (id === 'notificacoes' && onNotificacoes) onNotificacoes()
+    else setGaveta(id as Gaveta)
+    return true
+  }
+  const ir = (id: string) => {
+    if (id === 'mais') return setMenu(true)
+    if (abrirGaveta(id)) return
+    const rota = (rotasEstudante as Record<string, string>)[id]
+    if (rota) navigate(rota)
+  }
+  const fechar = () => setGaveta(null)
+  return <>
+    <NavTopoEE itens={responsavel ? itensTopoResponsavel : itensTopoEstudante} ativo={gaveta ?? ativo} onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)}
+      usuario={{ src: responsavel ? avatarResponsavel : avatarEstudante, onClick: () => navigate(rotasEstudante.perfil) }} />
+    <MenuMaisOpcoes key={menu ? 'aberto' : 'fechado'} desktop aberto={menu} onFechar={() => setMenu(false)} responsavel={responsavel} onDestino={abrirGaveta} />
+    <PainelNotificacoesDesktop aberto={gaveta === 'notificacoes'} onFechar={fechar}>
+      <ConteudoNotificacoes semCabecalho onConfigurar={() => navigate(rotasEstudante.configNotificacoes)}
+        onAbrirAviso={(a) => setAviso({ titulo: a.titulo, quando: a.quando, texto: a.texto })}
+        onAbrirNoticia={(n) => setNoticia({ id: n.id, titulo: n.titulo, data: n.quando, imagem: fotoNoticia })} />
+    </PainelNotificacoesDesktop>
+    <DialogoDetalheAviso aviso={aviso} onFechar={() => setAviso(null)} />
+    {noticia && <DialogoNoticiasDesktop key={noticia.id} aberto noticias={[noticia]} onFechar={() => setNoticia(null)} />}
+    <SideSheetModal aberto={gaveta === 'ajuda'} onFechar={fechar} titulo="Central de ajuda" largura={692} semCabecalho>
+      <ConteudoCentralAjuda onFechar={fechar} />
+    </SideSheetModal>
+    <SideSheetModal aberto={gaveta === 'identificacao'} onFechar={fechar} titulo="Identificação Estudantil" largura={432} semCabecalho>
+      <ConteudoIdentificacao gaveta onVoltar={fechar} />
+    </SideSheetModal>
+  </>
+}
+
+/** Página Desktop de uma área: barra do topo, coluna de 692px com voltar e título, e o rodapé claro. */
+export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = true, className, children }: {
+  /** Item do topo marcado (id de itensTopoEstudante/itensTopoResponsavel). */
+  ativo: string
+  titulo: string
+  onVoltar?: () => void
+  /** Botões à direita do título. */
+  acoes?: ReactNode
+  rodape?: boolean
+  className?: string
+  children: ReactNode
+}) {
+  return <TelaCheiaDesktop className="flex flex-col">
+    <BarraTopoDesktop ativo={ativo} />
+    <main className={cn('mx-auto flex w-[692px] max-w-full flex-1 flex-col gap-4 pt-9 pb-12', className)}>
+      <CabecalhoDesktop titulo={titulo} onVoltar={onVoltar} acoes={acoes} />
+      {children}
+    </main>
+    {rodape && <RodapeInstitucional variante="claro" />}
+  </TelaCheiaDesktop>
+}
