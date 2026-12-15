@@ -14,8 +14,9 @@ export function VitrinePerfil() {
   const [tipo, setTipo] = useState<TipoTelefone>('Celular')
   const [senha, setSenha] = useState('')
   return <div className="flex flex-col gap-6">
-    <Bloco titulo="CabecalhoPerfil e CartaoMatricula" nota="avatar 120px, nome, e-mail e matrículas com copiar (Container_Curso_Matricula)">
+    <Bloco titulo="CabecalhoPerfil e CartaoMatricula" nota="avatar 120px, nome, e-mail e matrículas com copiar (Container_Curso_Matricula); `desktop`: cartão raio 12, foto à esquerda e matrículas uma embaixo da outra (app na web)">
       <div className="w-[360px] overflow-hidden rounded-xl"><CabecalhoPerfil nome="Talya Fernandes" email="talya.fernandes@sc.senai.br" avatar={avatar} matriculas={[{ curso: 'Técnico em Desenvolvimento de Sistemas', numero: '1809590' }, { curso: 'Ensino médio', numero: '1744484' }]} /></div>
+      <div className="mt-3 w-[692px] max-w-full"><CabecalhoPerfil desktop nome="Talya Fernandes" email="talya.fernandes@sc.senai.br" avatar={avatar} matriculas={[{ curso: 'Técnico em Desenvolvimento de Sistemas', numero: '1809590' }, { curso: 'Ensino médio', numero: '1744484' }]} /></div>
     </Bloco>
     <Bloco titulo="GrupoLinks, LinhaInterruptor, InterruptorEduca e FolhaTexto" nota="Button_Link_Profile com ícones #15161F, Switch M3 52×32 e Modal sheet termos de uso">
       <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">

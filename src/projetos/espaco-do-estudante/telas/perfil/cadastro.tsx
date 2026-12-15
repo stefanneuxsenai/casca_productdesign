@@ -2,7 +2,9 @@ import { Button } from '@/components/ui/button'
 import { useState, type ReactNode } from 'react'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useNavigate } from 'react-router-dom'
-import { PageHeader, TelaMobile } from '@/components/wf'
+import { TelaMobile } from '@/components/wf'
+import { EtapaGaveta } from '../etapa-gaveta'
+import Perfil from './perfil'
 import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
@@ -25,16 +27,22 @@ export function TelaCadastro({ titulo, children, rodape }: { titulo: string; chi
   const navegar = useNavegarComTransicao()
   const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(rotasEstudante.perfil, 'sair'))
   const status = useScreenStatus()
+  // App: esqueleto enquanto carrega e erro genérico com "Tente novamente" (estados de preview carregando e erro)
+  const corpo = status === 'carregando'
+    ? <div role="status" aria-label="Carregando" className="flex flex-col gap-4 p-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-12 w-full rounded-lg bg-[#DADBDD]" />)}</div>
+    : status === 'erro'
+      ? <ErroCarregar className="p-8" />
+      : <div className="flex flex-col gap-6 p-4">{children}</div>
+  // Desktop (app: SenaiDialogPageWeb + SenaiHeaderModalSheet desktop): o Perfil ao fundo e o formulário numa gaveta de 500 que
+  // fecha clicando fora, no X ou no Esc; título à esquerda, sem o Voltar
+  if (!modoMobile) return <EtapaGaveta fundo={<Perfil />} voltarPara={rotasEstudante.perfil} titulo={titulo} fecharFora conteudoClassName="bg-white" rodape={rodape}>
+    <div className="flex h-14 items-center pr-14 pl-4"><h2 className="truncate text-base leading-6 !font-bold tracking-[0.15px] !text-[#15161F]">{titulo}</h2></div>
+    {corpo}
+  </EtapaGaveta>
   return <>
-    {!modoMobile && <PageHeader title={titulo} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white" rodape={rodape}>
       <BarraTopoApp titulo={titulo} cor="branca" onVoltar={voltar} />
-      {/* App: esqueleto enquanto carrega e erro genérico com "Tente novamente" (estados de preview carregando e erro) */}
-      {status === 'carregando'
-        ? <div role="status" aria-label="Carregando" className="flex flex-col gap-4 p-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-12 w-full rounded-lg bg-[#DADBDD]" />)}</div>
-        : status === 'erro'
-          ? <ErroCarregar className="p-8" />
-          : <div className="flex flex-col gap-6 p-4">{children}</div>}
+      {corpo}
     </TelaMobile>
   </>
 }

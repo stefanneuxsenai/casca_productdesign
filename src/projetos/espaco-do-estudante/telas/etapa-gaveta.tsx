@@ -9,17 +9,18 @@ import { SideSheetModal } from '../design-system/componentes/sheets'
 // Etapa de um fluxo que o app abre, no Desktop, numa gaveta com navegação própria (endDrawer com Navigator aninhado):
 // Novo requerimento (requests_screen) e Rematrícula (RematriculaScreen.asDrawer). No mobile é a TelaMobile de sempre.
 // No Desktop: a tela de fundo (`fundo`, ex.: a lista) fica atrás e a etapa abre numa gaveta de 500px à direita, que não fecha
-// ao clicar fora; o X no canto e o Esc fecham e voltam para `voltarPara`, guardando o progresso (como o Voltar do mobile).
+// ao clicar fora (`fecharFora` libera, como os formulários do Perfil, SenaiDialogPageWeb); o X no canto e o Esc fecham e voltam
+// para `voltarPara`, guardando o progresso (como o Voltar do mobile).
 // Cada etapa é uma rota: a gaveta só desliza na primeira abertura e as trocas de etapa usam a transição Move in / Move out
 // (./transicao.ts) dentro da gaveta, que leva data-component="tela-mobile". As folhas das etapas abrem empilhadas dentro da
 // gaveta (GavetaFolhas) e os diálogos ficam no meio da tela (ModoDesktop).
 let gavetaAberta = false
-type Props = { fundo: ReactNode; voltarPara: string; titulo: string; conteudoClassName?: string; rodape?: ReactNode; children: ReactNode }
-export function EtapaGaveta({ fundo, voltarPara, titulo, conteudoClassName, rodape, children }: Props) {
+type Props = { fundo: ReactNode; voltarPara: string; titulo: string; fecharFora?: boolean; conteudoClassName?: string; rodape?: ReactNode; children: ReactNode }
+export function EtapaGaveta({ fundo, voltarPara, titulo, fecharFora, conteudoClassName, rodape, children }: Props) {
   if (modoMobile) return <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName={conteudoClassName} rodape={rodape}>{children}</TelaMobile>
-  return <EtapaNaGaveta fundo={fundo} voltarPara={voltarPara} titulo={titulo} conteudoClassName={conteudoClassName} rodape={rodape}>{children}</EtapaNaGaveta>
+  return <EtapaNaGaveta fundo={fundo} voltarPara={voltarPara} titulo={titulo} fecharFora={fecharFora} conteudoClassName={conteudoClassName} rodape={rodape}>{children}</EtapaNaGaveta>
 }
-function EtapaNaGaveta({ fundo, voltarPara, titulo, conteudoClassName, rodape, children }: Props) {
+function EtapaNaGaveta({ fundo, voltarPara, titulo, fecharFora = false, conteudoClassName, rodape, children }: Props) {
   const navigate = useNavigate()
   const [animar] = useState(() => !gavetaAberta)
   const [painel, setPainel] = useState<HTMLElement | null>(null)
@@ -27,7 +28,7 @@ function EtapaNaGaveta({ fundo, voltarPara, titulo, conteudoClassName, rodape, c
   const fechar = () => navigate(voltarPara)
   return <>
     {fundo}
-    <SideSheetModal aberto onFechar={fechar} titulo={titulo} largura={500} fecharFora={false} semCabecalho semEntrada={!animar}>
+    <SideSheetModal aberto onFechar={fechar} titulo={titulo} largura={500} fecharFora={fecharFora} semCabecalho semEntrada={!animar}>
       <ModoDesktop.Provider value>
         <GavetaFolhas.Provider value={painel}>
           <div ref={setPainel} data-component="tela-mobile" className="relative flex h-full flex-col overflow-hidden border-l-2 border-[#E1E7F8] bg-white">
