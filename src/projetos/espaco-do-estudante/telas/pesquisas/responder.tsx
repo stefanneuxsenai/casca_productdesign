@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaPesquisa } from './etapa'
 import { DialogoCentral } from '../../design-system/componentes/assinaturas'
 import { BotaoCheio, BotaoContorno } from '../../design-system/componentes/desempenho-conteudo'
 import { BarraPesquisa, CabecalhoPesquisa, CampoTextoPesquisa, ConclusaoPesquisa, PerguntaEmojis, PerguntaOpcoes, PerguntaTexto, TituloSecaoPesquisa } from '../../design-system/componentes/pesquisas'
@@ -45,8 +44,7 @@ export default function ResponderPesquisa() {
   }, [indice])
   const voltarLista = () => navegar(rotasEstudante.pesquisas, 'sair')
   return <>
-    {!modoMobile && <PageHeader title={tituloTopo(pesquisa)} />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
+    <EtapaPesquisa conteudoClassName="bg-white"
       rodape={<BarraPesquisa progresso={total ? (feitas / total) * 100 : 0} onAnterior={indice > 0 ? () => irPara(indice, 'sair') : undefined}
         proximoDesativado={!completo} onProximo={() => (indice < passos.length - 1 ? irPara(indice + 2, 'entrar') : setEnviar(true))} />}>
       <CabecalhoPesquisa titulo={tituloTopo(pesquisa)} situacao={salvando ? 'Salvando...' : 'Em rascunho'} onVoltar={voltarLista} />
@@ -61,7 +59,6 @@ export default function ResponderPesquisa() {
               : <PerguntaTexto key={q.id} pergunta={q.texto} valor={respostas[q.id] ?? ''} onChange={(v) => marcar(q.id, v)} />)}
         </div>
       </div>
-    </TelaMobile>
     <DialogoCentral aberto={enviar} onFechar={() => setEnviar(false)} titulo="Enviar feedback">
       <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">Você confirma o envio das suas respostas para a pesquisa?</DialogPrimitive.Description>
       <div className="flex flex-col gap-2">
@@ -69,6 +66,7 @@ export default function ResponderPesquisa() {
         <BotaoContorno className="w-full !text-[#D41F1F]" onClick={() => { setEnviar(false); voltarLista() }}>Cancelar</BotaoContorno>
       </div>
     </DialogoCentral>
+    </EtapaPesquisa>
   </>
 }
 
@@ -78,11 +76,10 @@ export function PesquisaConcluida() {
   const [agora] = useState(() => new Date())
   const z = (n: number) => String(n).padStart(2, '0')
   return <>
-    {!modoMobile && <PageHeader title="Pesquisas e Feedback" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white">
+    <EtapaPesquisa conteudoClassName="bg-white">
       <ConclusaoPesquisa titulo="Obrigado(a) pelo feedback!" texto="Sua resposta foi enviada!" resumo="Pesquisas e Feedback"
         linhas={[['Data', `${z(agora.getDate())}/${z(agora.getMonth() + 1)}/${agora.getFullYear()}`], ['Hora', `${z(agora.getHours())}:${z(agora.getMinutes())} horas`]]}
         onSair={() => navegar(rotasEstudante.pesquisas, 'sair', { replace: true })} />
-    </TelaMobile>
+    </EtapaPesquisa>
   </>
 }

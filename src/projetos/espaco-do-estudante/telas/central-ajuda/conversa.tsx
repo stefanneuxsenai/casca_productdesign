@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaAjuda } from './etapa'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { BarraDuvidasTransmissao, BolhaMensagem, CabecalhoConversa, CampoLeitura, CampoMensagem, CartaoResolvido, FeedbackAtendimento, LinhaTempoAtendimento, MarcaConversa } from '../../design-system/componentes/central-ajuda-conversa'
 import { rotasEstudante } from '../rotas-estudante'
@@ -32,8 +31,7 @@ export default function ConversaAjuda() {
   const transmissao = c.tipo === 'transmissao'
   const voltar = () => navegar(rotasEstudante.atendimento, 'sair')
   return <>
-    {!modoMobile && <PageHeader title={`Atendimento · ${c.assunto}`} />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]"
+    <EtapaAjuda conteudoClassName="bg-[#F2F4F6]"
       rodape={transmissao ? <BarraDuvidasTransmissao onClick={() => navegar(rotasEstudante.ajudaContato, 'entrar')} /> : <CampoMensagem onEnviar={(t) => enviarMensagem(c.id, t)} />}>
       <CabecalhoConversa avatar={c.avatarCabecalho} titulo={c.titulo} apoio={apoioCabecalho(c)} onVoltar={voltar} onDetalhes={transmissao ? undefined : () => navegar(`${rotasEstudante.atendimentoDetalhes}?id=${c.id}`, 'entrar')} />
       <div className="relative -mt-4 flex flex-col gap-4 rounded-t-2xl bg-[#F2F4F6] p-4">
@@ -45,8 +43,8 @@ export default function ConversaAjuda() {
         {(c.status === 'resolvida' || c.resposta === 'sim') && <CartaoResolvido resposta={c.resposta} onSim={() => setFeedback(true)} onNao={() => marcarNaoResolvido(c.id)} />}
         <div ref={fim} />
       </div>
-    </TelaMobile>
     <FeedbackAtendimento aberto={feedback} onFechar={() => setFeedback(false)} onEnviar={(n, t) => { enviarFeedback(c.id, n, t); setFeedback(false) }} />
+    </EtapaAjuda>
   </>
 }
 /** Detalhes do atendimento (49505…): status da conversa em linha do tempo, assunto, setor e a mensagem inicial. */
@@ -55,8 +53,7 @@ export function DetalhesConversa() {
   const c = useConversaDaRota()
   if (!c) return null
   return <>
-    {!modoMobile && <PageHeader title="Detalhes do atendimento" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white">
+    <EtapaAjuda conteudoClassName="bg-white">
       <BarraTopoApp titulo="Detalhes do atendimento" cor="branca" onVoltar={() => navegar(`${rotasEstudante.atendimentoConversa}?id=${c.id}`, 'sair')} />
       <div className="flex flex-col gap-3 p-4">
         <LinhaTempoAtendimento etapas={c.etapas} />
@@ -64,6 +61,6 @@ export function DetalhesConversa() {
         <CampoLeitura rotulo="Setor*" valor={c.setor} />
         <CampoLeitura rotulo="Mensagem" valor={c.mensagemInicial} alto />
       </div>
-    </TelaMobile>
+    </EtapaAjuda>
   </>
 }

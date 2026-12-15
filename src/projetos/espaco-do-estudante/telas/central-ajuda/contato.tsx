@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaAjuda } from './etapa'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { useProfile } from '@/journey/profile'
 import { AnexoContato, BarraEnviarAjuda, CampoSelecaoAjuda, FolhaSelecaoMatricula, ItemMenuAjuda, LinhaOutrosAjuda, MenuSelecaoAjuda, type ArquivoContato, type MatriculaAjuda } from '../../design-system/componentes/central-ajuda-contato'
@@ -43,8 +42,7 @@ export default function ContatoAjuda() {
     navegar(rotasEstudante.ajudaContatoConcluido, 'entrar', { replace: true, state: { setor } })
   }
   return <>
-    {!modoMobile && <PageHeader title="Entrar em contato" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white" rodape={<BarraEnviarAjuda onEnviar={enviar} desativado={!completo} />}>
+    <EtapaAjuda conteudoClassName="bg-white" rodape={<BarraEnviarAjuda onEnviar={enviar} desativado={!completo} />}>
       <BarraTopoApp titulo="Entrar em contato" cor="branca" onVoltar={voltar} />
       <div className="flex flex-col gap-4 p-4">
         {comPerfil && <MenuSelecaoAjuda rotulo="Perfil para atendimento" valor={perfil?.nome}>
@@ -63,8 +61,8 @@ export default function ContatoAjuda() {
         <CampoTextoPesquisa rotulo="Mensagem" placeholder="Mensagem" valor={mensagem} onChange={setMensagem} />
         <AnexoContato arquivos={anexos} onChange={setAnexos} />
       </div>
-    </TelaMobile>
     <FolhaSelecaoMatricula aberto={folha} onFechar={() => setFolha(false)} matriculas={matriculas} rotulo={inscricao ? 'Seleção de inscrição' : 'Seleção de matrícula'} onEscolher={(m) => { setMatricula(m); setFolha(false) }} />
+    </EtapaAjuda>
   </>
 }
 
@@ -75,12 +73,11 @@ export function ContatoConcluido() {
   const [agora] = useState(() => new Date())
   const z = (n: number) => String(n).padStart(2, '0')
   return <>
-    {!modoMobile && <PageHeader title="Entrar em contato" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white">
+    <EtapaAjuda conteudoClassName="bg-white">
       <div className="px-4 pt-1 pb-2 text-center text-base leading-6 font-bold text-[#15161F]">Entrar em contato</div>
       <ConclusaoPesquisa ilustracao="email" tamanhoIlustracao={214} titulo="Mensagem enviada com sucesso!" texto="Para acompanhar, acesse a Central de Ajuda, na aba Atendimento e Suporte." resumo="Entrar em contato"
         linhas={[['Data', `${z(agora.getDate())}/${z(agora.getMonth() + 1)}/${agora.getFullYear()}`], ['Hora', `${z(agora.getHours())}:${z(agora.getMinutes())} horas`], ['Setor selecionado', setor]]}
         onSair={() => navegar(rotasEstudante.atendimento, 'entrar', { replace: true })} />
-    </TelaMobile>
+    </EtapaAjuda>
   </>
 }

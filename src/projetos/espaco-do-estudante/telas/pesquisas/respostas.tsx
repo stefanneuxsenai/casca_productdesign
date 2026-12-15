@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { PageHeader, TelaMobile } from '@/components/wf'
+import { TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { VisualizadorArquivo } from '../../design-system/componentes/documentos'
 import { CartaoRespostaFeedback } from '../../design-system/componentes/pesquisas'
 import resultados from '../../design-system/ilustracoes/img/pesquisas/resultados.svg'
 import { rotasEstudante } from '../rotas-estudante'
+import { PaginaDesktop } from '../pagina-desktop'
 import { useNavegarComTransicao } from '../transicao'
 import { pesquisas } from './dados'
 
@@ -31,15 +32,17 @@ export default function RespostasFeedback() {
   const [abertos, setAbertos] = useState<string[]>(['andre'])
   const [arquivo, setArquivo] = useState(false)
   const alternar = (id: string) => setAbertos((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]))
+  const voltar = () => navegar(rotasEstudante.pesquisas, 'sair')
+  const lista = respostas.map((r) => <CartaoRespostaFeedback key={r.id} nome={r.nome} data={r.data} texto={r.texto} anexo={r.anexo}
+    aberto={abertos.includes(r.id)} onAlternar={() => alternar(r.id)} onAnexo={() => setArquivo(true)} />)
+  const visualizador = <VisualizadorArquivo arquivo={arquivo ? { titulo: 'Resultados', imagem: resultados, nomeDownload: 'Resultados.svg' } : undefined} onFechar={() => setArquivo(false)} ajuste="contain" />
+  // Desktop (app: survey_feedback_screen, acordeão em 692)
+  if (!modoMobile) return <PaginaDesktop ativo="pesquisas" titulo={pesquisa.titulo} onVoltar={voltar}>{lista}{visualizador}</PaginaDesktop>
   return <>
-    {!modoMobile && <PageHeader title={`${pesquisa.titulo} · respostas`} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
-      <BarraTopoApp titulo={pesquisa.titulo} cor="branca" onVoltar={() => navegar(rotasEstudante.pesquisas, 'sair')} />
-      <div className="flex flex-col gap-4 p-4">
-        {respostas.map((r) => <CartaoRespostaFeedback key={r.id} nome={r.nome} data={r.data} texto={r.texto} anexo={r.anexo}
-          aberto={abertos.includes(r.id)} onAlternar={() => alternar(r.id)} onAnexo={() => setArquivo(true)} />)}
-      </div>
+      <BarraTopoApp titulo={pesquisa.titulo} cor="branca" onVoltar={voltar} />
+      <div className="flex flex-col gap-4 p-4">{lista}</div>
     </TelaMobile>
-    <VisualizadorArquivo arquivo={arquivo ? { titulo: 'Resultados', imagem: resultados, nomeDownload: 'Resultados.svg' } : undefined} onFechar={() => setArquivo(false)} ajuste="contain" />
+    {visualizador}
   </>
 }

@@ -1,0 +1,11 @@
+import type { ReactNode } from 'react'
+import { EtapaGaveta } from '../etapa-gaveta'
+import HomeInicio from '../home-inicio'
+import { rotasEstudante } from '../rotas-estudante'
+// Telas da Central de ajuda (FAQ, tópico, Entrar em contato, Atendimento e Suporte, conversa e detalhes): TelaMobile no mobile;
+// no Desktop, gaveta de 692 que fecha clicando fora, como o "Fale conosco" do app na web (nav_menu_ontap_mixin → endDrawer com
+// Navigator). Aberta pela rota, a Home fica ao fundo; pela barra do topo, o FAQ abre sobre a página atual (BarraTopoDesktop) e as
+// telas seguintes continuam nesta gaveta. Sem o X do canto: o topo das telas já tem Voltar e um item à direita. Ver ../etapa-gaveta.tsx.
+export function EtapaAjuda(props: { conteudoClassName?: string; rodape?: ReactNode; children: ReactNode }) {
+  return <EtapaGaveta fundo={<HomeInicio fundo />} voltarPara={rotasEstudante.inicio} titulo="Central de ajuda" largura={692} fecharFora semFechar {...props} />
+}

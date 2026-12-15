@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaAjuda } from './etapa'
 import { BarraContatoAjuda, CabecalhoCentralAjuda } from '../../design-system/componentes/central-ajuda'
 import { FiltroConversas, ItemConversa } from '../../design-system/componentes/central-ajuda-conversa'
 import { rotasEstudante } from '../rotas-estudante'
@@ -19,14 +18,13 @@ export default function AtendimentoAjuda() {
   const lista = filtrarConversas(todas, filtro, naoLidas, busca)
   const filtrando = filtro !== 'todas' || naoLidas || busca.trim().length > 0
   return <>
-    {!modoMobile && <PageHeader title="Central de ajuda · Atendimento" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white" rodape={<BarraContatoAjuda onClick={() => navegar(rotasEstudante.ajudaContato, 'entrar')} />}>
+    <EtapaAjuda conteudoClassName="bg-white" rodape={<BarraContatoAjuda onClick={() => navegar(rotasEstudante.ajudaContato, 'entrar')} />}>
       <CabecalhoCentralAjuda aba="atendimento" onAba={(a) => a === 'faq' && navegar(rotasEstudante.ajuda)} busca={busca} onBusca={setBusca} naoLidas={totalNaoLidas(todas) > 0} onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
       <FiltroConversas rotulo={filtrosLista.find((f) => f.id === filtro)?.rotulo ?? 'Todas conversas'} opcoes={filtrosLista} valor={filtro} onValor={(v) => setFiltro(v as FiltroLista)} naoLidas={naoLidas} onNaoLidas={setNaoLidas} />
       <p className="px-4 pt-1 pb-2 text-xs leading-4 font-medium tracking-[0.5px] text-[#444655]">CONVERSAS <span className="ml-1 font-normal">{lista.length}</span></p>
       {lista.length === 0
         ? <p className="px-4 py-8 text-center text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">{filtrando ? 'Nenhuma conversa encontrada.' : 'Você ainda não tem conversas.'}</p>
         : <div>{lista.map((c) => <ItemConversa key={c.id} avatar={c.avatarLista} titulo={c.assunto} detalhe={c.tipo === 'transmissao' ? `#${c.numero}` : `#${c.numero} • ${c.setor}`} naoLidas={c.naoLidas} quando={c.quando} resolvida={c.status === 'resolvida'} onClick={() => navegar(`${rotasEstudante.atendimentoConversa}?id=${c.id}`, 'entrar')} />)}</div>}
-    </TelaMobile>
+    </EtapaAjuda>
   </>
 }

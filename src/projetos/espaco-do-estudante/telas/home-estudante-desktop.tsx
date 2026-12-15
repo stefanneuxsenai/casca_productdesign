@@ -45,7 +45,7 @@ const eventos: EventoDia[] = [
 const blog = 'https://blog.sesisenai.org.br/'
 const chaveNoticias = storageKey('home-desktop:noticias-vistas')
 const noticiasJaVistas = () => { try { return sessionStorage.getItem(chaveNoticias) === '1' } catch { return true } }
-export function HomeEstudanteDesktop() {
+export function HomeEstudanteDesktop({ semPopup }: { semPopup?: boolean } = {}) {
   const navigate = useNavigate()
   const navegar = useNavegarComTransicao()
   const status = useScreenStatus()
@@ -56,7 +56,7 @@ export function HomeEstudanteDesktop() {
   const [painel, setPainel] = useState(false)
   const [aviso, setAviso] = useState<{ titulo: string; quando: string; texto?: string } | null>(null)
   // Pop-up de Notícias: abre uma vez por sessão ao entrar na Home; o clique numa notícia reabre na página dela
-  const [popup, setPopup] = useState<{ inicial: number; lista: NoticiaDesktop[] } | null>(() => (noticiasJaVistas() || semAvisos ? null : { inicial: 0, lista: noticiasDialogo }))
+  const [popup, setPopup] = useState<{ inicial: number; lista: NoticiaDesktop[] } | null>(() => (semPopup || noticiasJaVistas() || semAvisos ? null : { inicial: 0, lista: noticiasDialogo }))
   const fecharPopup = () => { setPopup(null); try { sessionStorage.setItem(chaveNoticias, '1') } catch { /* sem armazenamento */ } }
   const abrirAviso = (a: AvisoHome) => {
     if (a.tipo === 'rematricula') return navigate(rotasEstudante.rematriculaEdital)
