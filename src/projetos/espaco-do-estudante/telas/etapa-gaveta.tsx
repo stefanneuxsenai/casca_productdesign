@@ -5,7 +5,7 @@ import { TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { cn } from '@/lib/utils'
 import { GavetaFolhas, ModoDesktop } from '../design-system/componentes/modo-desktop'
-import { SideSheetModal } from '../design-system/componentes/sheets'
+import { SideSheetModal, type LarguraGaveta } from '../design-system/componentes/sheets'
 // Etapa de um fluxo que o app abre, no Desktop, numa gaveta com navegação própria (endDrawer com Navigator aninhado):
 // Novo requerimento (requests_screen) e Rematrícula (RematriculaScreen.asDrawer). No mobile é a TelaMobile de sempre.
 // No Desktop: a tela de fundo (`fundo`, ex.: a lista) fica atrás e a etapa abre numa gaveta de 500px à direita, que não fecha
@@ -15,12 +15,12 @@ import { SideSheetModal } from '../design-system/componentes/sheets'
 // (./transicao.ts) dentro da gaveta, que leva data-component="tela-mobile". As folhas das etapas abrem empilhadas dentro da
 // gaveta (GavetaFolhas) e os diálogos ficam no meio da tela (ModoDesktop).
 let gavetaAberta = false
-type Props = { fundo: ReactNode; voltarPara: string; titulo: string; fecharFora?: boolean; conteudoClassName?: string; rodape?: ReactNode; children: ReactNode }
-export function EtapaGaveta({ fundo, voltarPara, titulo, fecharFora, conteudoClassName, rodape, children }: Props) {
+type Props = { fundo: ReactNode; voltarPara: string; titulo: string; fecharFora?: boolean; /** Padrão 500; 600 no documento da assinatura. */ largura?: LarguraGaveta; /** Sem o X do canto (a etapa já tem o próprio fechar). */ semFechar?: boolean; conteudoClassName?: string; rodape?: ReactNode; children: ReactNode }
+export function EtapaGaveta({ fundo, voltarPara, titulo, fecharFora, largura, semFechar, conteudoClassName, rodape, children }: Props) {
   if (modoMobile) return <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName={conteudoClassName} rodape={rodape}>{children}</TelaMobile>
-  return <EtapaNaGaveta fundo={fundo} voltarPara={voltarPara} titulo={titulo} fecharFora={fecharFora} conteudoClassName={conteudoClassName} rodape={rodape}>{children}</EtapaNaGaveta>
+  return <EtapaNaGaveta fundo={fundo} voltarPara={voltarPara} titulo={titulo} fecharFora={fecharFora} largura={largura} semFechar={semFechar} conteudoClassName={conteudoClassName} rodape={rodape}>{children}</EtapaNaGaveta>
 }
-function EtapaNaGaveta({ fundo, voltarPara, titulo, fecharFora = false, conteudoClassName, rodape, children }: Props) {
+function EtapaNaGaveta({ fundo, voltarPara, titulo, fecharFora = false, largura = 500, semFechar, conteudoClassName, rodape, children }: Props) {
   const navigate = useNavigate()
   const [animar] = useState(() => !gavetaAberta)
   const [painel, setPainel] = useState<HTMLElement | null>(null)
@@ -28,14 +28,14 @@ function EtapaNaGaveta({ fundo, voltarPara, titulo, fecharFora = false, conteudo
   const fechar = () => navigate(voltarPara)
   return <>
     {fundo}
-    <SideSheetModal aberto onFechar={fechar} titulo={titulo} largura={500} fecharFora={fecharFora} semCabecalho semEntrada={!animar}>
+    <SideSheetModal aberto onFechar={fechar} titulo={titulo} largura={largura} fecharFora={fecharFora} semCabecalho semEntrada={!animar}>
       <ModoDesktop.Provider value>
         <GavetaFolhas.Provider value={painel}>
           <div ref={setPainel} data-component="tela-mobile" className="relative flex h-full flex-col overflow-hidden border-l-2 border-[#E1E7F8] bg-white">
             <div className={cn('min-h-0 flex-1 overflow-y-auto', conteudoClassName)}>{children}</div>
             {rodape && <div className="shrink-0">{rodape}</div>}
             {/* App (rematricula_screen com isXl, HeaderModalSheetWidget): fechar no canto da gaveta */}
-            <button type="button" aria-label="Fechar" onClick={fechar} className="absolute top-2 right-2 z-20 grid size-10 place-items-center rounded-full text-[#444655] hover:bg-[#15161F]/[0.08]"><IconFechar className="size-6" aria-hidden /></button>
+            {!semFechar && <button type="button" aria-label="Fechar" onClick={fechar} className="absolute top-2 right-2 z-20 grid size-10 place-items-center rounded-full text-[#444655] hover:bg-[#15161F]/[0.08]"><IconFechar className="size-6" aria-hidden /></button>}
           </div>
         </GavetaFolhas.Provider>
       </ModoDesktop.Provider>

@@ -6,6 +6,9 @@ import { useScreenStatus } from '@/hooks/use-screen-status'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { CartaoArquivo, CartaoPasta, VisualizadorArquivo } from '../../design-system/componentes/documentos'
 import { CabecalhoTela } from '../../design-system/componentes/pendencias'
+import { CartaoPastaColapsavel } from '../../design-system/componentes/cards-gerais'
+import iconePasta from '../../design-system/ilustracoes/img/documentos/pasta.svg'
+import { PaginaDesktop } from '../pagina-desktop'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import iconeDocumentos from '../../design-system/ilustracoes/img/documentos/documentos.svg'
 import { rotasEstudante } from '../rotas-estudante'
@@ -20,6 +23,7 @@ export default function Documentos() {
   const navegar = useNavegarComTransicao()
   const vazio = useScreenStatus() === 'vazio'
   const pastas = vazio ? [] : pastasDocumentos
+  if (!modoMobile) return <DocumentosDesktop />
   return <>
     {!modoMobile && <PageHeader title="Documentos" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
@@ -43,6 +47,7 @@ export function DocumentosPasta() {
   const pasta = pastasDocumentos.find((p) => p.id === params.get('pasta')) ?? pastasDocumentos[0]
   const [aberto, setAberto] = useState<ArquivoDocumento>()
   const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(rotasEstudante.documentos, 'sair'))
+  if (!modoMobile) return <DocumentosDesktop pastaInicial={pasta.id} />
   return <>
     {!modoMobile && <PageHeader title={`Documentos · ${pasta.titulo}`} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
@@ -53,4 +58,26 @@ export function DocumentosPasta() {
     </TelaMobile>
     <VisualizadorArquivo arquivo={aberto && { titulo: aberto.tituloVisualizador, imagem: aberto.imagem, nomeDownload: `${aberto.titulo}.png` }} onFechar={() => setAberto(undefined)} />
   </>
+}
+
+/** Desktop (app: documents_screen/folders `_buildContentWeb`): página "Documentos" com as pastas em acordeão em 692; a pasta abre
+ *  os arquivos ali mesmo (DocumentAccordion). `/documentos/pasta?pasta=` abre a página com aquela pasta aberta. */
+function DocumentosDesktop({ pastaInicial }: { pastaInicial?: string }) {
+  const navegar = useNavegarComTransicao()
+  const vazio = useScreenStatus() === 'vazio'
+  const pastas = vazio ? [] : pastasDocumentos
+  const [abertas, setAbertas] = useState<string[]>(pastaInicial ? [pastaInicial] : [])
+  const [aberto, setAberto] = useState<ArquivoDocumento>()
+  const alternar = (id: string) => setAbertas((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]))
+  return <PaginaDesktop ativo="documentos" titulo="Documentos" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
+    <p className="-mt-2 text-sm leading-5 tracking-[0.25px] text-[#444655]">Acesse os documentos disponibilizados pela instituição</p>
+    <FaixaContexto />
+    {pastas.length
+      ? <div className="flex flex-col gap-2">{pastas.map((p) => <CartaoPastaColapsavel key={p.id} aberto={abertas.includes(p.id)} onAlternar={() => alternar(p.id)}
+          pasta={<span className="flex items-center gap-4"><img src={iconePasta} alt="" className="h-8 w-10" /><span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{p.titulo}</span></span>}>
+          {p.arquivos.map((a) => <CartaoArquivo key={a.id} titulo={a.titulo} data={a.data} tamanho={a.tamanho} onClick={() => setAberto(a)} />)}
+        </CartaoPastaColapsavel>)}</div>
+      : <div className="flex flex-col items-center gap-4 p-8"><Ilustracao nome="vazio-arquivo" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum documento disponível</p></div>}
+    <VisualizadorArquivo arquivo={aberto && { titulo: aberto.tituloVisualizador, imagem: aberto.imagem, nomeDownload: `${aberto.titulo}.png` }} onFechar={() => setAberto(undefined)} />
+  </PaginaDesktop>
 }
