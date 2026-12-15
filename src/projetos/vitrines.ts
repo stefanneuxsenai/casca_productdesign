@@ -32,6 +32,9 @@ import { VitrineQuadroHorarios } from './espaco-do-estudante/design-system/compo
 import { VitrineMensagens } from './espaco-do-estudante/design-system/componentes/vitrine-mensagens'
 import { VitrineAcesso } from './espaco-do-estudante/design-system/componentes/vitrine-acesso'
 import { VitrineErros } from './espaco-do-estudante/design-system/componentes/vitrine-erros'
+import { VitrineRequerimentos } from './espaco-do-estudante/design-system/componentes/vitrine-requerimentos'
+import { VitrineRematricula } from './espaco-do-estudante/design-system/componentes/vitrine-rematricula'
+import { VitrineDependentes } from './espaco-do-estudante/design-system/componentes/vitrine-dependentes'
 
 import { VitrineComposicoesSmartlab, VitrineSenaiComponentes, VitrineSenaiFundamentos } from './smartlab/design-system/vitrine-smartlab'
 export type SecaoVitrine = { id: string; titulo: string; nota?: string; Componente: ComponentType }
@@ -54,6 +57,9 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'quadro-educaui', titulo: 'Quadro de horário e identificação', nota: 'Figma: ↳ Cards → Cards - Conjunto (Group_Home_Calendar_ID_Mobile, Card_Calendar_Widget_Date_Event, Card_ID_Widget)', Componente: VitrineQuadro },
     { id: 'desempenho-educaui', titulo: 'Desempenho', nota: 'Figma ↳ Estudante › Desempenho: Top_App_Bar Tipo=11, Card_Course_Type_Status, Header_Course_Performance, Primary tabs, Modal sheet - Período, Modal - Período', Componente: VitrineDesempenho },
     { id: 'financeiro-educaui', titulo: 'Financeiro', nota: 'Figma ↳ Estudante › Financeiro - NOVO: Card_Payment_Finance, Resumo, Alert_Action, Checkboxes, Tooltip', Componente: VitrineFinanceiro },
+    { id: 'requerimentos-educaui', titulo: 'Requerimentos', nota: 'Figma ↳ Estudante › Requerimento - NOVO e app na web: busca, cartão, cabeçalho mobile e desktop, seções do detalhe, campos dos serviços, folhas e diálogos', Componente: VitrineRequerimentos },
+    { id: 'rematricula-educaui', titulo: 'Rematrícula', nota: 'Figma ↳ Estudante › Rematrícula e app na web: edital mobile e desktop, seções do resumo (em colunas no desktop), etapas e diálogos', Componente: VitrineRematricula },
+    { id: 'dependentes-educaui', titulo: 'Meus dependentes', nota: 'Figma ↳ Responsável › Meus dependentes e app na web: hub, Mais opções em grade, registros, responsáveis autorizados e DialogoExcluir mobile e desktop', Componente: VitrineDependentes },
     { id: 'perfil-educaui', titulo: 'Perfil', nota: 'Figma ↳ Estudante › Perfil: cabeçalho, Container_Curso_Matricula, Button_Link_Profile, Switch, Modal sheet termos de uso', Componente: VitrinePerfil },
     { id: 'pendencias-educaui', titulo: 'Pendência de Documentação', nota: 'Figma ↳ Estudante › Pendência de Documentação - NOVO: Header_Destaque_Tela, Card_Course_Type_Status, List_UC_Item_Info', Componente: VitrinePendencias },
     { id: 'documentos-educaui', titulo: 'Documentos e Certificados', nota: 'Figma ↳ Estudante › Documentos e Certificados: Card_File_Folder, Card_Arquivo_Date_Size, seletor do curso, ModalView_Image_File_Types', Componente: VitrineDocumentos },
