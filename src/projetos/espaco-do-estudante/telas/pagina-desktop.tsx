@@ -74,7 +74,7 @@ export function BarraTopoDesktop({ ativo, onNotificacoes, responsavel: forcarRes
 }
 
 /** Página Desktop de uma área: barra do topo, coluna de 692px com voltar e título, e o rodapé claro. */
-export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = true, comportamentoApp = true, className, children }: {
+export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = true, comportamentoApp = true, largura = 692, className, children }: {
   /** Item do topo marcado (id de itensTopoEstudante/itensTopoResponsavel). */
   ativo: string
   titulo: string
@@ -85,12 +85,14 @@ export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = true, c
   /** Liga o comportamento Desktop do app nos componentes de dentro (ModoDesktop: folhas viram diálogo, abas mudam).
    *  Desligado nas telas que vieram do Figma Desktop (Avaliação por competência). */
   comportamentoApp?: boolean
+  /** Largura da coluna: 692 (maxContentWidth do app) ou 900 (Quadro de horários). */
+  largura?: 692 | 900
   className?: string
   children: ReactNode
 }) {
   return <ModoDesktop.Provider value={comportamentoApp}><TelaCheiaDesktop className="flex flex-col">
     <BarraTopoDesktop ativo={ativo} />
-    <main className={cn('mx-auto flex w-[692px] max-w-full flex-1 flex-col gap-4 pt-9 pb-12', className)}>
+    <main className={cn('mx-auto flex max-w-full flex-1 flex-col gap-4 pt-9 pb-12', largura === 900 ? 'w-[900px]' : 'w-[692px]', className)}>
       <CabecalhoDesktop titulo={titulo} onVoltar={onVoltar} acoes={acoes} />
       {children}
     </main>

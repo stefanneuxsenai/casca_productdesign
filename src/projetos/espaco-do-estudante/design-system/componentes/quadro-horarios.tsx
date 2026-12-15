@@ -219,7 +219,87 @@ export function CalendarioMes({ mes, selecionado, hoje, eventosDoDia, onMes, onS
     </div>)}
   </div>
 }
-// Cursos em exibição (96862:7827): "Selecionar tudo" e "Limpar" (deixa só o primeiro curso, pois sempre há um selecionado)
+// ── Desktop (app na web, schedule_screen com isXl) ──
+//   GradeSemanaQuadro = schedule_widget_weekly_daily no Desktop: coluna de horas (06:00–23:00, 64px por hora) e 7 colunas Dom a Sáb;
+//                       cabeçalho com o dia e a data (hoje em pílula na cor do perfil), linha vermelha da hora atual na coluna de hoje,
+//                       aulas em cartões compactos na cor da aula (schedule_item_widget: texto 10/12, UC em até 2 linhas, marca de
+//                       prova) e "Sem aula" no dia vazio.
+//   GradeMesQuadro    = ScheduleWidgetMonthly (só no Desktop): grade do mês com as aulas do dia em chips de uma linha e "+N".
+//   MenuCursosQuadro  = schedule_enrollment_selector_widget no Desktop: "Cursos" abre um menu suspenso com as caixas de seleção.
+const abrevDias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
+const PPH = 64
+export function GradeSemanaQuadro({ dias, hoje, agora, onAula }: { dias: { data: Date; aulas: AulaQuadro[] }[]; hoje: Date; agora?: number; onAula?: (a: AulaQuadro) => void }) {
+  const horas = Array.from({ length: 18 }, (_, i) => i + 6)
+  const y = (min: number) => ((min - 360) / 60) * PPH
+  const altura = y(23 * 60) + 16
+  return <section aria-label="Semana" className="overflow-hidden rounded-2xl bg-white">
+    <div className="grid grid-cols-[56px_repeat(7,minmax(0,1fr))] border-b border-[#E1E7F8]">
+      <span />
+      {dias.map((d, i) => { const ehHoje = mesmaData(d.data, hoje); return <div key={i} className="flex flex-col items-center gap-1 py-2 text-xs leading-4 tracking-[0.4px] text-[#444655]">
+        <span>{abrevDias[d.data.getDay()]}</span>
+        <span className={cn('grid size-8 place-items-center rounded-full text-base leading-6 font-bold', ehHoje ? 'bg-[var(--edu-p-600)] text-white' : 'text-[#15161F]')}>{d.data.getDate()}</span>
+      </div> })}
+    </div>
+    <div className="relative grid grid-cols-[56px_repeat(7,minmax(0,1fr))]" style={{ height: altura }}>
+      {horas.map((h) => <Fragment key={h}>
+        <span style={{ top: y(h * 60) + 2 }} className="absolute left-2 text-xs leading-4 tracking-[0.4px] text-[#444655]">{`${String(h).padStart(2, '0')}:00`}</span>
+        <span aria-hidden style={{ top: y(h * 60) + 8 }} className="absolute right-0 left-14 h-px bg-[#E1E7F8]" />
+      </Fragment>)}
+      <span />
+      {dias.map((d, i) => { const ehHoje = mesmaData(d.data, hoje); return <div key={i} className="relative border-l border-[#E1E7F8]">
+        {d.aulas.length === 0 && <span className="absolute inset-x-1 top-3 rounded-lg bg-[#F2F4F6] px-1 py-2 text-center text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">Sem aula</span>}
+        {d.aulas.map((a) => { const ini = minutos(a.inicio), fim = minutos(a.fim); return <button key={a.id} type="button" onClick={() => onAula?.(a)} style={{ top: y(ini) + 9, height: Math.max(y(fim) - y(ini) - 2, 56) }}
+          aria-label={`${a.titulo}, ${a.inicio} às ${a.fim}`} className={cn('absolute inset-x-1 flex flex-col overflow-hidden rounded-md px-1.5 py-1 text-left shadow-[0_0_0_1px_#FFFFFF] text-white hover:brightness-95', coresAula[a.cor])}>
+          <span className="flex items-center justify-between gap-1 text-[10px] leading-3 font-bold"><span>{a.inicio} - {a.fim}</span>{a.tipo === 'avaliacao' && <span className="rounded bg-white/25 px-1">Prova</span>}</span>
+          <span className="line-clamp-2 text-[10px] leading-3 font-bold">{a.titulo.replace(/^UC: /, '')}</span>
+          <span className="truncate text-[10px] leading-3">{a.sala}</span>
+        </button> })}
+        {ehHoje && agora !== undefined && agora >= 360 && <span aria-label="Hora atual" style={{ top: y(agora) + 8 }} className="pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-[#D41F1F] before:absolute before:-top-1 before:-left-1 before:size-2.5 before:rounded-full before:bg-[#D41F1F]" />}
+      </div> })}
+    </div>
+  </section>
+}
+export function GradeMesQuadro({ mes, hoje, aulasDoDia, onDia }: { mes: Date; hoje: Date; aulasDoDia: (d: Date) => AulaQuadro[]; onDia?: (d: Date) => void }) {
+  const ano = mes.getFullYear(), m = mes.getMonth()
+  const vazios = new Date(ano, m, 1).getDay()
+  const total = new Date(ano, m + 1, 0).getDate()
+  const celulas = Array.from({ length: Math.ceil((vazios + total) / 7) * 7 }, (_, i) => { const n = i - vazios + 1; return n >= 1 && n <= total ? new Date(ano, m, n) : undefined })
+  return <section aria-label={`${nomesMes[m]} de ${ano}`} className="overflow-hidden rounded-2xl bg-white">
+    <div className="grid grid-cols-7 border-b border-[#E1E7F8] text-center text-xs leading-4 font-bold tracking-[0.4px]">{abrevDias.map((n, i) => <span key={n} className={cn('py-2', i === 0 || i === 6 ? 'text-[#8B8B97]' : 'text-[#15161F]')}>{n}</span>)}</div>
+    <div className="grid grid-cols-7">
+      {celulas.map((d, i) => {
+        if (!d) return <span key={i} className="min-h-[112px] border-r border-b border-[#E1E7F8] bg-[#F8FAFC]" />
+        const aulas = aulasDoDia(d)
+        return <button key={i} type="button" onClick={() => onDia?.(d)} aria-label={`${d.getDate()} de ${nomesMes[m]}, ${aulas.length} aulas`} className="flex min-h-[112px] min-w-0 flex-col gap-1 border-r border-b border-[#E1E7F8] p-1.5 text-left hover:bg-[#F8FAFC]">
+          <span className={cn('grid size-6 place-items-center rounded-full text-xs leading-4 font-bold', mesmaData(d, hoje) ? 'bg-[var(--edu-p-600)] text-white' : 'text-[#15161F]')}>{d.getDate()}</span>
+          {aulas.slice(0, 3).map((a) => <span key={a.id} className={cn('truncate rounded px-1 text-[10px] leading-4 text-white', coresAula[a.cor])}>{a.inicio} {a.titulo.replace(/^UC: /, '')}</span>)}
+          {aulas.length > 3 && <span className="text-[10px] leading-4 text-[#8B8B97]">+{aulas.length - 3}</span>}
+        </button>
+      })}
+    </div>
+  </section>
+}
+export function MenuCursosQuadro({ cursos, selecionados, onChange }: { cursos: { id: string; titulo: string; apoio: string }[]; selecionados: string[]; onChange: (ids: string[]) => void }) {
+  const todos = selecionados.length === cursos.length
+  return <Popover.Root>
+    <Popover.Trigger className="flex h-8 items-center gap-1 rounded-full border border-[#757687] bg-white px-3 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]"><IconCursos className="size-[18px]" aria-hidden />Cursos<IconSeta className="-mr-1 size-5" aria-hidden /></Popover.Trigger>
+    <Popover.Portal>
+      <Popover.Positioner side="bottom" align="end" sideOffset={4} className="z-50">
+        <Popover.Popup data-slot="menu-cursos-quadro" className="w-[340px] rounded-lg bg-white py-2 shadow-(--edu-elevacao-2) outline-none">
+          <div className="flex items-center justify-between px-4 py-2">
+            <button type="button" role="checkbox" aria-checked={todos} onClick={() => onChange(cursos.map((c) => c.id))} className="flex items-center gap-3 text-sm leading-5 tracking-[0.25px] text-[#15161F]"><Caixa marcada={todos} />Selecionar tudo</button>
+            <button type="button" onClick={() => onChange(cursos.slice(0, 1).map((c) => c.id))} className="text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)]">Limpar</button>
+          </div>
+          {cursos.map((c) => { const marcado = selecionados.includes(c.id); const ultimo = marcado && selecionados.length === 1
+            return <button key={c.id} type="button" role="checkbox" aria-checked={marcado} disabled={ultimo} onClick={() => onChange(marcado ? selecionados.filter((x) => x !== c.id) : [...selecionados, c.id])} className="flex w-full items-center gap-3 px-4 py-2 text-left hover:bg-[#F2F4F6]">
+              <Caixa marcada={marcado} desativada={ultimo} />
+              <span className="flex min-w-0 flex-1 flex-col"><span className="text-sm leading-5 font-bold tracking-[0.25px] text-[#15161F]">{c.titulo}</span><span className="text-xs leading-4 tracking-[0.4px] text-[#444655]">{c.apoio}</span></span>
+            </button> })}
+        </Popover.Popup>
+      </Popover.Positioner>
+    </Popover.Portal>
+  </Popover.Root>
+}// Cursos em exibição (96862:7827): "Selecionar tudo" e "Limpar" (deixa só o primeiro curso, pois sempre há um selecionado)
 // e os cursos com caixa de seleção (título 14 Bold e apoio 12 #444655). O quadro mostra só as aulas dos cursos marcados.
 function Caixa({ marcada, desativada }: { marcada: boolean; desativada?: boolean }) {
   return <span aria-hidden className={cn('grid size-[18px] shrink-0 place-items-center rounded-[2px] border-2', marcada ? 'border-[var(--edu-p-600)] bg-[var(--edu-p-600)] text-white' : 'border-[#444655]', desativada && 'opacity-50')}>{marcada && <IconCerto className="size-4" />}</span>

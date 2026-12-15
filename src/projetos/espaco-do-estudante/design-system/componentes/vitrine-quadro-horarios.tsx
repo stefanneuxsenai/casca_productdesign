@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Bloco } from '@/pages/vitrine-ui'
-import { BlocoSemAula, CabecalhoQuadro, CalendarioMes, CartaoAula, FolhaCursosQuadro, type AulaQuadro } from './quadro-horarios'
+import { BlocoSemAula, CabecalhoQuadro, CalendarioMes, CartaoAula, FolhaCursosQuadro, GradeMesQuadro, GradeSemanaQuadro, MenuCursosQuadro, type AulaQuadro } from './quadro-horarios'
 // Seção da vitrine: componentes do Quadro de horários (registrada em src/projetos/vitrines.ts).
 const aula: AulaQuadro = { id: 'v1', inicio: '07:00', fim: '08:00', cor: 'amarelo', titulo: 'UC: Ciências Humanas e Sociais Aplicadas', local: 'Local: TJ - LABINFO - 01 OK', docente: 'Carlos Roberto da Silva Filho', horario: 'Local', encontro: 'Presencial', encontroNoCartao: true, tipo: 'presencial', modalidade: 'Ensino Médio Integrado', sala: 'TJ - LABINFO - 01 OK', polo: 'Unidade Florianópolis', observacao: '', curso: 'emi' }
 export function VitrineQuadroHorarios() {
@@ -23,5 +23,11 @@ export function VitrineQuadroHorarios() {
       <button type="button" onClick={() => setFolha(true)} className="h-10 rounded-full border px-4 text-sm font-medium">Abrir Cursos</button>
       <FolhaCursosQuadro aberto={folha} onFechar={() => setFolha(false)} cursos={[{ id: 'tec', titulo: 'Técnico em Desenvolvimento de Sistemas', apoio: 'Ensino Médio Integrado - SENAI' }, { id: 'emi', titulo: 'Ensino Médio Integrado', apoio: 'Técnico em Desenvolvimento de Sistemas - SESI' }]} selecionados={cursos} onChange={setCursos} />
     </Bloco>
-  </div>
+    <Bloco titulo="Desktop: GradeSemanaQuadro, GradeMesQuadro e MenuCursosQuadro" nota="app na web (schedule_screen com isXl): semana em 7 colunas com a hora atual, mês com as aulas nos dias e Cursos em menu suspenso">
+      <div className="flex w-[900px] max-w-full flex-col gap-3 rounded-xl bg-[#F2F4F6] p-4">
+        <div className="flex justify-end"><MenuCursosQuadro cursos={[{ id: 'tec', titulo: 'Técnico em Desenvolvimento de Sistemas', apoio: 'Ensino Médio Integrado - SENAI' }, { id: 'emi', titulo: 'Ensino Médio Integrado', apoio: 'Técnico em Desenvolvimento de Sistemas - SESI' }]} selecionados={cursos} onChange={setCursos} /></div>
+        <div className="h-[360px] overflow-y-auto rounded-2xl"><GradeSemanaQuadro hoje={hoje} agora={9 * 60} dias={dias.map((d) => ({ data: d.data, aulas: d.data.getDay() === 2 ? [aula, { ...aula, id: 'v2', inicio: '08:00', fim: '09:10', cor: 'roxo', tipo: 'avaliacao' }] : [] }))} /></div>
+        <GradeMesQuadro mes={new Date(hoje.getFullYear(), hoje.getMonth(), 1)} hoje={hoje} aulasDoDia={(d) => (d.getDay() === 2 ? [aula] : [])} />
+      </div>
+    </Bloco>  </div>
 }
