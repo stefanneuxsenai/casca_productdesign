@@ -1,5 +1,4 @@
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRematricula } from './etapa'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { CartaoParcelas, ResumoMetodoParcelas } from '../../design-system/componentes/rematricula'
 import { rotasEstudante } from '../rotas-estudante'
@@ -20,14 +19,13 @@ export default function ParcelasRematricula() {
   const total = resumoWizard(w).valor || 594
   const venc = proximoVencimento(c.vencimento)
   return <>
-    {!modoMobile && <PageHeader title="Rematrícula · Visualizar parcelas" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
+    <EtapaRematricula conteudoClassName="bg-white"
       rodape={<div className="bg-white px-2.5 py-2"><button type="button" onClick={() => navegar(rotasEstudante.rematriculaContrato, 'sair')} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Confirmar</button></div>}>
       <BarraTopoApp titulo="Visualizar parcelas" cor="branca" onVoltar={() => navegar(rotasEstudante.rematriculaMetodo, 'sair')} />
       <div className="flex flex-col gap-3 p-4">
         <ResumoMetodoParcelas metodo={metodo} cartao={cartao} />
         {divisaoResponsaveis(w).map((d) => { const parte = (total * d.porcentagem) / 100; return <CartaoParcelas key={d.id} nome={d.nome} parcela={`${n}x ${brlSemEspaco(parte / n)}`} vencimento={venc} total={brl(parte)} /> })}
       </div>
-    </TelaMobile>
+    </EtapaRematricula>
   </>
 }

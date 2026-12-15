@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import IconMais from '~icons/material-symbols/add-rounded'
-import { PageHeader, TelaMobile } from '@/components/wf'
+import { EtapaRematricula } from './etapa'
 import { Button } from '@/components/ui/button'
-import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { DialogoCentral } from '../../design-system/componentes/assinaturas'
 import { BarraRematricula, CartaoResponsavelFinanceiro, FolhaResponsaveis, PassosRematricula, ResumoCargaHoraria } from '../../design-system/componentes/rematricula'
@@ -29,8 +28,7 @@ export default function ResponsavelRematricula() {
   const cancelar = () => { reiniciarWizard(); navegar(rotasEstudante.rematricula, 'sair') }
   const proximo = () => (naoResponsavel ? setConfirmar(true) : navegar(rotasEstudante.rematriculaContrato, 'entrar'))
   return <>
-    {!modoMobile && <PageHeader title="Rematrícula · Responsável financeiro" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
+    <EtapaRematricula conteudoClassName="bg-white"
       rodape={<>{divisao.length > 1 && <ResumoCargaHoraria minima="300 horas" total={`${r.horas || 300} horas`} porcentagem={`-${100 - principal.porcentagem}%`} valor={brl(total)} pagar={valorDe(principal.porcentagem)} />}
         <BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(rotasEstudante.rematriculaUcs, 'sair')} onProximo={proximo} progresso={0.5} /></>}>
       <div data-barra-topo className="sticky top-0 z-20 bg-white pt-1 pb-2 shadow-[0_1px_0_#FFFFFF]">
@@ -49,7 +47,6 @@ export default function ResponsavelRematricula() {
         </div>
         <Button variant="outline" onClick={() => setFolha(true)} className="w-full gap-2"><IconMais className="size-5" aria-hidden />Adicionar Responsável</Button>
       </div>
-    </TelaMobile>
     <FolhaResponsaveis aberto={folha} onFechar={() => setFolha(false)} opcoes={responsaveisCadastrados} marcados={w.adicionais} onSalvar={(ids) => { salvarResponsaveis(ids); setFolha(false) }} />
     <DialogoCentral aberto={confirmar} onFechar={() => setConfirmar(false)} titulo="A forma de pagamento deverá ser definida pelo responsável">
       <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">A forma de pagamento será definida pelo responsável financeiro. Em seguida, assine o contrato.</DialogPrimitive.Description>
@@ -58,5 +55,6 @@ export default function ResponsavelRematricula() {
         <Button variant="destructive-outline" onClick={() => setConfirmar(false)} className="w-full">Cancelar</Button>
       </div>
     </DialogoCentral>
+    </EtapaRematricula>
   </>
 }

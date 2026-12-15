@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRematricula } from './etapa'
 import IconInfo from '~icons/material-symbols/info-rounded'
 import { BarraRematricula, CartaoRegimePermanencia, FolhaAtividades, PassosRematricula } from '../../design-system/componentes/rematricula'
 import { rotasEstudante } from '../rotas-estudante'
@@ -15,8 +14,7 @@ export default function RegimeRematricula() {
   const [escolhido, setEscolhido] = useState<string>()
   const [atividades, setAtividades] = useState<{ titulo: string; itens: string[] }>()
   return <>
-    {!modoMobile && <PageHeader title="Rematrícula · Regime de Permanência" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
+    <EtapaRematricula conteudoClassName="bg-white"
       rodape={<BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(rotasEstudante.rematricula, 'sair')} onProximo={() => (escolhido ? navegar(rotasEstudante.rematriculaResponsavel, 'entrar') : toast.error('Nenhum turno selecionado', { description: 'É necessário selecionar um turno.' }))} progresso={escolhido ? 0.25 : 0} />}>
       <div data-barra-topo className="sticky top-0 z-20 bg-white pt-1 pb-2 shadow-[0_1px_0_#FFFFFF]">
         <h1 className="py-1 text-center text-base leading-6 !font-bold !text-[#15161F]">Rematrícula</h1>
@@ -31,7 +29,7 @@ export default function RegimeRematricula() {
           {regimesPermanencia.map((r) => <CartaoRegimePermanencia key={r.id} regime={r} marcado={escolhido === r.id} onChange={(v) => setEscolhido(v ? r.id : undefined)} onAtividades={r.atividades ? () => setAtividades({ titulo: r.nome, itens: r.atividades ?? [] }) : undefined} />)}
         </div>
       </div>
-    </TelaMobile>
     <FolhaAtividades aberto={!!atividades} onFechar={() => setAtividades(undefined)} titulo={atividades?.titulo ?? ''} atividades={atividades?.itens ?? []} />
+    </EtapaRematricula>
   </>
 }

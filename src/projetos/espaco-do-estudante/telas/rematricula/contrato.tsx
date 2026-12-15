@@ -1,7 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRematricula } from './etapa'
 import { ItemMenuAjuda, MenuSelecaoAjuda } from '../../design-system/componentes/central-ajuda-contato'
 import { BarraRematricula, EnvioArquivoDesconto, LinhaMetodoContrato, PassosRematricula, ResumoCargaHoraria } from '../../design-system/componentes/rematricula'
 import { rotasEstudante } from '../rotas-estudante'
@@ -35,8 +34,7 @@ export default function ContratoRematricula() {
   }
   const rotulo = (t: string) => <p className="text-base leading-6 tracking-[0.5px] text-[#15161F]">{t}</p>
   return <>
-    {!modoMobile && <PageHeader title="Rematrícula · Informações de Contrato" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
+    <EtapaRematricula conteudoClassName="bg-white"
       rodape={<><ResumoCargaHoraria minima={`${cargaMinima} horas`} maxima={`${cargaMaxima} horas`} total={`${r.horas || 300} horas`} valor={brl(meu)} />
         <BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(rotasEstudante.rematriculaResponsavel, 'sair')} onProximo={proximo} progresso={completo ? 0.75 : 0.6} /></>}>
       <div data-barra-topo className="sticky top-0 z-20 bg-white pt-1 pb-2 shadow-[0_1px_0_#FFFFFF]">
@@ -68,6 +66,6 @@ export default function ContratoRematricula() {
         </div>
         {c.politica && <EnvioArquivoDesconto arquivo={c.arquivo} onChange={(a) => atualizarContrato({ arquivo: a })} />}
       </div>
-    </TelaMobile>
+    </EtapaRematricula>
   </>
 }

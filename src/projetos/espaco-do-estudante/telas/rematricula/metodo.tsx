@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRematricula } from './etapa'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { FolhaNovoCartao } from '../../design-system/componentes/financeiro'
 import { ListaMetodosPagamento, type MetodoPagamentoId } from '../../design-system/componentes/rematricula'
@@ -21,8 +20,7 @@ export default function MetodoRematricula() {
   const [vez, setVez] = useState(0)
   const irParaParcelas = () => navegar(rotasEstudante.rematriculaParcelas, 'entrar')
   return <>
-    {!modoMobile && <PageHeader title="Rematrícula · Método de pagamento" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white">
+    <EtapaRematricula conteudoClassName="bg-white">
       <BarraTopoApp titulo="Método de pagamento" cor="branca" onVoltar={() => navegar(rotasEstudante.rematriculaContrato, 'sair')} />
       <div className="flex flex-col gap-3 p-4">
         {!aberto && <h2 className="text-base leading-6 !font-bold !text-[#15161F]">Selecione</h2>}
@@ -31,7 +29,7 @@ export default function MetodoRematricula() {
           onCartao={(m, c) => { atualizarContrato({ metodo: m, cartaoId: c.id }); irParaParcelas() }}
           onNovoCartao={() => { setVez((v) => v + 1); setNovo(true) }} />
       </div>
-    </TelaMobile>
     <FolhaNovoCartao key={vez} aberto={novo} onFechar={() => setNovo(false)} onSalvar={(c) => { salvarCartoes({ ...cartoes, senai: [...cartoes.senai, { id: `n${Date.now()}`, ...c }] }); setNovo(false); toast.success('Cartão salvo', { description: 'Seu cartão foi adicionado com sucesso.' }) }} />
+    </EtapaRematricula>
   </>
 }

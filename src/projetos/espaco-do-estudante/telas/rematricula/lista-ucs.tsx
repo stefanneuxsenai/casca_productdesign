@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import IconBusca from '~icons/material-symbols/search-rounded'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRematricula } from './etapa'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { CartaoUnidadeCurricular, DialogoCargaHoraria, FolhaAtividades } from '../../design-system/componentes/rematricula'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
@@ -37,8 +36,7 @@ export default function ListaUcsRematricula() {
   const contador = <span className={`rounded-full px-2 py-0.5 text-xs leading-4 font-medium tracking-[0.4px] ${g.ucs.length > 0 && marcadas.length === g.ucs.length ? 'bg-[var(--edu-p-600)] text-white' : 'bg-[#E1E7F8] text-[#444655]'}`}>{marcadas.length}/{g.contadorTotal}</span>
   const vazio = g.ucs.length === 0
   return <>
-    {!modoMobile && <PageHeader title={`Rematrícula · ${g.tituloLista}`} />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
+    <EtapaRematricula conteudoClassName="bg-white"
       rodape={vazio ? undefined : <div className="bg-white px-2.5 py-2"><button type="button" onClick={() => (horasTotais > cargaMaxima ? setConfirmarCarga(true) : salvar())} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Salvar</button></div>}>
       <BarraTopoApp titulo="Unidades curriculares" cor="branca" onVoltar={voltar} />
       {vazio
@@ -59,8 +57,8 @@ export default function ListaUcsRematricula() {
                 onAtividades={u.atividades ? () => setAtividades({ titulo: u.nome, itens: u.atividades ?? [] }) : undefined} />)}
             </div>
           </>}
-    </TelaMobile>
     <DialogoCargaHoraria aberto={confirmarCarga} onFechar={() => setConfirmarCarga(false)} onConfirmar={() => { setConfirmarCarga(false); salvar() }} horas={cargaMaxima} />
     <FolhaAtividades aberto={!!atividades} onFechar={() => setAtividades(undefined)} titulo={atividades?.titulo ?? ''} atividades={atividades?.itens ?? []} />
+    </EtapaRematricula>
   </>
 }

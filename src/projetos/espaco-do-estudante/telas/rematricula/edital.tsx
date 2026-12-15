@@ -1,7 +1,8 @@
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { PageHeader, TelaMobile } from '@/components/wf'
+import { TelaMobile } from '@/components/wf'
+import { PaginaDesktop } from '../pagina-desktop'
 import { modoMobile } from '@/hooks/use-mobile'
 import { DialogoSucesso } from '../../design-system/componentes/assinaturas'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
@@ -24,24 +25,37 @@ export default function EditalRematricula() {
   const [excluir, setExcluir] = useState(false)
   const [aviso, setAviso] = useState(false)
   const podeCancelar = e.situacao === 'Em andamento' || e.situacao === 'Em aprovação'
-  return <>
-    {!modoMobile && <PageHeader title={`Edital ${e.edital}`} />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
-      <BarraTopoApp titulo={e.situacao === 'Aprovado' ? 'Rematrícula' : `Edital ${e.edital}`} cor="inversa" onVoltar={() => navegar(rotasEstudante.rematricula, 'sair')} />
-      <CabecalhoEdital curso={e.curso} edital={e.edital} turma={e.turma} aluno={e.aluno} status={e.status} />
-      <div className="flex flex-col gap-4 p-4">
-        <SecaoUnidades periodos={e.periodos} total={e.total} cargaMinima={e.cargaMinima} cargaTotal={e.cargaTotal} />
-        {/* App (rematricula_payment_*): os responsáveis e a forma de pagamento ficam em "Informações do Financeiro" */}
-        <h2 className="px-1 text-base leading-6 !font-bold !text-[#15161F]">Informações do Financeiro</h2>
-        <SecaoResponsaveis responsaveis={e.responsaveis} />
-        <SecaoContrato tamanho={e.contrato} />
-        <SecaoFormaPagamento pagamento={e.pagamento} />
-        {aguardandoAssinatura && <SecaoAssinatura responsaveis={e.responsaveis} pj={status === 'responsavel-pj'} />}
-        {e.termo && <SecaoTermoCompromisso tamanho="100 KB" />}
-        {podeCancelar && <Button variant="destructive-outline" onClick={() => setExcluir(true)} className="w-full">Cancelar</Button>}
-      </div>
-    </TelaMobile>
+  const desktop = !modoMobile
+  const titulo = e.situacao === 'Aprovado' ? 'Rematrícula' : `Edital ${e.edital}`
+  const voltar = () => navegar(rotasEstudante.rematricula, 'sair')
+  const secoes = <>
+    <SecaoUnidades periodos={e.periodos} total={e.total} cargaMinima={e.cargaMinima} cargaTotal={e.cargaTotal} />
+    {/* App (rematricula_payment_*): os responsáveis e a forma de pagamento ficam em "Informações do Financeiro" */}
+    <h2 className="px-1 text-base leading-6 !font-bold !text-[#15161F]">Informações do Financeiro</h2>
+    <SecaoResponsaveis responsaveis={e.responsaveis} colunas={desktop} />
+    <SecaoContrato tamanho={e.contrato} />
+    <SecaoFormaPagamento pagamento={e.pagamento} />
+    {aguardandoAssinatura && <SecaoAssinatura responsaveis={e.responsaveis} pj={status === 'responsavel-pj'} colunas={desktop} />}
+    {e.termo && <SecaoTermoCompromisso tamanho="100 KB" />}
+    {podeCancelar && <div className={desktop ? 'flex justify-end' : undefined}><Button variant="destructive-outline" onClick={() => setExcluir(true)} className={desktop ? 'px-6' : 'w-full'}>Cancelar</Button></div>}
+  </>
+  const dialogos = <>
     <DialogoExcluirRematricula aberto={excluir} onFechar={() => setExcluir(false)} edital={e.edital} turma={e.turma} onExcluir={() => { cancelarEdital(e.id); setExcluir(false); setAviso(true) }} />
     <DialogoSucesso aberto={aviso} onFechar={() => setAviso(false)} titulo="Rematrícula cancelada" />
+  </>
+  // Desktop (app: rematricula_details_screen com !isXs): o cabeçalho do edital entra no corpo num cartão branco; responsáveis e
+  // assinaturas em duas colunas; Cancelar à direita
+  if (desktop) return <PaginaDesktop ativo="rematricula" titulo={titulo} onVoltar={voltar}>
+    <CabecalhoEdital desktop curso={e.curso} edital={e.edital} turma={e.turma} aluno={e.aluno} status={e.status} />
+    {secoes}
+    {dialogos}
+  </PaginaDesktop>
+  return <>
+    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
+      <BarraTopoApp titulo={titulo} cor="inversa" onVoltar={voltar} />
+      <CabecalhoEdital curso={e.curso} edital={e.edital} turma={e.turma} aluno={e.aluno} status={e.status} />
+      <div className="flex flex-col gap-4 p-4">{secoes}</div>
+    </TelaMobile>
+    {dialogos}
   </>
 }

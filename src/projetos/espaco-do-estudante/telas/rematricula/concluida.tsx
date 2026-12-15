@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRematricula } from './etapa'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { FeedbackAtendimento } from '../../design-system/componentes/central-ajuda-conversa'
 import { ConclusaoPesquisa } from '../../design-system/componentes/pesquisas'
@@ -21,14 +20,13 @@ export default function RematriculaConcluida() {
   const sair = () => { reiniciarWizard(); navegar(rotasEstudante.rematricula, 'sair', { replace: true }) }
   const titulo = naoResponsavel ? 'Nova rematrícula' : 'Novo requerimento'
   return <>
-    {!modoMobile && <PageHeader title={titulo} />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white">
+    <EtapaRematricula conteudoClassName="bg-white">
       <div className="px-4 pt-1 pb-2 text-center text-base leading-6 font-bold text-[#15161F]">{titulo}</div>
       <ConclusaoPesquisa titulo={naoResponsavel ? 'Atenção!' : 'Agora falta pouco!'}
         texto={naoResponsavel ? 'Para concluir a rematrícula, os demais responsáveis devem informar a forma de pagamento e assinar o contrato.' : 'Rematrícula enviada para análise! As parcelas ficarão disponíveis no Financeiro após a confirmação da unidade.'}
         resumo="Técnico em Desenvolvimento de Sistemas" linhas={linhas} onSair={naoResponsavel ? sair : () => setOpiniao(true)} />
-    </TelaMobile>
     <FeedbackAtendimento aberto={opiniao} onFechar={sair} onEnviar={(n, t) => { registrarOpiniao(n, t); sair() }}
       pergunta="Como você avalia sua experiência com a rematrícula?" maximo={10} rotuloMin="Difícil" rotuloMax="Fácil" placeholder="Comentar" />
+    </EtapaRematricula>
   </>
 }

@@ -36,17 +36,25 @@ import { LinhaDoTempo, type StatusEtapa } from './etapas'
 //   FolhaAjustes          = Modal sheet - Ajustes: "Será necessário ajustar a rematrícula com as seguintes orientações".
 export type SituacaoEdital = 'Aguardando rematrícula' | 'Em andamento' | 'Em aprovação' | 'Em ajustes' | 'Aprovado' | 'Cancelado' | 'Concluído' | 'Rematrícula confirmada' | 'Em elaboração' | 'Aguardando assinatura/aceite'
 export const esquemaEdital: Record<SituacaoEdital, EsquemaEtiqueta> = { 'Aguardando rematrícula': 'aviso', 'Aguardando assinatura/aceite': 'aviso', 'Em andamento': 'info', 'Em aprovação': 'info', 'Em ajustes': 'info', 'Em elaboração': 'info', Aprovado: 'positivo', 'Rematrícula confirmada': 'positivo', Cancelado: 'perigo', Concluído: 'neutro' }
-export function CartaoEdital({ edital, situacao, curso, turma, onClick }: { edital: string; situacao: SituacaoEdital; curso: string; turma: string; onClick?: () => void }) {
-  return <button type="button" onClick={onClick} className="flex w-full items-center gap-3 rounded-xl bg-white p-2 text-left active:bg-[#F8FAFC]">
+/** Cartão do edital. `desktop`: selo da situação à direita, como o app na web (rematricula_list_item com isXl). */
+export function CartaoEdital({ edital, situacao, curso, turma, onClick, desktop }: { edital: string; situacao: SituacaoEdital; curso: string; turma: string; onClick?: () => void; desktop?: boolean }) {
+  return <button type="button" onClick={onClick} className="flex w-full items-center gap-3 rounded-xl bg-white p-2 text-left hover:bg-[#F8FAFC] active:bg-[#F8FAFC]">
     <span aria-hidden className="grid h-16 w-[73px] shrink-0 place-items-center rounded-lg bg-[#FFD9D2] text-center text-xs leading-4 font-bold text-[#FF7352]">Edital<br />{edital}</span>
     <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
-      <Etiqueta esquema={esquemaEdital[situacao]}>{situacao}</Etiqueta>
+      {!desktop && <Etiqueta esquema={esquemaEdital[situacao]}>{situacao}</Etiqueta>}
       <span className="text-sm leading-5 font-bold tracking-[0.25px] text-[#15161F]">{curso}</span>
       <span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{turma}</span>
     </span>
+    {desktop && <span className="shrink-0 pr-2"><Etiqueta esquema={esquemaEdital[situacao]}>{situacao}</Etiqueta></span>}
   </button>
 }
-export function CabecalhoEdital({ curso, edital, turma, aluno, status }: { curso: string; edital: string; turma: string; aluno: string; status: StatusEtapa[] }) {
+/** Topo do detalhe do edital. `desktop`: o app na web põe este cabeçalho no corpo (rematricula_details_header com !isXs): cartão branco raio 16, texto escuro. */
+export function CabecalhoEdital({ curso, edital, turma, aluno, status, desktop }: { curso: string; edital: string; turma: string; aluno: string; status: StatusEtapa[]; desktop?: boolean }) {
+  if (desktop) return <section className="flex flex-col gap-3 rounded-2xl bg-white px-6 py-5 text-[#15161F]">
+    <h2 className="text-[22px] leading-7 !font-bold !text-[#15161F]">{curso}</h2>
+    <div className="flex flex-col gap-1 text-sm leading-5 tracking-[0.25px]"><span>Edital {edital} • {turma}</span><span className="text-[#444655]">{aluno}</span></div>
+    <LinhaDoTempo itens={status} recolhivel rotulo="Status da rematrícula" />
+  </section>
   return <div className="flex flex-col gap-3 bg-[var(--edu-p-600)] px-4 pt-4 pb-5 text-white">
     <h2 className="text-[22px] leading-7 !font-normal !text-white">{curso}</h2>
     <div className="flex flex-col gap-1 text-sm leading-5 tracking-[0.25px]"><span>Edital {edital} • {turma}</span><span>{aluno}</span></div>
@@ -73,14 +81,15 @@ export function SecaoUnidades({ periodos, total, cargaMinima, cargaTotal }: { pe
   </section>
 }
 export type ResponsavelPagamento = { nome: string; cpf: string; porcentagem: string; papel: string }
-export function SecaoResponsaveis({ responsaveis }: { responsaveis: ResponsavelPagamento[] }) {
+/** `colunas`: duas colunas, como o app na web (rematricula_payment_responsaveis_widget com !isXs). */
+export function SecaoResponsaveis({ responsaveis, colunas }: { responsaveis: ResponsavelPagamento[]; colunas?: boolean }) {
   return <section className={cartao}>
     <h3 className={titulo}>Responsáveis pelo pagamento</h3>
-    {responsaveis.map((r) => <div key={r.nome} className="flex items-center gap-3">
+    <div className={cn('flex flex-col gap-3', colunas && responsaveis.length > 1 && 'grid grid-cols-2')}>{responsaveis.map((r) => <div key={r.nome} className="flex items-center gap-3">
       <AvatarEdu letra={r.nome} />
       <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5"><span className="text-sm leading-5 font-bold tracking-[0.25px] text-[#15161F]">{r.nome}</span><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{r.cpf}</span><Etiqueta esquema="marca">{r.papel}</Etiqueta></span>
       <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#EDEFF1] text-xs leading-4 font-medium tracking-[0.4px] text-[#15161F]">{r.porcentagem}</span>
-    </div>)}
+    </div>)}</div>
   </section>
 }
 export function SecaoContrato({ tamanho }: { tamanho: string }) {
@@ -98,11 +107,11 @@ export function SecaoFormaPagamento({ pagamento: p }: { pagamento: PagamentoEdit
   </section>
 }
 /** App (rematricula_assinatura_widget): bloco "Aguardando assinatura" por responsável; com responsável PJ, a orientação de imprimir o contrato. */
-export function SecaoAssinatura({ responsaveis, pj }: { responsaveis: ResponsavelPagamento[]; pj?: boolean }) {
+export function SecaoAssinatura({ responsaveis, pj, colunas }: { responsaveis: ResponsavelPagamento[]; pj?: boolean; /** Duas colunas (app na web, rematricula_assinatura_widget com !isXs). */ colunas?: boolean }) {
   return <section className={cartao}>
     <h3 className={titulo}>Assinatura do Contrato</h3>
     {pj && <Alerta tipo="warning" titulo="A rematrícula tem responsável(is) financeiro(s) PJ.">Por favor, imprima o contrato e entregue-o na Secretaria Acadêmica/Escolar, juntamente com a autorização de faturamento devidamente assinada pelas pessoas responsáveis.</Alerta>}
-    {responsaveis.map((r) => <div key={r.nome} className="flex items-center justify-between gap-3 text-sm leading-5 tracking-[0.25px] text-[#15161F]"><span>{r.nome}</span><Etiqueta esquema="aviso">Aguardando assinatura</Etiqueta></div>)}
+    <div className={cn('flex flex-col gap-3', colunas && responsaveis.length > 1 && 'grid grid-cols-2 gap-x-6')}>{responsaveis.map((r) => <div key={r.nome} className="flex items-center justify-between gap-3 text-sm leading-5 tracking-[0.25px] text-[#15161F]"><span>{r.nome}</span><Etiqueta esquema="aviso">Aguardando assinatura</Etiqueta></div>)}</div>
   </section>
 }
 /** App (rematricula_attachment_widget): arquivo "Termo de Compromisso". */

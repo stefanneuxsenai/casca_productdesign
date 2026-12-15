@@ -3,8 +3,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { Alerta } from '@/components/ui/alert'
 import { useScreenStatus } from '@/hooks/use-screen-status'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRematricula } from './etapa'
 import { DialogoSucesso } from '../../design-system/componentes/assinaturas'
 import { CaixaSelecao } from '../../design-system/componentes/financeiro'
 import { BarraRematricula, PassosRematricula } from '../../design-system/componentes/rematricula'
@@ -41,8 +40,7 @@ export default function AssinaturaRematricula() {
     concluirRematricula('2025-1', cartao?.final); navegar(rotasEstudante.rematriculaConcluida, 'entrar', { replace: true })
   }
   return <>
-    {!modoMobile && <PageHeader title="Rematrícula · Assinatura do Contrato" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
+    <EtapaRematricula conteudoClassName="bg-white"
       rodape={<BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(rotasEstudante.rematriculaContrato, 'sair')} onProximo={concluir} progresso={1} proximoRotulo="Concluir" />}>
       <div data-barra-topo className="sticky top-0 z-20 bg-white pt-1 pb-2 shadow-[0_1px_0_#FFFFFF]">
         <div className="relative">
@@ -61,7 +59,7 @@ export default function AssinaturaRematricula() {
         {pj && <Alerta tipo="warning" titulo="A rematrícula tem responsável(is) financeiro(s) PJ.">Por favor, imprima o contrato e entregue-o na Secretaria Acadêmica/Escolar, juntamente com a autorização de faturamento devidamente assinada pelas pessoas responsáveis.</Alerta>}
         {!pj && <label className="flex cursor-pointer items-start gap-3 text-base leading-6 tracking-[0.5px] text-[#15161F]"><CaixaSelecao marcado={aceito} onChange={setAceito} rotulo="Aceito os termos e condições da rematrícula" /><span>Aceito os termos e condições da rematrícula aqui descritos.*</span></label>}
       </div>
-    </TelaMobile>
     <DialogoSucesso aberto={!!aviso} onFechar={() => setAviso(undefined)} titulo={aviso ?? ''} />
+    </EtapaRematricula>
   </>
 }
