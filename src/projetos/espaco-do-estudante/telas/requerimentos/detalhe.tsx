@@ -17,6 +17,7 @@ import { VisualizadorArquivo } from '../../design-system/componentes/documentos'
 import { AnexoMensagem, CabecalhoAtendimento, CabecalhoRequerimento, FolhaCancelarRequerimento, FolhaTipoArquivo, SecaoAnexos, SecaoDetalhesSolicitacao, SecaoObservacao, SecaoUcsSelecionadas, type TipoArquivo } from '../../design-system/componentes/requerimentos'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import boleto from '../../design-system/ilustracoes/img/requerimentos/boleto.png'
+import imagemAnexo from '../../design-system/ilustracoes/img/requerimentos/anexo.svg'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { cancelarRequerimento, enviarMensagemRequerimento, marcarLidas, podeCancelarRequerimento, useRequerimentos } from './dados'
@@ -34,6 +35,7 @@ export default function DetalheRequerimento() {
   const r = lista.find((x) => x.id === params.get('id')) ?? lista[0]
   const [aba, setAba] = useState<'geral' | 'mensagens'>(params.get('aba') === 'mensagens' ? 'mensagens' : 'geral')
   const [verBoleto, setVerBoleto] = useState(false)
+  const [verAnexo, setVerAnexo] = useState<string>()
   const [tipoArquivo, setTipoArquivo] = useState(false)
   const [cancelar, setCancelar] = useState(false)
   const [cancelamentoEnviado, setCancelamentoEnviado] = useState(false)
@@ -76,7 +78,7 @@ export default function DetalheRequerimento() {
     <SecaoDetalhesSolicitacao solicitadoEm={r.solicitadoEmDetalhe} email={r.contato} extras={r.detalhes} />
     {r.periodos.length > 0 && <SecaoUcsSelecionadas periodos={r.periodos} />}
     {r.observacao && <SecaoObservacao texto={r.observacao} />}
-    {r.anexos.length > 0 && <SecaoAnexos anexos={r.anexos} />}
+    {r.anexos.length > 0 && <SecaoAnexos anexos={r.anexos} onAbrir={(a) => setVerAnexo(a.nome)} />}
     {podeCancelarRequerimento(r)
       // Desktop (request_general_tab, _CancelButton): Cancelar à direita, sem ocupar a largura toda
       ? <div className={desktop ? 'flex justify-end' : undefined}><Button variant="destructive-outline" onClick={() => setCancelar(true)} className={desktop ? 'px-6' : 'w-full'}>Cancelar</Button></div>
@@ -105,6 +107,7 @@ export default function DetalheRequerimento() {
     <DialogoConfirmacao aberto={cancelamentoEnviado} onFechar={() => setCancelamentoEnviado(false)} titulo="Solicitação enviada" texto="A solicitação de cancelamento foi enviada com sucesso." />
     <VisualizadorArquivo arquivo={verBoleto ? { titulo: `Boleto ${r.id}`, imagem: boleto, nomeDownload: `boleto-${r.id}.png` } : undefined} ajuste="contain" onFechar={() => setVerBoleto(false)}
       aoBaixar={() => setAviso('Arquivo baixado!')} acao={{ rotulo: 'Enviar por e-mail', onClick: () => { setVerBoleto(false); setAviso(`Boleto enviado para ${r.contato}`) } }} />
+    <VisualizadorArquivo arquivo={verAnexo ? { titulo: verAnexo, imagem: imagemAnexo, nomeDownload: `${verAnexo}.svg` } : undefined} ajuste="contain" onFechar={() => setVerAnexo(undefined)} aoBaixar={() => setAviso('Arquivo baixado!')} />
     <DialogoSucesso aberto={!!aviso} onFechar={() => setAviso(undefined)} titulo={aviso ?? ''} />
   </>
   // Desktop (app: request_details_screen `_buildWebBody`): página "Requerimento" com o cartão do cabeçalho e as abas; Geral embaixo;

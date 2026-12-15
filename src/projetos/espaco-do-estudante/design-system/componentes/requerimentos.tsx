@@ -135,10 +135,11 @@ export function SecaoObservacao({ texto }: { texto: string }) {
   return <section className={cartao}><div className="flex flex-col gap-1 rounded-lg bg-[#F2F4F6] px-3 py-2"><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">Observação</span><p className="text-base leading-6 tracking-[0.5px] text-[#15161F]">{texto}</p></div>
     <p className="text-right text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{texto.length}/500</p></section>
 }
-export function SecaoAnexos({ anexos }: { anexos: { nome: string; tamanho: string }[] }) {
+/** App (SenaiAttachmentTileWidget): tocar no anexo abre o visualizador de arquivo, no mobile e na web; o cartão não tem botão de baixar. */
+export function SecaoAnexos({ anexos, onAbrir }: { anexos: { nome: string; tamanho: string }[]; onAbrir?: (anexo: { nome: string; tamanho: string }) => void }) {
   return <section className={cartao}><h3 className={tituloCartao}>Anexos</h3>
-    {anexos.map((a) => <div key={a.nome} className="flex items-center gap-2 rounded-lg border border-[#E1E7F8] p-1"><span className="grid size-8 place-items-center rounded bg-[#E1E7F8] text-[var(--edu-p-600)]"><IconDocumento className="size-5" aria-hidden /></span>
-      <span className="flex flex-col text-xs leading-4 tracking-[0.4px] text-[#15161F]"><span>{a.nome}</span><span className="text-[#8B8B97]">{a.tamanho}</span></span></div>)}</section>
+    {anexos.map((a, i) => <button key={`${a.nome}${i}`} type="button" onClick={() => onAbrir?.(a)} aria-label={`Abrir ${a.nome}`} className="flex w-full items-center gap-2 rounded-lg border border-[#E1E7F8] p-1 text-left hover:bg-[#15161F]/[0.04] active:bg-[#15161F]/[0.08]"><span className="grid size-8 place-items-center rounded bg-[#E1E7F8] text-[var(--edu-p-600)]"><IconDocumento className="size-5" aria-hidden /></span>
+      <span className="flex min-w-0 flex-col text-xs leading-4 tracking-[0.4px] text-[#15161F]"><span className="truncate">{a.nome}</span><span className="text-[#8B8B97]">{a.tamanho}</span></span></button>)}</section>
 }
 export function CabecalhoAtendimento() {
   return <div className="flex flex-col gap-2 px-4 pt-3"><div className="flex items-center gap-2"><IconPredio className="size-6 text-[var(--edu-p-600)]" aria-hidden /><h3 className="text-base leading-6 !font-bold !text-[#15161F]">Atendimento de Trâmites</h3></div>
