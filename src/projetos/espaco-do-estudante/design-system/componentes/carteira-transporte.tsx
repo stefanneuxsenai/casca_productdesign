@@ -20,12 +20,13 @@ export type EmpresaTransporte = { nome: string; compartilhado: boolean }
 const botao = 'inline-flex h-8 items-center justify-center rounded-full text-sm leading-5 font-medium tracking-[0.1px]'
 const contorno = `${botao} border border-[#E1E7F8] bg-white active:bg-[#F2F4F6]`
 
-export function CartaoEmpresaTransporte({ empresa, onCompartilhar, onRemover, onTermo, onHistorico }: {
-  empresa: EmpresaTransporte; onCompartilhar?: () => void; onRemover?: () => void; onTermo?: () => void; onHistorico?: () => void
+/** Cartão da empresa. `desktop`: como o app na web (public_transport_card_widget com !isSm), texto e ações na mesma linha. */
+export function CartaoEmpresaTransporte({ empresa, onCompartilhar, onRemover, onTermo, onHistorico, desktop }: {
+  empresa: EmpresaTransporte; onCompartilhar?: () => void; onRemover?: () => void; onTermo?: () => void; onHistorico?: () => void; desktop?: boolean
 }) {
   return <article className="flex gap-3 rounded-xl border border-[#E1E7F8] bg-white px-4 py-3">
-    <IconeDestaque icone={IconEmpresa} hierarquia="secundaria" className="self-start" />
-    <div className="flex min-w-0 flex-1 flex-col gap-2">
+    <IconeDestaque icone={IconEmpresa} hierarquia="secundaria" className={desktop ? 'self-center' : 'self-start'} />
+    <div className={desktop ? 'flex min-w-0 flex-1 items-center justify-between gap-4' : 'flex min-w-0 flex-1 flex-col gap-2'}>
       <div className="flex flex-col gap-1 text-[#15161F]">
         <h3 className="text-base leading-6 !font-bold tracking-[0.15px] !text-[#15161F]">{empresa.nome}</h3>
         <p className="text-sm leading-5 tracking-[0.25px]">{empresa.compartilhado ? 'Seus dados foram compartilhados com a empresa' : 'Compartilhe seus dados com a empresa'}</p>

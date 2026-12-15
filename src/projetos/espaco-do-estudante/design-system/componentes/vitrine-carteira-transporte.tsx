@@ -12,6 +12,7 @@ export function VitrineCarteiraTransporte() {
       <div className="flex w-[360px] flex-col gap-3 rounded-xl bg-[#F2F4F6] p-4">
         <CartaoEmpresaTransporte empresa={{ nome: 'Auto Viação Chapecó', compartilhado: false }} onCompartilhar={() => setAberto('compartilhar')} />
         <CartaoEmpresaTransporte empresa={{ nome: 'Auto Viação Chapecó', compartilhado: true }} onRemover={() => setAberto('remover')} onHistorico={() => setAberto('historico')} />
+        <div className="w-[692px] max-w-full"><CartaoEmpresaTransporte desktop empresa={{ nome: 'Auto Viação Chapecó', compartilhado: true }} onRemover={() => setAberto('remover')} onHistorico={() => setAberto('historico')} /></div>
       </div>
     </Bloco>
     <Bloco titulo="Diálogos e histórico" nota="Confirmar assinatura com os dados (13430), Termo assinado com sucesso! com OK (13437), Remover compartilhamento (13446) e Histórico de aceite (13409)">
