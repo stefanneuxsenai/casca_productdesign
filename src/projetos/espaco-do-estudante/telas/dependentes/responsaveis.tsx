@@ -16,6 +16,7 @@ import { Slider } from '../../design-system/componentes/slider'
 import { AvisoInfo } from '../../design-system/componentes/financeiro'
 import { Etiqueta } from '../../design-system/componentes/desempenho-conteudo'
 import { DialogoExcluir } from '../../design-system/componentes/dependentes'
+import { modoMobile } from '@/hooks/use-mobile'
 import { AvatarEditavel, CampoFlutuante, CampoSelecionarDetalhado, CartaoAgendaDigital, CartaoResponsavel, QuadroDetalhes } from '../../design-system/componentes/responsaveis'
 import imagemGrupo from '../../design-system/ilustracoes/img/responsavel/responsaveis-grupo.png'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
@@ -120,6 +121,7 @@ export default function Responsaveis() {
   const editarFotoAtual = () => { if (form.foto) { setFotoFolha(false); setFotoEdicao(form.foto); comTransicao('entrar', () => setTela('foto')) } else { setFotoFolha(true) } }
   const incompleto = (r: ResponsavelAutorizado) => !r.email || !r.nascimento
   const titulo = tela === 'foto' ? 'Editar foto de perfil' : 'Responsáveis'
+  const desktop = !modoMobile
   return <>
     <input ref={arquivo} type="file" accept="image/*" className="sr-only" tabIndex={-1} onChange={(e) => { aoEscolherArquivo(e.target.files?.[0]); e.target.value = '' }} />
     <input ref={camera} type="file" accept="image/*" capture="user" className="sr-only" tabIndex={-1} onChange={(e) => { aoEscolherArquivo(e.target.files?.[0]); e.target.value = '' }} />
@@ -136,7 +138,16 @@ export default function Responsaveis() {
         <div className="grid w-full grid-cols-3 gap-x-2 gap-y-4">{lista.map((r) => <CartaoResponsavel key={r.id} nome={r.nome} foto={r.foto} expirado={expirado(r)} onClick={() => setDetalhe(r)} />)}</div>
       </div>}
       {tela === 'form' && <div className="flex flex-col gap-6 px-4 pt-3 pb-6">
-        <div className="flex justify-center"><AvatarEditavel foto={form.foto} onEditar={editarFotoAtual} /></div>
+        {desktop
+          // Desktop (app na web, dependent_add_guardian_component com isWeb): foto sem o lápis e, abaixo, Carregar foto e Deletar foto atual.
+          ? <div className="flex flex-col items-center gap-4">
+            <AvatarEditavel foto={form.foto} />
+            <div className="flex w-full gap-6">
+              <button type="button" onClick={() => arquivo.current?.click()} className="flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90"><IconGaleria className="size-[18px]" aria-hidden />Carregar foto</button>
+              <button type="button" onClick={() => mudar({ foto: undefined })} className="flex h-10 flex-1 items-center justify-center gap-2 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F] active:bg-[#F9FAFB]"><IconLixeira className="size-[18px]" aria-hidden />Deletar foto atual</button>
+            </div>
+          </div>
+          : <div className="flex justify-center"><AvatarEditavel foto={form.foto} onEditar={editarFotoAtual} /></div>}
         <section className="flex flex-col gap-4">
           <h2 className="text-base leading-6 !font-bold tracking-[0.5px] !text-[#15161F]">Dados pessoais</h2>
           <CampoFlutuante rotulo="CPF" valor={form.cpf} inputMode="numeric" onChange={(v) => mudar({ cpf: maskCpf(v) })} />

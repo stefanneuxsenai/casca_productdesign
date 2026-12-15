@@ -26,12 +26,13 @@ export function CartaoResponsavel({ nome, foto, expirado, onClick }: { nome: str
     </span>
   </button>
 }
-export function AvatarEditavel({ foto, onEditar }: { foto?: string; onEditar: () => void }) {
+/** Sem `onEditar`, mostra só a foto (Desktop: os botões ficam abaixo dela). */
+export function AvatarEditavel({ foto, onEditar }: { foto?: string; onEditar?: () => void }) {
   return <div className="relative size-[130px]">
     {foto
       ? <img src={foto} alt="" aria-hidden className="size-full rounded-full object-cover" />
       : <span aria-hidden className="grid size-full place-items-center rounded-full bg-[#F7DDEE] text-[#F86EAB]"><IconPessoa className="size-14" /></span>}
-    <button type="button" aria-label="Editar foto de perfil" onClick={onEditar} className="absolute right-0 bottom-0 grid size-10 place-items-center rounded-full border-2 border-white bg-[var(--edu-p-600)] text-white active:opacity-90"><IconEditar className="size-5" aria-hidden /></button>
+    {onEditar && <button type="button" aria-label="Editar foto de perfil" onClick={onEditar} className="absolute right-0 bottom-0 grid size-10 place-items-center rounded-full border-2 border-white bg-[var(--edu-p-600)] text-white active:opacity-90"><IconEditar className="size-5" aria-hidden /></button>}
   </div>
 }
 export function CampoFlutuante({ rotulo, valor, onChange, onClick, tipo = 'text', inputMode, className }: { rotulo: string; valor: string; onChange?: (v: string) => void; onClick?: () => void; tipo?: string; inputMode?: 'text' | 'numeric' | 'tel' | 'email'; className?: string }) {
