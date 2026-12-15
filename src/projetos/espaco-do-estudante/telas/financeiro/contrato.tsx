@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { PageHeader, TelaMobile } from '@/components/wf'
+import IconInfo from '~icons/material-symbols/info-rounded'
+import IconEscola from '~icons/material-symbols/school-rounded'
+import { TelaMobile } from '@/components/wf'
+import { CabecalhoDesempenhoDesktop } from '../../design-system/componentes/cabecalhos-produto'
+import { PaginaDesktop } from '../pagina-desktop'
 import { modoMobile } from '@/hooks/use-mobile'
 import IconPessoa from '~icons/material-symbols/account-circle'
 import IconCarteira from '~icons/material-symbols/account-balance-wallet-rounded'
@@ -24,12 +28,7 @@ export default function FinanceiroContrato() {
   const [aviso, setAviso] = useState(false)
   const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(`${rotasEstudante.financeiro}?aba=contratos`, 'sair'))
   const linha = (rotulo: string, valor: string) => <div className="flex items-center justify-between gap-1.5"><dt className="tracking-[0.4px] text-[#444655]">{rotulo}</dt><dd className="text-right font-medium tracking-[0.5px] text-[#15161F]">{valor}</dd></div>
-  return <>
-    {!modoMobile && <PageHeader title={`Contrato · ${c.curso}`} />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
-      <BarraTopoApp titulo="Detalhes de contratos" cor="inversa" onVoltar={voltar} />
-      <CabecalhoDesempenho curso={{ situacao: c.instituicao, curso: c.curso, turma: `Turma - ${c.turma}`, tipo: c.tipoCurso, matricula: `Matrícula ${c.matricula}` }} etiqueta={<Etiqueta esquema="marca">{c.instituicao}</Etiqueta>} />
-      <div className="flex flex-col gap-4 p-4">
+  const corpo = <>
         <section className="flex flex-col gap-2 rounded-xl border border-[#E1E7F8] bg-white px-4 py-3">
           <p className="flex items-center gap-3 text-base leading-6 font-medium tracking-[0.15px] text-[#15161F]"><IconeCirculo icone={IconPessoa} estilo="brand" tamanho="md" />{c.aluno}</p>
           <p className="flex gap-1 text-sm leading-5 tracking-[0.25px]"><span className="text-[#444655]">Tipo:</span><span className="font-medium text-[#15161F]">{c.tipo}</span></p>
@@ -57,7 +56,22 @@ export default function FinanceiroContrato() {
             <DocumentoAnexado nome="Contrato" tamanho="100 KB" />
           </div>
         </section>
-      </div>
+  </>
+  // Desktop: página "Detalhes de contratos" com o cartão branco do curso (como o Desempenho) e as seções; na web não há o aviso
+  // "apenas na versão web": Alterar pagamento só avisa que a alteração foi pedida (o app web abre o diálogo de 570, não prototipado)
+  if (!modoMobile) return <PaginaDesktop ativo="financeiro" titulo="Detalhes de contratos" onVoltar={voltar}>
+    <section className="rounded-2xl bg-white px-6 py-5">
+      <CabecalhoDesempenhoDesktop className="!p-0" situacao={c.instituicao} curso={c.curso} abas={[]} aba="" onAba={() => undefined}
+        linhas={[{ icone: <IconInfo />, texto: `Turma - ${c.turma}` }, { icone: <IconEscola />, texto: c.tipoCurso }, { icone: <IconPessoa />, texto: `Matrícula ${c.matricula}` }]} />
+    </section>
+    {corpo}
+    <DialogoAviso aberto={aviso} onFechar={() => setAviso(false)} titulo="Alteração da forma de pagamento" texto="Fale com a secretaria da sua unidade para concluir a alteração." />
+  </PaginaDesktop>
+  return <>
+    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
+      <BarraTopoApp titulo="Detalhes de contratos" cor="inversa" onVoltar={voltar} />
+      <CabecalhoDesempenho curso={{ situacao: c.instituicao, curso: c.curso, turma: `Turma - ${c.turma}`, tipo: c.tipoCurso, matricula: `Matrícula ${c.matricula}` }} etiqueta={<Etiqueta esquema="marca">{c.instituicao}</Etiqueta>} />
+      <div className="flex flex-col gap-4 p-4">{corpo}</div>
     </TelaMobile>
     <DialogoAviso aberto={aviso} onFechar={() => setAviso(false)} titulo="Alterações na forma de pagamento apenas na versão web." texto="Acesse pelo navegador para continuar." />
   </>

@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { EmptyState, PageHeader, TelaMobile } from '@/components/wf'
+import { EmptyState, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import IconBaixar from '~icons/material-symbols/download-rounded'
@@ -23,6 +23,7 @@ import { FolhaModal } from '../../design-system/componentes/folha-modal'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { RodapeEstudante } from '../navegacao-estudante'
 import { rotasEstudante } from '../rotas-estudante'
+import { PaginaDesktop } from '../pagina-desktop'
 import { useNavegarComTransicao } from '../transicao'
 import { cartaoPadrao, cobrancas, comunicado, contratos, codigoBoleto, filtrarCobrancas, filtroPadrao, opcoesAno, opcoesCursos, opcoesExibir, opcoesMetodo, qtdFiltros, resumo, type CobrancaFin, type FiltroFinanceiro } from './dados'
 import { FaixaContexto } from '../faixa-contexto'
@@ -39,17 +40,24 @@ export default function Financeiro() {
   const status = useScreenStatus()
   const [params] = useSearchParams()
   const [aba, setAba] = useState(abas.some((a) => a.id === params.get('aba')) ? params.get('aba')! : 'cobrancas')
+  const conteudo = status === 'carregando' ? <div role="status" aria-label="Carregando" className="flex flex-col gap-2 p-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28 w-full rounded-xl bg-[#DADBDD]" />)}</div>
+    : status === 'erro' ? <ErroCarregar className="p-8" />
+    : aba === 'cobrancas' ? <Cobrancas />
+    : aba === 'cartoes' ? <MeusCartoes />
+    : <Contratos />
+  // Desktop: o app não tem layout próprio para o Financeiro (módulo legado; os diálogos já têm 570). Mesma base das outras áreas
+  // (decisão da usuária): página da área em 692, abas num cartão branco e o conteúdo do mobile; folhas viram diálogo (ModoDesktop)
+  if (!modoMobile) return <PaginaDesktop ativo="financeiro" titulo="Financeiro" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
+    <FaixaContexto />
+    <div className="overflow-hidden rounded-2xl bg-white"><AbasM3 abas={abas} valor={aba} onChange={setAba} rotulo="Seções do financeiro" className="bg-white" /></div>
+    <div className="-mx-4 -mt-4 flex flex-col">{conteudo}</div>
+  </PaginaDesktop>
   return <>
-    {!modoMobile && <PageHeader title="Financeiro" />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={<RodapeEstudante ativo="financeiro" />}>
       <BarraTopoApp titulo="Financeiro" cor="branca" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
       <FaixaContexto />
       <AbasM3 abas={abas} valor={aba} onChange={setAba} rotulo="Seções do financeiro" className="bg-white" />
-      {status === 'carregando' ? <div role="status" aria-label="Carregando" className="flex flex-col gap-2 p-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28 w-full rounded-xl bg-[#DADBDD]" />)}</div>
-        : status === 'erro' ? <ErroCarregar className="p-8" />
-        : aba === 'cobrancas' ? <Cobrancas />
-        : aba === 'cartoes' ? <MeusCartoes />
-        : <Contratos />}
+      {conteudo}
     </TelaMobile>
   </>
 }
@@ -82,7 +90,7 @@ function Cobrancas() {
   const marcar = (id: string, v: boolean) => setSelecionadas((s) => { const r = new Set(s); if (v) r.add(id); else r.delete(id); return r })
   return <>
     {/* IRPF (sem destino no Figma) e Filtrar */}
-    <div className="flex items-center justify-between gap-3 bg-white px-4 py-3">
+    <div className={modoMobile ? 'flex items-center justify-between gap-3 bg-white px-4 py-3' : 'mx-4 flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3'}>
       <Button variant="outline" size="sm" className="w-[158px] gap-1"><IconBaixar className="size-[18px]" aria-hidden />IRPF</Button>
       <Button size="sm" onClick={() => setFolha(true)} className="w-[158px] gap-1"><IconFiltro className="size-[18px]" aria-hidden />{n ? `Filtrar (${n})` : 'Filtrar'}</Button>
     </div>
@@ -95,7 +103,7 @@ function Cobrancas() {
         <Button variant="outline" size="sm" disabled={!qtdMarcadas} onClick={baixarSelecionados} className="min-w-[160px] shrink-0 whitespace-nowrap">Baixar selecionados</Button>
       </div>
       <ResumoCobrancas {...resumo(todas)} />
-      <AvisoInfo titulo="Alterações na forma de pagamento apenas na versão web." texto="Acesse pelo navegador para continuar." />
+      {modoMobile && <AvisoInfo titulo="Alterações na forma de pagamento apenas na versão web." texto="Acesse pelo navegador para continuar." />}
       {lista.length
         ? <div className="flex flex-col gap-2">{lista.map((c) => <CartaoCobranca key={c.id} cobranca={c} selecionada={selecionadas.has(c.id)} onSelecionar={(v) => marcar(c.id, v)} onAcao={(a) => abrir(a, c)} onVerValor={() => abrir('boleto', c)} />)}</div>
         : <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-busca" tamanho={88} />} title={vazio ? 'Nenhuma cobrança encontrada' : 'Nenhuma cobrança para este filtro'} />}
