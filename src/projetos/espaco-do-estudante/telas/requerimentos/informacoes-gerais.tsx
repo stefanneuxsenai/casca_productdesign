@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRequerimento } from './etapa'
 import { AvisoTipo, BotaoInfoFormato, CampoSuspenso, CaixaMarcar, DialogoLimiteMensal, DialogoProximosPassos, FolhaMatriculas, FolhaTiposRequerimento, LinhaSelecaoRequerimento, NovoEmail, OpcaoSuspensa, TituloInformacoesGerais } from '../../design-system/componentes/requerimentos-novo'
 import { BarraRematricula } from '../../design-system/componentes/rematricula'
 import { rotasEstudante } from '../rotas-estudante'
@@ -27,8 +26,7 @@ export default function NovoRequerimento() {
   const formatoUnico = t?.formatos.length === 1
   const limiteAtingido = limiteMensal(r)
   return <>
-    {!modoMobile && <PageHeader title="Novo requerimento" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
+    <EtapaRequerimento conteudoClassName="bg-white"
       rodape={<BarraRematricula rotuloEsquerda="Cancelar" onEsquerda={cancelar} onProximo={seguir} progresso={0} desativado={!rascunhoCompleto(r) || limiteAtingido} />}>
       <div data-barra-topo className="sticky top-0 z-20 bg-white py-3 text-center shadow-[0_1px_0_#FFFFFF]"><h1 className="text-base leading-6 !font-bold !text-[#15161F]">Novo requerimento</h1></div>
       <div className="flex flex-col px-4 pb-6">
@@ -54,12 +52,12 @@ export default function NovoRequerimento() {
           </CampoSuspenso>
         </div>}
       </div>
-    </TelaMobile>
     <FolhaMatriculas aberto={folha === 'matricula'} onFechar={() => setFolha(undefined)} matriculas={matriculas} situacoes={situacoesMatricula} selecionada={r.matriculaId}
       onEscolher={(id) => { if (id !== r.matriculaId) atualizarRascunho({ matriculaId: id, tipoId: undefined, formato: undefined }); setFolha(undefined) }} />
     <FolhaTiposRequerimento aberto={folha === 'tipo'} onFechar={() => setFolha(undefined)} tipos={tiposRequerimento.map((x) => ({ id: x.id, nome: x.nome, categoria: x.categoria, subtitulo: subtituloTipo(x) }))} selecionado={r.tipoId}
       onEscolher={(id) => { const x = tiposRequerimento.find((y) => y.id === id); if (x) { escolherTipo(x); if (limiteMensalAtual()) setLimite(true) } setFolha(undefined) }} />
     <DialogoLimiteMensal aberto={limite} onFechar={() => setLimite(false)} />
     <DialogoProximosPassos aberto={orientacao} onFechar={fecharOrientacao} />
+    </EtapaRequerimento>
   </>
 }

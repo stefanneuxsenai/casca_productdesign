@@ -18,6 +18,8 @@ import { cn } from '@/lib/utils'
 import { Etiqueta, type EsquemaEtiqueta } from './desempenho-conteudo'
 import { LinhaDoTempo, type StatusEtapa } from './etapas'
 import { FolhaModal } from './folha-modal'
+import { useModoDesktop } from './modo-desktop'
+import { SideSheetModal } from './sheets'
 // Requerimentos (Figma ↳ Estudante › Requerimento - NOVO, nó 96862:51230), fase 1: lista e detalhes.
 //   IconeRequerimentos        = ícone do topo da lista (arquivo periwinkle com a dobra azul, 36x42).
 //   CampoBuscaRequerimentos   = Text_Field_Search da lista: pílula branca de 48 com a lupa azul e "ID ou título".
@@ -33,8 +35,9 @@ export const esquemaRequerimento: Record<string, EsquemaEtiqueta> = { 'Aguardand
 export function IconeRequerimentos() {
   return <svg width="36" height="42" viewBox="0 0 36 42" aria-hidden><path d="M0 6a6 6 0 0 1 6-6h14l16 16v20a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#9AA4FF" /><path d="M20 0l16 16h-10a6 6 0 0 1-6-6z" fill="var(--edu-p-600)" /></svg>
 }
-export function CampoBuscaRequerimentos({ valor, onChange }: { valor: string; onChange: (v: string) => void }) {
-  return <label className="flex h-12 items-center gap-3 rounded-full bg-white px-4"><IconBusca className="size-6 shrink-0 text-[var(--edu-p-600)]" aria-hidden />
+/** Busca por ID ou título. `compacto`: versão web do app (request_search_bar_widget no Desktop): 38px, fundo Surface Container High. */
+export function CampoBuscaRequerimentos({ valor, onChange, compacto }: { valor: string; onChange: (v: string) => void; compacto?: boolean }) {
+  return <label className={cn('flex items-center gap-3 rounded-full px-4', compacto ? 'h-[38px] bg-[var(--edu-m3-surface-container-high)]' : 'h-12 bg-white')}><IconBusca className={cn('shrink-0 text-[var(--edu-p-600)]', compacto ? 'size-5' : 'size-6')} aria-hidden />
     <input type="search" value={valor} onChange={(e) => onChange(e.target.value)} placeholder="ID ou título" aria-label="Buscar requerimento por ID ou título" className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#444655] [&::-webkit-search-cancel-button]:hidden" /></label>
 }
 const botaoResultado = 'grid h-10 w-[60px] place-items-center rounded-full'
@@ -65,15 +68,34 @@ export function CartaoRequerimento({ id, titulo, situacao, contato, solicitadoEm
 export function AvisoBoletoVencido({ className }: { className?: string }) {
   return <Alerta tipo="warning" semIcone titulo="Boleto vencido ou cancelado" className={className}>Para dar continuidade à solicitação, realize um novo requerimento para gerar um novo boleto.</Alerta>
 }
-function LinhaCabecalho({ icone, children }: { icone: ReactNode; children: ReactNode }) {
-  return <div className="flex items-center gap-3 text-sm leading-5 tracking-[0.25px] text-white"><span className="grid size-5 shrink-0 place-items-center rounded-full bg-white text-[var(--edu-p-600)] [&>svg]:size-3.5" aria-hidden>{icone}</span><span>{children}</span></div>
+function LinhaCabecalho({ icone, children, claro }: { icone: ReactNode; children: ReactNode; claro?: boolean }) {
+  return <div className={cn('flex items-center gap-3 text-sm leading-5 tracking-[0.25px]', claro ? 'text-[#15161F]' : 'text-white')}><span className={cn('grid size-5 shrink-0 place-items-center rounded-full [&>svg]:size-3.5', claro ? 'bg-[var(--edu-p-100)] text-[var(--edu-p-600)]' : 'bg-white text-[var(--edu-p-600)]')} aria-hidden>{icone}</span><span>{children}</span></div>
 }
-export function CabecalhoRequerimento({ titulo, id, curso, matricula, historico, valor, boleto, alerta, aba, onAba, mensagensNovas, onBoleto }: {
+/** Topo do detalhe do requerimento. `desktop`: versão web do app (request_details_header `_buildWebHeader`): cartão branco raio 16 com
+ *  título 24 Bold, as mesmas linhas, a linha do tempo, o alerta e o Valor; as abas Geral e Mensagens no pé do cartão, na cor do perfil. */
+export function CabecalhoRequerimento({ titulo, id, curso, matricula, historico, valor, boleto, alerta, aba, onAba, mensagensNovas, onBoleto, desktop }: {
   titulo: string; id: string; curso: string; matricula: string; historico: StatusEtapa[]; valor?: string; boleto?: 'disponivel' | 'vencido' | 'indisponivel'
-  alerta?: ReactNode; aba: 'geral' | 'mensagens'; onAba: (a: 'geral' | 'mensagens') => void; mensagensNovas?: boolean; onBoleto?: () => void
+  alerta?: ReactNode; aba: 'geral' | 'mensagens'; onAba: (a: 'geral' | 'mensagens') => void; mensagensNovas?: boolean; onBoleto?: () => void; desktop?: boolean
 }) {
   const [copiado, setCopiado] = useState(false)
   const copiar = () => { void navigator.clipboard?.writeText(id).catch(() => undefined); setCopiado(true); setTimeout(() => setCopiado(false), 2000) }
+  if (desktop) {
+    const abaD = (v: 'geral' | 'mensagens', rotulo: string) => <button type="button" role="tab" aria-selected={aba === v} onClick={() => onAba(v)} className={cn('relative flex h-12 items-center gap-1 px-4 text-sm leading-5 font-medium tracking-[0.1px]', aba === v ? 'text-[var(--edu-p-600)]' : 'text-[#444655]')}>
+      {rotulo}{v === 'mensagens' && mensagensNovas && <span aria-label="Mensagens novas" className="size-1.5 rounded-full bg-[#D41F1F]" />}{aba === v && <span aria-hidden className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-[var(--edu-p-600)]" />}</button>
+    return <section className="flex flex-col gap-4 rounded-2xl bg-white px-6 pt-4">
+      <h2 className="text-2xl leading-8 !font-bold !text-[#15161F]">{titulo}</h2>
+      <div className="flex flex-wrap gap-x-6 gap-y-2">
+        <LinhaCabecalho claro icone={<IconInfo />}>ID: <span className="ml-1">{id}</span><button type="button" onClick={copiar} aria-label={copiado ? 'ID copiado' : 'Copiar ID'} className="ml-2 inline-grid size-5 place-items-center align-middle text-[var(--edu-p-600)]">{copiado ? <IconCerto className="size-4" aria-hidden /> : <IconCopiar className="size-4" aria-hidden />}</button></LinhaCabecalho>
+        <LinhaCabecalho claro icone={<IconCurso />}>{curso}</LinhaCabecalho>
+        <LinhaCabecalho claro icone={<IconMatricula />}>Matrícula: <span className="ml-1">{matricula}</span></LinhaCabecalho>
+      </div>
+      <LinhaDoTempo itens={historico} recolhivel rotulo="Status do requerimento" />
+      {alerta && <div role="note" className="rounded-lg bg-[#FFE0C2] px-3 py-2 text-sm leading-5 tracking-[0.25px] text-[#15161F]">{alerta}</div>}
+      {valor && <div className="flex items-center justify-between rounded-xl bg-[#F2F4F6] px-4 py-3 text-[#15161F]"><span className="flex flex-col"><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">Valor</span><span className="text-base leading-6 font-medium tracking-[0.15px]">{valor}</span></span>
+        {boleto === 'disponivel' ? <button type="button" onClick={onBoleto} className="text-sm leading-5 font-bold tracking-[0.1px] text-[var(--edu-p-600)]">Ver boleto</button> : boleto === 'vencido' ? <span className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Boleto vencido</span> : <span className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Boleto indisponível</span>}</div>}
+      <div role="tablist" aria-label="Seções do requerimento" className="-mx-2 flex">{abaD('geral', 'Geral')}{abaD('mensagens', 'Mensagens')}</div>
+    </section>
+  }
   const aba_ = (v: 'geral' | 'mensagens', rotulo: string) => <button type="button" role="tab" aria-selected={aba === v} onClick={() => onAba(v)} className={cn('relative flex h-10 items-center gap-1 px-4 text-sm leading-5 font-medium tracking-[0.1px]', aba === v ? 'text-white' : 'text-white/60')}>
     {rotulo}{v === 'mensagens' && mensagensNovas && <span aria-label="Mensagens novas" className="size-1.5 rounded-full bg-[#FF3B3B]" />}{aba === v && <span aria-hidden className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-white" />}</button>
   return <div className="flex flex-col gap-3 bg-[var(--edu-p-600)] pt-3 text-white">
@@ -136,12 +158,17 @@ export function FolhaTipoArquivo({ aberto, onFechar, onEscolher }: { aberto: boo
 }
 export function FolhaCancelarRequerimento({ aberto, onFechar, onCancelar }: { aberto: boolean; onFechar: () => void; onCancelar: (motivo: string) => void }) {
   const [motivo, setMotivo] = useState('')
-  return <FolhaModal aberto={aberto} onFechar={() => { onFechar(); setMotivo('') }} titulo="Cancelar requerimento" rotulo="Cancelar requerimento" divisoria className="rounded-t-2xl">
-    <div className="flex flex-col gap-2 px-4 pt-4 pb-4">
+  // Desktop (app: request_general_tab com onOpenDrawer): o motivo abre numa gaveta de 500 à direita
+  const desktop = useModoDesktop()
+  const fechar = () => { onFechar(); setMotivo('') }
+  const corpo = (classe: string) => <div className={cn('flex flex-col gap-2', classe)}>
       <label className="flex flex-col gap-1 rounded-lg bg-[#F2F4F6] px-3 py-2"><span className="text-base leading-6 font-bold tracking-[0.15px] text-[#15161F]">Motivo do Cancelamento</span>
         <textarea value={motivo} maxLength={1000} onChange={(e) => setMotivo(e.target.value)} placeholder="Escreva o motivo" className="h-[250px] w-full resize-none bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#15161F]" /></label>
       <p className="text-right text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{motivo.length}/1000</p>
       <button type="button" disabled={!motivo.trim()} onClick={() => { onCancelar(motivo); setMotivo('') }} className="h-10 w-full rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90 disabled:bg-[#E1E7F8] disabled:text-[#8B8B97]">Cancelar requerimento</button>
     </div>
+  if (desktop) return <SideSheetModal aberto={aberto} onFechar={fechar} titulo="Cancelar requerimento" largura={500}>{corpo('py-2')}</SideSheetModal>
+  return <FolhaModal aberto={aberto} onFechar={fechar} titulo="Cancelar requerimento" rotulo="Cancelar requerimento" divisoria className="rounded-t-2xl">
+    {corpo('px-4 pt-4 pb-4')}
   </FolhaModal>
 }

@@ -1,8 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRequerimento } from './etapa'
 import { BarraRematricula } from '../../design-system/componentes/rematricula'
 import { CampoSuspenso, OpcaoSuspensa } from '../../design-system/componentes/requerimentos-novo'
 import { AlertaVermelho, AvisoLaranja, CampoArquivo, CampoArquivosMultiplos, CampoData, CampoLeituraFlutuante, CampoObservacao, CampoResponsavel, CampoTextoFlutuante, FolhaResponsavelUnico, GrupoRadio, LinhaUcsSelecionadas, RodapeResumo, RodapeValor, RotuloCampo, TituloServico } from '../../design-system/componentes/requerimentos-servico'
@@ -48,8 +47,7 @@ export default function InformacoesRequerimento() {
   const ucs = bloco('Seleção de Unidade Curricular', undefined, <LinhaUcsSelecionadas rotulo="Unidade Curricular" contador={`${r.ucs.length}/${ucsRequerimento.length}`} completo={r.ucs.length > 0} onClick={() => navegar(rotasEstudante.requerimentoUcs, 'entrar')} />)
   const observacao = (obrigatoria: boolean) => bloco('Observação', 'Informe o motivo ou detalhes adicionais sobre a solicitação', <CampoObservacao valor={r.observacao} onChange={(v) => atualizarRascunho({ observacao: v })} obrigatoria={obrigatoria} />, obrigatoria)
   return <>
-    {!modoMobile && <PageHeader title={`Novo requerimento · ${tipo?.nome ?? ''}`} />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
+    <EtapaRequerimento conteudoClassName="bg-white"
       rodape={<>{comValor && <RodapeValor rotulo={tipo?.servico?.valorUc ? 'Valor total' : 'Valor'} total={brlReq(valor ?? 0)} linhas={linhas} email={r.email} />}
         {tipo?.servico?.passos.includes('dados-cadastrais') && r.dados.length > 0 && <RodapeResumo itens={r.dados} />}
         <BarraRematricula rotuloEsquerda="Voltar" onEsquerda={voltar} onProximo={proximo} progresso={passos.length ? p / (passos.length + 1) : 0} desativado={!passo || !passoCompleto(r, passo)} /></>}>
@@ -99,7 +97,7 @@ export default function InformacoesRequerimento() {
           {observacao(true)}
           {bloco(passo === 'observacao-anexo' ? 'Inserir Anexo' : 'Inserir Anexo (opcional)', undefined, <CampoArquivo rotulo="Anexo" arquivo={r.anexo} onChange={(a) => atualizarRascunho({ anexo: a })} limiteMb={2} />, passo === 'observacao-anexo')}</>}
       </div>
-    </TelaMobile>
     <FolhaResponsavelUnico aberto={folha} onFechar={() => setFolha(false)} opcoes={responsaveisRequerimento} selecionado={r.responsavelId} onSalvar={(id) => { atualizarRascunho({ responsavelId: id }); setFolha(false) }} />
+    </EtapaRequerimento>
   </>
 }

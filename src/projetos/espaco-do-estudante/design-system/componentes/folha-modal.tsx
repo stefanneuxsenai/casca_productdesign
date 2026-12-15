@@ -2,7 +2,8 @@ import { useRef, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { cn } from '@/lib/utils'
 import { FabFechar } from './acoes'
-import { useModoDesktop } from './modo-desktop'
+import IconVoltar from '~icons/material-symbols/arrow-back-rounded'
+import { useGavetaFolhas, useModoDesktop } from './modo-desktop'
 // Folha modal do app (Figma "Modal sheet - …" do Espaço do Estudante, com Header_ModalSheet Device=Mobile):
 // folha branca que sobe da base (Move in, 300ms, Ease in) sobre scrim preto 50%, cantos de cima com raio 28; fecha no
 // botão, ao tocar fora ou com Esc. No topo, a alça (42x5, #444655 a 20%) e o fechar (Button_Icon Tonal 30px, a 10px da
@@ -29,6 +30,22 @@ export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFec
 }) {
   const folha = useRef<HTMLDivElement>(null)
   const desktop = useModoDesktop()
+  const gaveta = useGavetaFolhas()
+  // Dentro de uma gaveta com navegação própria (app: Navigator.push no endDrawer): painel empilhado que cobre a gaveta,
+  // com Voltar e o título; entra pela direita
+  if (desktop && gaveta) return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
+    <DialogPrimitive.Portal container={gaveta}>
+      <DialogPrimitive.Popup ref={folha} tabIndex={-1} initialFocus={folha} data-slot="folha-modal"
+        className="absolute inset-0 z-30 flex flex-col bg-white text-[#15161F] outline-none duration-300 data-open:animate-in data-open:slide-in-from-right data-closed:animate-out data-closed:slide-out-to-right">
+        <div className={cn('flex h-14 shrink-0 items-center gap-1 px-2', divisoria && 'border-b border-[#E1E7F8]')}>
+          <button type="button" aria-label="Voltar" onClick={onFechar} className="grid size-10 place-items-center rounded-full text-[#444655] hover:bg-[#15161F]/[0.08]"><IconVoltar className="size-6" aria-hidden /></button>
+          <DialogPrimitive.Title className="min-w-0 flex-1 truncate text-base leading-6 !font-bold tracking-[0.2px] !text-[#15161F]">{titulo ?? rotulo}</DialogPrimitive.Title>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
+        {rodape && <div className="shrink-0">{rodape}</div>}
+      </DialogPrimitive.Popup>
+    </DialogPrimitive.Portal>
+  </DialogPrimitive.Root>
   if (desktop) return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop data-slot="folha-modal-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />

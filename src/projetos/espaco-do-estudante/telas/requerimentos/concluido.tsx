@@ -1,6 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRequerimento } from './etapa'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
@@ -17,8 +16,7 @@ export default function ConclusaoRequerimento() {
   const emitidoEmCertificados = tipo?.emissao === 'certificados'
   const sair = () => { reiniciarRascunho(); navegar(rotasEstudante.requerimentos, 'sair') }
   return <>
-    {!modoMobile && <PageHeader title="Novo requerimento · Conclusão" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white">
+    <EtapaRequerimento conteudoClassName="bg-white">
       <div data-barra-topo className="sticky top-0 z-20 bg-white py-3 text-center shadow-[0_1px_0_#FFFFFF]"><h1 className="text-base leading-6 !font-bold !text-[#15161F]">Novo requerimento</h1></div>
       <div className="flex min-h-[640px] flex-col justify-center gap-6 p-4">
         <Ilustracao nome="confirmacao" tamanho={256} className="mx-auto" />
@@ -33,6 +31,6 @@ export default function ConclusaoRequerimento() {
         </dl>
         <Button variant="outline" onClick={sair}>Sair</Button>
       </div>
-    </TelaMobile>
+    </EtapaRequerimento>
   </>
 }

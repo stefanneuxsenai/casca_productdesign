@@ -1,7 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { useEffect } from 'react'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRequerimento } from './etapa'
 import { BarraRematricula } from '../../design-system/componentes/rematricula'
 import { CaixaMarcar, TermoRequerimento } from '../../design-system/componentes/requerimentos-novo'
 import termo from '../../design-system/ilustracoes/img/rematricula/termo-rematricula.png'
@@ -22,8 +21,7 @@ export default function TermosRequerimento() {
   const cancelar = () => { reiniciarRascunho(); navegar(rotasEstudante.requerimentos, 'sair') }
   const concluir = () => { concluirRascunho(); navegar(rotasEstudante.requerimentoConcluido, 'entrar') }
   return <>
-    {!modoMobile && <PageHeader title="Novo requerimento · Termos" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
+    <EtapaRequerimento conteudoClassName="bg-white"
       rodape={<BarraRematricula rotuloEsquerda="Voltar" onEsquerda={() => navegar(tipoDo(r)?.servico ? `${rotasEstudante.requerimentoInformacoes}?p=${tipoDo(r)?.servico?.passos.length}` : rotasEstudante.requerimentoNovo, 'sair')} onProximo={concluir} proximoRotulo="Concluir" progresso={1} desativado={!r.aceite || !rascunhoCompleto(r)} />}>
       <div data-barra-topo className="sticky top-0 z-20 grid h-12 grid-cols-[1fr_auto_1fr] items-center bg-white shadow-[0_1px_0_#FFFFFF]">
         <Button variant="ghost" onClick={cancelar} className="justify-self-start text-primary">Cancelar</Button>
@@ -34,6 +32,6 @@ export default function TermosRequerimento() {
         <TermoRequerimento imagem={termo} />
         <div className="px-4 pb-4"><CaixaMarcar rotulo="Li e concordo com os termos" marcada={r.aceite} onChange={(v) => atualizarRascunho({ aceite: v })} /></div>
       </div>
-    </TelaMobile>
+    </EtapaRequerimento>
   </>
 }

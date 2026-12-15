@@ -2,8 +2,7 @@ import { useState } from 'react'
 import IconBusca from '~icons/material-symbols/search-rounded'
 import IconBaixo from '~icons/material-symbols/keyboard-arrow-down-rounded'
 import IconCima from '~icons/material-symbols/keyboard-arrow-up-rounded'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaRequerimento } from './etapa'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { AcordeaoPeriodo, CartaoMarcavel } from '../../design-system/componentes/requerimentos-servico'
 import { rotasEstudante } from '../rotas-estudante'
@@ -26,8 +25,7 @@ export default function UcsRequerimento() {
   const alternar = (p: number) => setAbertos((a) => (a.includes(p) ? a.filter((x) => x !== p) : [...a, p]))
   const marcarTodas = (p: number, v: boolean) => { const ids = ucsRequerimento.filter((u) => u.periodo === p).map((u) => u.id); setSel((s) => (v ? [...new Set([...s, ...ids])] : s.filter((x) => !ids.includes(x)))) }
   return <>
-    {!modoMobile && <PageHeader title="Novo requerimento · Unidades curriculares" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white"
+    <EtapaRequerimento conteudoClassName="bg-white"
       rodape={<div className="bg-white px-2.5 py-2"><button type="button" disabled={sel.length === 0} onClick={() => { atualizarRascunho({ ucs: sel }); voltar() }} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90 disabled:bg-[#E1E7F8] disabled:text-[#8B8B97]">Salvar</button></div>}>
       <BarraTopoApp titulo="Unidades curriculares" cor="branca" onVoltar={voltar} />
       <div className="flex flex-col px-4">
@@ -47,6 +45,6 @@ export default function UcsRequerimento() {
           </AcordeaoPeriodo>
         })}
       </div>
-    </TelaMobile>
+    </EtapaRequerimento>
   </>
 }

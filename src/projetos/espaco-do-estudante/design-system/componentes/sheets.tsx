@@ -34,9 +34,10 @@ const larguraGaveta: Record<LarguraGaveta, string> = { 320: 'w-[320px]', 432: 'w
  *  `largura` 320 (padrão) = Side Sheet do Figma, solto 12px das bordas, raio 16, scrim #121010 32%.
  *  Outras larguras = gaveta do app no Desktop: altura toda, colada à direita, fundo branco, scrim preto 50%.
  *  `fecharFora={false}`: clicar fora não fecha (Novo requerimento e Rematrícula no app); Esc e o X continuam fechando.
- *  `semCabecalho`: o conteúdo desenha o próprio cabeçalho (ex.: Central de ajuda, Identificação). */
-export function SideSheetModal({ aberto, onFechar, largura = 320, fecharFora = true, semCabecalho, ...props }: {
-  aberto: boolean; onFechar: () => void; titulo: string; largura?: LarguraGaveta; fecharFora?: boolean; semCabecalho?: boolean
+ *  `semCabecalho`: o conteúdo desenha o próprio cabeçalho (ex.: Central de ajuda, Identificação).
+ *  `semEntrada`: abre já no lugar, sem deslizar nem escurecer aos poucos (troca de etapa de um fluxo que já estava na gaveta). */
+export function SideSheetModal({ aberto, onFechar, largura = 320, fecharFora = true, semCabecalho, semEntrada, ...props }: {
+  aberto: boolean; onFechar: () => void; titulo: string; largura?: LarguraGaveta; fecharFora?: boolean; semCabecalho?: boolean; semEntrada?: boolean
   onVoltar?: () => void; acoes?: { salvar?: string; cancelar?: string; onSalvar?: () => void; onCancelar?: () => void }; children?: ReactNode
 }) {
   const gaveta = largura !== 320
@@ -44,8 +45,8 @@ export function SideSheetModal({ aberto, onFechar, largura = 320, fecharFora = t
   const painel = useRef<HTMLDivElement>(null)
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()} disablePointerDismissal={!fecharFora}>
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop data-slot="side-sheet-overlay" className={cn('fixed inset-0 z-50 duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0', gaveta ? 'bg-[rgba(0,0,0,0.5)]' : 'bg-[#121010]/[0.32]')} />
-      <DialogPrimitive.Popup ref={painel} tabIndex={-1} initialFocus={painel} className={cn('fixed z-50 max-w-full outline-none duration-300 data-open:animate-in data-open:slide-in-from-right data-closed:animate-out data-closed:slide-out-to-right', gaveta ? 'inset-y-0 right-0' : 'top-3 right-3 bottom-3')}>
+      <DialogPrimitive.Backdrop data-slot="side-sheet-overlay" className={cn('fixed inset-0 z-50 duration-200 data-closed:animate-out data-closed:fade-out-0', !semEntrada && 'data-open:animate-in data-open:fade-in-0', gaveta ? 'bg-[rgba(0,0,0,0.5)]' : 'bg-[#121010]/[0.32]')} />
+      <DialogPrimitive.Popup ref={painel} tabIndex={-1} initialFocus={painel} className={cn('fixed z-50 max-w-full outline-none duration-300 data-closed:animate-out data-closed:slide-out-to-right', !semEntrada && 'data-open:animate-in data-open:slide-in-from-right', gaveta ? 'inset-y-0 right-0' : 'top-3 right-3 bottom-3')}>
         <DialogPrimitive.Title className="sr-only">{props.titulo}</DialogPrimitive.Title>
         {semCabecalho
           ? <div className={cn('flex h-full max-w-full flex-col overflow-y-auto bg-white', larguraGaveta[largura], !gaveta && 'rounded-2xl')}>{props.children}</div>

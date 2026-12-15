@@ -5,3 +5,7 @@ import { createContext, useContext } from 'react'
 //   abas do Desempenho trocam folhas por expansão na lista, páginas ou filtros no topo.
 export const ModoDesktop = createContext(false)
 export const useModoDesktop = () => useContext(ModoDesktop)
+// Gaveta com navegação própria (o Navigator aninhado do app dentro do endDrawer, ex.: Novo requerimento): quando há uma,
+// a FolhaModal abre empilhada dentro dela (painel com Voltar que cobre a gaveta), em vez do diálogo no meio da tela.
+export const GavetaFolhas = createContext<HTMLElement | null>(null)
+export const useGavetaFolhas = () => useContext(GavetaFolhas)
