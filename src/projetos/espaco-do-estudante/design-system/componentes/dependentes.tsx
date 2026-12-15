@@ -51,7 +51,17 @@ export function CartaoAtalho({ titulo, apoio, icone, cor, onClick }: { titulo: s
   </button>
 }
 export type OpcaoDependente = { id: string; titulo: string; apoio: string; icone: Icone; onClick?: () => void }
-export function ListaOpcoes({ opcoes, onReordenar, titulo = 'Mais opções', dica }: { opcoes: OpcaoDependente[]; onReordenar: (ids: string[]) => void; titulo?: string; dica: ReactNode }) {
+/** "Mais opções" no Desktop (app na web, dependents_screen com isLg): as mesmas opções em grade de 3 colunas, sem a reordenação
+ *  por arrastar da lista do mobile. */
+export function GradeOpcoes({ opcoes, titulo = 'Mais opções' }: { opcoes: OpcaoDependente[]; titulo?: string }) {
+  return <section className="flex flex-col gap-3">
+    <h2 className="text-sm leading-5 !font-bold tracking-[0.1px] !text-[#15161F]">{titulo}</h2>
+    <div className="grid grid-cols-3 gap-2">{opcoes.map((o) => <button key={o.id} type="button" onClick={o.onClick} className="flex min-w-0 items-center gap-3 rounded-xl bg-white p-3 text-left hover:bg-[#F8FAFC]">
+      <QuadroIcone icone={o.icone} cor="var(--edu-p-600)" />
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5"><span className="truncate text-sm leading-5 font-bold tracking-[0.2px] text-[#15161F]">{o.titulo}</span><span className="line-clamp-2 text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{o.apoio}</span></span>
+    </button>)}</div>
+  </section>
+}export function ListaOpcoes({ opcoes, onReordenar, titulo = 'Mais opções', dica }: { opcoes: OpcaoDependente[]; onReordenar: (ids: string[]) => void; titulo?: string; dica: ReactNode }) {
   const lista = useRef<HTMLUListElement>(null)
   const [arrastando, setArrastando] = useState<string | undefined>()
   const mover = (id: string, destino: number) => {

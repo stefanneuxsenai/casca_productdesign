@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaDependente } from './etapa'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { BarraAcoes } from '../../design-system/componentes/desempenho-conteudo'
 import { DialogoConfirmacao } from '../../design-system/componentes/desempenho-regime'
@@ -84,8 +83,7 @@ function TelaSaude({ config }: { config: Config }) {
   }
   const form = tela.tipo === 'form'
   return <>
-    {!modoMobile && <PageHeader title={config.titulo} />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName={form ? 'bg-white' : 'bg-[#F2F4F6]'}
+    <EtapaDependente conteudoClassName={form ? 'bg-white' : 'bg-[#F2F4F6]'}
       rodape={form ? <BarraAcoes><Button disabled={!tipo.trim()} onClick={salvar} semTooltip>Salvar</Button></BarraAcoes> : undefined}>
       <BarraTopoApp titulo={config.titulo} cor={form ? 'branca' : 'clara'} onVoltar={voltar} />
       {form ? <div className="flex flex-col items-center gap-6 p-4">
@@ -102,7 +100,6 @@ function TelaSaude({ config }: { config: Config }) {
             {lista.map((r) => <CartaoRegistro key={r.id} imagem={config.imagem} titulo={r.tipo} descricao={r.descricao} onClick={() => setDetalhe(r)} />)}
             <BotaoAdicionarNovo onClick={() => abrirForm()} />
           </div>}
-    </TelaMobile>
     <FolhaModal aberto={!!detalhe} onFechar={() => setDetalhe(undefined)} titulo="Detalhes"
       rodape={detalhe && <div className="flex gap-4 px-4 pt-2 pb-4">
         <button type="button" onClick={() => { setExcluir(detalhe); setDetalhe(undefined) }} className="h-10 flex-1 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F] active:bg-[#F9FAFB]">Deletar</button>
@@ -117,6 +114,7 @@ function TelaSaude({ config }: { config: Config }) {
     <DialogoExcluir aberto={!!excluir} titulo={config.excluir.titulo} texto={<>{config.excluir.texto} <strong className="font-bold">{excluir?.tipo}</strong>?</>} onFechar={() => setExcluir(undefined)}
       onExcluir={() => { if (excluir) gravar(lista.filter((r) => r.id !== excluir.id)); setExcluir(undefined) }} />
     <DialogoConfirmacao aberto={!!aviso} titulo={aviso ?? ''} onFechar={() => { setAviso(undefined); comTransicao('sair', () => setTela({ tipo: 'lista' })) }} />
+    </EtapaDependente>
   </>
 }
 export const Alergias = () => <TelaSaude config={configs.alergias} />

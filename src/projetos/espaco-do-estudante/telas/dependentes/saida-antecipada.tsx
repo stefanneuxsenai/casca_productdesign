@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaDependente } from './etapa'
 import { cn } from '@/lib/utils'
 import IconSeta from '~icons/material-symbols/arrow-drop-down'
 import IconTipo from '~icons/material-symbols/fact-check-rounded'
@@ -77,8 +76,7 @@ export default function SaidaAntecipadaTela() {
     setAviso(form.id ? 'Saída atualizada!' : 'Saída cadastrada!')
   }
   return <>
-    {!modoMobile && <PageHeader title="Saída antecipada" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName={form ? 'bg-white' : 'bg-[#F2F4F6]'}
+    <EtapaDependente conteudoClassName={form ? 'bg-white' : 'bg-[#F2F4F6]'}
       rodape={form ? <BarraAcoes><Button disabled={!valido} onClick={salvar} semTooltip>Salvar</Button></BarraAcoes> : undefined}>
       <BarraTopoApp titulo="Saída antecipada" cor={form ? 'branca' : 'clara'} onVoltar={voltar} />
       {form
@@ -113,7 +111,6 @@ export default function SaidaAntecipadaTela() {
             {lista.map((s) => <CartaoRegistro key={s.id} imagem={imagemSaida} titulo={`Dias: ${diasTexto(s.dias)}`} apoio={`Horário: ${s.horario}`} descricao={s.justificativa} onClick={() => setDetalhe(s)} />)}
             <BotaoAdicionarNovo onClick={() => abrirForm()} />
           </div>}
-    </TelaMobile>
     <FolhaModal aberto={!!detalhe} onFechar={() => setDetalhe(undefined)} titulo="Detalhes" divisoria
       rodape={detalhe && <div className="flex gap-4 px-4 pt-2 pb-4">
         <button type="button" onClick={() => { setExcluir(detalhe); setDetalhe(undefined) }} className="h-10 flex-1 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F] active:bg-[#F9FAFB]">Deletar</button>
@@ -135,5 +132,6 @@ export default function SaidaAntecipadaTela() {
     <DialogoExcluir aberto={!!excluir} titulo="Deletar saída antecipada" texto={<>Você tem certeza que deseja deletar a <strong className="font-bold">saída antecipada</strong>?</>} onFechar={() => setExcluir(undefined)}
       onExcluir={() => { if (excluir) gravar(lista.filter((s) => s.id !== excluir.id)); setExcluir(undefined) }} />
     <DialogoConfirmacao aberto={!!aviso} titulo={aviso ?? ''} onFechar={() => { setAviso(undefined); comTransicao('sair', () => setForm(undefined)) }} />
+    </EtapaDependente>
   </>
 }

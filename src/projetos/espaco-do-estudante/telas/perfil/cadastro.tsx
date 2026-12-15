@@ -22,10 +22,11 @@ import { contato, dadosPessoais, endereco, polo, responsaveis } from './dados'
 //   Dados pessoais (6993) e Endereço (7029): campos Fill e o aviso da secretaria (Alert_Action #FFE8CD).
 //   Polo EaD (7052): nome do polo e o endereço; estado de preview "vazio" mostra o texto do app "Nenhum Polo Ead localizado para esta matrícula." (Figma 7080: "Nenhum Polo Ead cadastrado").
 // Topo branco com Voltar (sai pela direita para o Perfil), fundo branco.
-export function TelaCadastro({ titulo, children, rodape }: { titulo: string; children: ReactNode; rodape?: ReactNode }) {
+/** `fundo` e `voltarPara`: tela de trás da gaveta no Desktop e destino do fechar (padrão: o Perfil; o dependente passa o perfil dele). */
+export function TelaCadastro({ titulo, children, rodape, fundo, voltarPara = rotasEstudante.perfil }: { titulo: string; children: ReactNode; rodape?: ReactNode; fundo?: ReactNode; voltarPara?: string }) {
   const navigate = useNavigate()
   const navegar = useNavegarComTransicao()
-  const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(rotasEstudante.perfil, 'sair'))
+  const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(voltarPara, 'sair'))
   const status = useScreenStatus()
   // App: esqueleto enquanto carrega e erro genérico com "Tente novamente" (estados de preview carregando e erro)
   const corpo = status === 'carregando'
@@ -35,7 +36,7 @@ export function TelaCadastro({ titulo, children, rodape }: { titulo: string; chi
       : <div className="flex flex-col gap-6 p-4">{children}</div>
   // Desktop (app: SenaiDialogPageWeb + SenaiHeaderModalSheet desktop): o Perfil ao fundo e o formulário numa gaveta de 500 que
   // fecha clicando fora, no X ou no Esc; título à esquerda, sem o Voltar
-  if (!modoMobile) return <EtapaGaveta fundo={<Perfil />} voltarPara={rotasEstudante.perfil} titulo={titulo} fecharFora conteudoClassName="bg-white" rodape={rodape}>
+  if (!modoMobile) return <EtapaGaveta fundo={fundo ?? <Perfil />} voltarPara={voltarPara} titulo={titulo} fecharFora conteudoClassName="bg-white" rodape={rodape}>
     <div className="flex h-14 items-center pr-14 pl-4"><h2 className="truncate text-base leading-6 !font-bold tracking-[0.15px] !text-[#15161F]">{titulo}</h2></div>
     {corpo}
   </EtapaGaveta>

@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaDependente } from './etapa'
 import IconCamera from '~icons/material-symbols/photo-camera-rounded'
 import IconGaleria from '~icons/material-symbols/image-rounded'
 import IconLixeira from '~icons/material-symbols/delete-rounded'
@@ -122,10 +121,9 @@ export default function Responsaveis() {
   const incompleto = (r: ResponsavelAutorizado) => !r.email || !r.nascimento
   const titulo = tela === 'foto' ? 'Editar foto de perfil' : 'Responsáveis'
   return <>
-    {!modoMobile && <PageHeader title="Responsáveis" />}
     <input ref={arquivo} type="file" accept="image/*" className="sr-only" tabIndex={-1} onChange={(e) => { aoEscolherArquivo(e.target.files?.[0]); e.target.value = '' }} />
     <input ref={camera} type="file" accept="image/*" capture="user" className="sr-only" tabIndex={-1} onChange={(e) => { aoEscolherArquivo(e.target.files?.[0]); e.target.value = '' }} />
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName={tela === 'lista' ? 'bg-white' : tela === 'foto' ? 'bg-white' : 'bg-white'}
+    <EtapaDependente conteudoClassName={tela === 'lista' ? 'bg-white' : tela === 'foto' ? 'bg-white' : 'bg-white'}
       rodape={tela === 'form' ? <BarraAcoes><Button disabled={!valido} onClick={salvar} semTooltip>Salvar</Button></BarraAcoes> : tela === 'lista' ? <BarraAcoes><button type="button" onClick={() => abrirForm()} className="flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90"><IconMais className="size-[18px]" aria-hidden />Adicionar responsável</button></BarraAcoes> : undefined}>
       {tela === 'foto'
         ? <BarraTopoApp titulo={titulo} cor="branca" onVoltar={voltar} />
@@ -155,7 +153,6 @@ export default function Responsaveis() {
         </section>
       </div>}
       {tela === 'foto' && fotoEdicao && <EditorFoto src={fotoEdicao} onCancelar={voltar} onSalvar={(url) => { mudar({ foto: url }); comTransicao('sair', () => setTela('form')) }} />}
-    </TelaMobile>
     <FolhaModal aberto={fotoFolha} onFechar={() => setFotoFolha(false)} titulo="" rotulo="Foto de perfil" divisoria>
       <div className="flex flex-col pb-4">
         {[{ r: 'Tirar foto', i: IconCamera, f: () => camera.current?.click() }, { r: 'Buscar no celular', i: IconGaleria, f: () => arquivo.current?.click() }, { r: 'Deletar foto atual', i: IconLixeira, f: () => { mudar({ foto: undefined }); setFotoFolha(false) } }].map(({ r, i: Icone, f }) =>
@@ -199,5 +196,6 @@ export default function Responsaveis() {
     <DialogoExcluir aberto={!!reenviar} titulo="Deseja reenviar credenciais" rotuloExcluir="Enviar credenciais" corPositiva texto={<>Você tem certeza que deseja reenviar as credenciais para <strong className="font-bold">{reenviar?.email}</strong>?</>} onFechar={() => setReenviar(undefined)}
       onExcluir={() => { setReenviar(undefined); setAviso('Credenciais enviadas!') }} />
     <DialogoConfirmacao aberto={!!aviso} titulo={aviso ?? ''} onFechar={() => { const volta = aviso?.startsWith('Responsável'); setAviso(undefined); if (volta) comTransicao('sair', () => setTela('lista')) }} />
+    </EtapaDependente>
   </>
 }

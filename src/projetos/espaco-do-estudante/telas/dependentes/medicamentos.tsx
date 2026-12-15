@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { PageHeader, TelaMobile } from '@/components/wf'
-import { modoMobile } from '@/hooks/use-mobile'
+import { EtapaDependente } from './etapa'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { AvisoInfo } from '../../design-system/componentes/financeiro'
 import { DialogoConfirmacao } from '../../design-system/componentes/desempenho-regime'
@@ -105,8 +104,7 @@ export default function Medicamentos() {
   }
   const meses = useMemo(() => { const h = hoje(); const ant = new Date(h.getFullYear(), h.getMonth() - 1, 1); return [{ ano: ant.getFullYear(), mes: ant.getMonth() }, { ano: h.getFullYear(), mes: h.getMonth() }] }, [])
   return <>
-    {!modoMobile && <PageHeader title="Medicamentos" />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
+    <EtapaDependente conteudoClassName="bg-[#F2F4F6]">
       <BarraTopoApp titulo={historico ? 'Histórico de administração' : 'Medicamentos'} cor={historico ? 'branca' : 'clara'} onVoltar={voltar} />
       {historico
         ? <div className="flex flex-col gap-4 pb-4">
@@ -120,7 +118,6 @@ export default function Medicamentos() {
               onHistorico={() => comTransicao('entrar', () => setHistorico(m))} onEditar={() => abrirAssistente(m)} onExcluir={m.desativado ? undefined : () => setExcluir(m)} />)}
             <BotaoAdicionarNovo onClick={() => abrirAssistente()} />
           </div>}
-    </TelaMobile>
     <FolhaModal aberto={aberto} onFechar={() => setAberto(false)} titulo={editando ? 'Editar medicamento' : 'Novo medicamento'} semFechar className="h-[650px]"
       rodape={<RodapeAssistente rotuloEsquerda={passo === 0 ? 'Cancelar' : 'Voltar'} onEsquerda={() => (passo === 0 ? setAberto(false) : setPasso(passo - 1))} progresso={((passo + 1) / etapas.length) * 100}
         rotuloDireita={ultima ? 'Concluir' : 'Próximo'} desativado={!valido} onDireita={() => (ultima ? concluir() : setPasso(passo + 1))} />}>
@@ -171,6 +168,7 @@ export default function Medicamentos() {
     <DialogoExcluir aberto={!!excluir} titulo="Deletar o medicamento" texto={<>Deseja deletar o medicamento <strong className="font-bold">{excluir?.nome}</strong>?<br />Ao deletar, não será possível recuperá-lo.</>} onFechar={() => setExcluir(undefined)}
       onExcluir={() => { if (excluir) gravar(lista.filter((m) => m.id !== excluir.id)); setExcluir(undefined) }} />
     <DialogoConfirmacao aberto={!!aviso} titulo={aviso ?? ''} onFechar={() => setAviso(undefined)} />
+    </EtapaDependente>
   </>
 }
 function CampoTexto({ rotulo, valor, dica, onChange }: { rotulo: string; valor: string; dica: string; onChange: (v: string) => void }) {
