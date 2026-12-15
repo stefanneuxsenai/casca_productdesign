@@ -3,6 +3,9 @@ import { FolhaModal } from '../../design-system/componentes/folha-modal'
 import { BlocoTexto, Etiqueta } from '../../design-system/componentes/desempenho-conteudo'
 import { CartaoAac, CartaoArquivoAac, CartaoResultado, type AtividadeAac } from '../../design-system/componentes/desempenho-aac'
 import { lorem, type Disciplina } from './dados-tecnico'
+import { useModoDesktop } from '../../design-system/componentes/modo-desktop'
+import { rotasEstudante } from '../rotas-estudante'
+import { useNavegarComTransicao } from '../transicao'
 import type { EsquemaEtiqueta } from '../../design-system/componentes/desempenho-conteudo'
 // Cenário Graduação (Figma ↳ Estudante › Desempenho: boletin 10280, notas 10295, frequencia 10308, AAC/TCC/Estágio
 // 10383 e folhas 10335, 10346, 10408). Boletim, Notas e Frequência usam as abas do Técnico com os dados abaixo.
@@ -23,7 +26,7 @@ export const avaliacoesGraduacao: { titulo: string; professor: string; data: str
   { titulo: 'Laboratórios', professor: 'Rubens Neri Portella Filho', data: '27/08/2024', nota: '7,00', esquema: 'aviso', observacao: lorem },
 ]
 // AAC (folha 10408)
-const atividades: AtividadeAac[] = [
+export const atividadesAac: AtividadeAac[] = [
   { titulo: 'Aula Inaugural', codigo: '1402013', modalidade: 'Ensino', deferido: true, data: '19/09/2024', responsavel: 'Luciana Schmitz', chEquivalente: '04:00', chRealizada: '04:00' },
   { titulo: 'Participação em Projetos Integradores', codigo: '1392013', modalidade: 'Ensino', deferido: false, data: '18/09/2024', responsavel: 'Luciana Schmitz', chEquivalente: '04:00', chRealizada: '03:00' },
   { titulo: 'Participação em Congresso', codigo: '6202013', modalidade: 'Extensão', deferido: true, data: '17/09/2024', responsavel: 'Luciana Schmitz', chEquivalente: '20:00', chRealizada: '20:00' },
@@ -33,8 +36,11 @@ const atividades: AtividadeAac[] = [
 /** Aba AAC/TCC/Estágio (10383): AAC com cargas horárias, Estágio Obrigatório e TCC com resultado e observação. */
 export function AbaAac() {
   const [aac, setAac] = useState(false)
+  // App no Desktop (aac_card_widget): Visualizar abre a página das atividades (AacDetailScreen) em vez da folha
+  const desktop = useModoDesktop()
+  const navegar = useNavegarComTransicao()
   return <div className="flex flex-col gap-3">
-    <CartaoAac titulo="AAC - Atividades Acadêmicas Complementares" situacao="Em andamento" faltante="12:00" onVisualizar={() => setAac(true)}
+    <CartaoAac titulo="AAC - Atividades Acadêmicas Complementares" situacao="Em andamento" faltante="12:00" onVisualizar={() => (desktop ? navegar(`${rotasEstudante.desempenhoDetalhe}?tipo=aac`, 'entrar') : setAac(true))}
       linhas={[{ rotulo: 'CH Necessária', valor: '60:00' }, { rotulo: 'CH Realizada', valor: '48:00' }, { rotulo: 'CH Equivalente Validada', valor: '48:00' }]} />
     <CartaoResultado titulo="Estágio Obrigatório" criterios={[{ rotulo: 'Nota Final', valor: '10,00', esquema: 'marca' }, { rotulo: 'Parecer Final', valor: 'Aprovado', esquema: 'positivo' }]} />
     <CartaoResultado titulo="TCC" criterios={[{ rotulo: 'Nota Final', valor: '9,00', esquema: 'marca' }, { rotulo: 'Parecer Final', valor: 'Aprovado', esquema: 'positivo' }]}>
@@ -44,7 +50,7 @@ export function AbaAac() {
     <FolhaModal aberto={aac} onFechar={() => setAac(false)} rotulo="Atividades Acadêmicas Complementares">
       <span aria-hidden className="block h-[52px] shrink-0 border-b border-[#E1E7F8]" />
       <div className="flex items-center gap-4 border-b border-[#E1E7F8] px-4 py-3"><p className="min-w-0 flex-1 text-[22px] leading-7 text-[#15161F]">AAC</p><Etiqueta>Em Andamento</Etiqueta></div>
-      <div className="flex max-h-[472px] flex-col gap-2 overflow-y-auto p-4">{atividades.map((a, i) => <CartaoArquivoAac key={i} atividade={a} />)}</div>
+      <div className="flex max-h-[472px] flex-col gap-2 overflow-y-auto p-4">{atividadesAac.map((a, i) => <CartaoArquivoAac key={i} atividade={a} />)}</div>
     </FolhaModal>
   </div>
 }

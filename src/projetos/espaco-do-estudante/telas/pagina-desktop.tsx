@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 import { CabecalhoDesktop } from '../design-system/componentes/cabecalhos'
 import { DialogoDetalheAviso, DialogoNoticiasDesktop, PainelNotificacoesDesktop, type NoticiaDesktop } from '../design-system/componentes/home-desktop'
 import { NavTopoEE, RodapeInstitucional } from '../design-system/componentes/nav-desktop'
+import { ModoDesktop } from '../design-system/componentes/modo-desktop'
 import { SideSheetModal } from '../design-system/componentes/sheets'
 import avatarEstudante from '../design-system/ilustracoes/img/avatar-talya.png'
 import avatarResponsavel from '../design-system/ilustracoes/img/responsavel/avatar-thays.png'
@@ -73,7 +74,7 @@ export function BarraTopoDesktop({ ativo, onNotificacoes, responsavel: forcarRes
 }
 
 /** Página Desktop de uma área: barra do topo, coluna de 692px com voltar e título, e o rodapé claro. */
-export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = true, className, children }: {
+export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = true, comportamentoApp = true, className, children }: {
   /** Item do topo marcado (id de itensTopoEstudante/itensTopoResponsavel). */
   ativo: string
   titulo: string
@@ -81,15 +82,18 @@ export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = true, c
   /** Botões à direita do título. */
   acoes?: ReactNode
   rodape?: boolean
+  /** Liga o comportamento Desktop do app nos componentes de dentro (ModoDesktop: folhas viram diálogo, abas mudam).
+   *  Desligado nas telas que vieram do Figma Desktop (Avaliação por competência). */
+  comportamentoApp?: boolean
   className?: string
   children: ReactNode
 }) {
-  return <TelaCheiaDesktop className="flex flex-col">
+  return <ModoDesktop.Provider value={comportamentoApp}><TelaCheiaDesktop className="flex flex-col">
     <BarraTopoDesktop ativo={ativo} />
     <main className={cn('mx-auto flex w-[692px] max-w-full flex-1 flex-col gap-4 pt-9 pb-12', className)}>
       <CabecalhoDesktop titulo={titulo} onVoltar={onVoltar} acoes={acoes} />
       {children}
     </main>
     {rodape && <RodapeInstitucional variante="claro" />}
-  </TelaCheiaDesktop>
+  </TelaCheiaDesktop></ModoDesktop.Provider>
 }

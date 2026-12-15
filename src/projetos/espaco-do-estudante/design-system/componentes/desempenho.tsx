@@ -46,12 +46,15 @@ export function TagSituacao({ situacao }: { situacao: string }) {
 }
 
 export type CursoResumo = { situacao: string; curso: string; modalidade: string; matricula: string }
-/** Cartão do curso na lista de Desempenho (Card_Course_Type_Status). */
-export function CartaoCurso({ curso, onClick }: { curso: CursoResumo; onClick?: () => void }) {
-  return <button type="button" onClick={onClick} className="flex w-full flex-col rounded-xl bg-white px-4 py-3 text-left active:bg-[#F8FAFC]">
+/** Cartão do curso na lista de Desempenho (Card_Course_Type_Status). `desktop`: selo de situação à direita do nome do
+ *  curso, como o app na web (performance_enrollment_widget com !isXs). */
+export function CartaoCurso({ curso, onClick, desktop }: { curso: CursoResumo; onClick?: () => void; desktop?: boolean }) {
+  return <button type="button" onClick={onClick} className="flex w-full flex-col rounded-xl bg-white px-4 py-3 text-left active:bg-[#F8FAFC] hover:bg-[#F8FAFC]">
     <span className="flex flex-col gap-1 pb-2">
-      <TagSituacao situacao={curso.situacao} />
-      <span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{curso.curso}</span>
+      {!desktop && <TagSituacao situacao={curso.situacao} />}
+      {desktop
+        ? <span className="flex items-start justify-between gap-4"><span className="min-w-0 text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{curso.curso}</span><span className="shrink-0"><TagSituacao situacao={curso.situacao} /></span></span>
+        : <span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{curso.curso}</span>}
       <span className="flex items-center gap-2"><IconeCirculo icone={IconEscola} estilo="brand" tamanho="sm" /><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{curso.modalidade}</span></span>
     </span>
     <span className="flex gap-1 border-t border-[#E1E7F8] pt-2 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><span>Matrícula:</span><span>{curso.matricula}</span></span>

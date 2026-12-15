@@ -45,7 +45,7 @@ export function CursoAprendizDesktop({ cenario, abaInicial }: { cenario: Cenario
   const frequencia = useFiltroFrequencia()
   const c = cenario.cabecalho
   const propsAba = { periodo: periodo.periodo, periodos: cenario.periodos.itens, onPeriodo: periodo.abrir }
-  return <PaginaDesktop ativo="desempenho" titulo="Desempenho" onVoltar={() => navigate(rotasEstudante.desempenho)}>
+  return <PaginaDesktop ativo="desempenho" comportamentoApp={false} titulo="Desempenho" onVoltar={() => navigate(rotasEstudante.desempenho)}>
     {/* Card do curso: dados do CabecalhoDesempenhoDesktop e as mesmas abas (AbasPrimarias clara) do card da UC */}
     <section className="flex flex-col gap-3 rounded-2xl bg-white px-6 pt-6">
       <CabecalhoDesempenhoDesktop className="!p-0" situacao={c.situacao} curso={c.curso}
@@ -72,7 +72,7 @@ export function DesempenhoNiveisDesktop({ ucId }: { ucId: string | null }) {
   const [info, setInfo] = useState(false)
   const lista = aba === 'instrumentos' ? instrumentos : complementares
   const voltarCurso = () => navigate(`${rotasEstudante.desempenhoCurso}?curso=jovem-aprendiz&aba=niveis`)
-  return <PaginaDesktop ativo="desempenho" titulo="Níveis de desempenho" onVoltar={voltarCurso}>
+  return <PaginaDesktop ativo="desempenho" comportamentoApp={false} titulo="Níveis de desempenho" onVoltar={voltarCurso}>
     <section className="flex flex-col gap-3 rounded-2xl bg-white px-6 pt-6">
       <div className="flex items-start gap-4">
         <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -106,7 +106,7 @@ export function DesempenhoInstrumentoDesktop({ instrumento, voltar }: { instrume
   const [pagina, setPagina] = useState(1)
   const capacidades = instrumento.capacidades
   const visiveis = capacidades.slice((pagina - 1) * porPagina, pagina * porPagina)
-  return <PaginaDesktop ativo="desempenho" titulo="Níveis de desempenho" onVoltar={voltar}>
+  return <PaginaDesktop ativo="desempenho" comportamentoApp={false} titulo="Níveis de desempenho" onVoltar={voltar}>
     <section className="flex flex-col gap-3 rounded-2xl bg-white p-6">
       <div className="flex flex-col gap-1">
         <h2 className="text-[22px] leading-7 !font-bold !text-[#15161F]">{instrumento.titulo}</h2>

@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { cn } from '@/lib/utils'
 import { FabFechar } from './acoes'
+import { useModoDesktop } from './modo-desktop'
 // Folha modal do app (Figma "Modal sheet - …" do Espaço do Estudante, com Header_ModalSheet Device=Mobile):
 // folha branca que sobe da base (Move in, 300ms, Ease in) sobre scrim preto 50%, cantos de cima com raio 28; fecha no
 // botão, ao tocar fora ou com Esc. No topo, a alça (42x5, #444655 a 20%) e o fechar (Button_Icon Tonal 30px, a 10px da
@@ -11,6 +12,8 @@ import { FabFechar } from './acoes'
 //   rotulo   → nome acessível quando não há título visível.
 //   rodape   → barra fixa embaixo (ex.: botão "Saiba mais").
 // Usa o Dialog do Base UI direto (data-slot próprio): o estilo de folha da casca (#EAEFF3, padding) não se aplica.
+// Numa página Desktop (useModoDesktop) vira o diálogo do app na web (showSenaiModal com WoltDialogType): 500px centralizado,
+// raio 28, título 16 Bold à esquerda, sem alça e sempre com o fechar.
 export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFechar, rodape, children, className }: {
   aberto: boolean
   onFechar: () => void
@@ -25,6 +28,21 @@ export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFec
   className?: string
 }) {
   const folha = useRef<HTMLDivElement>(null)
+  const desktop = useModoDesktop()
+  if (desktop) return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Backdrop data-slot="folha-modal-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Popup ref={folha} tabIndex={-1} initialFocus={folha} data-slot="folha-modal"
+        className={cn('fixed top-1/2 left-1/2 z-50 flex max-h-[85vh] w-[500px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[28px] bg-white text-[#15161F] outline-none duration-200 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95', className, 'rounded-[28px]')}>
+        {titulo
+          ? <DialogPrimitive.Title className={cn('flex h-14 shrink-0 items-center pr-14 pl-6 text-base leading-6 !font-bold tracking-[0.2px] !text-[#15161F]', divisoria && 'border-b border-[#E1E7F8]')}>{titulo}</DialogPrimitive.Title>
+          : <><DialogPrimitive.Title className="sr-only">{rotulo}</DialogPrimitive.Title>{semFechar && <span aria-hidden className="block h-12 shrink-0" />}</>}
+        <FabFechar className="absolute top-[7px] right-2 z-10" onClick={onFechar} />
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
+        {rodape && <div className="shrink-0">{rodape}</div>}
+      </DialogPrimitive.Popup>
+    </DialogPrimitive.Portal>
+  </DialogPrimitive.Root>
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop data-slot="folha-modal-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-300 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />

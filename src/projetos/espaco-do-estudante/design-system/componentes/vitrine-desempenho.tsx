@@ -19,8 +19,9 @@ export function VitrineDesempenho() {
     <Bloco titulo="BarraTopoApp (Top_App_Bar + Header_Types Tipo=11)" nota="clara (#F2F4F6) e inversa (cor principal); fica fixa no topo">
       <div className="w-[360px] space-y-2 overflow-hidden rounded-xl"><BarraTopoApp titulo="Desempenho" onVoltar={() => undefined} /><BarraTopoApp titulo="Desempenho" cor="inversa" onVoltar={() => undefined} /></div>
     </Bloco>
-    <Bloco titulo="CartaoCurso (Card_Course_Type_Status)" nota="situação, curso, modalidade e matrícula">
+    <Bloco titulo="CartaoCurso (Card_Course_Type_Status)" nota="situação, curso, modalidade e matrícula; `desktop` põe o selo à direita do nome (app na web)">
       <div className="w-[360px] rounded-xl bg-[#F2F4F6] p-4"><CartaoCurso curso={{ situacao: 'Matriculado', curso: 'Técnico em Desenvolvimento de Sistemas', modalidade: 'Ensino médio integrado', matricula: '123123' }} /></div>
+      <div className="mt-3 w-[692px] max-w-full rounded-xl bg-[#F2F4F6] p-4"><CartaoCurso desktop curso={{ situacao: 'Matriculado', curso: 'Técnico em Desenvolvimento de Sistemas', modalidade: 'Ensino médio integrado', matricula: '123123' }} /></div>
     </Bloco>
     <Bloco titulo="CabecalhoDesempenho e AbasPrimarias (Header_Course_Performance, Primary tabs Inverse)" nota="dados do curso com Icon_Circle e abas que deslizam; inativas a 60%">
       <div className="w-[360px] overflow-hidden rounded-xl"><CabecalhoDesempenho curso={{ situacao: 'Matriculado', curso: 'Técnico em Desenvolvimento de Sistemas', turma: 'Turma - T TDES 2024/1 M1', tipo: 'Ensino Técnico Integrado', matricula: 'Matrícula 1809590' }} abas={abas} aba={aba} onAba={setAba} /></div>

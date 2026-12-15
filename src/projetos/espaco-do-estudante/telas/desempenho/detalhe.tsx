@@ -1,12 +1,17 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { PageHeader, TelaMobile } from '@/components/wf'
+import { EmptyState, PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
+import { useScreenStatus } from '@/hooks/use-screen-status'
+import { CartaoArquivoAac } from '../../design-system/componentes/desempenho-aac'
+import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
+import { PaginaDesktop } from '../pagina-desktop'
+import { atividadesAac, avaliacoesGraduacao, ucsGraduacao } from './abas-graduacao'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
-import { BlocoTexto, CartaoDisciplina, CartaoFrequencia, ChipMes, Etiqueta, ItemInfo, ListaInfo, meses, Paginacao, PainelInfo, PercentualFaltas, SeletorMes } from '../../design-system/componentes/desempenho-conteudo'
+import { BlocoTexto, CartaoDisciplina, CartaoFrequencia, CartaoNota, ChipMes, Etiqueta, ItemInfo, ListaInfo, meses, Paginacao, PainelInfo, PercentualFaltas, SeletorMes } from '../../design-system/componentes/desempenho-conteudo'
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
-import { avaliacoesConceito, capacidades, criteriosIndice, disciplinas, faltasUc, itensPlano, lorem, loremLongo, semestresIndice, type UcIndice } from './dados-tecnico'
+import { avaliacoes, avaliacoesConceito, capacidades, criteriosIndice, disciplinas, faltasUc, itensPlano, lorem, loremLongo, semestresIndice, type UcIndice } from './dados-tecnico'
 import { FolhaModal } from '../../design-system/componentes/folha-modal'
 import { BlocoCapacidades, CartaoHabilidade, PainelIndices } from '../../design-system/componentes/desempenho-indice'
 import { TopoRegistro } from '../../design-system/componentes/desempenho-regime'
@@ -23,6 +28,7 @@ export default function DesempenhoDetalhe() {
   const navegar = useNavegarComTransicao()
   const [params] = useSearchParams()
   const tipo = params.get('tipo') ?? 'aula'
+  const status = useScreenStatus()
   const uc = disciplinas.find((d) => d.id === params.get('uc')) ?? disciplinas[0]
   const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(rotasEstudante.desempenho, 'sair'))
   const [mes, setMes] = useState(9)
@@ -58,6 +64,25 @@ export default function DesempenhoDetalhe() {
           <div className="p-4"><ListaInfo className="border border-[#E1E7F8]">{criteriosIndice(ucIndice).map((c) => <ItemInfo key={c.rotulo} titulo={c.rotulo} apoio={c.apoio} fim={<Etiqueta tamanho="md" esquema={c.valor === '-' ? 'neutro' : 'marca'}>{c.valor}</Etiqueta>} />)}</ListaInfo></div>
         </>}
       </FolhaModal>
+    </div>
+  } else if (tipo === 'notas') {
+    // Desktop (app: GradesScreen): página com as notas da UC, no lugar da folha. Aluno conceito (&conceito=1): cada avaliação abre "Avaliação e habilidades".
+    const ucNotas = [...disciplinas, ...ucsGraduacao].find((d) => d.id === params.get('uc')) ?? disciplinas[0]
+    const conceito = params.get('conceito') === '1'
+    const lista = conceito ? avaliacoesConceito : ucsGraduacao.some((d) => d.id === ucNotas.id) ? avaliacoesGraduacao : avaliacoes
+    titulo = ucNotas.nome
+    corpo = <div className="flex flex-col gap-2 p-4">
+      <div className="flex items-center justify-between gap-4 pb-2"><p className="text-sm leading-5 tracking-[0.25px] text-[#444655]">Notas de {ucNotas.nome}</p><Etiqueta esquema={ucNotas.esquema}>{ucNotas.situacao}</Etiqueta></div>
+      {status === 'notas-vazio' && !conceito
+        ? <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-arquivo" tamanho={140} />} title="Nenhuma nota foi cadastrada" />
+        : lista.map((a, i) => <CartaoNota key={a.titulo + a.data + i} {...a} onAbrir={conceito ? () => navegar(`${rotasEstudante.desempenhoDetalhe}?tipo=avaliacao&uc=${ucNotas.id}&avaliacao=${i}`, 'entrar') : undefined} />)}
+    </div>
+  } else if (tipo === 'aac') {
+    // Desktop (app: AacDetailScreen): atividades da AAC numa página, no lugar da folha
+    titulo = 'Atividades Acadêmicas Complementares'
+    corpo = <div className="flex flex-col gap-2 p-4">
+      <div className="flex items-center justify-between gap-4 pb-2"><p className="text-[22px] leading-7 text-[#15161F]">AAC</p><Etiqueta>Em Andamento</Etiqueta></div>
+      {atividadesAac.map((a, i) => <CartaoArquivoAac key={i} atividade={a} />)}
     </div>
   } else if (tipo === 'fichas' || tipo === 'ocorrencias') {
     // Jovem Aprendiz: Fichas Avaliativas (10464, conteúdo 6px abaixo da barra) e Ocorrências (10780, logo abaixo da barra)
@@ -98,6 +123,8 @@ export default function DesempenhoDetalhe() {
       </PainelInfo>
     </div>
   }
+  // Desktop: página da área (coluna de 692, voltar e título); o conteúdo do mobile vai sem a margem lateral de 16px
+  if (!modoMobile) return <PaginaDesktop ativo="desempenho" titulo={titulo} onVoltar={voltar}><div className="-mx-4 -mt-4 flex flex-col">{corpo}</div></PaginaDesktop>
   return <>
     {!modoMobile && <PageHeader title={titulo} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">

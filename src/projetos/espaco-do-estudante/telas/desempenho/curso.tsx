@@ -1,11 +1,16 @@
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { EmptyState, PageHeader, TelaMobile } from '@/components/wf'
+import IconInfo from '~icons/material-symbols/info-rounded'
+import IconEscola from '~icons/material-symbols/school-rounded'
+import IconPessoa from '~icons/material-symbols/person-rounded'
+import { EmptyState, TelaMobile } from '@/components/wf'
+import { CabecalhoDesempenhoDesktop } from '../../design-system/componentes/cabecalhos-produto'
+import { PaginaDesktop } from '../pagina-desktop'
 import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { Skeleton } from '@/components/ui/skeleton'
-import { BarraTopoApp, CabecalhoDesempenho, DialogoPeriodo, PeriodoContexto, SeletorPeriodo, usePeriodo } from '../../design-system/componentes/desempenho'
+import { AbasPrimarias, BarraTopoApp, CabecalhoDesempenho, DialogoPeriodo, PeriodoContexto, SeletorPeriodo, usePeriodo } from '../../design-system/componentes/desempenho'
 import { ErroCarregar } from '../../design-system/componentes/home-desktop'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
@@ -78,26 +83,44 @@ function DesempenhoCursoTela() {
   // Avaliação por competência (AI) no desktop: página própria (Figma 98628:107088), com os mesmos componentes do mobile
   if (!modoMobile && aprendiz) return <CursoAprendizDesktop cenario={cenario} abaInicial={aba} />
   const barraFiltrar = conteudo && !graduacao && aba === 'frequencia' && mostraBarraFiltrar(status) ? frequencia.barra : undefined
-  return <PeriodoContexto.Provider value={{ periodo: periodo.periodo, periodos: cenario.periodos.itens, escolher: periodo.escolher }}>
-    {!modoMobile && <PageHeader title={`Desempenho · ${cenario.cabecalho.curso}`} />}
+  const corpo = status === 'carregando' ? <div role="status" aria-label="Carregando" className="flex flex-col gap-2">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-16 w-full rounded-xl bg-[#DADBDD]" />)}</div>
+    : status === 'erro' ? <ErroCarregar className="p-8" />
+    : conteudo ?? <>
+      <div className="flex h-8 items-center justify-between gap-4">
+        <SeletorPeriodo rotulo={periodo.periodo ?? 'Período'} onClick={periodo.abrir} />
+        {textoBaixar && <Button variant="outline" size="sm" onClick={() => setBaixar(true)} className="shrink-0">{textoBaixar}</Button>}
+      </div>
+      <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-registro" tamanho={88} />} title={`${atual.rotulo}: em construção`}
+        description={<>Conteúdo desta aba na fase {atual.fase} do plano, a partir do Figma: <strong>{atual.figma}</strong>.</>} />
+    </>
+  const sobreposicoes = <>
+    {frequencia.folha}
+    <DialogoPeriodo aberto={baixar} onFechar={() => setBaixar(false)} periodos={cenario.periodos.itens} onEscolher={() => setBaixar(false)} />
+  </>
+  const contextoPeriodo = { periodo: periodo.periodo, periodos: cenario.periodos.itens, escolher: periodo.escolher }
+  // Desktop (app: performance_details_screen + performance_appbar com !isXs): página da área com o cartão branco do curso
+  // (situação, curso, Turma, Modalidade, Matrícula) e as abas; o conteúdo da aba vem embaixo, com o comportamento Desktop do app
+  if (!modoMobile) {
+    const c = cenario.cabecalho
+    return <PeriodoContexto.Provider value={contextoPeriodo}>
+      <PaginaDesktop ativo="desempenho" titulo="Desempenho" onVoltar={voltar}>
+        <section className="flex flex-col gap-3 rounded-2xl bg-white px-6 pt-6">
+          <CabecalhoDesempenhoDesktop className="!p-0" situacao={c.situacao} curso={c.curso} abas={[]} aba="" onAba={() => undefined}
+            linhas={[{ icone: <IconInfo />, texto: c.turma }, { icone: <IconEscola />, texto: c.tipo }, { icone: <IconPessoa />, texto: c.matricula }]} />
+          <AbasPrimarias cor="clara" abas={abas} valor={aba} onChange={setAba} rotulo="Seções do desempenho" />
+        </section>
+        {corpo}
+        {sobreposicoes}
+      </PaginaDesktop>
+    </PeriodoContexto.Provider>
+  }
+  return <PeriodoContexto.Provider value={contextoPeriodo}>
     <TelaMobile key={id} barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={barraFiltrar}>
       <BarraTopoApp titulo="Desempenho" cor="inversa" onVoltar={voltar} />
       <CabecalhoDesempenho curso={cenario.cabecalho} abas={abas} aba={aba} onAba={setAba} abasCompactas={aprendiz} />
-      {status === 'carregando' ? <div role="status" aria-label="Carregando" className="flex flex-col gap-2 p-4">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-16 w-full rounded-xl bg-[#DADBDD]" />)}</div>
-      : status === 'erro' ? <ErroCarregar className="p-8" />
-      : <div className="flex flex-col gap-4 p-4">
-        {conteudo ?? <>
-          <div className="flex h-8 items-center justify-between gap-4">
-            <SeletorPeriodo rotulo={periodo.periodo ?? 'Período'} onClick={periodo.abrir} />
-            {textoBaixar && <Button variant="outline" size="sm" onClick={() => setBaixar(true)} className="shrink-0">{textoBaixar}</Button>}
-          </div>
-          <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-registro" tamanho={88} />} title={`${atual.rotulo}: em construção`}
-            description={<>Conteúdo desta aba na fase {atual.fase} do plano, a partir do Figma: <strong>{atual.figma}</strong>.</>} />
-        </>}
-      </div>}
+      <div className="flex flex-col gap-4 p-4">{corpo}</div>
     </TelaMobile>
-    {frequencia.folha}
-    <DialogoPeriodo aberto={baixar} onFechar={() => setBaixar(false)} periodos={cenario.periodos.itens} onEscolher={() => setBaixar(false)} />
+    {sobreposicoes}
   </PeriodoContexto.Provider>
 }
 // A barra fixa "Filtrar" aparece na frequência por dia (no estado inicial o botão fica no cartão; por UC não há filtro)
