@@ -51,9 +51,12 @@ export function CabecalhoAgenda({ sessao, titulo, dependente, onDependente, onSe
       <div className="flex flex-1 items-center justify-between gap-1">{sessoesAgenda.map((s) => <IconeSessao key={s.id} sessao={s.id} ativo={s.id === sessao} onClick={onSessao ? () => onSessao(s.id) : undefined} />)}</div></div>
   </header>
 }
-export function CabecalhoAgendaDesktop({ sessao, nome = 'Nome do...', dependente, onSessao, className }: { sessao: CategoriaAgenda; nome?: string; dependente?: string; onSessao?: (id: CategoriaAgenda) => void; className?: string }) {
+/** `onDependente`: o avatar e o nome viram botão (troca de dependente, change_dependents_menu web). */
+export function CabecalhoAgendaDesktop({ sessao, nome = 'Nome do...', dependente, onSessao, onDependente, className }: { sessao: CategoriaAgenda; nome?: string; dependente?: string; onSessao?: (id: CategoriaAgenda) => void; onDependente?: () => void; className?: string }) {
   return <header className={cn('flex h-[52px] items-center gap-4 rounded-lg px-3 text-white', className)} style={{ background: categoriasAgenda[sessao].cor }}>
-    <span className="flex items-center gap-2 text-xs leading-4 whitespace-nowrap"><AvatarEdu tamanho="sm" tipo={dependente ? 'imagem' : 'usuario'} src={dependente} />{nome}</span>
+    {onDependente
+      ? <button type="button" onClick={onDependente} aria-label={`Trocar dependente: ${nome}`} className="flex items-center gap-2 rounded-full pr-2 text-xs leading-4 whitespace-nowrap hover:bg-white/15"><AvatarEdu tamanho="sm" tipo={dependente ? 'imagem' : 'usuario'} src={dependente} />{nome}</button>
+      : <span className="flex items-center gap-2 text-xs leading-4 whitespace-nowrap"><AvatarEdu tamanho="sm" tipo={dependente ? 'imagem' : 'usuario'} src={dependente} />{nome}</span>}
     <span className="mx-auto inline-flex h-8 items-center gap-2 rounded-full whitespace-nowrap bg-white px-3 text-xs leading-4 font-medium" style={{ color: categoriasAgenda[sessao].cor }}><IconeAgenda categoria={sessao} tamanho="xs" />{tituloSessao(sessao)}</span>
     <div className="flex items-center gap-3">{sessoesAgenda.filter((s) => s.id !== sessao).map((s) => <IconeSessao key={s.id} sessao={s.id} ativo={false} onClick={onSessao ? () => onSessao(s.id) : undefined} />)}</div>
   </header>
