@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch'
 import { cn } from '@/lib/utils'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useModoDesktop } from './modo-desktop'
 import IconRegraErro from '~icons/material-symbols/cancel-outline-rounded'
 import IconCopiar from '~icons/material-symbols/content-copy-rounded'
 import IconCopiado from '~icons/material-symbols/check-rounded'
@@ -110,7 +111,9 @@ export function FolhaTexto({ aberto, onFechar, titulo, paragrafos }: { aberto: b
 /** Text_Field_Search Type=Fill somente leitura (#F2F4F6, raio 8, padding 8/12): rótulo 12/16 e valor 16/24; sem rótulo,
  *  o valor quebra em várias linhas (ex.: nome do Polo EaD). */
 export function CampoLeitura({ rotulo, valor, fim }: { rotulo?: string; valor: string; /** Conteúdo à direita, fora do campo (ex.: ícone do tipo de telefone, 18px). */ fim?: ReactNode }) {
-  const campo = <div className="flex min-h-12 min-w-0 flex-1 flex-col justify-center rounded-lg bg-[#F2F4F6] px-3 py-2 text-[#15161F]">
+  // Desktop (homolog): campo de 44px com o valor em cinza (somente leitura)
+  const desktop = useModoDesktop()
+  const campo = <div className={cn("flex min-w-0 flex-1 flex-col justify-center rounded-lg bg-[#F2F4F6] px-3 text-[#15161F]", desktop ? "min-h-11 py-0.5 [&>span:last-child]:text-[#757687]" : "min-h-12 py-2")}>
     {rotulo && <span className="text-xs leading-4 tracking-[0.4px]">{rotulo}</span>}
     <span className={cn('text-base leading-6 tracking-[0.5px]', rotulo && 'truncate')}>{valor}</span>
   </div>
@@ -145,6 +148,7 @@ function CampoContato({ valor, onChange, rotulo, placeholder, tipo = 'text' }: {
 }
 /** E-mails com o radio do preferencial (o preferencial ganha "Email preferencial" 12/16 na cor principal embaixo). */
 export function ListaEmails({ emails, preferencial, onPreferencial, onEditar }: { emails: string[]; preferencial: number; onPreferencial: (i: number) => void; onEditar?: (i: number, v: string) => void }) {
+  const desktop = useModoDesktop()
   return <div role="radiogroup" aria-label="E-mail preferencial" className="flex flex-col gap-4">
     {emails.map((e, i) => <div key={i} className="flex flex-col gap-1">
       <div className="flex items-center gap-6">
@@ -153,12 +157,13 @@ export function ListaEmails({ emails, preferencial, onPreferencial, onEditar }: 
           {i === preferencial ? <IconRadioSim className="size-6" /> : <IconRadioNao className="size-6 text-[#444655]" />}
         </button>
       </div>
-      {i === preferencial && <p className="text-xs leading-4 tracking-[0.4px] text-[var(--edu-p-600)]">Email preferencial</p>}
+      {i === preferencial && <p className="text-xs leading-4 tracking-[0.4px] text-[var(--edu-p-600)]">{desktop ? 'E-mail preferencial' : 'Email preferencial'}</p>}
     </div>)}
   </div>
 }
 /** Telefones: campo e, à direita, o ícone do tipo com a seta que abre o menu de tipos (Dropdown #EDEFF1, raio 4). */
 export function ListaTelefones({ telefones, onTipo, onEditar }: { telefones: { numero: string; tipo: TipoTelefone }[]; onTipo: (i: number, t: TipoTelefone) => void; onEditar?: (i: number, v: string) => void }) {
+  const semSeta = useModoDesktop() && !onEditar // homolog: somente leitura, só o ícone do tipo
   const [aberto, setAberto] = useState<number | undefined>()
   const caixa = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -171,7 +176,7 @@ export function ListaTelefones({ telefones, onTipo, onEditar }: { telefones: { n
     {telefones.map((t, i) => { const tipo = tiposTelefone.find((x) => x.id === t.tipo) ?? tiposTelefone[1]; return <div key={i} className="relative flex items-center gap-3">
       <CampoContato valor={t.numero} rotulo={`Telefone ${i + 1}`} tipo="tel" placeholder="Novo telefone" onChange={onEditar ? (v) => onEditar(i, v) : undefined} />
       <button type="button" aria-haspopup="listbox" aria-expanded={aberto === i} aria-label={`Tipo do telefone: ${t.tipo}`} onClick={() => setAberto(aberto === i ? undefined : i)} className="flex h-[30px] w-11 shrink-0 items-center text-[var(--edu-p-600)]">
-        {tipo.icone('size-[18px]')}<IconSeta className="-ml-1 size-[30px] text-[#444655]" />
+        {tipo.icone('size-[18px]')}{!semSeta && <IconSeta className="-ml-1 size-[30px] text-[#444655]" />}
       </button>
       {aberto === i && <ul role="listbox" aria-label="Tipo de telefone" className="absolute top-full right-0 z-20 mt-1 w-[200px] rounded bg-[#EDEFF1] py-2 shadow-(--edu-elevacao-2)">
         {tiposTelefone.map((x) => <li key={x.id}><button type="button" role="option" aria-selected={x.id === t.tipo} onClick={() => { onTipo(i, x.id); setAberto(undefined) }} className="flex h-10 w-full items-center gap-3 px-3 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]">{x.icone('size-6 text-[#444655]')}{x.id}</button></li>)}

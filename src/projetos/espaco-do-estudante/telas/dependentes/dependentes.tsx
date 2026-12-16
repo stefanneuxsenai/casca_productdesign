@@ -55,6 +55,9 @@ const opcoesBase = [
   { id: 'quadro-lista', titulo: 'Quadro de horários', apoio: 'Horário, salas e docentes', icone: IconQuadro, rota: rotasEstudante.quadro },
   { id: 'rematricula', titulo: 'Rematrícula', apoio: 'Renovação das matrículas', icone: IconRematricula, rota: rotasEstudante.rematricula },
 ]
+// Desktop (homolog): grade 2x2 com Certificados no lugar de Requerimentos, e \"Mais opções\" numa lista simples de 2 colunas
+const atalhosDesktop = [atalhos[0], atalhos[1], atalhos[2], { id: 'certificados', titulo: 'Certificados', apoio: 'Cursos, históricos', icone: IconCertificados, cor: '#0AA5B7', rota: rotasEstudante.certificados }]
+const idsOpcoesDesktop = ['assinaturas', 'carteira', 'identificacao', 'documentos', 'pesquisas', 'rematricula']
 const DURACAO_ESQUELETO = 700
 export function MeusDependentes() {
   const navegar = useNavegarComTransicao()
@@ -71,14 +74,15 @@ export function MeusDependentes() {
   const ir = (rota: string) => () => { definirViaDependente(true); navegar(rota, 'entrar') }
   const opcoes: OpcaoDependente[] = ordem.map((id) => opcoesBase.find((o) => o.id === id)).filter((o): o is (typeof opcoesBase)[number] => !!o).map((o) => ({ ...o, onClick: ir(o.rota) }))
   const reordenar = (ids: string[]) => { setOrdem(ids); guardarOrdem(ids) }
+  const opcoesDesktop: OpcaoDependente[] = [...idsOpcoesDesktop.map((id) => opcoesBase.find((o) => o.id === id)).filter((o): o is (typeof opcoesBase)[number] => !!o), { id: 'requerimentos', titulo: 'Requerimentos', apoio: 'Solicitações de documentos e serviços', icone: IconRequerimentos, rota: rotasEstudante.requerimentos }].map((o) => ({ ...o, onClick: ir(o.rota) }))
   // Desktop (app: dependents_screen com isLg): seletor no corpo num cartão na cor do perfil, atalhos em 4 colunas e
   // "Mais opções" em grade de 3 colunas (sem a reordenação do mobile)
-  if (!modoMobile) return <PaginaDesktop ativo="dependentes" titulo="Meus dependentes" onVoltar={voltar}>
+  if (!modoMobile) return <PaginaDesktop ativo="dependentes" titulo="Meus Dependentes" largura={660} onVoltar={voltar}>
     <div className="rounded-2xl bg-[var(--edu-p-600)] pt-2"><SeletorDependentes itens={dependentes} ativo={dependente.id} onChange={escolher} /></div>
     {carregando ? <EsqueletoDependentes /> : <>
       <CartaoDadosDependente apoio="Medicamentos, responsáveis, alergias e mais" icone={IconPessoa} onClick={ir(rotasEstudante.dependentesPerfil)} />
-      <div className="grid grid-cols-4 gap-2">{atalhos.map((a) => <CartaoAtalho key={a.id} titulo={a.titulo} apoio={a.apoio} icone={a.icone} cor={a.cor} onClick={ir(a.rota)} />)}</div>
-      <GradeOpcoes opcoes={opcoes} />
+      <div className="grid grid-cols-2 gap-2">{atalhosDesktop.map((a) => <CartaoAtalho key={a.id} titulo={a.titulo} apoio={a.apoio} icone={a.icone} cor={a.cor} onClick={ir(a.rota)} />)}</div>
+      <GradeOpcoes simples opcoes={opcoesDesktop} />
     </>}
   </PaginaDesktop>
   return <>
@@ -118,10 +122,11 @@ export function PerfilDependente() {
   ]
   // Desktop (app: dependent_personal_data_screen com !isXs): cabeçalho no corpo (foto e nome) e a lista; as subtelas abrem na
   // gaveta de 500 sobre esta página (./etapa.tsx e TelaCadastro com fundo)
-  if (!modoMobile) return <PaginaDesktop ativo="dependentes" titulo="Perfil do dependente" onVoltar={voltar}>
-    <header className="flex items-center gap-4 rounded-2xl bg-[var(--edu-p-600)] p-5 text-white">
-      <img src={d.foto} alt={`Foto de ${d.nome}`} className="size-[74px] rounded-full object-cover" />
-      <h2 className="text-xl leading-7 !font-normal !text-white">{d.nome}</h2>
+  if (!modoMobile) return <PaginaDesktop ativo="dependentes" titulo="Perfil" onVoltar={voltar}>
+    <header className="flex flex-col items-center gap-3 rounded-2xl bg-[var(--edu-p-600)] px-6 py-5 text-white">
+      <img src={d.foto} alt={`Foto de ${d.nome}`} className="size-[120px] rounded-full object-cover" />
+      <h2 className="text-[22px] leading-7 !font-normal !text-white">{d.curto}</h2>
+      <p className="text-sm leading-5 tracking-[0.25px] text-white">{d.contato.emails[0]}</p>
     </header>
     <LinksPerfil links={links} />
   </PaginaDesktop>
@@ -164,6 +169,6 @@ export function ContatoDependente() {
       {titulo('Telefone')}
       <ListaTelefones telefones={d.contato.telefones} onTipo={() => {}} />
     </section>
-    <AvisoInfo esquema="aviso" tituloRegular titulo="Para adicionar um contato, entre em contato com a secretaria da sua unidade." />
+    <AvisoInfo esquema="aviso" tituloRegular titulo="Para adicionar um contato, fale com a secretaria da sua unidade." />
   </TelaCadastro>
 }

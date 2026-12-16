@@ -18,11 +18,11 @@ export type Dependente = {
 }
 const enderecoBase = (rua: string, numero: string, bairro: string) => [
   { rotulo: 'CEP', valor: '88010-400' },
-  { rotulo: 'País', valor: 'Brasil' },
+  { rotulo: 'País', valor: 'BR' },
   { rotulo: 'Estado', valor: 'Santa Catarina' },
   { rotulo: 'Cidade', valor: 'Florianópolis' },
   { rotulo: 'Bairro', valor: bairro },
-  { rotulo: 'Rua', valor: rua },
+  { rotulo: 'Logradouro', valor: rua },
   { rotulo: 'Número', valor: numero },
 ]
 export const dependentes: Dependente[] = [

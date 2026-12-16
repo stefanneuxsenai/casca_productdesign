@@ -90,13 +90,13 @@ export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = true, c
    *  Desligado nas telas que vieram do Figma Desktop (Avaliação por competência). */
   comportamentoApp?: boolean
   /** Largura da coluna: 692 (maxContentWidth do app) ou 900 (Quadro de horários). */
-  largura?: 692 | 900
+  largura?: 660 | 692 | 900
   className?: string
   children: ReactNode
 }) {
   return <ModoDesktop.Provider value={comportamentoApp}><TelaCheiaDesktop className="flex flex-col">
     <BarraTopoDesktop ativo={ativo} />
-    <main className={cn('mx-auto flex max-w-full flex-1 flex-col gap-4 pt-9 pb-12', largura === 900 ? 'w-[900px]' : 'w-[692px]', className)}>
+    <main className={cn('mx-auto flex max-w-full flex-1 flex-col gap-4 pt-9 pb-12', largura === 900 ? 'w-[900px]' : largura === 660 ? 'w-[660px]' : 'w-[692px]', className)}>
       <CabecalhoDesktop titulo={titulo} onVoltar={onVoltar} acoes={acoes} />
       {children}
     </main>

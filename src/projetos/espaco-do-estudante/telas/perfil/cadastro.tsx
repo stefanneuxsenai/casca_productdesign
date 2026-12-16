@@ -36,8 +36,8 @@ export function TelaCadastro({ titulo, children, rodape, fundo, voltarPara = rot
       : <div className="flex flex-col gap-6 p-4">{children}</div>
   // Desktop (app: SenaiDialogPageWeb + SenaiHeaderModalSheet desktop): o Perfil ao fundo e o formulário numa gaveta de 500 que
   // fecha clicando fora, no X ou no Esc; título à esquerda, sem o Voltar
-  if (!modoMobile) return <EtapaGaveta fundo={fundo ?? <Perfil />} voltarPara={voltarPara} titulo={titulo} fecharFora conteudoClassName="bg-white" rodape={rodape}>
-    <div className="flex h-14 items-center pr-14 pl-4"><h2 className="truncate text-base leading-6 !font-bold tracking-[0.15px] !text-[#15161F]">{titulo}</h2></div>
+  if (!modoMobile) return <EtapaGaveta fundo={fundo ?? <Perfil />} voltarPara={voltarPara} titulo={titulo} fecharFora fecharCinza conteudoClassName="bg-white" rodape={rodape}>
+    <div className="flex h-[54px] items-center border-b border-[#E1E7F8] pr-14 pl-4"><h2 className="truncate text-base leading-6 !font-bold tracking-[0.15px] !text-[#15161F]">{titulo}</h2></div>
     {corpo}
   </EtapaGaveta>
   return <>
@@ -47,7 +47,7 @@ export function TelaCadastro({ titulo, children, rodape, fundo, voltarPara = rot
     </TelaMobile>
   </>
 }
-export const Campos = ({ lista }: { lista: { rotulo: string; valor: string }[] }) => <div className="flex flex-col gap-4">{lista.map((c) => <CampoLeitura key={c.rotulo} rotulo={c.rotulo} valor={c.valor} />)}</div>
+export const Campos = ({ lista }: { lista: { rotulo: string; valor: string }[] }) => <div className={modoMobile ? "flex flex-col gap-4" : "flex flex-col gap-5"}>{lista.map((c) => <CampoLeitura key={c.rotulo} rotulo={c.rotulo} valor={c.valor} />)}</div>
 
 export function PerfilDados() {
   return <TelaCadastro titulo="Dados pessoais">
