@@ -225,9 +225,9 @@ export function PainelNotificacoesDesktop({ aberto, onFechar, children }: { aber
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop className={scrim} />
       <DialogPrimitive.Popup aria-label="Notificações" className="fixed inset-y-0 right-0 z-50 flex w-[432px] max-w-full flex-col overflow-y-auto bg-white pb-6 outline-none duration-300 data-open:animate-in data-open:slide-in-from-right data-closed:animate-out data-closed:slide-out-to-right">
-        {/* SenaiHeaderModalSheet (desktop): título 16 Bold e fechar redondo, sem a engrenagem do mobile */}
-        <div className="mb-4 flex items-center justify-between px-6 py-3">
-          <DialogPrimitive.Title className="text-title-md !font-bold !text-[#15161F]">Notificações</DialogPrimitive.Title>
+        {/* SenaiHeaderModalSheet (desktop, homolog): título 16 Medium com linha embaixo e fechar redondo, sem a engrenagem do mobile */}
+        <div className="flex items-center justify-between border-b border-[#E1E7F8] px-6 py-3">
+          <DialogPrimitive.Title className="text-title-md !font-medium !text-[#15161F]">Notificações</DialogPrimitive.Title>
           <DialogPrimitive.Close aria-label="Fechar" className="grid size-[30px] place-items-center rounded-full bg-[#F2F4F6] text-[#8B8B97] hover:brightness-95"><IconFechar className="size-[18px]" /></DialogPrimitive.Close>
         </div>
         {children}

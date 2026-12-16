@@ -87,7 +87,7 @@ export function ConteudoNotificacoes({ onAbrirAviso, onAbrirNoticia, onConfigura
       <h1 className="text-[22px] leading-7 font-semibold !text-[#15161F]">Notificações</h1>
       <IconeCabecalho rotulo="Configurar notificações" onClick={onConfigurar}><Settings /></IconeCabecalho>
     </div>}
-    <AbasPilula className="px-4 py-3 [&>button]:flex-1 [&>button]:justify-center" rotulo="Tipos de notificação" valor={aba} onChange={(id) => setAba(id as Aba)} abas={[
+    <AbasPilula className={semCabecalho ? 'px-4 py-[18px]' : 'px-4 py-3 [&>button]:flex-1 [&>button]:justify-center'} rotulo="Tipos de notificação" valor={aba} onChange={(id) => setAba(id as Aba)} abas={[
       { id: 'pendencias', rotulo: 'Pendências', aviso: listaPendencias.length > 0 },
       { id: 'avisos', rotulo: 'Avisos', aviso: listaAvisos.some((a) => !a.lido) },
       { id: 'noticias', rotulo: 'Notícias' },
