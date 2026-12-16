@@ -46,13 +46,14 @@ export default function ListaRequerimentos() {
     : status === 'erro' ? <ErroCarregar className="p-8" />
     : lista.length === 0
     ? <div className="flex flex-col items-center gap-3 px-8 pt-10"><Ilustracao nome="vazio-arquivo" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum requerimento</p></div>
-    : <div className="flex flex-col gap-2">{lista.map((r) => <CartaoRequerimento key={r.id} id={r.id} titulo={r.titulo} situacao={r.situacao} contato={r.contato} solicitadoEm={r.solicitadoEm}
+    : <div className="flex flex-col gap-2">{lista.map((r) => <CartaoRequerimento desktop={!modoMobile} key={r.id} id={r.id} titulo={r.titulo} situacao={r.situacao} contato={r.contato} solicitadoEm={r.solicitadoEm}
         resultado={r.resultado} boletoVencido={r.boleto === 'vencido'} naoLidas={r.naoLidas} onClick={() => abrir(r)} onBoleto={() => setVerBoleto(r)} onDocumento={() => setBaixando(r)} />)}</div>
   // Desktop (app: requests_screen `_buildWebBody` + requests_list_component com cabeçalho fixo em 692): busca compacta e, na mesma
   // linha, "Novo requerimento" (abre o assistente na gaveta de 500, ./etapa.tsx); filtros e cartões embaixo.
   if (!modoMobile) return <PaginaDesktop ativo="requerimentos" titulo="Requerimentos" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
+    <p className="mt-1.5 text-base leading-6 tracking-[0.5px] text-[#15161F]">Acompanhe e solicite documentos e serviços</p>
     <FaixaContexto />
-    <div className="flex items-center gap-4"><div className="min-w-0 flex-1"><CampoBuscaRequerimentos compacto valor={busca} onChange={setBusca} /></div>
+    <div className="flex items-center justify-between gap-4"><div className="w-[360px] max-w-full"><CampoBuscaRequerimentos compacto valor={busca} onChange={setBusca} /></div>
       <button type="button" onClick={novo} className="h-10 shrink-0 rounded-full bg-[var(--edu-p-600)] px-6 text-sm leading-5 font-medium tracking-[0.1px] text-white hover:bg-[var(--edu-p-500)] active:bg-[var(--edu-p-800)]">Novo requerimento</button></div>
     <AbasPilula abas={filtrosRequerimentos.map((f) => ({ id: f.id, rotulo: f.rotulo }))} valor={filtro} onChange={setFiltro} rotulo="Situação do requerimento" />
     {conteudo}

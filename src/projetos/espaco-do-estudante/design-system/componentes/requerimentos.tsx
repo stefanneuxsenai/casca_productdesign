@@ -35,15 +35,16 @@ export const esquemaRequerimento: Record<string, EsquemaEtiqueta> = { 'Aguardand
 export function IconeRequerimentos() {
   return <svg width="36" height="42" viewBox="0 0 36 42" aria-hidden><path d="M0 6a6 6 0 0 1 6-6h14l16 16v20a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#9AA4FF" /><path d="M20 0l16 16h-10a6 6 0 0 1-6-6z" fill="var(--edu-p-600)" /></svg>
 }
-/** Busca por ID ou título. `compacto`: versão web do app (request_search_bar_widget no Desktop): 38px, fundo Surface Container High. */
+/** Busca por ID ou título. `compacto`: versão web do app (request_search_bar_widget no Desktop): 38px, fundo Surface Container High, contorno e "Código ou título". */
 export function CampoBuscaRequerimentos({ valor, onChange, compacto }: { valor: string; onChange: (v: string) => void; compacto?: boolean }) {
-  return <label className={cn('flex items-center gap-3 rounded-full px-4', compacto ? 'h-[38px] bg-[var(--edu-m3-surface-container-high)]' : 'h-12 bg-white')}><IconBusca className={cn('shrink-0 text-[var(--edu-p-600)]', compacto ? 'size-5' : 'size-6')} aria-hidden />
-    <input type="search" value={valor} onChange={(e) => onChange(e.target.value)} placeholder="ID ou título" aria-label="Buscar requerimento por ID ou título" className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#444655] [&::-webkit-search-cancel-button]:hidden" /></label>
+  return <label className={cn('flex items-center gap-3 rounded-full px-4', compacto ? 'h-[38px] border border-[#757687] bg-[var(--edu-m3-surface-container-high)]' : 'h-12 bg-white')}><IconBusca className={cn('shrink-0 text-[var(--edu-p-600)]', compacto ? 'size-5' : 'size-6')} aria-hidden />
+    <input type="search" value={valor} onChange={(e) => onChange(e.target.value)} placeholder={compacto ? 'Código ou título' : 'ID ou título'} aria-label={compacto ? 'Buscar requerimento por código ou título' : 'Buscar requerimento por ID ou título'} className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#444655] [&::-webkit-search-cancel-button]:hidden" /></label>
 }
 const botaoResultado = 'grid h-10 w-[60px] place-items-center rounded-full'
-export function CartaoRequerimento({ id, titulo, situacao, contato, solicitadoEm, resultado, boletoVencido, naoLidas, onClick, onBoleto, onDocumento }: {
+/** `desktop` (homolog): os botões de resultado têm nome (Boleto, Documento). */
+export function CartaoRequerimento({ id, titulo, situacao, contato, solicitadoEm, resultado, boletoVencido, naoLidas, onClick, onBoleto, onDocumento, desktop }: {
   id: string; titulo: string; situacao: string; contato: string; solicitadoEm: string; resultado?: { boleto?: boolean; documento?: string }; boletoVencido?: boolean; naoLidas?: number
-  onClick?: () => void; onBoleto?: () => void; onDocumento?: () => void
+  onClick?: () => void; onBoleto?: () => void; onDocumento?: () => void; desktop?: boolean
 }) {
   return <article className="flex flex-col gap-3 rounded-xl bg-white p-4">
     <button type="button" onClick={onClick} className="flex flex-col gap-3 text-left" aria-label={`Abrir requerimento ${id}: ${titulo}`}>
@@ -57,8 +58,8 @@ export function CartaoRequerimento({ id, titulo, situacao, contato, solicitadoEm
     {resultado && <div className="-mx-4 flex flex-col gap-3 border-t border-[#E1E7F8] px-4 pt-3">
       <div className="flex items-center justify-between gap-2"><span className="text-xs leading-4 font-bold tracking-[0.4px] text-[#15161F]">Resultado da Solicitação</span>
         <span className="flex items-center gap-2">
-          {resultado.boleto && <button type="button" onClick={onBoleto} disabled={boletoVencido} aria-label="Ver boleto" className={cn(botaoResultado, 'border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] active:bg-[var(--edu-p-100)] disabled:text-[#8B8B97]')}><IconCodigo className="size-6" aria-hidden /></button>}
-          {resultado.documento && <button type="button" onClick={onDocumento} aria-label="Baixar documento" className={cn(botaoResultado, 'bg-[var(--edu-p-600)] text-white active:opacity-90')}><IconDocumento className="size-5" aria-hidden /></button>}
+          {resultado.boleto && <button type="button" onClick={onBoleto} disabled={boletoVencido} aria-label="Ver boleto" className={cn(desktop ? 'flex h-8 items-center gap-2 rounded-full px-4 text-sm leading-5 font-medium tracking-[0.1px]' : botaoResultado, 'border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] active:bg-[var(--edu-p-100)] disabled:text-[#8B8B97]')}><IconCodigo className={desktop ? 'size-[18px]' : 'size-6'} aria-hidden />{desktop && 'Boleto'}</button>}
+          {resultado.documento && <button type="button" onClick={onDocumento} aria-label="Baixar documento" className={desktop ? 'flex h-8 items-center gap-2 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] active:bg-[var(--edu-p-100)]' : cn(botaoResultado, 'bg-[var(--edu-p-600)] text-white active:opacity-90')}><IconDocumento className={desktop ? 'size-[18px]' : 'size-5'} aria-hidden />{desktop && 'Documento'}</button>}
         </span></div>
       {boletoVencido && <AvisoBoletoVencido />}
     </div>}
