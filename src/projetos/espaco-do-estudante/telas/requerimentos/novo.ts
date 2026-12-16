@@ -9,7 +9,7 @@ export type Formato = 'Digital' | 'Impresso'
 /** Passos de "Informações" de um serviço (cada um é uma tela). */
 export type PassoServico = 'responsavel' | 'responsavel-ucs' | 'desistencia' | 'historico' | 'observacao' | 'ucs' | 'dados-cadastrais' | 'justificativa' | 'observacao-anexo' | 'aac' | 'aac-anexo' | 'trancamento' | 'polo' | 'anexo-opcional' | 'extras' | 'data-frequencia' | 'data-emissao' | 'desconto'
 export type ConfigServico = { passos: PassoServico[]; /** Segundo trancamento: muda o aviso e o texto da data de retorno (Figma 56479). */ segundaVez?: boolean; /** Título da tela quando o Figma usa outro texto que o da lista. */ titulo?: string; /** Valor fixo do serviço. */ valor?: number; /** Valor por unidade curricular marcada. */ valorUc?: number }
-export type TipoRequerimento = { id: string; nome: string; categoria: 'Documento' | 'Serviço'; formatos: Formato[]; aviso?: string; emissao?: 'certificados'; servico?: ConfigServico; /** Documento digital emitido na hora (Declarações). */ imediato?: boolean; /** Quem já concluiu o curso pede a 2ª via, com cobrança (Figma "2ª Via Certificado Final" e "Diploma 2ª via"). */ segundaVia?: { nome: string; aviso: string; servico: ConfigServico } }
+export type TipoRequerimento = { id: string; nome: string; /** Só o responsável legal pode pedir (homolog: diálogo "Atenção" para o Estudante). */ soResponsavel?: boolean; categoria: 'Documento' | 'Serviço'; formatos: Formato[]; aviso?: string; emissao?: 'certificados'; servico?: ConfigServico; /** Documento digital emitido na hora (Declarações). */ imediato?: boolean; /** Quem já concluiu o curso pede a 2ª via, com cobrança (Figma "2ª Via Certificado Final" e "Diploma 2ª via"). */ segundaVia?: { nome: string; aviso: string; servico: ConfigServico } }
 const doc = (nome: string, formatos: Formato[] = ['Impresso'], extra: Partial<TipoRequerimento> = {}): TipoRequerimento => ({ id: nome, nome, categoria: 'Documento', formatos, ...extra })
 const servico = (nome: string, servico?: ConfigServico): TipoRequerimento => ({ id: nome, nome, categoria: 'Serviço', formatos: [], servico })
 const ambos: Formato[] = ['Digital', 'Impresso']
@@ -25,7 +25,7 @@ export const tiposRequerimento: TipoRequerimento[] = [
   servico('Aproveitamento de Estudos', { passos: ['responsavel-ucs', 'historico', 'observacao'], valorUc: 50 }), servico('Aproveitamento de Egressos', { passos: ['ucs', 'observacao-anexo'], valorUc: 50 }), servico('Colação de Grau Especial', { passos: ['responsavel', 'observacao'], valor: 100 }),
   servico('Cadastro de Atividades Acadêmicas Complementares', { passos: ['aac', 'aac-anexo'], titulo: 'Atividades Acadêmicas Complementares - AAC' }), servico('Comprovante de Matrícula - SED'), servico('Desistência', { passos: ['desistencia', 'observacao'] }),
   servico('Justificativa de Falta', { passos: ['justificativa', 'observacao-anexo'] }),
-  servico('Prova em 2ª chamada', { passos: ['responsavel-ucs', 'observacao'], valorUc: 37 }), servico('Rematrícula Fora de Prazo', { passos: ['responsavel'], valor: 56, titulo: 'Rematrícula Fora do Prazo' }), servico('Retorno de Trancamento', { passos: ['observacao'] }), servico('Solicitação de Desconto', { passos: ['desconto', 'observacao-anexo'] }), servico('Revisão de Notas', { passos: ['ucs', 'observacao'] }),
+  { ...servico('Prova em 2ª chamada', { passos: ['responsavel-ucs', 'observacao'], valorUc: 37 }), soResponsavel: true }, servico('Rematrícula Fora de Prazo', { passos: ['responsavel'], valor: 56, titulo: 'Rematrícula Fora do Prazo' }), servico('Retorno de Trancamento', { passos: ['observacao'] }), servico('Solicitação de Desconto', { passos: ['desconto', 'observacao-anexo'] }), servico('Revisão de Notas', { passos: ['ucs', 'observacao'] }),
   servico('Trancamento', { passos: ['trancamento'] }), servico('Transferência de Polo', { passos: ['polo', 'observacao'] }), servico('Transferência Interna', { passos: ['observacao'] }), servico('Transferência Externa', { passos: ['observacao'] }), servico('Validação de Competências', { passos: ['ucs', 'observacao'] }),
 ]
 export const subtituloTipo = (t: TipoRequerimento) => (t.categoria === 'Serviço' ? 'Serviço' : `Documento • ${t.formatos.length > 1 ? 'Digital e Impresso' : t.formatos[0]}`)
@@ -49,7 +49,12 @@ export const tiposAtividadeAac = ['Curso de extensão', 'Palestra ou seminário'
 export const polosTransferencia = ['SESI/SC - Capivari de Baixo', 'SESI/SC - Florianópolis', 'SESI/SC - Joinville', 'SESI/SC - Blumenau']
 export const coordenadorAac = 'Eric Tomas Zancanaro'
 /** Informações extras do Atestado de Frequência e da Declaração de Matrícula (informacoes_extras_matricula_widget do app). */
-export const informacoesExtras = ['Listar Ucs disponíveis', 'Visualize as notas obtidas', 'Visualize sua presença nas aulas', 'CH Cursada', 'Dias da Semana e Horários', 'Dias de Início e Termino do Curso']
+export const informacoesExtras = ['Turno', 'Listar Ucs disponíveis', 'CH Cursada', 'Dias da Semana e Horários', 'Dias de Início e Termino do Curso']
+/** Subopções de "Listar Ucs disponíveis" (homolog: Nota e Frequência, com interruptor). Guardadas em extras como "Listar Ucs disponíveis › Nota". */
+export const extraListarUcs = 'Listar Ucs disponíveis'
+export const subextrasUcs = ['Nota', 'Frequência']
+export const subextraChave = (s: string) => `${extraListarUcs} › ${s}`
+export const extrasPrincipais = (extras: string[]) => extras.filter((e) => informacoesExtras.includes(e))
 /** Opções do app para a Solicitação de Desconto (tipos de desconto vêm do backend). */
 export const tiposDesconto = ['Dependente legal de Trabalhador da Indústria', 'Trabalhador da Indústria', 'Bolsa de estudos', 'Convênio institucional']
 export const mesesFrequencia = ['Janeiro/2025', 'Fevereiro/2025', 'Março/2025', 'Abril/2025', 'Maio/2025', 'Junho/2025']

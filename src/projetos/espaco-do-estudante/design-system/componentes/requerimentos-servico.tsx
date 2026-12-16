@@ -100,8 +100,8 @@ export function AcordeaoPeriodo({ rotulo, aberto, onClick, children }: { rotulo:
   return <div className="border-b border-[#E1E7F8]"><button type="button" onClick={onClick} aria-expanded={aberto} className="flex h-14 w-full items-center justify-between text-left text-base leading-6 !font-bold tracking-[0.15px] text-[#15161F]">{rotulo}{aberto ? <IconCima className="size-6 text-[var(--edu-p-600)]" aria-hidden /> : <IconBaixo className="size-6 text-[var(--edu-p-600)]" aria-hidden />}</button>
     {aberto && <div className="flex flex-col gap-2 pb-3">{children}</div>}</div>
 }
-export function CartaoMarcavel({ rotulo, marcado, onChange }: { rotulo: string; marcado: boolean; onChange: (v: boolean) => void }) {
-  return <label className={cn('flex cursor-pointer items-center justify-between gap-3 rounded-lg border bg-white px-4 py-3 text-sm leading-5 !font-bold tracking-[0.1px] text-[var(--edu-p-700)]', marcado ? 'border-[var(--edu-p-600)]' : 'border-[#E1E7F8]')}>
+export function CartaoMarcavel({ rotulo, marcado, onChange, className }: { rotulo: string; marcado: boolean; onChange: (v: boolean) => void; className?: string }) {
+  return <label className={cn('flex cursor-pointer items-center justify-between gap-3 rounded-lg border bg-white px-4 py-3 text-sm leading-5 !font-bold tracking-[0.1px] text-[var(--edu-p-700)]', marcado ? 'border-[var(--edu-p-600)]' : 'border-[#E1E7F8]', className)}>
     <span className="min-w-0 flex-1">{rotulo}</span>
     <span className="relative grid size-5 shrink-0 place-items-center"><input type="checkbox" checked={marcado} onChange={(e) => onChange(e.target.checked)} className="peer absolute -inset-2 z-10 cursor-pointer opacity-0" aria-label={rotulo} />
       <span aria-hidden className={cn('grid size-5 place-items-center rounded-[3px]', marcado ? 'bg-[var(--edu-p-600)] text-white' : 'border-2 border-[#8B8B97]')}>{marcado && <IconCerto className="size-4" />}</span></span>

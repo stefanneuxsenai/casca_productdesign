@@ -8,7 +8,7 @@ import { CampoSuspenso, OpcaoSuspensa } from '../../design-system/componentes/re
 import { AlertaVermelho, AvisoLaranja, CampoArquivo, CampoArquivosMultiplos, CampoData, CampoLeituraFlutuante, CampoObservacao, CampoResponsavel, CampoTextoFlutuante, FolhaResponsavelUnico, GrupoRadio, LinhaUcsSelecionadas, RodapeResumo, RodapeValor, RotuloCampo, TituloServico } from '../../design-system/componentes/requerimentos-servico'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
-import { atualizarRascunho, brlReq, coordenadorAac, motivoAjus, submotivosAjus, dadosCadastrais, dataFinalJustificativa, definirCampo, escolherTipo, fimContrato, informacoesExtras, justificativasFalta, matriculas, mesesFrequencia, tiposDesconto, modalidadesAac, motivosDesistencia, motivosTrancamento, passoCompleto, polosTransferencia, primeiroEmail, reiniciarRascunho, responsavelDo, responsaveisRequerimento, retornoValido, tipoDo, tiposAtividadeAac, tiposRequerimento, ucsMarcadas, ucsRequerimento, useRascunhoRequerimento, valorDoServico } from './novo'
+import { atualizarRascunho, brlReq, coordenadorAac, motivoAjus, submotivosAjus, dadosCadastrais, dataFinalJustificativa, definirCampo, escolherTipo, fimContrato, extrasPrincipais, informacoesExtras, justificativasFalta, matriculas, mesesFrequencia, tiposDesconto, modalidadesAac, motivosDesistencia, motivosTrancamento, passoCompleto, polosTransferencia, primeiroEmail, reiniciarRascunho, responsavelDo, responsaveisRequerimento, retornoValido, tipoDo, tiposAtividadeAac, tiposRequerimento, ucsMarcadas, ucsRequerimento, useRascunhoRequerimento, valorDoServico } from './novo'
 // Novo requerimento, "Informações" dos serviços (Figma ↳ Requerimento - NOVO). Cada tipo tem os seus passos (?p=1, 2…); aqui estão todos os blocos: responsável
 // financeiro (folha "Responsáveis"), unidades curriculares e dados cadastrais (telas próprias), motivo da desistência, histórico e ementa, observação com anexo
 // (opcional ou obrigatório), justificativa de falta (tipo, motivo e período), AAC (modalidade, tipo, datas e coordenador) e anexos, trancamento (motivo e
@@ -51,6 +51,7 @@ export default function InformacoesRequerimento() {
     <EtapaRequerimento conteudoClassName="bg-white"
       rodape={<>{comValor && <RodapeValor rotulo={tipo?.servico?.valorUc ? 'Valor total' : 'Valor'} total={brlReq(valor ?? 0)} linhas={linhas} email={r.email} />}
         {tipo?.servico?.passos.includes('dados-cadastrais') && r.dados.length > 0 && <RodapeResumo itens={r.dados} />}
+        {!modoMobile && tipo?.servico?.passos.includes('extras') && extrasPrincipais(r.extras).length > 0 && <RodapeResumo itens={extrasPrincipais(r.extras)} />}
         <BarraRematricula rotuloEsquerda="Voltar" onEsquerda={voltar} onProximo={proximo} progresso={passos.length ? p / (passos.length + 1) : 0} desativado={!passo || !passoCompleto(r, passo)} plana={!modoMobile} /></>}>
       {!modoMobile && <TopoNovoRequerimento />}
       {modoMobile && <div data-barra-topo className="sticky top-0 z-20 grid h-12 grid-cols-[1fr_auto_1fr] items-center bg-white shadow-[0_1px_0_#FFFFFF]">
@@ -90,7 +91,7 @@ export default function InformacoesRequerimento() {
           {retornoInvalido && <AlertaVermelho>A data de retorno deve ser posterior a hoje e até o fim do contrato vigente ({dataBr(fimContrato)}).</AlertaVermelho>}
           <AvisoLaranja>{tipo?.servico?.segundaVez ? 'A data de retorno informada passará por validação e poderá ser alterada conforme as regras institucionais.' : 'Caso não haja retorno após o período de trancamento, sua matrícula poderá ser rescindida conforme normativas da Instituição.'}</AvisoLaranja></>}
         {passo === 'anexo-opcional' && bloco('Inserir Anexo (opcional)', undefined, <CampoArquivo rotulo="Anexo" arquivo={r.anexo} onChange={(a) => atualizarRascunho({ anexo: a })} limiteMb={2} />, false)}
-        {passo === 'extras' && bloco('Informações extras', 'Indique que outras informações você gostaria de adicionar no documento', <LinhaUcsSelecionadas rotulo="Informações extras" contador={`${r.extras.length}/${informacoesExtras.length}`} completo={r.extras.length > 0} onClick={() => navegar(rotasEstudante.requerimentoExtras, 'entrar')} />, false)}
+        {passo === 'extras' && bloco('Informações extras', 'Indique que outras informações você gostaria de adicionar no documento', <LinhaUcsSelecionadas rotulo="Informações extras" contador={`${extrasPrincipais(r.extras).length}/${informacoesExtras.length}`} completo={r.extras.length > 0} onClick={() => navegar(rotasEstudante.requerimentoExtras, 'entrar')} />, false)}
         {passo === 'data-frequencia' && bloco('Data da Frequência', undefined, opcoes('mesFrequencia', mesesFrequencia, 'Mês', true))}
         {passo === 'data-emissao' && bloco('Data para Emissão da Declaração', 'Indique o dia do comparecimento que deve constar no documento.', <CampoData rotulo="dd/mm/aaaa" valor={c.dataEmissao} onChange={(v) => definirCampo('dataEmissao', v)} />)}
         {passo === 'desconto' && bloco('Tipos de desconto', 'Selecione o desconto que corresponde à sua situação.', opcoes('tipoDesconto', tiposDesconto))}

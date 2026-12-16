@@ -14,6 +14,7 @@ import { DialogoCentral } from './assinaturas'
 import { Ilustracao } from '../ilustracoes/ilustracao'
 import { AbasPilula } from './abas'
 import { FolhaModal } from './folha-modal'
+import { useGavetaFolhas } from './modo-desktop'
 // Novo requerimento (Figma ↳ Requerimento - NOVO: Informações Gerais 51231, 51270, 51311…; folhas 51695 e 51697; dropdowns 51769 e 51787).
 //   TituloInformacoesGerais = ícone rosa 32 + "Informações Gerais" 22 Bold.
 //   LinhaSelecaoRequerimento = bloco com rótulo Bold 16 (e etiqueta à direita), texto de 16 e a seta; divisória embaixo; cinza quando desabilitado.
@@ -75,11 +76,12 @@ export function BotaoInfoFormato({ aberto, onClick }: { aberto: boolean; onClick
 }
 export function FolhaTiposRequerimento({ aberto, onFechar, tipos, selecionado, onEscolher }: { aberto: boolean; onFechar: () => void; tipos: { id: string; nome: string; subtitulo: string; categoria: string }[]; selecionado?: string; onEscolher: (id: string) => void }) {
   const [busca, setBusca] = useState('')
+  const gaveta = !!useGavetaFolhas()
   const [filtro, setFiltro] = useState('todos')
   const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
   const lista = tipos.filter((t) => (filtro === 'todos' || (filtro === 'documentos' ? t.categoria === 'Documento' : t.categoria === 'Serviço')) && (!busca.trim() || norm(t.nome).includes(norm(busca.trim()))))
-  return <FolhaModal aberto={aberto} onFechar={onFechar} titulo="Tipo do requerimento" rotulo="Tipo do requerimento" divisoria className="rounded-t-2xl">
-    <div className="flex h-[520px] flex-col gap-3 pt-3">
+  return <FolhaModal aberto={aberto} onFechar={onFechar} titulo="Tipo do requerimento" rotulo="Tipo do requerimento" divisoria voltarCirculo className="rounded-t-2xl">
+    <div className={cn('flex flex-col gap-3 pt-3', gaveta ? 'h-full' : 'h-[520px]')}>
       <div className="px-4"><label className="flex h-10 items-center gap-3 rounded-full bg-[#E8EDF2] px-4"><IconBusca className="size-5 shrink-0 text-[var(--edu-p-600)]" aria-hidden /><input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar" aria-label="Buscar tipo de requerimento" className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#444655] [&::-webkit-search-cancel-button]:hidden" /></label></div>
       <AbasPilula abas={[{ id: 'todos', rotulo: 'Todos' }, { id: 'documentos', rotulo: 'Documentos' }, { id: 'servicos', rotulo: 'Serviço' }]} valor={filtro} onChange={setFiltro} rotulo="Categoria" className="px-4" />
       <ul className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pb-4">
@@ -92,7 +94,7 @@ export function FolhaTiposRequerimento({ aberto, onFechar, tipos, selecionado, o
 export function FolhaMatriculas({ aberto, onFechar, matriculas, situacoes, selecionada, onEscolher }: { aberto: boolean; onFechar: () => void; matriculas: { id: string; curso: string; numero: string; situacao: string }[]; situacoes: string[]; selecionada?: string; onEscolher: (id: string) => void }) {
   const [filtro, setFiltro] = useState('Todos')
   const lista = matriculas.filter((m) => filtro === 'Todos' || m.situacao === filtro)
-  return <FolhaModal aberto={aberto} onFechar={onFechar} titulo="Seleção de matrícula" rotulo="Seleção de matrícula" divisoria className="rounded-t-2xl">
+  return <FolhaModal aberto={aberto} onFechar={onFechar} titulo="Seleção de matrícula" rotulo="Seleção de matrícula" divisoria voltarCirculo className="rounded-t-2xl">
     <div className="flex min-h-[260px] flex-col gap-3 pt-3">
       <AbasPilula abas={situacoes.map((s) => ({ id: s, rotulo: s }))} valor={filtro} onChange={setFiltro} rotulo="Situação da matrícula" className="px-4" />
       <ul className="flex flex-col px-4 pb-4">
@@ -113,6 +115,15 @@ export function DialogoLimiteMensal({ aberto, onFechar }: { aberto: boolean; onF
     <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden><circle cx="24" cy="24" r="21" stroke="#D41F1F" strokeWidth="3" /><path d="M17 17l14 14M31 17L17 31" stroke="#D41F1F" strokeWidth="3" strokeLinecap="round" /></svg>
     <DialogPrimitive.Title className="w-full text-base leading-6 !font-bold !text-[#15161F]">Limite mensal atingido</DialogPrimitive.Title>
     <DialogPrimitive.Description className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">Já existe um requerimento de Certificado Final em análise neste mês para esta matrícula. É permitido apenas 1 por mês.</DialogPrimitive.Description>
+    <button type="button" onClick={onFechar} className="h-10 w-full rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]">OK</button>
+  </DialogoCentral>
+}
+/** Homolog: o Estudante escolhe um tipo que só o responsável legal pode pedir. */
+export function DialogoResponsavelLegal({ aberto, onFechar }: { aberto: boolean; onFechar: () => void }) {
+  return <DialogoCentral aberto={aberto} onFechar={onFechar} titulo="Atenção" centro>
+    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden><circle cx="24" cy="24" r="21" stroke="#D41F1F" strokeWidth="3" /><path d="M17 17l14 14M31 17L17 31" stroke="#D41F1F" strokeWidth="3" strokeLinecap="round" /></svg>
+    <DialogPrimitive.Title className="w-full text-base leading-6 !font-bold !text-[#15161F]">Atenção</DialogPrimitive.Title>
+    <DialogPrimitive.Description className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">Esse requerimento pode ser solicitado apenas pelo seu responsável legal. Solicite que ele entre em sua conta para dar continuidade ao procedimento.</DialogPrimitive.Description>
     <button type="button" onClick={onFechar} className="h-10 w-full rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]">OK</button>
   </DialogoCentral>
 }

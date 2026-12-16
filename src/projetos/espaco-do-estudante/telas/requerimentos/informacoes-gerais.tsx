@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { EtapaRequerimento } from './etapa'
-import { AvisoTipo, BotaoInfoFormato, CampoSuspenso, CaixaMarcar, DialogoLimiteMensal, DialogoProximosPassos, FolhaMatriculas, FolhaTiposRequerimento, LinhaSelecaoRequerimento, NovoEmail, OpcaoSuspensa, TituloInformacoesGerais } from '../../design-system/componentes/requerimentos-novo'
+import { AvisoTipo, BotaoInfoFormato, CampoSuspenso, CaixaMarcar, DialogoLimiteMensal, DialogoProximosPassos, DialogoResponsavelLegal, FolhaMatriculas, FolhaTiposRequerimento, LinhaSelecaoRequerimento, NovoEmail, OpcaoSuspensa, TituloInformacoesGerais } from '../../design-system/componentes/requerimentos-novo'
 import { BarraRematricula } from '../../design-system/componentes/rematricula'
 import { modoMobile } from '@/hooks/use-mobile'
+import { useProfile } from '@/journey/profile'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { adicionarEmail, atualizarRascunho, escolherTipo, limiteMensal, limiteMensalAtual, matriculaDo, matriculas, rascunhoCompleto, reiniciarRascunho, situacoesMatricula, subtituloTipo, tipoDo, tiposRequerimento, useEmailsSalvos, useRascunhoRequerimento } from './novo'
@@ -18,6 +19,8 @@ export default function NovoRequerimento() {
   const [folha, setFolha] = useState<'matricula' | 'tipo'>()
   const [infoFormato, setInfoFormato] = useState(false)
   const [limite, setLimite] = useState(false)
+  const [soResponsavel, setSoResponsavel] = useState(false)
+  const perfil = useProfile()
   const [orientacao, setOrientacao] = useState(!orientacaoVista)
   const fecharOrientacao = () => { orientacaoVista = true; setOrientacao(false) }
   const m = matriculaDo(r)
@@ -56,8 +59,9 @@ export default function NovoRequerimento() {
     <FolhaMatriculas aberto={folha === 'matricula'} onFechar={() => setFolha(undefined)} matriculas={matriculas} situacoes={situacoesMatricula} selecionada={r.matriculaId}
       onEscolher={(id) => { if (id !== r.matriculaId) atualizarRascunho({ matriculaId: id, tipoId: undefined, formato: undefined }); setFolha(undefined) }} />
     <FolhaTiposRequerimento aberto={folha === 'tipo'} onFechar={() => setFolha(undefined)} tipos={tiposRequerimento.map((x) => ({ id: x.id, nome: x.nome, categoria: x.categoria, subtitulo: subtituloTipo(x) }))} selecionado={r.tipoId}
-      onEscolher={(id) => { const x = tiposRequerimento.find((y) => y.id === id); if (x) { escolherTipo(x); if (limiteMensalAtual()) setLimite(true) } setFolha(undefined) }} />
+      onEscolher={(id) => { const x = tiposRequerimento.find((y) => y.id === id); if (x?.soResponsavel && perfil !== 'Responsável') { setSoResponsavel(true); return } if (x) { escolherTipo(x); if (limiteMensalAtual()) setLimite(true) } setFolha(undefined) }} />
     <DialogoLimiteMensal aberto={limite} onFechar={() => setLimite(false)} />
+    <DialogoResponsavelLegal aberto={soResponsavel} onFechar={() => setSoResponsavel(false)} />
     <DialogoProximosPassos aberto={orientacao} onFechar={fecharOrientacao} />
     </EtapaRequerimento>
   </>
