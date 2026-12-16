@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { EtapaAjuda } from './etapa'
 import { BarraContatoAjuda, CabecalhoCentralAjuda, CabecalhoTopicoAjuda, FolhaRespostaAjuda, ItemPerguntaAjuda, ItemTopicoAjuda, ListaAjuda } from '../../design-system/componentes/central-ajuda'
 import { rotasEstudante } from '../rotas-estudante'
+import { definirOrigemAjuda, origemAjuda } from '../origem-ajuda'
+import { modoMobile } from '@/hooks/use-mobile'
 import { useNavegarComTransicao } from '../transicao'
 import { totalNaoLidas, useConversas } from './conversas'
 import { buscarPerguntas, topicosAjuda, todasPerguntas, type PerguntaAjuda } from './dados'
@@ -21,7 +23,7 @@ export default function CentralAjuda() {
   const buscando = busca.trim().length > 0
   return <>
     <EtapaAjuda conteudoClassName="bg-[#F2F4F6]" rodape={<BarraContatoAjuda onClick={() => navegar(rotasEstudante.ajudaContato, 'entrar')} />}>
-      <CabecalhoCentralAjuda aba="faq" onAba={(a) => a === 'atendimento' && navegar(rotasEstudante.atendimento)} busca={busca} onBusca={setBusca} naoLidas={totalNaoLidas(useConversas()) > 0} onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
+      <CabecalhoCentralAjuda aba="faq" onAba={(a) => a === 'atendimento' && navegar(rotasEstudante.atendimento)} busca={busca} onBusca={setBusca} naoLidas={totalNaoLidas(useConversas()) > 0} onVoltar={() => navegar(origemAjuda() ?? rotasEstudante.inicio, 'sair')} gaveta={!modoMobile} />
       {buscando
         ? <ListaAjuda vazio={resultados.length ? undefined : 'Nenhuma pergunta encontrada.'}>
             {resultados.map((q) => <ItemPerguntaAjuda key={`${q.topicoId}-${q.id}`} pergunta={q.pergunta} apoio={q.topico} onClick={() => setAberta({ pergunta: q.pergunta, resposta: q.resposta })} />)}
@@ -38,13 +40,14 @@ export default function CentralAjuda() {
  *  e busca trocam dentro da gaveta; Voltar fecha. Atendimento e Entrar em contato fecham a gaveta e abrem as telas da área. */
 export function ConteudoCentralAjuda({ onFechar }: { onFechar: () => void }) {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [busca, setBusca] = useState('')
   const [topicoId, setTopicoId] = useState<string>()
   const [aberta, setAberta] = useState<Aberta>()
   const naoLidas = totalNaoLidas(useConversas()) > 0
   const topico = topicosAjuda.find((t) => t.id === topicoId)
   const resultados = buscarPerguntas(busca)
-  const ir = (rota: string) => { onFechar(); navigate(rota) }
+  const ir = (rota: string) => { definirOrigemAjuda(pathname); onFechar(); navigate(rota) }
   return <div className="flex min-h-full flex-1 flex-col bg-[#F2F4F6]">
     {topico
       ? <>

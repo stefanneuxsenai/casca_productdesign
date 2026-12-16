@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useState, type ReactNode } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { definirOrigemAjuda } from './origem-ajuda'
 import { useProfile } from '@/journey/profile'
 import { cn } from '@/lib/utils'
 import { CabecalhoDesktop } from '../design-system/componentes/cabecalhos'
@@ -40,6 +41,9 @@ export function BarraTopoDesktop({ ativo, onNotificacoes, responsavel: forcarRes
   const [gaveta, setGaveta] = useState<Gaveta | null>(null)
   const [aviso, setAviso] = useState<{ titulo: string; quando: string; texto?: string } | null>(null)
   const [noticia, setNoticia] = useState<NoticiaDesktop | null>(null)
+  // Fora da Central de ajuda, a página de origem guardada para o fundo da gaveta deixa de valer
+  const { pathname } = useLocation()
+  useEffect(() => { if (!pathname.startsWith('/central-ajuda')) definirOrigemAjuda(undefined) }, [pathname])
   const abrirGaveta = (id: string) => {
     if (!gavetas.includes(id)) return false
     if (id === 'notificacoes' && onNotificacoes) onNotificacoes()

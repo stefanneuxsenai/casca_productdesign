@@ -54,6 +54,7 @@ import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilResponsav
 import { Alergias, RestricoesAlimentares } from './telas/dependentes/area-saude'
 import { comRedirecionamento } from './telas/faixa-contexto'
 import MedicamentosDependente from './telas/dependentes/medicamentos'
+import { registrarResolverTelas } from './telas/origem-ajuda'
 import AgendaDigital from './telas/agenda-digital/agenda-digital'
 import MemoriasAgenda from './telas/agenda-digital/memorias'
 import Mensagens from './telas/mensagens/mensagens'
@@ -164,3 +165,5 @@ export const telasEspacoDoEstudante: Screen[] = [
   // Destinos das interações do Figma ainda não prototipados (fora do menu; abertos pela navegação do app)
   ...telasEmConstrucao.map((t) => ({ path: rotasEstudante[t.id], title: t.titulo, group: 'Telas' as const, icon: Smartphone, component: criarTelaEmConstrucao(t), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true })),
 ]
+// A gaveta da Central de ajuda mantém ao fundo a página de onde foi aberta (telas/origem-ajuda.ts)
+registrarResolverTelas((caminho) => telasEspacoDoEstudante.find((t) => t.path === caminho)?.component)
