@@ -83,23 +83,26 @@ export default function QuadroHorarios() {
       ? (dias[0].data.getMonth() === fim.getMonth() ? `${dias[0].data.getDate()} a ${fim.getDate()} de ${nomesMes[fim.getMonth()]} ${fim.getFullYear()}` : `${dias[0].data.getDate()} de ${nomesMes[dias[0].data.getMonth()]} a ${fim.getDate()} de ${nomesMes[fim.getMonth()]} ${fim.getFullYear()}`)
       : `${nomesMes[data.getMonth()]} ${data.getFullYear()}`
     const seta = 'grid size-8 place-items-center rounded-full text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]'
+    const barra = (
+      <div aria-disabled={semMatricula || undefined} className={`flex flex-wrap items-center gap-3${semMatricula ? ' pointer-events-none opacity-50' : ''}`}>
+        <button type="button" aria-label={visao === 'semana' ? 'Semana anterior' : 'Mês anterior'} onClick={() => passo(-1)} className={seta}><IconAnterior className="size-6" aria-hidden /></button>
+        <button type="button" aria-label={visao === 'semana' ? 'Próxima semana' : 'Próximo mês'} onClick={() => passo(1)} className={seta}><IconProximo className="size-6" aria-hidden /></button>
+        <button type="button" aria-expanded={calendarioDesktop} onClick={() => { setMes(mesAtual); setCalendarioDesktop(!calendarioDesktop) }} className="flex h-8 items-center gap-1 rounded-full border border-[#757687] bg-white pr-2 pl-3 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F] hover:bg-[#F2F4F6]">{periodo}<IconSetaBaixo className="size-5 text-[var(--edu-p-600)]" aria-hidden /></button>
+        <BotaoSegmentado className="w-[240px]" pequeno rotulo="Visualização" segmentos={[{ id: 'semana', rotulo: 'Semana' }, { id: 'mes', rotulo: 'Mês' }]} valor={visao} onChange={(v) => setVisao(v as 'semana' | 'mes')} />
+        <span className="flex-1" />
+        <MenuCursosQuadro cursos={cursos} selecionados={marcados} onChange={setEscolhidos} />
+        <button type="button" onClick={() => setFolhaBaixar(true)} className="flex h-8 items-center gap-1 rounded-full border border-[#757687] bg-white px-3 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]"><IconBaixarArquivo className="size-[18px]" aria-hidden />Baixar</button>
+      </div>
+    )
     return <PaginaDesktop ativo="quadro" titulo="Quadro de horários" onVoltar={voltar} largura={900}>
       <FaixaContexto />
+      {barra}
       {semMatricula
-        ? <div className="flex flex-col items-center gap-3 rounded-2xl bg-white px-8 py-10 text-center">
+        ? <div className="flex flex-col items-center gap-3 px-8 py-10 text-center">
             <Ilustracao nome="vazio-calendario" className="h-[120px] w-auto" />
-            <p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhuma matrícula com status Matriculado/Regular disponível</p>
+            <p className="text-sm leading-5 tracking-[0.25px] text-[#444655]">Nenhuma matrícula com status Matriculado/Regular disponível</p>
           </div>
         : <>
-            <div className="flex flex-wrap items-center gap-3">
-              <button type="button" aria-label={visao === 'semana' ? 'Semana anterior' : 'Mês anterior'} onClick={() => passo(-1)} className={seta}><IconAnterior className="size-6" aria-hidden /></button>
-              <button type="button" aria-label={visao === 'semana' ? 'Próxima semana' : 'Próximo mês'} onClick={() => passo(1)} className={seta}><IconProximo className="size-6" aria-hidden /></button>
-              <button type="button" aria-expanded={calendarioDesktop} onClick={() => { setMes(mesAtual); setCalendarioDesktop(!calendarioDesktop) }} className="flex h-8 items-center gap-1 rounded-full border border-[#757687] bg-white pr-2 pl-3 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F] hover:bg-[#F2F4F6]">{periodo}<IconSetaBaixo className="size-5 text-[var(--edu-p-600)]" aria-hidden /></button>
-              <BotaoSegmentado className="w-[240px]" pequeno rotulo="Visualização" segmentos={[{ id: 'semana', rotulo: 'Semana' }, { id: 'mes', rotulo: 'Mês' }]} valor={visao} onChange={(v) => setVisao(v as 'semana' | 'mes')} />
-              <span className="flex-1" />
-              <MenuCursosQuadro cursos={cursos} selecionados={marcados} onChange={setEscolhidos} />
-              <button type="button" onClick={() => setFolhaBaixar(true)} className="flex h-8 items-center gap-1 rounded-full border border-[#757687] bg-white px-3 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]"><IconBaixarArquivo className="size-[18px]" aria-hidden />Baixar</button>
-            </div>
             {calendarioDesktop && <div className="w-[360px] rounded-2xl bg-white pb-3"><CalendarioMes mes={mes} selecionado={data} hoje={hoje} eventosDoDia={(d) => doDia(d).length} onMes={setMes} onSelecionar={(d) => { setData(d); setCalendarioDesktop(false) }} onFechar={() => setCalendarioDesktop(false)} /></div>}
             {visao === 'semana'
               ? <GradeSemanaQuadro dias={dias.map((d) => ({ data: d.data, aulas: doDia(d.data) }))} hoje={hoje} agora={agora} onAula={abrir} />

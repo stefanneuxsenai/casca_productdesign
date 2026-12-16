@@ -48,8 +48,8 @@ export function CabecalhoHomeEE({ nome, foto, onPerfil, matriculas, matricula, o
       <img src={grafismoBasica} alt="" aria-hidden className="pointer-events-none absolute -top-[124px] left-0 w-[195px]" />
       <span aria-hidden className="pointer-events-none absolute right-0 bottom-9 h-[160px] w-[103px]"><img src={grafismoBasicaRecorte} alt="" className="absolute top-0 left-0 h-[103px] w-[160px] max-w-none origin-top-left translate-x-[103px] rotate-90" /></span>
     </>}
-    <div className="relative mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-6 py-8 lg:flex-row lg:justify-center lg:gap-12">
-      <div className="flex w-full flex-col lg:w-[604px]">
+    <div className="relative mx-auto flex w-full max-w-[1296px] flex-col gap-8 px-6 py-8 lg:flex-row lg:gap-12">
+      <div className="flex w-full min-w-0 flex-col lg:flex-1">
         <h1 className="text-4xl leading-[44px] !font-bold !text-white">Bem-vindo(a) ao<br />Espaço do Estudante</h1>
         <div className="mt-6 flex items-center gap-3">
           <button type="button" onClick={onPerfil} aria-label="Abrir perfil" className="shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white"><AvatarEdu tamanho="md" tipo={foto ? 'imagem' : 'usuario'} src={foto} borda /></button>
@@ -69,7 +69,7 @@ export function CabecalhoHomeEE({ nome, foto, onPerfil, matriculas, matricula, o
           </ul>
         </section>}
       </div>
-      <section aria-label="Últimos avisos" className="flex w-full flex-col gap-3 lg:w-[371px]">
+      <section aria-label="Últimos avisos" className="flex w-full flex-col gap-3 lg:w-[475px] lg:shrink-0">
         <div className="flex items-center justify-between"><h2 className="text-body-lg !font-bold !text-white">Últimos avisos</h2>{avisos.length > 0 && <button type="button" onClick={onVerTudo} className="text-sm leading-5 font-medium text-white hover:underline">Ver tudo</button>}</div>
         {avisos.length === 0 ? <div className="flex items-center gap-3 rounded-2xl p-4" style={{ background: 'color-mix(in srgb, var(--edu-p-100) 12%, transparent)' }}>
           <span className="grid size-10 shrink-0 place-items-center rounded-full border border-(--edu-m3-outline-variant) text-(--edu-m3-outline-variant)"><IconVazio className="size-6" aria-hidden /></span>

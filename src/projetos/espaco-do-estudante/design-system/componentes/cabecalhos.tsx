@@ -77,11 +77,11 @@ export function CabecalhoApp({ titulo, subtitulo, tituloGrande, tamanho = 'padra
   </header>
 }
 
-/** Cabeçalho de página no desktop (Header_Types "Desktop"): botão circular de voltar e título 20/28 Bold. */
+/** Cabeçalho de página no desktop (Header_Types "Desktop"): botão circular de voltar e título 22/28 Bold. */
 export function CabecalhoDesktop({ titulo, onVoltar, acoes, className }: { titulo: string; onVoltar?: () => void; acoes?: ReactNode; className?: string }) {
   return <header className={cn('flex min-h-10 items-center gap-3', className)}>
     {onVoltar && <BotaoIcone rotulo="Voltar" tamanho="pequeno" onClick={onVoltar} icone={<ArrowLeft aria-hidden />} />}
-    <h1 className="min-w-0 flex-1 truncate text-xl leading-7 font-bold !text-[#15161F]">{titulo}</h1>
+    <h1 className="min-w-0 flex-1 truncate text-[22px] leading-7 font-bold !text-[#15161F]">{titulo}</h1>
     {acoes && <div className="flex shrink-0 items-center gap-2">{acoes}</div>}
   </header>
 }

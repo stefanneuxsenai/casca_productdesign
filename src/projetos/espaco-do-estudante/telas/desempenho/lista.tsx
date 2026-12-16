@@ -34,7 +34,7 @@ export default function DesempenhoLista() {
   const lista = status === 'carregando' ? <div role="status" aria-label="Carregando" className="flex flex-col gap-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[110px] w-full rounded-xl bg-[#DADBDD]" />)}</div>
     : status === 'erro' ? <ErroCarregar className="p-8" />
     : cursos.length
-    ? <div className="flex flex-col gap-2">{cursos.map((c) => <CartaoCurso key={c.id} desktop={desktop} curso={c.resumo} onClick={() => navegar(`${rotasEstudante.desempenhoCurso}?curso=${c.id}`, 'entrar')} />)}</div>
+    ? <div className="flex flex-col gap-2">{cursos.map((c) => <CartaoCurso key={c.id} desktop={desktop} curso={{ ...c.resumo, turma: c.cabecalho.turma }} onClick={() => navegar(`${rotasEstudante.desempenhoCurso}?curso=${c.id}`, 'entrar')} />)}</div>
     : <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-busca" tamanho={88} />} title="Nenhuma matrícula encontrada" />
   const filtro = <AbasPilula abas={['Todos', ...situacoes].map((s) => ({ id: s, rotulo: s }))} valor={situacao} onChange={setSituacao} rotulo="Situação do curso" className={desktop ? undefined : '-mx-4 scroll-px-4 px-4'} />
   // Desktop (app: performance_list_component em 692): página da área, faixa do dependente embaixo do título, filtro e cartões

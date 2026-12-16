@@ -35,7 +35,7 @@ export function VitrineCabecalhos() {
         <Tela rotulo='elevacao="gradiente"' escuro><div className="h-28"><CabecalhoApp titulo="Memórias" inicio="cancelar" onInicio={nada} acoes={<BotaoCabecalho rotulo="Salvar" onClick={nada} inversa />} elevacao="gradiente" /></div></Tela>
       </div>
     </Bloco>
-    <Bloco titulo="CabecalhoDesktop (Header_Types Desktop)" nota="botão circular de voltar e título 20/28 Bold">
+    <Bloco titulo="CabecalhoDesktop (Header_Types Desktop)" nota="botão circular de voltar e título 22/28 Bold">
       <div className="w-[560px] rounded-xl bg-white p-4"><CabecalhoDesktop titulo="Desempenho" onVoltar={nada} /></div>
     </Bloco>
     <Bloco titulo="CabecalhoFolha (Header_ModalSheet)" nota='tipo fechar (Close), voltar (Back) e duplo (Double); no modo Mobile a alça é da casca'>

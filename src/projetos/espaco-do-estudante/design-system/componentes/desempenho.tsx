@@ -45,7 +45,7 @@ export function TagSituacao({ situacao }: { situacao: string }) {
   return <span className="inline-flex h-5 w-fit items-center rounded-full bg-[#D6EDFF] px-2 py-0.5 text-xs leading-4 tracking-[0.4px] text-[#003C6B]">{situacao}</span>
 }
 
-export type CursoResumo = { situacao: string; curso: string; modalidade: string; matricula: string }
+export type CursoResumo = { situacao: string; curso: string; modalidade: string; matricula: string; /** Turma: no desktop o app mostra "Turma - …" acima da modalidade. */ turma?: string }
 /** Cartão do curso na lista de Desempenho (Card_Course_Type_Status). `desktop`: selo de situação à direita do nome do
  *  curso, como o app na web (performance_enrollment_widget com !isXs). */
 export function CartaoCurso({ curso, onClick, desktop }: { curso: CursoResumo; onClick?: () => void; desktop?: boolean }) {
@@ -55,6 +55,7 @@ export function CartaoCurso({ curso, onClick, desktop }: { curso: CursoResumo; o
       {desktop
         ? <span className="flex items-start justify-between gap-4"><span className="min-w-0 text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{curso.curso}</span><span className="shrink-0"><TagSituacao situacao={curso.situacao} /></span></span>
         : <span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{curso.curso}</span>}
+      {desktop && curso.turma && <span className="flex items-center gap-2"><IconeCirculo icone={IconInfo} estilo="brand" tamanho="sm" /><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{curso.turma}</span></span>}
       <span className="flex items-center gap-2"><IconeCirculo icone={IconEscola} estilo="brand" tamanho="sm" /><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{curso.modalidade}</span></span>
     </span>
     <span className="flex gap-1 border-t border-[#E1E7F8] pt-2 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><span>Matrícula:</span><span>{curso.matricula}</span></span>

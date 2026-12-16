@@ -27,7 +27,7 @@ export function NavTopoEE({ itens, ativo, onSelect, usuario, onSair, onLogo, cla
   onLogo?: () => void
   className?: string
 }) {
-  return <header className={cn('flex h-[67px] items-center gap-6 px-8 text-white', 'bg-[var(--edu-p-600)]', className)}>
+  return <header className={cn('flex h-[67px] shrink-0 items-center gap-6 px-8 text-white', 'bg-[var(--edu-p-600)]', className)}>
     {onLogo ? <button type="button" onClick={onLogo} aria-label="Ir para o início" className="shrink-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-white"><img src={simbolo} alt="" className="h-8 w-[31px] brightness-0 invert" /></button>
       : <img src={simbolo} alt="Espaço do Estudante" className="h-8 w-[31px] shrink-0 brightness-0 invert" />}
     <nav aria-label="Navegação principal" className="flex flex-1 items-center justify-center gap-5">
@@ -55,7 +55,7 @@ function Pinwheel({ className }: { className?: string }) {
   return <svg viewBox="0 0 32 32" aria-hidden className={className}><path d="M16 16V2a14 14 0 0 1 14 14z" fill="#D7382E" /><path d="M16 16h14a14 14 0 0 1-14 14z" fill="#27A24A" /><path d="M16 16v14A14 14 0 0 1 2 16z" fill="#F0B429" /><path d="M16 16H2A14 14 0 0 1 16 2z" fill="#14B8C8" /></svg>
 }
 export function NavTopoED({ itens, ativo, onSelect, onPerfil, className }: { itens: ItemTopo[]; ativo: string; onSelect: (id: string) => void; onPerfil?: () => void; className?: string }) {
-  return <header className={cn('flex h-[62px] items-center gap-6 border-b border-[#E1E7F8] bg-white px-8', className)}>
+  return <header className={cn('flex h-[62px] shrink-0 items-center gap-6 border-b border-[#E1E7F8] bg-white px-8', className)}>
     <Pinwheel className="size-8 shrink-0" />
     <nav aria-label="Navegação principal" className="flex flex-1 items-center justify-center gap-6">
       {itens.map((i) => {

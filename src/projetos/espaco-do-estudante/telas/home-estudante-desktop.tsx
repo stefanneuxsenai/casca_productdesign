@@ -17,6 +17,8 @@ import { matriculas as matriculasApp, notas, posts } from './home-estudante-mobi
 import { ConteudoNotificacoes } from './notificacoes'
 import { rotasEstudante } from './rotas-estudante'
 import { TelaCheiaDesktop } from './tela-cheia-desktop'
+import { BotaoSuporte } from '../design-system/componentes/flutuantes'
+import { totalNaoLidas, useConversas } from './central-ajuda/conversas'
 import { useNavegarComTransicao } from './transicao'
 // Home do Estudante na versão desktop (Figma ↳ Estudante, seção Home, quadro "Home Padrão - Main" 96934:130053), com os
 // comportamentos do app real (referencias/app-redesign-develop, home_screen_body_web.dart e appbar). Fica visível quando o protótipo
@@ -67,6 +69,7 @@ export function HomeEstudanteDesktop({ semPopup }: { semPopup?: boolean } = {}) 
     { id: 'email', rotulo: 'E-mail estudantil', icone: <IconEmail aria-hidden />, href: 'https://www.google.com/gmail/' },
     { id: 'biblioteca', rotulo: 'Biblioteca', icone: <IconLivro aria-hidden />, href: 'https://biblioteca.sc.senai.br' },
   ]
+  const naoLidasSuporte = totalNaoLidas(useConversas())
   const listaAvisos = semAvisos ? [] : avisos
   const listaNoticias = semAvisos ? [] : noticias
   const estadoEventos: EstadoCarga = status === 'desktop-sem-eventos' ? 'vazio' : cargaGeral
@@ -76,7 +79,7 @@ export function HomeEstudanteDesktop({ semPopup }: { semPopup?: boolean } = {}) 
     <CabecalhoHomeEE nome="Seu nome aqui" foto={fotoAvatar} onPerfil={() => navigate(rotasEstudante.perfil)} carregandoMatriculas={cargaGeral === 'carregando'}
       matriculas={semMatricula ? [] : matriculas} matricula={semMatricula ? undefined : matricula} onMatricula={setMatricula}
       atalhos={atalhos} avisos={listaAvisos} onVerTudo={() => setPainel(true)} onAviso={abrirAviso} />
-    <main className="mx-auto grid w-full max-w-[1120px] gap-12 px-6 py-8 lg:grid-cols-[604px_371px] lg:justify-center">
+    <main className="mx-auto grid w-full max-w-[1296px] gap-12 px-6 py-8 lg:grid-cols-[minmax(0,1fr)_475px]">
       <div className="flex min-w-0 flex-col gap-8">
         {/* Quadro de horários e Notas só aparecem com matrícula (app real) */}
         {!semMatricula && <>
@@ -101,6 +104,8 @@ export function HomeEstudanteDesktop({ semPopup }: { semPopup?: boolean } = {}) 
         onAbrirAviso={(a) => setAviso({ titulo: a.titulo, quando: a.quando, texto: a.texto })}
         onAbrirNoticia={(n) => setPopup({ inicial: 0, lista: [{ id: n.id, titulo: n.titulo, data: n.quando, imagem: fotoNoticia }] })} />
     </PainelNotificacoesDesktop>
+    {/* App na web (homolog): botão flutuante "Atendimento e suporte" no canto inferior direito da Home, com o contador de não lidas */}
+    <BotaoSuporte rotulo="Atendimento e suporte" contador={naoLidasSuporte || undefined} onClick={() => navegar(rotasEstudante.atendimento, 'entrar')} className="fixed right-8 bottom-4 z-30 size-[46px] shadow-md" />
     <DialogoDetalheAviso aviso={aviso} onFechar={() => setAviso(null)} />
     {popup && <DialogoNoticiasDesktop key={`${popup.inicial}-${popup.lista.length}`} aberto noticias={popup.lista} inicial={popup.inicial} onFechar={fecharPopup} />}
   </TelaCheiaDesktop>

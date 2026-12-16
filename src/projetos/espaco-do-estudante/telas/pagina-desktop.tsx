@@ -25,7 +25,7 @@ import { TelaCheiaDesktop } from './tela-cheia-desktop'
 //     Central de ajuda (692px) e Identificação estudantil (432px) abrem como gaveta sobre a página atual, pelo topo
 //     ou pelo menu. Enquanto uma gaveta está aberta, o item dela fica marcado no topo (activeDrawerMenuType do app).
 //   PaginaDesktop    = TelaCheiaDesktop + BarraTopoDesktop + coluna central de 692px (maxContentWidth do app) com o
-//     cabeçalho de página (CabecalhoDesktop: voltar circular e título 20/28) + RodapeInstitucional claro.
+//     cabeçalho de página (CabecalhoDesktop: voltar circular e título 22/28) + RodapeInstitucional claro.
 type Gaveta = 'notificacoes' | 'ajuda' | 'identificacao'
 const gavetas: string[] = ['notificacoes', 'ajuda', 'identificacao'] satisfies Gaveta[]
 
