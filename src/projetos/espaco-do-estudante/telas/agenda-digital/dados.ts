@@ -125,7 +125,7 @@ export const abasDaSessao: Partial<Record<CategoriaAgenda, { id: string; rotulo:
   'atividade-e-avaliacoes': [{ id: 'tarefas', rotulo: 'Tarefas' }, { id: 'avaliacoes', rotulo: 'Avaliações' }],
 }
 // Interações guardadas por dependente e publicação.
-export type EstadoPublicacao = { curtido?: boolean; util?: boolean; feita?: boolean; comentarios?: Comentario[] }
+export type EstadoPublicacao = { curtido?: boolean; util?: boolean; feita?: boolean; comentarios?: Comentario[]; /** Foto guardada nas Memórias (ou tirada delas). */ memoria?: boolean; /** Memória já aberta (sem a etiqueta "Nova"). */ memoriaVista?: boolean }
 let estado: Record<string, EstadoPublicacao> = {}
 const ouvintes = new Set<() => void>()
 const assinar = (f: () => void) => { ouvintes.add(f); return () => { ouvintes.delete(f) } }
@@ -188,3 +188,36 @@ export function buscarPublicacoes(atualId: string, f: FiltrosBusca): ResultadoBu
     && (f.categoria !== 'ocorrencias' || f.ocorrencia === 'todas' || p.detalhes?.some((x) => x.tipo === 'ocorrencia' && x.valor.toLowerCase() === f.ocorrencia)))
     .sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0))
 }
+
+// Memórias (app: memories_screen): fotos das publicações que o responsável guardou. Começam guardadas a da reunião de pais e a do sono
+// (as duas ainda "Nova"), a de março e a de fevereiro; no visualizador dá para remover e adicionar de novo. Vídeos não entram.
+const memoriasIniciais = new Set(['a1', 'a3', 'c2', 's3'])
+const memoriasVistasIniciais = new Set(['a3', 'c2'])
+export const nasMemorias = (e: EstadoPublicacao | undefined, id: string) => e?.memoria ?? memoriasIniciais.has(id)
+export const memoriaVista = (e: EstadoPublicacao | undefined, id: string) => e?.memoriaVista ?? memoriasVistasIniciais.has(id)
+const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']
+/** dd/mm/aaaa da publicação (o título do visualizador). */
+export const dataBrasileira = (dia: string) => dataDoDia(dia).split('-').reverse().join('/')
+export type ItemMemoria = { chave: string; id: string; imagem: string; titulo: string; data: string; nova: boolean; publicacao: PublicacaoAgendaDado }
+export type GrupoMemorias = { chave: string; mes: string; itens: ItemMemoria[] }
+export function memoriasDe(dependenteId: string, estados: Record<string, EstadoPublicacao>): ItemMemoria[] {
+  return ordemSessoes.flatMap((s) => publicacoesDe(dependenteId, s))
+    .filter((p) => p.imagem && !p.video && nasMemorias(estados[chaveAgenda(dependenteId, p.id)], p.id))
+    .map((p) => { const e = estados[chaveAgenda(dependenteId, p.id)]; return { chave: chaveAgenda(dependenteId, p.id), id: p.id, imagem: p.imagem!, titulo: dataBrasileira(p.dia), data: dataDoDia(p.dia), nova: !memoriaVista(e, p.id), publicacao: p } })
+    .sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0))
+}
+/** Agrupa por mês e ano, do mais recente ao mais antigo; o nome é só o mês, como no app. */
+export function agruparPorMes(itens: ItemMemoria[]): GrupoMemorias[] {
+  const grupos: GrupoMemorias[] = []
+  for (const m of itens) {
+    const chave = m.data.slice(0, 7)
+    const g = grupos.find((x) => x.chave === chave)
+    if (g) g.itens.push(m)
+    else grupos.push({ chave, mes: meses[Number(chave.slice(5, 7)) - 1], itens: [m] })
+  }
+  return grupos
+}
+// A abertura "Apresentamos Memórias" aparece na primeira vez da sessão (app: storage.hasShownMemoriesWelcome); ?intro=1 mostra de novo.
+const CHAVE_INTRO = 'ee-memorias-intro'
+export const introMemoriasVista = () => { try { return sessionStorage.getItem(CHAVE_INTRO) === '1' } catch { return false } }
+export const marcarIntroMemorias = () => { try { sessionStorage.setItem(CHAVE_INTRO, '1') } catch { /* sem armazenamento: aparece de novo */ } }

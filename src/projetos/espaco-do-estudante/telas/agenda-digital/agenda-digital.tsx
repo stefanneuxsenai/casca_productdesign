@@ -17,6 +17,8 @@ import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { SeletorDataModal } from '../../design-system/componentes/seletor-data-modal'
 import { DialogoExcluir } from '../../design-system/componentes/dependentes'
 import { FolhaPainel } from '../../design-system/componentes/folha-modal'
+import { BotaoTituloAgenda, IconMemorias } from '../../design-system/componentes/memorias'
+import { VisualizadorMemorias } from '../../design-system/componentes/modais-extras'
 import { FolhaComentarios, FolhaCompartilhar, FolhaOpcoesComentario, FolhaReportar, type Comentario } from '../../design-system/componentes/folhas-produto'
 import { categoriasAgenda, type CategoriaAgenda } from '../../design-system/icones/agenda-categorias'
 import type { CategoriaPublicacao } from '../../design-system/componentes/publicacao-card'
@@ -25,7 +27,8 @@ import { dependentes, useDependenteAtual } from '../dependentes/dados'
 import { RodapeEstudante } from '../navegacao-estudante'
 import { PaginaDesktop } from '../pagina-desktop'
 import { rotasEstudante } from '../rotas-estudante'
-import { abasDaSessao, adicionarComentario, buscarPublicacoes, filtrosVazio, filtrosVazios, type FiltrosBusca, alterarPublicacao, autorAgenda, chaveAgenda, comentariosDe, editarComentario, excluirComentario, publicacoesDe, totalComentarios, useEstadosAgenda, type PublicacaoAgendaDado } from './dados'
+import { useNavegarComTransicao } from '../transicao'
+import { abasDaSessao, adicionarComentario, buscarPublicacoes, dataBrasileira, filtrosVazio, filtrosVazios, type FiltrosBusca, alterarPublicacao, autorAgenda, chaveAgenda, comentariosDe, editarComentario, excluirComentario, memoriasDe, nasMemorias, publicacoesDe, totalComentarios, useEstadosAgenda, type PublicacaoAgendaDado } from './dados'
 // Agenda digital do Responsável (Figma ↳ Responsável › Agenda digital, 96910:71023), só leitura. Cabeçalho na cor da sessão com o
 // dependente, as 8 sessões e as abas; feed com publicações novas, o aviso "Você já está atualizado" e as anteriores separadas por dia.
 // A sessão vem de ?sessao= (a Home abre pelas categorias). Curtir, "útil" e "Marcar como feito" ficam em memória.
@@ -44,6 +47,7 @@ const sessaoDe = (valor: string | null): CategoriaAgenda => (valor && valor in c
 type Alvo = PublicacaoAgendaDado & { depId?: string }
 export default function AgendaDigital() {
   const navigate = useNavigate()
+  const navegar = useNavegarComTransicao()
   const [params, setParams] = useSearchParams()
   const sessao = sessaoDe(params.get('sessao'))
   const abas = abasDaSessao[sessao]
@@ -54,6 +58,8 @@ export default function AgendaDigital() {
   const estados = useEstadosAgenda()
   const vazio = useScreenStatus() === 'vazio'
   const [baixando, setBaixando] = useState(false)
+  // Foto de uma publicação aberta no visualizador (app: attachment_agenda_component), com Adicionar/Remover das memórias
+  const [imagemAberta, setImagemAberta] = useState<Alvo | null>(null)
   // Folhas e diálogos de uma publicação: comentários (com as opções e a exclusão de um comentário), compartilhar e reportar
   const [comentando, setComentando] = useState<Alvo | null>(null)
   const [opcoesDe, setOpcoesDe] = useState<Comentario | null>(null)
@@ -77,6 +83,8 @@ export default function AgendaDigital() {
   const limpar = () => { setFiltros(filtrosVazios); setAplicados(filtrosVazios) }
   const resultados = busca ? buscarPublicacoes(dependente.id, aplicados) : []
   const abrirBusca = () => setParams({ sessao, busca: '1' })
+  const abrirMemorias = () => navegar(rotasEstudante.agendaMemorias, 'entrar')
+  const memoriasNovas = !vazio && memoriasDe(dependente.id, estados).some((m) => m.nova)
   const fecharBusca = () => setParams({ sessao })
   const publicacoes = vazio ? [] : publicacoesDe(dependente.id, sessao, aba)
   const ultimaNova = publicacoes.reduce((n, p, i) => (p.nova ? i : n), -1)
@@ -87,7 +95,7 @@ export default function AgendaDigital() {
   const publicacao = (p: Alvo, extra?: Partial<ComponentProps<typeof PublicacaoAgenda>>) => {
     const e = estados[chave(p)] ?? {}
     return <PublicacaoAgenda {...autorAgenda} privacidade={p.privacidade} hora={p.hora} fixada={p.fixada} texto={p.texto} recuado={busca || sessao !== 'avisos'} corDestaque={categoriasAgenda[p.sessao].cor}
-      midia={p.imagem} video={p.video} anexo={p.anexo} onBaixarAnexo={() => setBaixando(true)} detalhes={p.detalhes?.map((d) => ({ identificador: d.rotulo, texto: d.valor, icone: iconesDetalheAgenda[d.tipo] }))}
+      midia={p.imagem} onMidia={p.imagem && !p.video ? () => setImagemAberta(p) : undefined} video={p.video} anexo={p.anexo} onBaixarAnexo={() => setBaixando(true)} detalhes={p.detalhes?.map((d) => ({ identificador: d.rotulo, texto: d.valor, icone: iconesDetalheAgenda[d.tipo] }))}
       acao={p.tarefa ? { rotulo: 'Marcar como feito', onClick: () => alterarPublicacao(chave(p), (a) => ({ ...a, feita: true })) } : undefined}
       feita={p.tarefa && (e.feita || p.dia !== '' && !p.nova)}
       curtidas={p.curtidas === undefined ? undefined : p.curtidas + (e.curtido ? 1 : 0)} curtido={e.curtido} util={e.util} comentarios={totalComentarios(comentariosDe(e, p.id))}
@@ -138,6 +146,10 @@ export default function AgendaDigital() {
   </>
   const sobreposicoes = <>
     <DialogoBaixar aberto={baixando} onFechar={() => setBaixando(false)} />
+    <VisualizadorMemorias aberto={!!imagemAberta} onFechar={() => setImagemAberta(null)} titulo={imagemAberta ? dataBrasileira(imagemAberta.dia) : ''} imagem={imagemAberta?.imagem}
+      naMemoria={imagemAberta ? nasMemorias(estados[chave(imagemAberta)], imagemAberta.id) : false} dispositivo={modoMobile ? 'mobile' : 'desktop'}
+      onAlternarMemoria={() => { if (!imagemAberta) return; const ja = nasMemorias(estados[chave(imagemAberta)], imagemAberta.id); alterarPublicacao(chave(imagemAberta), (a) => ({ ...a, memoria: !ja })); avisar(ja ? 'Memória removida com sucesso!' : 'Memória adicionada com sucesso!') }}
+      onEnviarEmail={() => avisar('Imagem enviada por e-mail')} onBaixar={() => setBaixando(true)} />
     {/* Desktop (app: comment_button com isLg): comentários numa gaveta de 692 à direita */}
     {modoMobile
       ? <FolhaPainel aberto={!!comentando} onFechar={fecharComentarios} rotulo="Comentários">
@@ -170,7 +182,7 @@ export default function AgendaDigital() {
     {/* O topo fixo na cor da sessão: a faixa branca de cantos arredondados desenha o canto inferior do cabeçalho e a barra de status da casca herda a cor */}
     <div data-barra-topo className="sticky top-0 z-20" style={{ background: cor }}>
       <CabecalhoAgenda sessao={sessao} titulo={sessao === 'avisos' ? 'Recado' : undefined} dependente={dependente.foto} onDependente={() => setMenuAberto((v) => !v)}
-        onSessao={(id) => setParams({ sessao: id }, { replace: true })} onSair={sair} onBusca={abrirBusca} onPilha={abrirBusca} ponto={sessao !== 'avisos'} novo={sessao === 'avisos'} className="w-full rounded-none pb-7 shadow-none" />
+        onSessao={(id) => setParams({ sessao: id }, { replace: true })} onSair={sair} onBusca={abrirBusca} onPilha={abrirMemorias} ponto={sessao !== 'avisos'} novo={sessao === 'avisos'} className="w-full rounded-none pb-7 shadow-none" />
       <div className="relative -mt-4 h-4 rounded-t-2xl bg-white" />
       {menuDependentes}
     </div>
@@ -186,7 +198,7 @@ export default function AgendaDigital() {
   // as abas e o feed num cartão branco em 692; comentários em gaveta de 692 e compartilhar/reportar em diálogo (ModoDesktop).
   // Busca (?busca=1): página "Buscar publicações" com os filtros e os resultados
   if (!modoMobile) return <PaginaDesktop ativo="agendaDigital" titulo={busca ? 'Buscar publicações' : 'Agenda digital'} onVoltar={busca ? fecharBusca : sair}
-    acoes={busca ? undefined : <button type="button" onClick={abrirBusca} aria-label="Buscar publicações" className="grid size-10 place-items-center rounded-full text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]"><IconBusca className="size-6" aria-hidden /></button>}>
+    acoes={busca ? undefined : <div className="flex items-center gap-3"><BotaoTituloAgenda rotulo="Memórias" icone={IconMemorias} selo={memoriasNovas} onClick={abrirMemorias} /><BotaoTituloAgenda rotulo="Buscar publicações" icone={IconBusca} onClick={abrirBusca} /></div>}>
     {busca
       ? <>
           {buscando ? <PilulaBuscando /> : <div className="rounded-2xl bg-white p-4">{cartaoFiltros}</div>}

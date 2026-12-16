@@ -79,6 +79,7 @@ export const rotasEstudante = {
   dependentesRestricoes: '/meus-dependentes/restricoes-alimentares',
   dependentesSaida: '/meus-dependentes/saida-antecipada',
   agendaDigital: '/agenda-digital',
+  agendaMemorias: '/agenda-digital/memorias',
   mensagens: '/mensagens',
   entrar: '/entrar',
   entrarRecuperar: '/entrar/recuperar',

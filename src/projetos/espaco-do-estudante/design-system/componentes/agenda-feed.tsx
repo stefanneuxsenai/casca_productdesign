@@ -45,6 +45,10 @@ export const iconesDetalheAgenda = {
 export function SeparadorData({ rotulo }: { rotulo: string }) {
   return <div role="separator" className="border-y border-[#F2F4F6] bg-white py-1.5 text-center text-xs leading-4 text-[#8B8B97]">{rotulo}</div>
 }
+/** Imagem da publicação: botão quando tem `onClick`, senão só um bloco. */
+function Midia({ onClick, className, children, ...resto }: { type?: 'button'; onClick?: () => void; 'aria-label'?: string; className?: string; children: ReactNode }) {
+  return onClick ? <button type="button" onClick={onClick} className={className} {...resto}>{children}</button> : <span className={className}>{children}</span>
+}
 export function AnexoPublicacao({ nome, tamanho, onBaixar }: { nome: string; tamanho: string; onBaixar?: () => void }) {
   return <span className="flex w-full items-center gap-2 rounded-lg border border-[#E1E7F8] bg-white p-2">
     <span className="grid size-8 shrink-0 place-items-center rounded bg-[#E8F5E9] text-[#27862C] [&>svg]:size-5"><IconArquivo aria-hidden /></span>
@@ -52,7 +56,7 @@ export function AnexoPublicacao({ nome, tamanho, onBaixar }: { nome: string; tam
     {onBaixar && <button type="button" aria-label={`Baixar ${nome}`} onClick={onBaixar} className="ml-auto grid size-8 shrink-0 place-items-center text-[#757687]"><IconBaixar className="size-5" aria-hidden /></button>}
   </span>
 }
-export function PublicacaoAgenda({ autor, cargo, foto, privacidade, hora, fixada, texto, limiteTexto = 110, corDestaque = '#27862C', midia, video, anexo, onBaixarAnexo, detalhes, acao, feita, recuado = true,
+export function PublicacaoAgenda({ autor, cargo, foto, privacidade, hora, fixada, texto, limiteTexto = 110, corDestaque = '#27862C', midia, onMidia, video, anexo, onBaixarAnexo, detalhes, acao, feita, recuado = true,
   curtidas, curtido, util, comentarios, onCurtir, onUtil, onComentar, onCompartilhar, opcoesMais, onOpcaoMais, semInteracoes, categoria, dataHora, className }: {
   autor: string
   cargo?: string
@@ -65,6 +69,8 @@ export function PublicacaoAgenda({ autor, cargo, foto, privacidade, hora, fixada
   limiteTexto?: number
   /** Cor do "Ler mais" e da ação (a cor da sessão). */
   corDestaque?: string
+  /** Com `onMidia`, tocar na imagem abre o visualizador (app: attachment_agenda_component); vídeos não abrem. */
+  onMidia?: () => void
   /** Imagem da publicação (cortada em 120px de altura). */
   midia?: string
   /** A imagem é a miniatura de um vídeo: botão de play sobre ela. */
@@ -113,8 +119,8 @@ export function PublicacaoAgenda({ autor, cargo, foto, privacidade, hora, fixada
       {texto && <p className="text-sm leading-5 text-[#15161F]">{longo && !aberto ? `${texto.slice(0, limiteTexto).trimEnd()}... ` : texto}
         {longo && !aberto && <button type="button" onClick={() => setAberto(true)} className="font-medium" style={{ color: corDestaque }}>Ler mais</button>}</p>}
       {anexo && <AnexoPublicacao nome={anexo.nome} tamanho={anexo.tamanho} onBaixar={anexo.baixar ? onBaixarAnexo : undefined} />}
-      {midia && <span className="relative block h-[120px] w-full overflow-hidden rounded-lg border border-[#F2F4F6]"><img src={midia} alt="" className="size-full object-cover object-top" />
-        {video && <span className="absolute inset-0 grid place-items-center bg-black/20"><span className="grid size-14 place-items-center rounded-full bg-black/50 text-white"><IconPlay className="size-10" aria-hidden /></span></span>}</span>}
+      {midia && <Midia {...(onMidia && !video ? { type: 'button', onClick: onMidia, 'aria-label': 'Abrir imagem' } : {})} className={cn('relative block h-[120px] w-full overflow-hidden rounded-lg border border-[#F2F4F6]', onMidia && !video && 'cursor-pointer active:opacity-90')}><img src={midia} alt="" className="size-full object-cover object-top" />
+        {video && <span className="absolute inset-0 grid place-items-center bg-black/20"><span className="grid size-14 place-items-center rounded-full bg-black/50 text-white"><IconPlay className="size-10" aria-hidden /></span></span>}</Midia>}
       {detalhes && <div className="flex w-full flex-col">{detalhes.map((d) => <LinhaDetalhePost key={d.identificador} {...d} aoFim />)}</div>}
       {acao && !feita && <Button variant="outline" size="sm" onClick={acao.onClick} className="w-full gap-1 border-[#E1E7F8]" style={{ color: corDestaque }}><IconFeito className="size-4" aria-hidden />{acao.rotulo}</Button>}
       {feita && <AvisoTarefaFeita />}

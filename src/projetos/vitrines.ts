@@ -35,6 +35,7 @@ import { VitrineErros } from './espaco-do-estudante/design-system/componentes/vi
 import { VitrineRequerimentos } from './espaco-do-estudante/design-system/componentes/vitrine-requerimentos'
 import { VitrineRematricula } from './espaco-do-estudante/design-system/componentes/vitrine-rematricula'
 import { VitrineDependentes } from './espaco-do-estudante/design-system/componentes/vitrine-dependentes'
+import { VitrineMemorias } from './espaco-do-estudante/design-system/componentes/vitrine-memorias'
 
 import { VitrineComposicoesSmartlab, VitrineSenaiComponentes, VitrineSenaiFundamentos } from './smartlab/design-system/vitrine-smartlab'
 export type SecaoVitrine = { id: string; titulo: string; nota?: string; Componente: ComponentType }
@@ -60,6 +61,7 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'requerimentos-educaui', titulo: 'Requerimentos', nota: 'Figma ↳ Estudante › Requerimento - NOVO e app na web: busca, cartão, cabeçalho mobile e desktop, seções do detalhe, campos dos serviços, folhas e diálogos', Componente: VitrineRequerimentos },
     { id: 'rematricula-educaui', titulo: 'Rematrícula', nota: 'Figma ↳ Estudante › Rematrícula e app na web: edital mobile e desktop, seções do resumo (em colunas no desktop), etapas e diálogos', Componente: VitrineRematricula },
     { id: 'dependentes-educaui', titulo: 'Meus dependentes', nota: 'Figma ↳ Responsável › Meus dependentes e app na web: hub, Mais opções em grade, registros, responsáveis autorizados e DialogoExcluir mobile e desktop', Componente: VitrineDependentes },
+    { id: 'memorias-educaui', titulo: 'Memórias da Agenda digital', nota: 'App na web (memories_screen e pre_memories_screen): foto com a etiqueta Nova, mês com as fotos em grade (2 colunas no mobile, 3 no desktop), filtro de mês, botões do título e a abertura animada', Componente: VitrineMemorias },
     { id: 'perfil-educaui', titulo: 'Perfil', nota: 'Figma ↳ Estudante › Perfil: cabeçalho, Container_Curso_Matricula, Button_Link_Profile, Switch, Modal sheet termos de uso', Componente: VitrinePerfil },
     { id: 'pendencias-educaui', titulo: 'Pendência de Documentação', nota: 'Figma ↳ Estudante › Pendência de Documentação - NOVO: Header_Destaque_Tela, Card_Course_Type_Status, List_UC_Item_Info', Componente: VitrinePendencias },
     { id: 'documentos-educaui', titulo: 'Documentos e Certificados', nota: 'Figma ↳ Estudante › Documentos e Certificados: Card_File_Folder, Card_Arquivo_Date_Size, seletor do curso, ModalView_Image_File_Types', Componente: VitrineDocumentos },

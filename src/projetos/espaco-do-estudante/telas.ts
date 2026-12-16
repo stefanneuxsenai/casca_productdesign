@@ -55,6 +55,7 @@ import { Alergias, RestricoesAlimentares } from './telas/dependentes/area-saude'
 import { comRedirecionamento } from './telas/faixa-contexto'
 import MedicamentosDependente from './telas/dependentes/medicamentos'
 import AgendaDigital from './telas/agenda-digital/agenda-digital'
+import MemoriasAgenda from './telas/agenda-digital/memorias'
 import Mensagens from './telas/mensagens/mensagens'
 import Login from './telas/acesso/login'
 import RecuperarConta from './telas/acesso/recuperar'
@@ -139,6 +140,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.pesquisasRespostas, title: 'Pesquisas e Feedback: respostas', group: 'Telas', icon: Smartphone, component: RespostasFeedback, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.agendaDigital, title: 'Agenda digital', group: 'Telas', icon: Smartphone, component: AgendaDigital, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.agendaMemorias, title: 'Agenda digital: Memórias', group: 'Telas', icon: Smartphone, component: MemoriasAgenda, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   // Acesso (desktop, Figma Recuperar conta): telas antes do login, fora do menu e sem barra do Estudante
   { path: rotasEstudante.entrar, title: 'Entrar', group: 'Telas', icon: Smartphone, component: Login, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.entrarRecuperar, title: 'Recuperar conta', group: 'Telas', icon: Smartphone, component: RecuperarConta, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },

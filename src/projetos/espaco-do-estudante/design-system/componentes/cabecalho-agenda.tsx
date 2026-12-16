@@ -44,7 +44,7 @@ export function CabecalhoAgenda({ sessao, titulo, dependente, onDependente, onSe
     <div className="relative flex h-8 items-center justify-between">
       <button type="button" onClick={onSair} className="flex items-center gap-1 text-xs leading-4"><IconVoltar className="size-3.5" />Sair</button>
       <h1 className="pointer-events-none absolute inset-x-16 text-center text-base leading-6 !font-medium !text-white">{titulo ?? tituloSessao(sessao)}</h1>
-      <div className="flex items-center gap-3"><button type="button" aria-label="Todas as sessões" onClick={onPilha} className="relative"><IconPilha className="size-5" />{novo && <span className="absolute -top-2 -right-3 rounded bg-[#D41F1F] px-1 text-[8px] leading-3 font-bold">Novo</span>}{ponto && !novo && <span className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-[#D41F1F]" />}</button>
+      <div className="flex items-center gap-3"><button type="button" aria-label="Memórias" onClick={onPilha} className="relative"><IconPilha className="size-5" />{novo && <span className="absolute -top-2 -right-3 rounded bg-[#D41F1F] px-1 text-[8px] leading-3 font-bold">Novo</span>}{ponto && !novo && <span className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-[#D41F1F]" />}</button>
         <button type="button" aria-label="Buscar" onClick={onBusca}><IconBusca className="size-5" /></button></div>
     </div>
     <div className="mt-3 flex items-center gap-2"><TrocarDependente src={dependente} onClick={onDependente} />
