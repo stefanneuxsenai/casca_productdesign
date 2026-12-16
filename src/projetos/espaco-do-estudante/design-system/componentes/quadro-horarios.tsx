@@ -233,11 +233,14 @@ export function GradeSemanaQuadro({ dias, hoje, agora, onAula }: { dias: { data:
   const y = (min: number) => ((min - 360) / 60) * PPH
   const altura = y(23 * 60) + 16
   return <section aria-label="Semana" className="overflow-hidden rounded-2xl bg-white">
+    <div className="grid grid-cols-[56px_repeat(7,minmax(0,1fr))] bg-[var(--edu-p-600)] text-center text-sm leading-5 font-bold tracking-[0.1px] text-white">
+      <span />
+      {dias.map((d, i) => <span key={i} className="py-2">{abrevDias[d.data.getDay()]}</span>)}
+    </div>
     <div className="grid grid-cols-[56px_repeat(7,minmax(0,1fr))] border-b border-[#E1E7F8]">
       <span />
-      {dias.map((d, i) => { const ehHoje = mesmaData(d.data, hoje); return <div key={i} className="flex flex-col items-center gap-1 py-2 text-xs leading-4 tracking-[0.4px] text-[#444655]">
-        <span>{abrevDias[d.data.getDay()]}</span>
-        <span className={cn('grid size-8 place-items-center rounded-full text-base leading-6 font-bold', ehHoje ? 'bg-[var(--edu-p-600)] text-white' : 'text-[#15161F]')}>{d.data.getDate()}</span>
+      {dias.map((d, i) => { const ehHoje = mesmaData(d.data, hoje); return <div key={i} className="flex justify-center py-1.5">
+        <span className={cn('grid size-8 place-items-center rounded-full text-base leading-6 font-medium', ehHoje ? 'bg-[var(--edu-p-600)] text-white' : 'text-[#444655]')}>{d.data.getDate()}</span>
       </div> })}
     </div>
     <div className="relative grid grid-cols-[56px_repeat(7,minmax(0,1fr))]" style={{ height: altura }}>
@@ -265,7 +268,7 @@ export function GradeMesQuadro({ mes, hoje, aulasDoDia, onDia }: { mes: Date; ho
   const total = new Date(ano, m + 1, 0).getDate()
   const celulas = Array.from({ length: Math.ceil((vazios + total) / 7) * 7 }, (_, i) => { const n = i - vazios + 1; return n >= 1 && n <= total ? new Date(ano, m, n) : undefined })
   return <section aria-label={`${nomesMes[m]} de ${ano}`} className="overflow-hidden rounded-2xl bg-white">
-    <div className="grid grid-cols-7 border-b border-[#E1E7F8] text-center text-xs leading-4 font-bold tracking-[0.4px]">{abrevDias.map((n, i) => <span key={n} className={cn('py-2', i === 0 || i === 6 ? 'text-[#8B8B97]' : 'text-[#15161F]')}>{n}</span>)}</div>
+    <div className="grid grid-cols-7 bg-[var(--edu-p-600)] text-center text-sm leading-5 font-bold tracking-[0.1px] text-white">{abrevDias.map((n) => <span key={n} className="py-2">{n}</span>)}</div>
     <div className="grid grid-cols-7">
       {celulas.map((d, i) => {
         if (!d) return <span key={i} className="min-h-[112px] border-r border-b border-[#E1E7F8] bg-[#F8FAFC]" />
@@ -282,7 +285,7 @@ export function GradeMesQuadro({ mes, hoje, aulasDoDia, onDia }: { mes: Date; ho
 export function MenuCursosQuadro({ cursos, selecionados, onChange }: { cursos: { id: string; titulo: string; apoio: string }[]; selecionados: string[]; onChange: (ids: string[]) => void }) {
   const todos = selecionados.length === cursos.length
   return <Popover.Root>
-    <Popover.Trigger className="flex h-8 items-center gap-1 rounded-full border border-[#757687] bg-white px-3 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]"><IconCursos className="size-[18px]" aria-hidden />Cursos<IconSeta className="-mr-1 size-5" aria-hidden /></Popover.Trigger>
+    <Popover.Trigger className="flex h-8 items-center gap-1 rounded-full px-3 text-sm leading-5 tracking-[0.1px] text-[#15161F] hover:bg-[#15161F]/[0.06]">Cursos<IconSeta className="-mr-1 size-6" aria-hidden /></Popover.Trigger>
     <Popover.Portal>
       <Popover.Positioner side="bottom" align="end" sideOffset={4} className="z-50">
         <Popover.Popup data-slot="menu-cursos-quadro" className="w-[340px] rounded-lg bg-white py-2 shadow-(--edu-elevacao-2) outline-none">
@@ -343,4 +346,19 @@ export function FolhaBaixarQuadro({ aberto, onFechar, cursos, onSalvar }: { aber
       </MenuSelecaoAjuda>
     </div>
   </FolhaModal>
+}
+/** Visualização no desktop (homolog): botão de texto "Semana" ou "Mensal" com seta; as opções são Semanal e Mensal. */
+export function SeletorVisaoQuadro({ valor, onChange }: { valor: 'semana' | 'mes'; onChange: (v: 'semana' | 'mes') => void }) {
+  const [aberto, setAberto] = useState(false)
+  const opcoes = [{ id: 'semana' as const, rotulo: 'Semanal' }, { id: 'mes' as const, rotulo: 'Mensal' }]
+  return <Popover.Root open={aberto} onOpenChange={setAberto}>
+    <Popover.Trigger aria-label="Visualização" className="flex h-8 items-center gap-1 rounded-full px-3 text-sm leading-5 tracking-[0.1px] text-[#15161F] hover:bg-[#15161F]/[0.06]">{valor === 'semana' ? 'Semana' : 'Mensal'}<IconSeta className="-mr-1 size-6" aria-hidden /></Popover.Trigger>
+    <Popover.Portal>
+      <Popover.Positioner side="bottom" align="end" sideOffset={4} className="z-50">
+        <Popover.Popup className="w-[120px] rounded-lg bg-white py-2 shadow-(--edu-elevacao-2) outline-none">
+          {opcoes.map((o) => <button key={o.id} type="button" role="option" aria-selected={o.id === valor} onClick={() => { onChange(o.id); setAberto(false) }} className={cn('flex h-10 w-full items-center px-4 text-left text-sm leading-5 tracking-[0.25px] hover:bg-[#F2F4F6]', o.id === valor ? 'font-bold text-[var(--edu-p-600)]' : 'text-[#15161F]')}>{o.rotulo}</button>)}
+        </Popover.Popup>
+      </Popover.Positioner>
+    </Popover.Portal>
+  </Popover.Root>
 }

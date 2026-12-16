@@ -3,6 +3,7 @@ import IconAnterior from '~icons/material-symbols/chevron-left-rounded'
 import IconProximo from '~icons/material-symbols/chevron-right-rounded'
 import IconSetaBaixo from '~icons/material-symbols/arrow-drop-down-rounded'
 import IconBaixarArquivo from '~icons/material-symbols/download-rounded'
+import IconCalendarioMes from '~icons/material-symbols/calendar-month-outline-rounded'
 import { TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
@@ -12,8 +13,7 @@ import { DialogoSucesso } from '../../design-system/componentes/assinaturas'
 import { VisualizadorArquivo, type ArquivoVisualizado } from '../../design-system/componentes/documentos'
 import { instituicaoDoTema } from '../../design-system/componentes/instituicao'
 import { montarA4 } from '../../design-system/componentes/quadro-a4'
-import { CabecalhoQuadro, CalendarioMes, DetalheAula, FolhaBaixarQuadro, FolhaCursosQuadro, GradeMesQuadro, GradeQuadro, GradeSemanaQuadro, MenuCursosQuadro, type AulaQuadro, type VisualizacaoQuadro } from '../../design-system/componentes/quadro-horarios'
-import { BotaoSegmentado } from '../../design-system/componentes/selecao'
+import { CabecalhoQuadro, CalendarioMes, DetalheAula, FolhaBaixarQuadro, FolhaCursosQuadro, GradeMesQuadro, GradeQuadro, GradeSemanaQuadro, MenuCursosQuadro, SeletorVisaoQuadro, type AulaQuadro, type VisualizacaoQuadro } from '../../design-system/componentes/quadro-horarios'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
@@ -66,7 +66,7 @@ export default function QuadroHorarios() {
   }
   // Desktop (app: schedule_screen com isXl): coluna de 900; embaixo do título as setas, o período (abre o calendário do mês),
   // Semana | Mês, Cursos (menu suspenso) e Baixar; semana inteira em 7 colunas ou o mês (só no Desktop); aula em diálogo
-  const [visao, setVisao] = useState<'semana' | 'mes'>('semana')
+  const [visao, setVisao] = useState<'semana' | 'mes'>('mes')
   const [calendarioDesktop, setCalendarioDesktop] = useState(false)
   const sobreposicoes = <>
     <DetalheAula aula={aula} aberto={aberto} onFechar={() => setAberto(false)} onSegundaChamada={() => { setAberto(false); navegar(rotasEstudante.requerimentos, 'entrar') }} />
@@ -78,23 +78,19 @@ export default function QuadroHorarios() {
   if (!modoMobile) {
     const mesAtual = new Date(data.getFullYear(), data.getMonth(), 1)
     const passo = (n: number) => setData(visao === 'semana' ? new Date(data.getFullYear(), data.getMonth(), data.getDate() + 7 * n) : new Date(data.getFullYear(), data.getMonth() + n, 1))
-    const fim = dias[6].data
-    const periodo = visao === 'semana'
-      ? (dias[0].data.getMonth() === fim.getMonth() ? `${dias[0].data.getDate()} a ${fim.getDate()} de ${nomesMes[fim.getMonth()]} ${fim.getFullYear()}` : `${dias[0].data.getDate()} de ${nomesMes[dias[0].data.getMonth()]} a ${fim.getDate()} de ${nomesMes[fim.getMonth()]} ${fim.getFullYear()}`)
-      : `${nomesMes[data.getMonth()]} ${data.getFullYear()}`
-    const seta = 'grid size-8 place-items-center rounded-full text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]'
+    const seta = 'grid size-8 place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]'
     const barra = (
-      <div aria-disabled={semMatricula || undefined} className={`flex flex-wrap items-center gap-3${semMatricula ? ' pointer-events-none opacity-50' : ''}`}>
-        <button type="button" aria-label={visao === 'semana' ? 'Semana anterior' : 'Mês anterior'} onClick={() => passo(-1)} className={seta}><IconAnterior className="size-6" aria-hidden /></button>
-        <button type="button" aria-label={visao === 'semana' ? 'Próxima semana' : 'Próximo mês'} onClick={() => passo(1)} className={seta}><IconProximo className="size-6" aria-hidden /></button>
-        <button type="button" aria-expanded={calendarioDesktop} onClick={() => { setMes(mesAtual); setCalendarioDesktop(!calendarioDesktop) }} className="flex h-8 items-center gap-1 rounded-full border border-[#757687] bg-white pr-2 pl-3 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F] hover:bg-[#F2F4F6]">{periodo}<IconSetaBaixo className="size-5 text-[var(--edu-p-600)]" aria-hidden /></button>
-        <BotaoSegmentado className="w-[240px]" pequeno rotulo="Visualização" segmentos={[{ id: 'semana', rotulo: 'Semana' }, { id: 'mes', rotulo: 'Mês' }]} valor={visao} onChange={(v) => setVisao(v as 'semana' | 'mes')} />
+      <div aria-disabled={semMatricula || undefined} className={`flex flex-wrap items-center gap-2${semMatricula ? ' pointer-events-none opacity-50' : ''}`}>
+        <button type="button" aria-label={visao === 'semana' ? 'Semana anterior' : 'Mês anterior'} onClick={() => passo(-1)} className={seta}><IconAnterior className="size-5" aria-hidden /></button>
+        <button type="button" aria-expanded={calendarioDesktop} onClick={() => { setMes(mesAtual); setCalendarioDesktop(!calendarioDesktop) }} className="flex h-8 items-center gap-2 rounded-full border border-[#E1E7F8] bg-white pr-2 pl-3 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]"><IconCalendarioMes className="size-5" aria-hidden />{nomesMes[data.getMonth()]}<IconSetaBaixo className="size-5" aria-hidden /></button>
+        <button type="button" aria-label={visao === 'semana' ? 'Próxima semana' : 'Próximo mês'} onClick={() => passo(1)} className={seta}><IconProximo className="size-5" aria-hidden /></button>
         <span className="flex-1" />
+        <SeletorVisaoQuadro valor={visao} onChange={setVisao} />
         <MenuCursosQuadro cursos={cursos} selecionados={marcados} onChange={setEscolhidos} />
-        <button type="button" onClick={() => setFolhaBaixar(true)} className="flex h-8 items-center gap-1 rounded-full border border-[#757687] bg-white px-3 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]"><IconBaixarArquivo className="size-[18px]" aria-hidden />Baixar</button>
+        <button type="button" onClick={() => setFolhaBaixar(true)} className="flex h-8 items-center gap-2 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]"><IconBaixarArquivo className="size-[18px]" aria-hidden />Baixar quadro</button>
       </div>
     )
-    return <PaginaDesktop ativo="quadro" titulo="Quadro de horários" onVoltar={voltar} largura={900}>
+    return <PaginaDesktop ativo="quadro" titulo="Quadro de horários" onVoltar={voltar} largura={semMatricula ? 692 : 900}>
       <FaixaContexto />
       {barra}
       {semMatricula
