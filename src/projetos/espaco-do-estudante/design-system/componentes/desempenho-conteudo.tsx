@@ -194,7 +194,7 @@ export function BotaoCheio({ children, onClick, className }: { children: ReactNo
 export { IconFiltro }
 
 /** Campo de seleção preenchido (Text_Field_Search Type=Fill) com menu suspenso. */
-export function CampoSelecao({ rotulo, valor, opcoes, onChange, abrirPara = 'cima' }: { rotulo: string; valor: string; opcoes: string[]; onChange: (v: string) => void; /** Lado em que o menu abre (cima: barra de filtro no rodapé; baixo: campos dentro de folhas). */ abrirPara?: 'cima' | 'baixo' }) {
+export function CampoSelecao({ rotulo, valor, opcoes, onChange, abrirPara = 'cima', branco }: { rotulo: string; valor: string; opcoes: string[]; onChange: (v: string) => void; /** Lado em que o menu abre (cima: barra de filtro no rodapé; baixo: campos dentro de folhas). */ abrirPara?: 'cima' | 'baixo'; /** Fundo branco, para campos sobre a página cinza (filtros em linha do Financeiro no desktop). */ branco?: boolean }) {
   const [aberto, setAberto] = useState(false)
   const caixa = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -204,8 +204,8 @@ export function CampoSelecao({ rotulo, valor, opcoes, onChange, abrirPara = 'cim
     return () => document.removeEventListener('pointerdown', fora)
   }, [aberto])
   return <div ref={caixa} className="relative">
-    <button type="button" aria-haspopup="listbox" aria-expanded={aberto} onClick={() => setAberto((v) => !v)} className="flex h-12 w-full items-center gap-3 rounded-lg bg-[#F2F4F6] px-3 py-1 text-left">
-      <span className="flex min-w-0 flex-1 flex-col"><span className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">{rotulo}</span><span className="truncate text-base leading-6 tracking-[0.5px] text-[#15161F]">{valor}</span></span>
+    <button type="button" aria-haspopup="listbox" aria-expanded={aberto} onClick={() => setAberto((v) => !v)} className={cn('flex h-12 w-full items-center gap-3 rounded-lg px-3 py-1 text-left', branco ? 'bg-white' : 'bg-[#F2F4F6]')}>
+      <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-xs leading-4 tracking-[0.4px] text-[#15161F]">{rotulo}</span><span className="truncate text-base leading-6 tracking-[0.5px] text-[#15161F]">{valor}</span></span>
       <IconSeta className="size-6 shrink-0 text-[#444655]" aria-hidden />
     </button>
     {aberto && <ul role="listbox" aria-label={rotulo} className={cn('absolute inset-x-0 z-10 max-h-[200px]', abrirPara === 'cima' ? 'bottom-full mb-1' : 'top-full mt-1', 'overflow-y-auto rounded bg-[#EDEFF1] py-2 shadow-(--edu-elevacao-2)')}>

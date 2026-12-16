@@ -78,7 +78,9 @@ const iconeAcao = { pagar: IconCartao, cartao: IconVer, qrcode: IconQr, boleto: 
 const rotuloAcao = { pagar: 'Pagar agora', cartao: 'Ver cartão vinculado', qrcode: 'Pagar com QR-code', boleto: 'Ver boleto' }
 const dicaPendente = 'Pagamento indisponível enquanto a alteração da forma de pagamento estiver pendente'
 
-export function CartaoCobranca({ cobranca: c, selecionada, onSelecionar, onAcao, onVerValor }: { cobranca: Cobranca; selecionada: boolean; onSelecionar: (v: boolean) => void; onAcao?: (acao: AcaoCobranca) => void; onVerValor?: () => void }) {
+const rotuloAcaoDesktop = { pagar: 'Pagar agora', cartao: 'Ver cartão', qrcode: 'QR Code', boleto: 'Baixar' }
+/** `desktop` (homolog): cartão horizontal em duas partes. À esquerda a seleção, a situação, a linha com copiar, o vencimento e o valor; à direita, separado por uma linha, "Pagamento via" e as ações em botões com nome. */
+export function CartaoCobranca({ cobranca: c, selecionada, onSelecionar, onAcao, onVerValor, desktop }: { cobranca: Cobranca; selecionada: boolean; onSelecionar: (v: boolean) => void; onAcao?: (acao: AcaoCobranca) => void; onVerValor?: () => void; desktop?: boolean }) {
   const [copiado, setCopiado] = useState(false)
   // App (cobranca_widget): toast de cópia conforme a forma de pagamento
   const copiar = () => {
@@ -87,6 +89,31 @@ export function CartaoCobranca({ cobranca: c, selecionada, onSelecionar, onAcao,
     else if (c.via === 'Pix') toast.success('Código Pix copiado', { description: 'O código Pix foi copiado para a área de transferência.' })
     else toast.success('Código copiado', { description: 'O número do documento foi copiado para a área de transferência.' })
   }
+  if (desktop) return <article className="flex overflow-hidden rounded-xl bg-white">
+    <div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
+      <div className="flex items-center gap-2">
+        <CaixaSelecao marcado={selecionada} onChange={onSelecionar} rotulo={`Selecionar cobrança de ${c.vencimento}`} />
+        <Etiqueta esquema={esquemaCobranca[c.situacao]}>{c.situacao}</Etiqueta>
+        <span className="inline-flex h-5 items-center rounded-full bg-[#EDEFF1] px-2 py-0.5 text-xs leading-4 font-medium tracking-[0.5px] text-[#15161F]">{c.parcela}</span>
+        <span className="flex min-w-0 flex-1 items-center gap-2 rounded-lg bg-[#F2F4F6] p-2">
+          <span className="min-w-0 flex-1 truncate text-xs leading-4 tracking-[0.4px] text-[#15161F]">{c.linha}</span>
+          <button type="button" onClick={copiar} aria-label={copiado ? 'Código copiado' : 'Copiar código'} title={copiado ? 'Copiado' : 'Copiar'} className="relative grid size-5 shrink-0 place-items-center rounded-full text-[#8B8B97] before:absolute before:-inset-[5px] before:rounded-full active:before:bg-[#15161F]/10">{copiado ? <IconCopiado className="size-[18px] text-[#27862C]" /> : <IconCopiar className="size-[18px]" />}</button>
+        </span>
+      </div>
+      <div className="flex h-[30px] items-center justify-between gap-2">
+        <span className="flex min-w-0 items-center gap-2 text-xs leading-4 tracking-[0.4px] text-[#15161F]">
+          <DicaCurso texto={c.curso}>{(abrir, aberta) => <button type="button" onClick={abrir} aria-expanded={aberta} aria-label="Curso da cobrança" className="grid size-[30px] shrink-0 place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] hover:bg-[#F2F4F6]"><IconInfo className="size-[18px]" /></button>}</DicaCurso>
+          <span>Venc.: {c.vencimento}</span>{c.prazo && <><span aria-hidden>•</span><span>{c.prazo}</span></>}
+        </span>
+        <button type="button" onClick={onVerValor} className="shrink-0 text-xs leading-4 font-bold tracking-[0.4px] text-[#15161F]">{c.valor}</button>
+      </div>
+      {c.desconto && <p className="flex items-center gap-1 rounded-full bg-[#D0FFD2] px-2 py-1 text-xs leading-4 font-medium tracking-[0.4px] text-[#27862C]"><IconEstrela className="size-4 shrink-0" aria-hidden />Pague até {c.vencimento} e ganhe {c.desconto} de desconto</p>}
+    </div>
+    <div className="flex w-[298px] shrink-0 flex-col gap-2 border-l border-[#E1E7F8] p-4">
+      <span className="flex flex-col gap-0.5 text-xs leading-4"><span className="tracking-[0.4px] text-[#444655]">Pagamento via</span><span className="font-bold tracking-[0.4px] text-[#15161F]">{c.via}</span>{c.alteracaoPendente && <span className="tracking-[0.4px] text-[#BB6401]">Alteração da forma de pagamento já solicitada</span>}</span>
+      {c.acoes.map((a) => { const Icone = iconeAcao[a]; const bloqueada = !!c.alteracaoPendente && a !== 'cartao'; return <button key={a} type="button" title={bloqueada ? dicaPendente : rotuloAcao[a]} disabled={bloqueada} onClick={() => onAcao?.(a)} className="flex h-8 w-full items-center justify-center gap-2 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] hover:bg-[#F2F4F6] disabled:cursor-not-allowed disabled:opacity-40"><Icone className="size-[18px]" aria-hidden />{rotuloAcaoDesktop[a]}</button> })}
+    </div>
+  </article>
   return <article className="flex flex-col rounded-xl bg-white">
     <div className="flex flex-col gap-3 border-b border-[#E1E7F8] p-3">
       <div className="flex h-5 items-center justify-between gap-3">
@@ -178,14 +205,17 @@ function LinhaCartaoSalvo({ cartao, onExcluir }: { cartao: CartaoSalvo; onExclui
   </li>
 }
 /** List_Card_SENAI_SESI: "Meus cartões" 14/20 Bold na cor principal com o logo, aviso 12/16, lista com contorno e "Novo cartão". */
-export function GrupoCartoes({ instituicao, logo, cartoes, onExcluir, onNovo }: { instituicao: 'SENAI' | 'SESI'; logo: ReactNode; cartoes: CartaoSalvo[]; onExcluir: (c: CartaoSalvo) => void; onNovo: () => void }) {
+export function GrupoCartoes({ instituicao, logo, cartoes, onExcluir, onNovo, desktop }: { instituicao: 'SENAI' | 'SESI'; logo: ReactNode; cartoes: CartaoSalvo[]; onExcluir: (c: CartaoSalvo) => void; onNovo: () => void; /** Homolog: "Novo cartão" em botão com contorno à direita do título, em vez de centralizado embaixo. */ desktop?: boolean }) {
   return <section aria-label={`Cartões ${instituicao}`} className="flex flex-col gap-4 rounded-lg bg-white p-3">
+    <div className="flex items-start justify-between gap-4">
     <div className="flex flex-col gap-1">
       <div className="flex items-center gap-3"><h2 className="text-sm leading-5 !font-bold tracking-[0.1px] !text-[var(--edu-p-600)]">Meus cartões </h2>{logo}</div>
       <p className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">Apenas cartões salvos em serviços do {instituicao} serão exibidos aqui.</p>
     </div>
+    {desktop && <button type="button" onClick={onNovo} className="flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F] hover:bg-[#F2F4F6]"><IconAdicionar className="size-[18px]" aria-hidden />Novo cartão</button>}
+    </div>
     {cartoes.length > 0 && <ul className="overflow-hidden rounded-lg border border-[#E1E7F8] [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]">{cartoes.map((c) => <LinhaCartaoSalvo key={c.id} cartao={c} onExcluir={() => onExcluir(c)} />)}</ul>}
-    <button type="button" onClick={onNovo} className="mx-auto flex h-5 items-center gap-1 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)]"><IconAdicionar className="size-[18px]" aria-hidden />Novo cartão</button>
+    {!desktop && <button type="button" onClick={onNovo} className="mx-auto flex h-5 items-center gap-1 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)]"><IconAdicionar className="size-[18px]" aria-hidden />Novo cartão</button>}
   </section>
 }
 

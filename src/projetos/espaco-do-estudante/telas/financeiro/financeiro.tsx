@@ -9,6 +9,7 @@ import IconFiltro from '~icons/material-symbols/filter-list-rounded'
 import { toast } from 'sonner'
 import { Skeleton } from '@/components/ui/skeleton'
 import { AbasM3 } from '../../design-system/componentes/abas-m3'
+import { AbasPilula } from '../../design-system/componentes/abas'
 import { ErroCarregar } from '../../design-system/componentes/home-desktop'
 import { ChipFiltro } from '../../design-system/componentes/chips'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
@@ -45,12 +46,12 @@ export default function Financeiro() {
     : aba === 'cobrancas' ? <Cobrancas />
     : aba === 'cartoes' ? <MeusCartoes />
     : <Contratos />
-  // Desktop: o app não tem layout próprio para o Financeiro (módulo legado; os diálogos já têm 570). Mesma base das outras áreas
-  // (decisão da usuária): página da área em 692, abas num cartão branco e o conteúdo do mobile; folhas viram diálogo (ModoDesktop)
+  // Desktop (homolog, app web): página em 692 com as abas em pílulas, filtros em linha e a cobrança em duas partes (ver Cobrancas);
+  // Meus Cartões com "Novo cartão" à direita do título e Contratos vigentes. Folhas viram diálogo (ModoDesktop)
   if (!modoMobile) return <PaginaDesktop ativo="financeiro" titulo="Financeiro" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
     <FaixaContexto />
-    <div className="overflow-hidden rounded-2xl bg-white"><AbasM3 abas={abas} valor={aba} onChange={setAba} rotulo="Seções do financeiro" className="bg-white" /></div>
-    <div className="-mx-4 -mt-4 flex flex-col">{conteudo}</div>
+    <AbasPilula abas={abas} valor={aba} onChange={setAba} rotulo="Seções do financeiro" />
+    <div className="flex flex-col">{conteudo}</div>
   </PaginaDesktop>
   return <>
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={<RodapeEstudante ativo="financeiro" />}>
@@ -88,6 +89,43 @@ function Cobrancas() {
     else toast.success('Sucesso', { description: 'Boletos baixados em boletos.zip.' })
   }
   const marcar = (id: string, v: boolean) => setSelecionadas((s) => { const r = new Set(s); if (v) r.add(id); else r.delete(id); return r })
+  const aplicar = (f: FiltroFinanceiro) => { setFiltro(f); setSelecionadas(new Set()) }
+  const desktop = !modoMobile
+  const diálogos = <>
+    {/* Ações da cobrança: boleto (44991), QR-code (45015) e cartão vinculado (45106) */}
+    <VisualizadorBoletim aberto={acao?.tipo === 'boleto'} onFechar={() => setAcao(undefined)} titulo={codigoBoleto} imagem={imagemBoleto} documento="boleto" />
+    <DialogoQrCode aberto={acao?.tipo === 'qrcode'} onFechar={() => setAcao(undefined)} imagem={imagemQr} codigo={ultima.cobranca.linha} valor={ultima.cobranca.valor} />
+    <DialogoPagarComCartao aberto={acao?.tipo === 'pagar'} onFechar={() => setAcao(undefined)} cartoes={[...cartoesSalvos.senai, ...cartoesSalvos.sesi]} valor={ultima.cobranca.valor} onPagar={() => { setAcao(undefined); toast.success('Pagamento lançado, aguarde atualização no sistema!') }} />
+    <FolhaCartaoVinculado aberto={acao?.tipo === 'cartao'} onFechar={() => setAcao(undefined)} vencimento={ultima.cobranca.vencimento} parcela={ultima.cobranca.valor} cartao={cartaoPadrao} />
+  </>
+  // Desktop (homolog): quatro filtros em linha (aplicam na hora), Selecionar todos, Resumo, "Parcelas" e o cartão em duas partes;
+  // sem cobranças só o vazio com a ilustração. IRPF fica ao lado de "Baixar selecionados" (está no Figma)
+  if (desktop) return <div className="flex flex-col gap-4">
+    <div className="grid grid-cols-4 gap-4">
+      <CampoSelecao rotulo="Situação" valor={filtro.exibir} opcoes={[...opcoesExibir]} onChange={(exibir) => aplicar({ ...filtro, exibir })} abrirPara="baixo" branco />
+      <CampoSelecao rotulo="Cursos" valor={filtro.curso} opcoes={[...opcoesCursos]} onChange={(curso) => aplicar({ ...filtro, curso })} abrirPara="baixo" branco />
+      <CampoSelecao rotulo="Ano" valor={filtro.ano} opcoes={[...opcoesAno]} onChange={(ano) => aplicar({ ...filtro, ano })} abrirPara="baixo" branco />
+      <CampoSelecao rotulo="Método de pagamento" valor={filtro.metodo} opcoes={[...opcoesMetodo]} onChange={(metodo) => aplicar({ ...filtro, metodo })} abrirPara="baixo" branco />
+    </div>
+    {lista.length
+      ? <>
+        <div className="flex h-10 items-center justify-between gap-4">
+          <label className="flex cursor-pointer items-center gap-[11px] text-sm leading-5 font-medium tracking-[0.1px] text-[#444655]">
+            <CaixaSelecao marcado={todasMarcadas} parcial={algumaMarcada} rotulo="Selecionar todos" onChange={(v) => setSelecionadas(v ? new Set(lista.map((c) => c.id)) : new Set())} />
+            <span aria-hidden>Selecionar todos</span>
+          </label>
+          <span className="flex items-center gap-2">
+            <Button variant="outline" size="sm" className="gap-1"><IconBaixar className="size-[18px]" aria-hidden />IRPF</Button>
+            <Button variant="outline" size="sm" disabled={!qtdMarcadas} onClick={baixarSelecionados} className="whitespace-nowrap">Baixar selecionados</Button>
+          </span>
+        </div>
+        <ResumoCobrancas {...resumo(todas)} />
+        <h2 className="text-base leading-6 font-medium tracking-[0.15px] !text-[#15161F]">Parcelas</h2>
+        <div className="flex flex-col gap-2">{lista.map((c) => <CartaoCobranca key={c.id} desktop cobranca={c} selecionada={selecionadas.has(c.id)} onSelecionar={(v) => marcar(c.id, v)} onAcao={(a) => abrir(a, c)} onVerValor={() => abrir('boleto', c)} />)}</div>
+      </>
+      : <div className="flex flex-col items-center gap-4 pt-24 pb-12"><Ilustracao nome="vazio-carteira" tamanho={118} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhuma cobrança disponível</p></div>}
+    {diálogos}
+  </div>
   return <>
     {/* IRPF (sem destino no Figma) e Filtrar */}
     <div className={modoMobile ? 'flex items-center justify-between gap-3 bg-white px-4 py-3' : 'mx-4 flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3'}>
@@ -123,7 +161,7 @@ function Cobrancas() {
 function Contratos() {
   const navegar = useNavegarComTransicao()
   if (useScreenStatus() === 'sem-contratos') return <div className="flex flex-col items-center gap-4 p-8"><Ilustracao nome="vazio-registro" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum contrato vigente disponível</p></div>
-  return <div className="flex flex-col gap-2 p-4"><CartaoComunicado dataEnvio={comunicado.dataEnvio} enviadoPara={comunicado.enviadoPara} />{contratos.map((c) => <CartaoContrato key={c.id} instituicao={c.instituicao} turma={`${c.curso} - ${c.turma}`} matricula={c.matricula} onClick={() => navegar(`${rotasEstudante.financeiroContrato}?id=${c.id}`, 'entrar')} />)}</div>
+  return <div className={modoMobile ? 'flex flex-col gap-2 p-4' : 'flex flex-col gap-2'}><CartaoComunicado dataEnvio={comunicado.dataEnvio} enviadoPara={comunicado.enviadoPara} />{contratos.map((c) => <CartaoContrato key={c.id} instituicao={c.instituicao} turma={`${c.curso} - ${c.turma}`} matricula={c.matricula} onClick={() => navegar(`${rotasEstudante.financeiroContrato}?id=${c.id}`, 'entrar')} />)}</div>
 }
 
 // Meus cartões (Gestão de Cartões 44863 / 44878): grupos SENAI e SESI; "Inativar" (app; Figma: "Excluir") confirma no diálogo 44995 e "Novo
@@ -137,9 +175,9 @@ function MeusCartoes() {
   const [cadastrado, setCadastrado] = useState(false)
   const abrirNovo = (g: 'senai' | 'sesi') => { setVez((v) => v + 1); setNovo(g) }
   const atualizar = salvarCartoes
-  return <div className="flex flex-col gap-2 p-4">
-    <GrupoCartoes instituicao="SENAI" logo={<Marca nome="senai" altura={22} />} cartoes={cartoes.senai} onExcluir={(cartao) => setExcluir({ grupo: 'senai', cartao })} onNovo={() => abrirNovo('senai')} />
-    <GrupoCartoes instituicao="SESI" logo={<Marca nome="sesi" altura={24} />} cartoes={cartoes.sesi} onExcluir={(cartao) => setExcluir({ grupo: 'sesi', cartao })} onNovo={() => abrirNovo('sesi')} />
+  return <div className={modoMobile ? 'flex flex-col gap-2 p-4' : 'flex flex-col gap-2'}>
+    <GrupoCartoes desktop={!modoMobile} instituicao="SENAI" logo={<Marca nome="senai" altura={22} />} cartoes={cartoes.senai} onExcluir={(cartao) => setExcluir({ grupo: 'senai', cartao })} onNovo={() => abrirNovo('senai')} />
+    <GrupoCartoes desktop={!modoMobile} instituicao="SESI" logo={<Marca nome="sesi" altura={24} />} cartoes={cartoes.sesi} onExcluir={(cartao) => setExcluir({ grupo: 'sesi', cartao })} onNovo={() => abrirNovo('sesi')} />
     <FolhaNovoCartao key={vez} aberto={!!novo} onFechar={() => setNovo(undefined)} onSalvar={(c) => { if (novo) atualizar({ ...cartoes, [novo]: [...cartoes[novo], { id: `n${Date.now()}`, ...c }] }); setNovo(undefined); setCadastrado(true) }} />
     <DialogoConfirmacao aberto={cadastrado} onFechar={() => setCadastrado(false)} titulo="Cartão cadastrado" texto="O cartão foi cadastrado com sucesso." />
     <DialogoExcluirCartao cartao={excluir?.cartao} onFechar={() => setExcluir(undefined)} onExcluir={() => { if (excluir) atualizar({ ...cartoes, [excluir.grupo]: cartoes[excluir.grupo].filter((c) => c.id !== excluir.cartao.id) }); setExcluir(undefined) }} />
