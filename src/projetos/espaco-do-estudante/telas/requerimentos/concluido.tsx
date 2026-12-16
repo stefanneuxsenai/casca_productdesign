@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
-import { EtapaRequerimento } from './etapa'
+import { EtapaRequerimento, TopoNovoRequerimento } from './etapa'
+import { modoMobile } from '@/hooks/use-mobile'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
@@ -17,7 +18,7 @@ export default function ConclusaoRequerimento() {
   const sair = () => { reiniciarRascunho(); navegar(rotasEstudante.requerimentos, 'sair') }
   return <>
     <EtapaRequerimento conteudoClassName="bg-white">
-      <div data-barra-topo className="sticky top-0 z-20 bg-white py-3 text-center shadow-[0_1px_0_#FFFFFF]"><h1 className="text-base leading-6 !font-bold !text-[#15161F]">Novo requerimento</h1></div>
+      {modoMobile ? <div data-barra-topo className="sticky top-0 z-20 bg-white py-3 text-center shadow-[0_1px_0_#FFFFFF]"><h1 className="text-base leading-6 !font-bold !text-[#15161F]">Novo requerimento</h1></div> : <TopoNovoRequerimento />}
       <div className="flex min-h-[640px] flex-col justify-center gap-6 p-4">
         <Ilustracao nome="confirmacao" tamanho={256} className="mx-auto" />
         <div className="flex flex-col gap-3 text-center text-[#15161F]">

@@ -1,7 +1,8 @@
 import { Button } from '@/components/ui/button'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { EtapaRequerimento } from './etapa'
+import { EtapaRequerimento, TopoNovoRequerimento } from './etapa'
+import { modoMobile } from '@/hooks/use-mobile'
 import { BarraRematricula } from '../../design-system/componentes/rematricula'
 import { CampoSuspenso, OpcaoSuspensa } from '../../design-system/componentes/requerimentos-novo'
 import { AlertaVermelho, AvisoLaranja, CampoArquivo, CampoArquivosMultiplos, CampoData, CampoLeituraFlutuante, CampoObservacao, CampoResponsavel, CampoTextoFlutuante, FolhaResponsavelUnico, GrupoRadio, LinhaUcsSelecionadas, RodapeResumo, RodapeValor, RotuloCampo, TituloServico } from '../../design-system/componentes/requerimentos-servico'
@@ -50,11 +51,12 @@ export default function InformacoesRequerimento() {
     <EtapaRequerimento conteudoClassName="bg-white"
       rodape={<>{comValor && <RodapeValor rotulo={tipo?.servico?.valorUc ? 'Valor total' : 'Valor'} total={brlReq(valor ?? 0)} linhas={linhas} email={r.email} />}
         {tipo?.servico?.passos.includes('dados-cadastrais') && r.dados.length > 0 && <RodapeResumo itens={r.dados} />}
-        <BarraRematricula rotuloEsquerda="Voltar" onEsquerda={voltar} onProximo={proximo} progresso={passos.length ? p / (passos.length + 1) : 0} desativado={!passo || !passoCompleto(r, passo)} /></>}>
-      <div data-barra-topo className="sticky top-0 z-20 grid h-12 grid-cols-[1fr_auto_1fr] items-center bg-white shadow-[0_1px_0_#FFFFFF]">
+        <BarraRematricula rotuloEsquerda="Voltar" onEsquerda={voltar} onProximo={proximo} progresso={passos.length ? p / (passos.length + 1) : 0} desativado={!passo || !passoCompleto(r, passo)} plana={!modoMobile} /></>}>
+      {!modoMobile && <TopoNovoRequerimento />}
+      {modoMobile && <div data-barra-topo className="sticky top-0 z-20 grid h-12 grid-cols-[1fr_auto_1fr] items-center bg-white shadow-[0_1px_0_#FFFFFF]">
         <Button variant="ghost" onClick={cancelar} className="justify-self-start text-primary">Cancelar</Button>
         <h1 className="text-base leading-6 !font-bold !text-[#15161F]">Novo requerimento</h1><span />
-      </div>
+      </div>}
       <div className="flex flex-col gap-6 px-4 pt-3 pb-6">
         <TituloServico>{tipo?.servico?.titulo ?? tipo?.nome}</TituloServico>
         {passo === 'desistencia' && <AvisoLaranja>Se houver valores pendentes, aguarde o contato da equipe financeira.</AvisoLaranja>}
