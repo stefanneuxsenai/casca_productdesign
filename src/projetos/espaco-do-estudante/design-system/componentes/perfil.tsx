@@ -45,12 +45,13 @@ export function CartaoMatricula({ curso, matricula }: { curso: string; matricula
 }
 
 /** Topo do Perfil. `desktop`: versão web do app (profile_appbar e profile_enrollment_component com isLg): cartão na cor do perfil com
- *  raio 12 em todos os cantos, foto à esquerda, nome, e-mail e as matrículas uma embaixo da outra à direita. */
+ *  raio 12 em todos os cantos, foto à esquerda (140px), nome e e-mail ao centro e as matrículas uma embaixo da outra numa coluna à direita (190px). */
 export function CabecalhoPerfil({ nome, email, avatar, matriculas, estado = 'ok', desktop }: { nome: string; email: string; avatar: string; matriculas: { curso: string; numero: string }[]; /** App: esqueleto enquanto carrega e erro Não foi possível carregar as matrículas. */ estado?: 'ok' | 'carregando' | 'erro'; desktop?: boolean }) {
-  if (desktop) return <header className="flex items-start gap-4 rounded-xl bg-[var(--edu-p-600)] p-5 text-white">
-    <img src={avatar} alt={`Foto de ${nome}`} className="size-[120px] shrink-0 rounded-full object-cover" />
-    <div className="flex min-w-0 flex-1 flex-col gap-3">
-      <div className="flex flex-col"><h1 className="text-[22px] leading-7 !font-normal !text-white">{nome}</h1><p className="text-sm leading-5 tracking-[0.25px]">{email}</p></div>
+  // Homolog: foto de 140px, nome e e-mail ao centro e as matrículas numa coluna de 190px à direita
+  if (desktop) return <header className="flex items-center gap-4 rounded-xl bg-[var(--edu-p-600)] p-5 text-white">
+    <img src={avatar} alt={`Foto de ${nome}`} className="size-[140px] shrink-0 rounded-full object-cover" />
+    <div className="flex min-w-0 flex-1 flex-col"><h1 className="text-[22px] leading-7 !font-normal !text-white">{nome}</h1><p className="truncate text-sm leading-5 tracking-[0.25px]">{email}</p></div>
+    <div className="flex w-[190px] shrink-0 flex-col gap-3 self-start">
       <div className="flex flex-col gap-1">
         <p className="text-xs leading-4 tracking-[0.4px]">Matrículas</p>
         {estado === 'carregando' && <div className="flex flex-col gap-2" role="status" aria-label="Carregando matrículas">{[0, 1].map((i) => <Skeleton key={i} className="h-[52px] w-full rounded-lg bg-black/10" />)}</div>}
