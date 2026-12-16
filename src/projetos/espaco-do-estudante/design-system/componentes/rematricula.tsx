@@ -189,12 +189,13 @@ export function PassosRematricula({ atual, total = 4 }: { atual: number; total?:
     </li>)}
   </ol>
 }
-export function BarraRematricula({ rotuloEsquerda, onEsquerda, onProximo, progresso, proximoRotulo = 'Próximo', desativado }: { rotuloEsquerda: string; onEsquerda: () => void; onProximo: () => void; progresso: number; proximoRotulo?: string; desativado?: boolean }) {
-  return <div className="rounded-t-3xl bg-white px-4 py-3 shadow-[0_-3px_8px_rgba(0,0,0,0.18)]">
+export function BarraRematricula({ rotuloEsquerda, onEsquerda, onProximo, progresso, proximoRotulo = 'Próximo', desativado, plana }: { rotuloEsquerda: string; onEsquerda: () => void; onProximo: () => void; progresso: number; proximoRotulo?: string; desativado?: boolean; /** Desktop do Novo requerimento (homolog): rodapé reto, sem sombra, botões de 145px. */ plana?: boolean }) {
+  const larg = plana ? 'w-[145px]' : 'w-[98px]'
+  return <div className={cn('bg-white px-4 py-3', !plana && 'rounded-t-3xl shadow-[0_-3px_8px_rgba(0,0,0,0.18)]')}>
     <div className="flex items-center gap-4">
-      <button type="button" onClick={onEsquerda} className="h-10 w-[98px] shrink-0 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]">{rotuloEsquerda}</button>
+      <button type="button" onClick={onEsquerda} className={cn('h-10 shrink-0 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]', larg)}>{rotuloEsquerda}</button>
       <span role="progressbar" aria-valuenow={Math.round(progresso * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Progresso da rematrícula" className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#FBDCEA]"><span className="block h-full rounded-full bg-[#F86EAB]" style={{ width: `${Math.max(progresso, 0.02) * 100}%` }} /></span>
-      <button type="button" disabled={desativado} onClick={onProximo} className="h-10 w-[98px] shrink-0 rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90 disabled:bg-[#1A1B23]/[0.12] disabled:text-[#15161F]/40">{proximoRotulo}</button>
+      <button type="button" disabled={desativado} onClick={onProximo} className={cn('h-10 shrink-0 rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90 disabled:bg-[#1A1B23]/[0.12] disabled:text-[#15161F]/40', larg)}>{proximoRotulo}</button>
     </div>
   </div>
 }

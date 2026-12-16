@@ -86,11 +86,11 @@ export function CabecalhoRequerimento({ titulo, id, curso, matricula, historico,
     return <section className="flex flex-col gap-4 rounded-2xl bg-white px-6 pt-4">
       <h2 className="text-2xl leading-8 !font-bold !text-[#15161F]">{titulo}</h2>
       <div className="flex flex-wrap gap-x-6 gap-y-2">
-        <LinhaCabecalho claro icone={<IconInfo />}>ID: <span className="ml-1">{id}</span><button type="button" onClick={copiar} aria-label={copiado ? 'ID copiado' : 'Copiar ID'} className="ml-2 inline-grid size-5 place-items-center align-middle text-[var(--edu-p-600)]">{copiado ? <IconCerto className="size-4" aria-hidden /> : <IconCopiar className="size-4" aria-hidden />}</button></LinhaCabecalho>
-        <LinhaCabecalho claro icone={<IconCurso />}>{curso}</LinhaCabecalho>
+        <LinhaCabecalho claro icone={<IconInfo />}>Código: <span className="ml-1">{id}</span><button type="button" onClick={copiar} aria-label={copiado ? 'Código copiado' : 'Copiar código'} className="ml-2 inline-grid size-5 place-items-center align-middle text-[var(--edu-p-600)]">{copiado ? <IconCerto className="size-4" aria-hidden /> : <IconCopiar className="size-4" aria-hidden />}</button></LinhaCabecalho>
         <LinhaCabecalho claro icone={<IconMatricula />}>Matrícula: <span className="ml-1">{matricula}</span></LinhaCabecalho>
+        <div className="basis-full"><LinhaCabecalho claro icone={<IconCurso />}>{curso}</LinhaCabecalho></div>
       </div>
-      <LinhaDoTempo itens={historico} recolhivel rotulo="Status do requerimento" />
+      <LinhaDoTempo itens={historico} recolhivel caixa rotulo="Status do requerimento" />
       {alerta && <div role="note" className="rounded-lg bg-[#FFE0C2] px-3 py-2 text-sm leading-5 tracking-[0.25px] text-[#15161F]">{alerta}</div>}
       {valor && <div className="flex items-center justify-between rounded-xl bg-[#F2F4F6] px-4 py-3 text-[#15161F]"><span className="flex flex-col"><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">Valor</span><span className="text-base leading-6 font-medium tracking-[0.15px]">{valor}</span></span>
         {boleto === 'disponivel' ? <button type="button" onClick={onBoleto} className="text-sm leading-5 font-bold tracking-[0.1px] text-[var(--edu-p-600)]">Ver boleto</button> : boleto === 'vencido' ? <span className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Boleto vencido</span> : <span className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Boleto indisponível</span>}</div>}
@@ -117,16 +117,18 @@ export function CabecalhoRequerimento({ titulo, id, curso, matricula, historico,
 }
 const cartao = 'flex flex-col gap-3 rounded-xl bg-white p-4'
 const tituloCartao = 'text-sm leading-5 !font-bold tracking-[0.1px] !text-[#15161F]'
-export function SecaoDetalhesSolicitacao({ solicitadoEm, email, extras }: { solicitadoEm: string; email: string; extras?: [string, string][] }) {
-  return <section className={cartao}><h3 className={tituloCartao}>Detalhes da Solicitação</h3>
+/** Desktop (homolog): título 15px em peso médio. */
+const tituloCartaoD = 'text-[15px] leading-6 !font-medium tracking-[0.15px] !text-[#15161F]'
+export function SecaoDetalhesSolicitacao({ solicitadoEm, email, extras, desktop }: { solicitadoEm: string; email: string; extras?: [string, string][]; desktop?: boolean }) {
+  return <section className={cartao}><h3 className={desktop ? tituloCartaoD : tituloCartao}>Detalhes da Solicitação</h3>
     <dl className="flex flex-col gap-2 text-xs leading-4 tracking-[0.4px]">
-      <div className="flex justify-between"><dt className="text-[#8B8B97]">Solicitado em:</dt><dd className="font-bold text-[#15161F]">{solicitadoEm}</dd></div>
+      <div className="flex justify-between"><dt className="text-[#8B8B97]">Solicitado em:</dt><dd className={cn('text-[#15161F]', !desktop && 'font-bold')}>{solicitadoEm}</dd></div>
       <div className="flex justify-between"><dt className="text-[#8B8B97]">E-mail de contato:</dt><dd className="text-[#15161F]">{email}</dd></div>
       {extras?.map(([r, v]) => <div key={r} className="flex justify-between gap-4"><dt className="shrink-0 text-[#8B8B97]">{r}</dt><dd className="text-right text-[#15161F]">{v}</dd></div>)}
     </dl></section>
 }
-export function SecaoUcsSelecionadas({ periodos }: { periodos: { periodo: string; ucs: { nome: string; horas: string }[] }[] }) {
-  return <section className={cartao}><h3 className={tituloCartao}>Unidades Curriculares Selecionadas</h3>
+export function SecaoUcsSelecionadas({ periodos, desktop }: { periodos: { periodo: string; ucs: { nome: string; horas: string }[] }[]; desktop?: boolean }) {
+  return <section className={cartao}><h3 className={desktop ? tituloCartaoD : tituloCartao}>Unidades Curriculares Selecionadas</h3>
     {periodos.map((p) => <div key={p.periodo} className="flex flex-col gap-1">
       <p className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{p.periodo}</p>
       <ul className="border-l-[3px] border-[#E1E7F8] pl-2">{p.ucs.map((u) => <li key={u.nome} className="flex items-start justify-between gap-3 py-0.5 text-sm leading-5 tracking-[0.25px] text-[#15161F]"><span>• {u.nome}</span><span className="shrink-0">{u.horas}</span></li>)}</ul>
@@ -137,8 +139,8 @@ export function SecaoObservacao({ texto }: { texto: string }) {
     <p className="text-right text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{texto.length}/500</p></section>
 }
 /** App (SenaiAttachmentTileWidget): tocar no anexo abre o visualizador de arquivo, no mobile e na web; o cartão não tem botão de baixar. */
-export function SecaoAnexos({ anexos, onAbrir }: { anexos: { nome: string; tamanho: string }[]; onAbrir?: (anexo: { nome: string; tamanho: string }) => void }) {
-  return <section className={cartao}><h3 className={tituloCartao}>Anexos</h3>
+export function SecaoAnexos({ anexos, onAbrir, desktop }: { anexos: { nome: string; tamanho: string }[]; onAbrir?: (anexo: { nome: string; tamanho: string }) => void; desktop?: boolean }) {
+  return <section className={cartao}><h3 className={desktop ? tituloCartaoD : tituloCartao}>Anexos</h3>
     {anexos.map((a, i) => <button key={`${a.nome}${i}`} type="button" onClick={() => onAbrir?.(a)} aria-label={`Abrir ${a.nome}`} className="flex w-full items-center gap-2 rounded-lg border border-[#E1E7F8] p-1 text-left hover:bg-[#15161F]/[0.04] active:bg-[#15161F]/[0.08]"><span className="grid size-8 place-items-center rounded bg-[#E1E7F8] text-[var(--edu-p-600)]"><IconDocumento className="size-5" aria-hidden /></span>
       <span className="flex min-w-0 flex-col text-xs leading-4 tracking-[0.4px] text-[#15161F]"><span className="truncate">{a.nome}</span><span className="text-[#8B8B97]">{a.tamanho}</span></span></button>)}</section>
 }

@@ -6,5 +6,5 @@ import ListaRequerimentos from './lista'
 // concluído): TelaMobile no mobile; no Desktop, gaveta de 500 sobre a lista, como o app na web (requests_screen
 // `_onNovoRequerimento`). Ver ../etapa-gaveta.tsx.
 export function EtapaRequerimento(props: { conteudoClassName?: string; rodape?: ReactNode; children: ReactNode }) {
-  return <EtapaGaveta fundo={<ListaRequerimentos />} voltarPara={rotasEstudante.requerimentos} titulo="Novo requerimento" {...props} />
+  return <EtapaGaveta fundo={<ListaRequerimentos />} voltarPara={rotasEstudante.requerimentos} titulo="Novo requerimento" abaixoDaBarra {...props} />
 }

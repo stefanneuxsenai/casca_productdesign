@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { EtapaRequerimento } from './etapa'
 import { AvisoTipo, BotaoInfoFormato, CampoSuspenso, CaixaMarcar, DialogoLimiteMensal, DialogoProximosPassos, FolhaMatriculas, FolhaTiposRequerimento, LinhaSelecaoRequerimento, NovoEmail, OpcaoSuspensa, TituloInformacoesGerais } from '../../design-system/componentes/requerimentos-novo'
 import { BarraRematricula } from '../../design-system/componentes/rematricula'
+import { modoMobile } from '@/hooks/use-mobile'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { adicionarEmail, atualizarRascunho, escolherTipo, limiteMensal, limiteMensalAtual, matriculaDo, matriculas, rascunhoCompleto, reiniciarRascunho, situacoesMatricula, subtituloTipo, tipoDo, tiposRequerimento, useEmailsSalvos, useRascunhoRequerimento } from './novo'
@@ -27,10 +28,10 @@ export default function NovoRequerimento() {
   const limiteAtingido = limiteMensal(r)
   return <>
     <EtapaRequerimento conteudoClassName="bg-white"
-      rodape={<BarraRematricula rotuloEsquerda="Cancelar" onEsquerda={cancelar} onProximo={seguir} progresso={0} desativado={!rascunhoCompleto(r) || limiteAtingido} />}>
-      <div data-barra-topo className="sticky top-0 z-20 bg-white py-3 text-center shadow-[0_1px_0_#FFFFFF]"><h1 className="text-base leading-6 !font-bold !text-[#15161F]">Novo requerimento</h1></div>
+      rodape={<BarraRematricula rotuloEsquerda="Cancelar" onEsquerda={cancelar} onProximo={seguir} progresso={0} desativado={!rascunhoCompleto(r) || limiteAtingido} plana={!modoMobile} />}>
+      <div data-barra-topo className={modoMobile ? "sticky top-0 z-20 bg-white py-3 text-center shadow-[0_1px_0_#FFFFFF]" : "sticky top-0 z-20 flex h-[55px] items-center border-b border-[#E1E7F8] bg-white px-4"}><h1 className="text-base leading-6 !font-bold !text-[#15161F]">Novo requerimento</h1></div>
       <div className="flex flex-col px-4 pb-6">
-        <div className="py-2"><TituloInformacoesGerais /></div>
+        <div className={modoMobile ? "py-2" : "pt-[17px] pb-[11px]"}><TituloInformacoesGerais /></div>
         <LinhaSelecaoRequerimento rotulo="Matrícula" etiqueta={m?.situacao} valor={m?.curso} apoio={m && `Matrícula - ${m.numero}`} pergunta="Para qual matrícula você deseja abrir uma solicitação de requerimento?" onClick={() => setFolha('matricula')} />
         <LinhaSelecaoRequerimento rotulo="Tipo do Requerimento" etiqueta={t ? (t.categoria === 'Documento' ? 'Documentos' : 'Serviços') : undefined} valor={t?.nome} pergunta="Selecione o tipo de requerimento você deseja solicitar?" desabilitado={!m} onClick={() => setFolha('tipo')} ultimo={false} />
         {t?.aviso && <div className="pb-3"><AvisoTipo>{t.aviso}</AvisoTipo></div>}
@@ -43,7 +44,7 @@ export default function NovoRequerimento() {
           </CampoSuspenso>
           <CaixaMarcar rotulo="Salvar e-mail para as próximas solicitações" marcada={r.salvarEmail} desabilitada={!t || !r.email} onChange={(v) => { atualizarRascunho({ salvarEmail: v }); if (v && r.email) adicionarEmail(r.email) }} />
         </div>
-        {(!t || t.formatos.length > 0) && <div className="flex flex-col gap-3 py-3">
+        {(modoMobile ? (!t || t.formatos.length > 0) : (t && t.formatos.length > 0)) && <div className="flex flex-col gap-3 py-3">
           <div className="flex items-center justify-between"><span className={`text-base leading-6 !font-bold tracking-[0.15px] ${t ? 'text-[#15161F]' : 'text-[#8B8B97]'}`}>Formato</span>{t && <BotaoInfoFormato aberto={infoFormato} onClick={() => setInfoFormato((v) => !v)} />}</div>
           {infoFormato && <p role="note" className="rounded-lg bg-[#D6EDFF] p-3 text-xs leading-4 tracking-[0.4px] text-[#003C6B]">Digital: emissão eletrônica que pode ser gerado automaticamente ou enviado pela equipe conforme o fluxo. Impresso: emissão física com retirada presencial na secretaria.</p>}
           <span className={`text-base leading-6 tracking-[0.5px] ${t ? 'text-[#15161F]' : 'text-[#8B8B97]'}`}>Selecione como receber o documento</span>

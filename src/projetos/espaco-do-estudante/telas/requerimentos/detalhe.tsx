@@ -75,10 +75,10 @@ export default function DetalheRequerimento() {
     alerta={r.boleto === 'vencido' ? <><b className="block">Boleto vencido ou cancelado</b>Para dar continuidade à solicitação, realize um novo requerimento para gerar um novo boleto.</> : undefined}
     aba={aba} onAba={setAba} mensagensNovas={temNaoLidas} onBoleto={() => setVerBoleto(true)} />
   const geral = <>
-    <SecaoDetalhesSolicitacao solicitadoEm={r.solicitadoEmDetalhe} email={r.contato} extras={r.detalhes} />
-    {r.periodos.length > 0 && <SecaoUcsSelecionadas periodos={r.periodos} />}
+    <SecaoDetalhesSolicitacao solicitadoEm={r.solicitadoEmDetalhe} email={r.contato} extras={r.detalhes} desktop={desktop} />
+    {r.periodos.length > 0 && <SecaoUcsSelecionadas periodos={r.periodos} desktop={desktop} />}
     {r.observacao && <SecaoObservacao texto={r.observacao} />}
-    {r.anexos.length > 0 && <SecaoAnexos anexos={r.anexos} onAbrir={(a) => setVerAnexo(a.nome)} />}
+    {r.anexos.length > 0 && <SecaoAnexos anexos={r.anexos} onAbrir={(a) => setVerAnexo(a.nome)} desktop={desktop} />}
     {podeCancelarRequerimento(r)
       // Desktop (request_general_tab, _CancelButton): Cancelar à direita, sem ocupar a largura toda
       ? <div className={desktop ? 'flex justify-end' : undefined}><Button variant="destructive-outline" onClick={() => setCancelar(true)} className={desktop ? 'px-6' : 'w-full'}>Cancelar</Button></div>
@@ -115,7 +115,7 @@ export default function DetalheRequerimento() {
   if (desktop) return <PaginaDesktop ativo="requerimentos" titulo="Requerimento" onVoltar={() => navegar(rotasEstudante.requerimentos, 'sair')}>
     {cabecalho}
     {carregando ?? (!chat
-      ? <div className="flex flex-col gap-4">{geral}</div>
+      ? <div className="flex flex-col gap-2">{geral}</div>
       : <section aria-label="Mensagens" className="flex h-[500px] flex-col overflow-hidden rounded-2xl bg-white">
           <div ref={rolagem} className="min-h-0 flex-1 overflow-y-auto">{conversa}</div>
           {r.mensagens.length > 0 && <div className="shrink-0 border-t border-[#E1E7F8]">{campo}</div>}
