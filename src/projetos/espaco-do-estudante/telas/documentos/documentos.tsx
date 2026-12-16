@@ -70,12 +70,12 @@ function DocumentosDesktop({ pastaInicial }: { pastaInicial?: string }) {
   const [aberto, setAberto] = useState<ArquivoDocumento>()
   const alternar = (id: string) => setAbertas((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]))
   return <PaginaDesktop ativo="documentos" titulo="Documentos" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
-    <p className="-mt-2 text-sm leading-5 tracking-[0.25px] text-[#444655]">Acesse os documentos disponibilizados pela instituição</p>
+    <p className="mt-1.5 text-base leading-6 tracking-[0.5px] text-[#15161F]">Acesse os documentos disponibilizados pela instituição</p>
     <FaixaContexto />
     {pastas.length
-      ? <div className="flex flex-col gap-2">{pastas.map((p) => <CartaoPastaColapsavel key={p.id} aberto={abertas.includes(p.id)} onAlternar={() => alternar(p.id)}
-          pasta={<span className="flex items-center gap-4"><img src={iconePasta} alt="" className="h-8 w-10" /><span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{p.titulo}</span></span>}>
-          {p.arquivos.map((a) => <CartaoArquivo key={a.id} titulo={a.titulo} data={a.data} tamanho={a.tamanho} onClick={() => setAberto(a)} />)}
+      ? <div className="flex flex-col gap-2">{pastas.map((p) => <CartaoPastaColapsavel desktop key={p.id} aberto={abertas.includes(p.id)} onAlternar={() => alternar(p.id)}
+          pasta={<span className="flex items-center gap-2.5"><img src={iconePasta} alt="" className="h-10 w-[50px]" /><span className="text-base leading-6 font-medium tracking-[0.15px] text-[#15161F]">{p.titulo}</span></span>}>
+          {p.arquivos.map((a) => <CartaoArquivo desktop key={a.id} titulo={a.titulo} data={a.data} tamanho={a.tamanho} onClick={() => setAberto(a)} />)}
         </CartaoPastaColapsavel>)}</div>
       : <div className="flex flex-col items-center gap-4 p-8"><Ilustracao nome="vazio-arquivo" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum documento disponível</p></div>}
     <VisualizadorArquivo arquivo={aberto && { titulo: aberto.tituloVisualizador, imagem: aberto.imagem, nomeDownload: `${aberto.titulo}.png` }} onFechar={() => setAberto(undefined)} />

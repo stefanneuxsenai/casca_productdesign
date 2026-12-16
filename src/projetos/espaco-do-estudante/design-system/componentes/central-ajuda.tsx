@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import IconAvancar from '~icons/material-symbols/arrow-forward-ios-rounded'
 import IconVoltar from '~icons/material-symbols/arrow-back-ios-new-rounded'
 import IconBusca from '~icons/material-symbols/search-rounded'
+import IconFechar from '~icons/material-symbols/close-rounded'
 import IconConta from '~icons/material-symbols/account-circle-outline-rounded'
 import IconRequerimentos from '~icons/material-symbols/fact-check-outline-rounded'
 import IconCertificados from '~icons/material-symbols/developer-guide-outline-rounded'
@@ -42,7 +43,8 @@ function BarraTopo({ onVoltar }: { onVoltar: () => void }) {
   </div>
 }
 
-export function CabecalhoCentralAjuda({ aba, onAba, busca, onBusca, naoLidas, onVoltar }: { aba: AbaAjuda; onAba: (a: AbaAjuda) => void; busca: string; onBusca: (v: string) => void; naoLidas?: boolean; onVoltar: () => void }) {
+/** `gaveta` (homolog, Desktop): o topo tem o título "Central de ajuda" à esquerda e o X à direita (`onVoltar` fecha), em vez do Voltar. */
+export function CabecalhoCentralAjuda({ aba, onAba, busca, onBusca, naoLidas, onVoltar, gaveta }: { aba: AbaAjuda; onAba: (a: AbaAjuda) => void; busca: string; onBusca: (v: string) => void; naoLidas?: boolean; onVoltar: () => void; gaveta?: boolean }) {
   const tab = (id: AbaAjuda, rotulo: string, ponto?: boolean) => <button key={id} type="button" role="tab" aria-selected={aba === id} onClick={() => onAba(id)}
     className={cn('relative flex h-12 items-center gap-1 px-3 py-3.5 text-sm leading-5 font-medium tracking-[0.1px]', aba === id ? 'text-white' : 'text-white/60')}>
     {rotulo}{ponto && <span aria-label="conversas não lidas" className="size-1.5 rounded-full bg-[#D41F1F]" />}
@@ -50,7 +52,9 @@ export function CabecalhoCentralAjuda({ aba, onAba, busca, onBusca, naoLidas, on
   </button>
   return <header className="relative overflow-hidden bg-[var(--edu-p-600)] pt-1 text-white">
     <img src={logoFundo} alt="" aria-hidden draggable={false} className="pointer-events-none absolute top-[10px] left-0 h-[186px] w-[146px] max-w-none" />
-    <div className="relative"><BarraTopo onVoltar={onVoltar} /></div>
+    <div className="relative">{gaveta
+      ? <div className="flex h-[41px] items-center justify-between px-4"><span className="text-base leading-6 font-medium tracking-[0.15px]">Central de ajuda</span><button type="button" aria-label="Fechar" onClick={onVoltar} className="grid size-7 place-items-center rounded-full bg-white text-[#444655] active:opacity-90"><IconFechar className="size-[18px]" aria-hidden /></button></div>
+      : <BarraTopo onVoltar={onVoltar} />}</div>
     <div className="relative mt-4 flex flex-col gap-4 px-4">
       <h2 className="text-center text-[22px] leading-7 !font-normal !text-white">Como podemos ajudar você?</h2>
       <label className="flex items-center gap-3 rounded-[28px] border border-white/30 bg-white/30 px-3 py-2">

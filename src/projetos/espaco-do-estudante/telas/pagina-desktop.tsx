@@ -22,7 +22,7 @@ import { TelaCheiaDesktop } from './tela-cheia-desktop'
 // nav_menu_ontap_mixin.dart; relatório .agents/tasks/comparativo-app-real/13-desktop-por-area.md):
 //   BarraTopoDesktop = NavTopoEE do perfil (Estudante ou Responsável) com a navegação do topo inteira:
 //     "Mais opções" abre o diálogo de 705x466 com todos os serviços; Notificações abre a gaveta de 432px;
-//     Central de ajuda (692px) e Identificação estudantil (432px) abrem como gaveta sobre a página atual, pelo topo
+//     Central de ajuda (570px) e Identificação estudantil (432px) abrem como gaveta sobre a página atual, pelo topo
 //     ou pelo menu. Enquanto uma gaveta está aberta, o item dela fica marcado no topo (activeDrawerMenuType do app).
 //   PaginaDesktop    = TelaCheiaDesktop + BarraTopoDesktop + coluna central de 692px (maxContentWidth do app) com o
 //     cabeçalho de página (CabecalhoDesktop: voltar circular e título 22/28) + RodapeInstitucional claro.
@@ -64,7 +64,7 @@ export function BarraTopoDesktop({ ativo, onNotificacoes, responsavel: forcarRes
     </PainelNotificacoesDesktop>
     <DialogoDetalheAviso aviso={aviso} onFechar={() => setAviso(null)} />
     {noticia && <DialogoNoticiasDesktop key={noticia.id} aberto noticias={[noticia]} onFechar={() => setNoticia(null)} />}
-    <SideSheetModal aberto={gaveta === 'ajuda'} onFechar={fechar} titulo="Central de ajuda" largura={692} semCabecalho>
+    <SideSheetModal aberto={gaveta === 'ajuda'} onFechar={fechar} titulo="Central de ajuda" largura={570} semCabecalho>
       <ConteudoCentralAjuda onFechar={fechar} />
     </SideSheetModal>
     <SideSheetModal aberto={gaveta === 'identificacao'} onFechar={fechar} titulo="Identificação Estudantil" largura={432} semCabecalho>

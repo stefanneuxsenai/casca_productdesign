@@ -24,10 +24,11 @@ export function EstadoAtualizado({ titulo = 'Você já está atualizado', apoio 
 }
 
 /** Card_File_Folder_Collapsible: pasta (`Card_File_Folder`) em cartão de 540px (raio 12, padding 16/24) com a seta; aberto mostra os arquivos em `children`. */
-export function CartaoPastaColapsavel({ pasta, aberto, onAlternar, children }: { pasta: ReactNode; aberto?: boolean; onAlternar?: () => void; children?: ReactNode }) {
+/** `desktop` (homolog): a seta é invertida (para cima com a pasta fechada, para baixo aberta) e os arquivos ficam a 16px da pasta, com 16px entre eles. */
+export function CartaoPastaColapsavel({ pasta, aberto, onAlternar, children, desktop }: { pasta: ReactNode; aberto?: boolean; onAlternar?: () => void; children?: ReactNode; desktop?: boolean }) {
   return <section className="w-full rounded-xl bg-white">
-    <button type="button" onClick={onAlternar} aria-expanded={!!aberto} className="flex w-full items-center gap-4 px-6 py-4 text-left"><span className="min-w-0 flex-1">{pasta}</span><ChevronDown className={cn('size-6 shrink-0 text-[#444655]', aberto && 'rotate-180')} aria-hidden /></button>
-    {aberto && <div className="flex flex-col gap-3 px-6 pb-4">{children}</div>}
+    <button type="button" onClick={onAlternar} aria-expanded={!!aberto} className="flex w-full items-center gap-4 px-6 py-4 text-left"><span className="min-w-0 flex-1">{pasta}</span><ChevronDown className={cn('size-6 shrink-0 text-[#444655]', (desktop ? !aberto : aberto) && 'rotate-180')} aria-hidden /></button>
+    {aberto && <div className={desktop ? 'flex flex-col gap-4 px-6 pt-4 pb-4' : 'flex flex-col gap-3 px-6 pb-4'}>{children}</div>}
   </section>
 }
 

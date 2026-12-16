@@ -34,7 +34,7 @@ export default function CentralAjuda() {
   </>
 }
 
-/** Central de ajuda na gaveta de 692px do Desktop (o app abre "Fale conosco" assim pela barra do topo): tópicos, perguntas
+/** Central de ajuda na gaveta de 570px do Desktop (o app abre "Fale conosco" assim pela barra do topo): tópicos, perguntas
  *  e busca trocam dentro da gaveta; Voltar fecha. Atendimento e Entrar em contato fecham a gaveta e abrem as telas da área. */
 export function ConteudoCentralAjuda({ onFechar }: { onFechar: () => void }) {
   const navigate = useNavigate()
@@ -52,7 +52,7 @@ export function ConteudoCentralAjuda({ onFechar }: { onFechar: () => void }) {
           <ListaAjuda>{topico.perguntas.map((q) => <ItemPerguntaAjuda key={q.id} pergunta={q.pergunta} onClick={() => setAberta(q)} />)}</ListaAjuda>
         </>
       : <>
-          <CabecalhoCentralAjuda aba="faq" onAba={(a) => a === 'atendimento' && ir(rotasEstudante.atendimento)} busca={busca} onBusca={setBusca} naoLidas={naoLidas} onVoltar={onFechar} />
+          <CabecalhoCentralAjuda aba="faq" onAba={(a) => a === 'atendimento' && ir(rotasEstudante.atendimento)} busca={busca} onBusca={setBusca} naoLidas={naoLidas} onVoltar={onFechar} gaveta />
           {busca.trim()
             ? <ListaAjuda vazio={resultados.length ? undefined : 'Nenhuma pergunta encontrada.'}>
                 {resultados.map((q) => <ItemPerguntaAjuda key={`${q.topicoId}-${q.id}`} pergunta={q.pergunta} apoio={q.topico} onClick={() => setAberta({ pergunta: q.pergunta, resposta: q.resposta })} />)}

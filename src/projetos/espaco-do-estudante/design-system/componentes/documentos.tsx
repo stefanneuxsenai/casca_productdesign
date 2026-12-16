@@ -20,11 +20,12 @@ export function CartaoPasta({ titulo, onClick }: { titulo: string; onClick?: () 
   </button>
 }
 
-export function CartaoArquivo({ titulo, data, tamanho, onClick }: { titulo: string; data: string; tamanho: string; onClick?: () => void }) {
-  return <button type="button" onClick={onClick} className="flex h-14 w-full items-center gap-3 rounded-2xl border border-[#E1E7F8] bg-white p-2 text-left active:bg-[#F8FAFC]">
-    <span className="flex shrink-0 items-center justify-center rounded-lg bg-[#EDEFF1] p-2"><IconeEduca nome="arquivos-pdf-alt" tamanho={28.8} /></span>
+/** `desktop` (homolog): linha de 70px, ícone de 36px no bloco e título regular. */
+export function CartaoArquivo({ titulo, data, tamanho, onClick, desktop }: { titulo: string; data: string; tamanho: string; onClick?: () => void; desktop?: boolean }) {
+  return <button type="button" onClick={onClick} className={cn('flex w-full items-center gap-3 border border-[#E1E7F8] bg-white p-2 text-left active:bg-[#F8FAFC]', desktop ? 'h-[70px] rounded-xl' : 'h-14 rounded-2xl')}>
+    <span className="flex shrink-0 items-center justify-center rounded-lg bg-[#EDEFF1] p-2"><IconeEduca nome="arquivos-pdf-alt" tamanho={desktop ? 36 : 28.8} /></span>
     <span className="flex min-w-0 flex-1 flex-col justify-center">
-      <span className="truncate text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{titulo}</span>
+      <span className={cn('truncate text-base leading-6 tracking-[0.5px] text-[#15161F]', desktop ? 'font-normal' : 'font-bold')}>{titulo}</span>
       <span className="flex gap-0.5 text-xs leading-4 tracking-[0.4px] text-[#8B8B97]"><span>{data}</span><span>•</span><span>{tamanho}</span></span>
     </span>
   </button>
