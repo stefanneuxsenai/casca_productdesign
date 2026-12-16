@@ -7,6 +7,7 @@ import HomeResponsavel from './home-responsavel'
 // mobile (modo mobile do protótipo) ou desktop (Figma ↳ Estudante › Home, "Home Padrão - Main").
 /** `fundo`: a Home atrás de uma gaveta (ex.: Central de ajuda aberta pela rota), sem o pop-up de Notícias. */
 export default function HomeInicio({ fundo }: { fundo?: boolean } = {}) {
-  if (useProfile() === 'Responsável') return <HomeResponsavel />
+  // Responsável: Home de celular própria no modo mobile; no desktop, a Home do Estudante com o cartão Meus dependentes (homolog)
+  if (useProfile() === 'Responsável') return modoMobile ? <HomeResponsavel /> : <HomeEstudanteDesktop responsavel semPopup={fundo} />
   return modoMobile ? <HomeEstudante /> : <HomeEstudanteDesktop semPopup={fundo} />
 }

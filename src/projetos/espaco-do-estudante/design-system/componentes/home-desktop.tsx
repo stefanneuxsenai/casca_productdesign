@@ -58,7 +58,7 @@ export function CabecalhoHomeEE({ nome, foto, onPerfil, matriculas, matricula, o
             <SeletorMatricula matriculas={matriculas} matricula={matricula} onMatricula={onMatricula} carregando={carregandoMatriculas} />
           </div>
         </div>
-        {selecionada && <section aria-label="Acessar" className="mt-6 flex flex-col gap-4">
+        {selecionada && atalhos.length > 0 && <section aria-label="Acessar" className="mt-6 flex flex-col gap-4">
           <h2 className="text-body-md !font-normal !text-white">Acessar</h2>
           <ul className="flex flex-wrap gap-8">
             {atalhos.map((a) => {

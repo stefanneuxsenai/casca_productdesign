@@ -10,6 +10,8 @@ import IconArrastar from '~icons/material-symbols/drag-indicator'
 import IconInfo from '~icons/material-symbols/info-rounded'
 import { DicaRica } from './flutuantes'
 import { useModoDesktop } from './modo-desktop'
+import { BotaoIcone } from './acoes'
+import IconSetaDireita from '~icons/material-symbols/arrow-forward-ios-rounded'
 // Componentes de Meus dependentes (Figma ↳ Responsável › Meus dependentes, 96910:71898):
 //   SeletorDependentes   = faixa de avatares no cabeçalho verde: o ativo com anel branco e nome em negrito, os outros
 //                          esmaecidos (foto a 40%, nome a 60%).
@@ -17,6 +19,8 @@ import { useModoDesktop } from './modo-desktop'
 //   CartaoAtalho         = cartão 2x2 (Desempenho, Financeiro…): ícone colorido em quadrado de 28px, título 14/20 Bold e apoio 12/16.
 //   ListaOpcoes          = "Mais opções": título, botão (i) que abre a dica e linhas reordenáveis (alça de arrastar à
 //                          direita; arraste a alça ou use as setas do teclado com ela em foco).
+//   CartaoMeusDependentes= Home desktop do Responsável (homolog): cartão branco com título, apoio e uma linha por dependente (foto 40px,
+//                          nome e botão de seta); a linha abre o hub Meus dependentes naquele dependente.
 //   EsqueletoDependentes = carregamento (Skeleton Loader) do hub, com a mesma disposição dos cartões.
 type Icone = ComponentType<SVGProps<SVGSVGElement>>
 export function SeletorDependentes({ itens, ativo, onChange }: { itens: { id: string; curto: string; foto: string }[]; ativo: string; onChange: (id: string) => void }) {
@@ -201,4 +205,14 @@ export function DialogoExcluir({ aberto, titulo, texto, rotuloExcluir = 'Deletar
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
   </DialogPrimitive.Root>
+}
+
+/** Home desktop do Responsável (homolog): uma linha em pílula por dependente, com foto, nome e o botão de seta. */
+export function CartaoMeusDependentes({ dependentes, onAbrir, className }: { dependentes: { id: string; nome: string; foto: string }[]; onAbrir: (id: string) => void; className?: string }) {
+  return <section aria-label="Meus dependentes" className={cn('flex flex-col gap-3 rounded-xl bg-white p-4', className)}>
+    <div><h2 className="text-sm leading-5 font-bold !text-[#15161F]">Meus dependentes</h2><p className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">Dados pessoais, financeiro, acessar notas e mais</p></div>
+    <ul className="flex flex-col gap-2">{dependentes.map((d) => <li key={d.id} className="flex items-center justify-between gap-3 rounded-full border border-[#E1E7F8] p-1 pr-2">
+      <span className="flex min-w-0 items-center gap-3"><img src={d.foto} alt="" className="size-10 shrink-0 rounded-full border-2 border-[#E1E7F8] object-cover" /><span className="truncate text-base leading-6 tracking-[0.5px] text-[#15161F]">{d.nome}</span></span>
+      <BotaoIcone rotulo={`Abrir dados de ${d.nome}`} onClick={() => onAbrir(d.id)} icone={<IconSetaDireita aria-hidden />} /></li>)}</ul>
+  </section>
 }
