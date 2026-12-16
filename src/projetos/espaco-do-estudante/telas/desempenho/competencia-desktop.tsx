@@ -17,7 +17,7 @@ import { IconeCirculo } from '../../design-system/icones/icone-educa'
 import { rotasEstudante } from '../rotas-estudante'
 import { PaginaDesktop } from '../pagina-desktop'
 import { AbaFrequencia, AbaBoletim, AbaPlano, useFiltroFrequencia } from './abas-tecnico'
-import { ucsAprendiz } from './abas-aprendiz'
+import { AbaJovemAprendiz, ucsAprendiz } from './abas-aprendiz'
 import { AbaNiveis, AbaRegistros } from './competencia'
 import type { Cenario } from './dados'
 import { useAbaNaUrl } from './use-aba-url'
@@ -35,7 +35,7 @@ const esquema = (nivel: string) => niveisDesempenho[nivel] ?? 'info'
 
 const abasDesktop = [
   { id: 'boletim', rotulo: 'Boletim' }, { id: 'niveis', rotulo: 'Níveis de desempenho' }, { id: 'frequencia', rotulo: 'Frequência' },
-  { id: 'plano', rotulo: 'Plano de Ensino' }, { id: 'registros', rotulo: 'Registros Pedagógicos' },
+  { id: 'jovem-aprendiz', rotulo: 'Jovem Aprendiz' }, { id: 'plano', rotulo: 'Plano de Ensino' }, { id: 'registros', rotulo: 'Registros Pedagógicos' },
 ]
 
 export function CursoAprendizDesktop({ cenario, abaInicial }: { cenario: Cenario; abaInicial?: string }) {
@@ -55,6 +55,7 @@ export function CursoAprendizDesktop({ cenario, abaInicial }: { cenario: Cenario
     {aba === 'boletim' && <AbaBoletim {...propsAba} rotuloBaixar="Baixar boletim do período" ucs={ucsAprendiz} desktop />}
     {aba === 'niveis' && <AbaNiveis {...propsAba} />}
     {aba === 'frequencia' && <AbaFrequencia {...propsAba} filtro={frequencia.filtro} />}
+    {aba === 'jovem-aprendiz' && <AbaJovemAprendiz />}
     {aba === 'plano' && <AbaPlano {...propsAba} />}
     {aba === 'registros' && <div className="flex flex-col gap-4"><SeletorPeriodo rotulo={periodo.periodo ?? 'Período'} onClick={periodo.abrir} /><AbaRegistros /></div>}
     {frequencia.folha}

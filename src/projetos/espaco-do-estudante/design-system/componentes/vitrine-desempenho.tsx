@@ -66,6 +66,10 @@ export function VitrineDesempenho() {
         <ListaInfo><ItemInfo titulo="Fichas Avaliativas" aviso contador={2} onClick={() => undefined} /><ItemInfo titulo="Ocorrências" contador={2} onClick={() => undefined} /></ListaInfo>
         <CartaoFicha titulo="Ficha de Acompanhamento na Empresa - A14.0" situacao="Não Respondido" esquema="perigo" linhas={[{ rotulo: 'Código', valor: '220962' }]} onVerArquivo={() => undefined} />
       </div>
+      <div className="w-[692px] max-w-full space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoEmpresa desktop empresa="IBRAP INDUSTRIA BRASILEIRA DE ALUMINIO E PLASTICOS SA" monitor="Richard Figueiredo Preto" linhas={[{ rotulo: 'Responsável', valor: 'Rafaela Mendes Apolinario Pereira' }, { rotulo: 'Inicio', valor: '12/06/2024' }, { rotulo: 'Término', valor: '04/08/2025' }]} />
+        <CartaoFicha desktop titulo="Ficha de Acompanhamento na Empresa - A14.0" situacao="Não Respondido" esquema="perigo" linhas={[{ rotulo: 'Código', valor: '220962' }, { rotulo: 'Período', valor: '01/10/2024 à 31/10/2024' }, { rotulo: 'Código do Responsável', valor: '5099' }]} onVerArquivo={() => undefined} />
+      </div>
     </Bloco>
     <Bloco titulo="Regime Domiciliar e Acompanhamento: ItemDisciplina, CartaoAtividade, CartaoAcompanhamento, TopoRegistro, CaixaCiencia e DialogoConfirmacao" nota="List_Info_Details com contorno, Card_Info_Details_Typesetting (Atividade - Regime domiciliar), Card_Course_Type_Status, Checkboxes e Modal - confirmação (Feedback_Positive/Negative)">
       <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
