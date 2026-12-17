@@ -96,7 +96,8 @@ export default function DescubraSeuFuturo() {
           <h1 className="text-center text-[28px] leading-9 font-bold !text-white">Descubra as possibilidade do seu futuro!</h1>
           <button type="button" onClick={() => setEtapa(0)} className="h-[44px] w-full rounded-2xl bg-white text-base leading-6 font-bold tracking-[0.5px] text-[#15161F] shadow-[0_4px_0_rgb(255_255_255/0.5)] active:translate-y-0.5 active:shadow-none">Iniciar</button>
           <p className="text-center text-sm leading-5 font-medium tracking-[0.1px] text-white/60">Participe e tenha a chance de ganhar até 50%Off na sua primeira parcela</p></div>
-        <img src={cuponsInicio} alt="" aria-hidden draggable={false} className="pointer-events-none absolute bottom-[-67px] left-1/2 h-[277px] w-[292px] max-w-none -translate-x-1/2" />
+        {/* Cupons: ficam no fluxo, abaixo do texto (nunca por cima dele); no fim da página aparecem cortados pela borda, como no Figma */}
+        <div className="mt-auto -mb-10 pt-6"><div aria-hidden className="pointer-events-none relative h-[210px] w-[292px] overflow-hidden"><img src={cuponsInicio} alt="" draggable={false} className="absolute top-0 left-0 h-[277px] w-[292px] max-w-none" /></div></div>
       </>)}
       {pergunta && azul(<div className="relative mt-[196px] flex flex-col items-center gap-8">{logo}
         <div className="flex w-[402px] flex-col items-center gap-8 rounded-2xl bg-white p-4">
