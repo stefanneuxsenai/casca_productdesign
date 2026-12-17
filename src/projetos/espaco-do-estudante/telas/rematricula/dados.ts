@@ -73,6 +73,20 @@ export const filtrosEditais: { id: string; rotulo: string; situacao?: SituacaoEd
   { id: 'concluidos', rotulo: 'Concluídos', situacao: 'Concluído' },
 ]
 
+/** Filtros da lista no desktop, na ordem do homolog (as situações do app entram aqui). */
+export const filtrosEditaisDesktop: { id: string; rotulo: string; situacao?: SituacaoEdital }[] = [
+  { id: 'todos', rotulo: 'Todos' },
+  { id: 'aguardando', rotulo: 'Aguardando rematrícula', situacao: 'Aguardando rematrícula' },
+  { id: 'confirmada', rotulo: 'Rematrícula confirmada', situacao: 'Rematrícula confirmada' },
+  { id: 'andamento', rotulo: 'Em andamento', situacao: 'Em andamento' },
+  { id: 'aprovado', rotulo: 'Aprovado', situacao: 'Aprovado' },
+  { id: 'aprovacao', rotulo: 'Em aprovação', situacao: 'Em aprovação' },
+  { id: 'ajustes', rotulo: 'Em ajustes', situacao: 'Em ajustes' },
+  { id: 'elaboracao', rotulo: 'Em elaboração', situacao: 'Em elaboração' },
+  { id: 'assinatura', rotulo: 'Aguardando assinatura', situacao: 'Aguardando assinatura/aceite' },
+  { id: 'cancelados', rotulo: 'Cancelado', situacao: 'Cancelado' },
+  { id: 'concluidos', rotulo: 'Concluídos', situacao: 'Concluído' },
+]
 // ===== Passo a passo (fase 2: Passo 1, Unidades Curriculares) =====
 // Três grupos como no Figma (46939). Só "Unidade Curricular da Turma" tem opções; os outros dois mostram o vazio do Figma
 // (98405:58401 e 98405:58475). O contador dos grupos vazios segue o Figma (0/3). A seleção fica guardada no store enquanto o

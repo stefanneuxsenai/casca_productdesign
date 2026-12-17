@@ -10,7 +10,7 @@ import { useNavegarComTransicao } from '../transicao'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { ErroCarregar } from '../../design-system/componentes/home-desktop'
-import { editaisApp, filtrosEditais, useEditais, type Edital } from './dados'
+import { editaisApp, filtrosEditais, filtrosEditaisDesktop, useEditais, type Edital } from './dados'
 import { FaixaContexto } from '../faixa-contexto'
 import { PaginaDesktop } from '../pagina-desktop'
 // Editais da Rematrícula (Figma ↳ Rematricula - NOVO: 46766 com os 5 editais, 46781 vazio, 46798 concluídos): título
@@ -20,17 +20,19 @@ export default function EditaisRematricula() {
   const navegar = useNavegarComTransicao()
   const status = useScreenStatus()
   // Preview "situacoes-app": acrescenta as situações que só existem no app (aguardando assinatura/aceite, confirmada, em elaboração)
-  const editais = [...useEditais(), ...(status === 'situacoes-app' ? editaisApp : [])]
+  // Desktop (homolog): a lista já traz as situações do app (confirmada, elaboração, assinatura) e os filtros seguem a ordem do homolog
+  const desktop = !modoMobile
+  const editais = [...useEditais(), ...(desktop || status === 'situacoes-app' ? editaisApp : [])]
+  const filtros = desktop ? filtrosEditaisDesktop : filtrosEditais
   const [filtro, setFiltro] = useState('todos')
   const [ajustes, setAjustes] = useState<Edital>()
-  const situacao = filtrosEditais.find((f) => f.id === filtro)?.situacao
+  const situacao = filtros.find((f) => f.id === filtro)?.situacao
   const lista = editais.filter((e) => !situacao || e.situacao === situacao)
   const abrir = (e: Edital) => {
     if (e.situacao === 'Aguardando rematrícula') navegar(rotasEstudante.rematriculaUcs, 'entrar')
     else if (e.situacao === 'Em ajustes') setAjustes(e)
     else navegar(`${rotasEstudante.rematriculaEdital}?id=${e.id}`, 'entrar')
   }
-  const desktop = !modoMobile
   const conteudo = status === 'carregando'
     ? <div role="status" aria-label="Carregando" className="flex flex-col gap-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-20 w-full rounded-xl bg-[#DADBDD]" />)}</div>
     : status === 'erro' ? <ErroCarregar className="p-8" />
@@ -43,7 +45,7 @@ export default function EditaisRematricula() {
   // com o selo à direita; "Aguardando rematrícula" abre o passo a passo na gaveta de 500 (./etapa.tsx)
   if (desktop) return <PaginaDesktop semDescricao ativo="rematricula" titulo="Rematrícula" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
     <FaixaContexto />
-    <AbasPilula abas={filtrosEditais.map((f) => ({ id: f.id, rotulo: f.rotulo }))} valor={filtro} onChange={setFiltro} rotulo="Situação do edital" />
+    <AbasPilula abas={filtros.map((f) => ({ id: f.id, rotulo: f.rotulo }))} valor={filtro} onChange={setFiltro} rotulo="Situação do edital" />
     {conteudo}
     {folhaAjustes}
   </PaginaDesktop>

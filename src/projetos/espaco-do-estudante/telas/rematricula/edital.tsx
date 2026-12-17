@@ -6,7 +6,7 @@ import { PaginaDesktop } from '../pagina-desktop'
 import { modoMobile } from '@/hooks/use-mobile'
 import { DialogoSucesso } from '../../design-system/componentes/assinaturas'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
-import { CabecalhoEdital, DialogoExcluirRematricula, SecaoAssinatura, SecaoContrato, SecaoFormaPagamento, SecaoResponsaveis, SecaoTermoCompromisso, SecaoUnidades } from '../../design-system/componentes/rematricula'
+import { CabecalhoEdital, DetalheConfirmadoDesktop, DialogoExcluirRematricula, SecaoAssinatura, SecaoContrato, SecaoFormaPagamento, SecaoResponsaveis, SecaoTermoCompromisso, SecaoUnidades } from '../../design-system/componentes/rematricula'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { cancelarEdital, editaisApp, useEditais } from './dados'
@@ -45,6 +45,11 @@ export default function EditalRematricula() {
   </>
   // Desktop (app: rematricula_details_screen com !isXs): o cabeçalho do edital entra no corpo num cartão branco; responsáveis e
   // assinaturas em duas colunas; Cancelar à direita
+  // Homolog: com a rematrícula confirmada a página se chama "Rematrícula" e mostra só contrato, assinatura e o aviso do financeiro
+  if (desktop && e.situacao === 'Rematrícula confirmada') return <PaginaDesktop semDescricao ativo="rematricula" titulo="Rematrícula" onVoltar={voltar}>
+    <DetalheConfirmadoDesktop curso={e.curso} edital={e.edital} turma={e.turma} aluno={e.aluno} cpf={e.responsaveis[0]?.cpf ?? ''} situacao={e.situacao}
+      dataAssinatura={(e.status[1]?.data ?? '').replace(' às', '')} />
+  </PaginaDesktop>
   if (desktop) return <PaginaDesktop ativo="rematricula" titulo={titulo} onVoltar={voltar}>
     <CabecalhoEdital desktop curso={e.curso} edital={e.edital} turma={e.turma} aluno={e.aluno} status={e.status} />
     {secoes}

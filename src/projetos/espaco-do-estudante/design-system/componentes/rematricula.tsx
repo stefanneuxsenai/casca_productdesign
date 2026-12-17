@@ -11,6 +11,7 @@ import IconCimaGrande from '~icons/material-symbols/keyboard-arrow-up-rounded'
 import IconMaisPequeno from '~icons/material-symbols/add-rounded'
 import IconBaixarArquivo from '~icons/material-symbols/download-rounded'
 import IconCerto from '~icons/material-symbols/check-rounded'
+import IconArquivo from '~icons/material-symbols/description'
 import IconOlho from '~icons/material-symbols/visibility-rounded'
 import IconSetaDireita from '~icons/material-symbols/arrow-forward-ios-rounded'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
@@ -42,7 +43,7 @@ export function CartaoEdital({ edital, situacao, curso, turma, onClick, desktop 
     <span aria-hidden className="grid h-16 w-[73px] shrink-0 place-items-center rounded-lg bg-[#FFD9D2] text-center text-xs leading-4 font-bold text-[#FF7352]">Edital<br />{edital}</span>
     <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
       {!desktop && <Etiqueta esquema={esquemaEdital[situacao]}>{situacao}</Etiqueta>}
-      <span className="text-sm leading-5 font-bold tracking-[0.25px] text-[#15161F]">{curso}</span>
+      <span className={cn('text-sm leading-5 tracking-[0.25px] text-[#15161F]', desktop ? 'font-normal' : 'font-bold')}>{curso}</span>
       <span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{turma}</span>
     </span>
     {desktop && <span className="shrink-0 pr-2"><Etiqueta esquema={esquemaEdital[situacao]}>{situacao}</Etiqueta></span>}
@@ -387,4 +388,44 @@ export function EnvioArquivoDesconto({ arquivo, onChange }: { arquivo?: string; 
     </div>
     <p className="rounded-xl bg-[#FFE8CD] p-4 text-base leading-6 tracking-[0.5px] text-[#15161F]">A aprovação do desconto está condicionada à análise escolar, com base nos documentos apresentados.</p>
   </div>
+}
+/** Desktop (homolog, rematricula_details_screen com a rematrícula já confirmada): cabeçalho enxuto com o aluno ao lado do edital e só a
+ *  situação atual; Contrato e Assinatura do estudante/responsável no mesmo cartão; "Informações do Financeiro" só com o aviso de prazo
+ *  encerrado (sem Unidades Curriculares nem responsáveis pelo pagamento). */
+export function DetalheConfirmadoDesktop({ curso, edital, turma, aluno, cpf, situacao, dataAssinatura }: {
+  curso: string; edital: string; turma: string; aluno: string; cpf: string; situacao: string; dataAssinatura: string
+}) {
+  return <>
+    <section className="flex flex-col gap-3 rounded-2xl bg-white p-6 text-[#15161F]">
+      <h2 className="text-[22px] leading-7 !font-medium !text-[#15161F]">{curso}</h2>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm leading-5 tracking-[0.25px]">
+        <span>Edital {edital} • {turma}</span>
+        <span className="flex items-center gap-2"><AvatarEdu tamanho="sm" tipo="usuario" /><span>{aluno}</span></span>
+      </div>
+      <div className="flex items-center gap-3 rounded-xl border border-[#E1E7F8] p-2 text-sm leading-5 tracking-[0.25px]">
+        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-[#F86EAB] text-white [&_svg]:size-6"><IconCerto /></span>
+        <span>{situacao}</span>
+      </div>
+    </section>
+    <section className={cn(cartao, 'gap-4')}>
+      <h3 className={cn(titulo, 'text-base leading-6')}>Contrato</h3>
+      <div className="flex items-center gap-2 rounded-xl border border-[#E1E7F8] p-2 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#F2F4F6] text-[var(--edu-p-600)] [&_svg]:size-5"><IconArquivo /></span>Contrato</div>
+      <h3 className={cn(titulo, 'text-base leading-6')}>Assinatura</h3>
+      <div className="flex flex-col gap-2 rounded-xl border border-[#E1E7F8] p-2">
+        <div className="flex items-center gap-3">
+          <AvatarEdu tamanho="md" tipo="letra" letra={aluno} />
+          <span className="flex min-w-0 flex-col items-start gap-1">
+            <span className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">{aluno}</span>
+            <span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{cpf}</span>
+            <Etiqueta esquema="info">Estudante/Responsável Financeiro</Etiqueta>
+          </span>
+        </div>
+        <div className="flex items-center gap-2"><Etiqueta esquema="positivo">Assinado</Etiqueta><span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{dataAssinatura}</span></div>
+      </div>
+    </section>
+    <section className={cartao}>
+      <h3 className={cn(titulo, 'text-base leading-6')}>Informações do Financeiro</h3>
+      <p className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">O prazo para rematrícula online deste edital está encerrado. Solicite um requerimento de rematrícula fora do prazo ou entre em contato com a secretaria.</p>
+    </section>
+  </>
 }
