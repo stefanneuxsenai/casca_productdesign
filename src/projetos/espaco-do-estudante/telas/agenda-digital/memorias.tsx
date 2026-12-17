@@ -48,21 +48,22 @@ export default function MemoriasAgenda() {
     alterarPublicacao(vendo.chave, (a) => ({ ...a, memoria: !naMemoria }))
     avisar(naMemoria ? 'Memória removida com sucesso!' : 'Memória adicionada com sucesso!')
   }
+  const filtro = <FiltroMesMemorias valor={mesAtual} opcoes={[{ id: 'todos', rotulo: 'Todos' }, ...grupos.map((g) => ({ id: g.chave, rotulo: g.mes }))]} onChange={setMes} />
   const lista = itens.length === 0
     ? <div className="flex min-h-[420px] flex-col items-center justify-center gap-4 p-4"><Ilustracao nome="vazio-foto" tamanho={106} /><p className="text-sm leading-5 text-[#8B8B97]">Nenhuma memória encontrada</p></div>
     : <div className="flex flex-col gap-6">
-      <div className="flex justify-end"><FiltroMesMemorias valor={mesAtual} opcoes={[{ id: 'todos', rotulo: 'Todos' }, ...grupos.map((g) => ({ id: g.chave, rotulo: g.mes }))]} onChange={setMes} /></div>
-      {visiveis.map((g) => <SecaoMemorias key={g.chave} mes={g.mes} desktop={desktop} itens={g.itens.map(({ chave, imagem, titulo, nova }) => ({ chave, imagem, titulo, nova }))} onAbrir={abrir} />)}
+      {!desktop && <div className="flex justify-end">{filtro}</div>}
+      {visiveis.map((g, i) => <SecaoMemorias key={g.chave} mes={g.mes} desktop={desktop} acao={desktop && i === 0 ? filtro : undefined} itens={g.itens.map(({ chave, imagem, titulo, nova }) => ({ chave, imagem, titulo, nova }))} onAbrir={abrir} />)}
     </div>
   const sobreposicoes = <>
-    {intro && <TelaPreMemorias imagens={Array.from(new Set(memoriasDe(dependente.id, {}).map((m) => m.imagem)))} onFechar={voltar} onAcessar={() => { marcarIntroMemorias(); setIntro(false) }} />}
+    {intro && <TelaPreMemorias desktop={desktop} imagens={Array.from(new Set(memoriasDe(dependente.id, {}).map((m) => m.imagem)))} onFechar={voltar} onAcessar={() => { marcarIntroMemorias(); setIntro(false) }} />}
     <VisualizadorMemorias aberto={!!vendo} onFechar={() => setVendo(null)} titulo={vendo?.titulo ?? ''} imagem={vendo?.imagem} naMemoria={naMemoria} onAlternarMemoria={alternar}
       onEnviarEmail={() => avisar('Imagem enviada por e-mail')} onBaixar={() => setBaixando(true)} dispositivo={desktop ? 'desktop' : 'mobile'} />
     <DialogoBaixar aberto={baixando} onFechar={() => setBaixando(false)} />
     {aviso && <div className="pointer-events-none fixed inset-x-4 bottom-[calc(5rem+var(--safe-bottom,0px))] z-[60] mx-auto flex max-w-[360px] justify-center"><SnackbarAgenda texto={aviso} /></div>}
   </>
   // Desktop (app: memories_screen com isLg): página "Memórias" na coluna de 692, as fotos direto sobre o fundo
-  if (desktop) return <PaginaDesktop ativo="agendaDigital" titulo="Memórias" onVoltar={voltar}>{lista}{sobreposicoes}</PaginaDesktop>
+  if (desktop) return <PaginaDesktop ativo="agendaDigital" titulo="Memórias" largura={900} fundo="bg-white" onVoltar={voltar}>{lista}{sobreposicoes}</PaginaDesktop>
   return <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]">
     <BarraTopoApp titulo="Memórias" cor="branca" onVoltar={voltar} />
     <div className="min-h-[640px] bg-white p-4">{lista}</div>

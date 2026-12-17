@@ -1,10 +1,12 @@
-import { useState, type ComponentType, type CSSProperties, type SVGProps } from 'react'
+import { useState, type ComponentType, type CSSProperties, type ReactNode, type SVGProps } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import IconSeta from '~icons/material-symbols/arrow-drop-down'
 import IconFechar from '~icons/material-symbols/close-rounded'
 import IconMemorias from '~icons/material-symbols/filter-rounded'
 import { cn } from '@/lib/utils'
 import { MenuSuspenso } from './menu-suspenso'
+import colagem from '../ilustracoes/img/agenda/memorias-colagem.png'
+import iconeMemorias from '../ilustracoes/img/agenda/memorias-icone.png'
 // Memórias da Agenda digital (app: memories_screen e pre_memories_screen em digital_agenda_screen).
 //   CartaoMemoria       = foto da memória com cantos 12; "Nova" (pílula branca no canto) enquanto não foi aberta.
 //   SecaoMemorias       = mês (22/28) e as fotos; desktop (isLg): grade de 3 colunas, proporção 16:10; mobile: 2 colunas com
@@ -20,11 +22,11 @@ export function CartaoMemoria({ imagem, titulo, nova, onClick, className, style 
 }
 const alturas = [180, 220, 160, 200, 240, 170]
 export type ItemCartaoMemoria = { chave: string; imagem: string; titulo: string; nova: boolean }
-export function SecaoMemorias({ mes, itens, desktop, onAbrir }: { mes: string; itens: ItemCartaoMemoria[]; desktop?: boolean; onAbrir?: (chave: string) => void }) {
+export function SecaoMemorias({ mes, itens, desktop, onAbrir, acao }: { mes: string; itens: ItemCartaoMemoria[]; desktop?: boolean; onAbrir?: (chave: string) => void; /** Desktop: controle à direita do título do mês (o filtro, no primeiro mês). */ acao?: ReactNode }) {
   return <section className="flex flex-col gap-3">
-    <h2 className="text-[22px] leading-7 !font-normal !text-[#15161F]">{mes}</h2>
+    <div className="flex items-center justify-between gap-4"><h2 className="text-[22px] leading-7 !font-normal !text-[#15161F]">{mes}</h2>{acao}</div>
     {desktop
-      ? <div className="grid grid-cols-3 gap-2">{itens.map((m) => <CartaoMemoria key={m.chave} {...m} onClick={() => onAbrir?.(m.chave)} className="aspect-[16/10]" />)}</div>
+      ? <div className="grid grid-cols-3 gap-2.5">{itens.map((m) => <CartaoMemoria key={m.chave} {...m} onClick={() => onAbrir?.(m.chave)} className="aspect-[292/205] rounded-lg border border-[#E1E7F8]" />)}</div>
       : <div className="columns-2 gap-2">{itens.map((m, i) => <CartaoMemoria key={m.chave} {...m} onClick={() => onAbrir?.(m.chave)} className="mb-2 break-inside-avoid" style={{ height: alturas[i % alturas.length] }} />)}</div>}
   </section>
 }
@@ -47,8 +49,24 @@ export function BotaoTituloAgenda({ rotulo, icone: Icone, selo, onClick }: { rot
 }
 export { IconMemorias }
 const posicoes = ['-rotate-3 translate-y-2', 'rotate-2 -translate-y-1', '-rotate-2', 'rotate-3 translate-y-3']
-export function TelaPreMemorias({ imagens, onAcessar, onFechar }: { imagens: string[]; onAcessar: () => void; onFechar: () => void }) {
+export function TelaPreMemorias({ imagens, onAcessar, onFechar, desktop }: { imagens: string[]; onAcessar: () => void; onFechar: () => void; /** Versão do Figma Desktop (degradê rosa e colagem de fotos). */ desktop?: boolean }) {
   const fotos = Array.from({ length: 8 }, (_, i) => imagens[i % imagens.length]).filter(Boolean)
+  if (desktop) return <DialogPrimitive.Root open onOpenChange={(v) => !v && onFechar()}>
+    <DialogPrimitive.Portal>
+      {/* Desktop (Figma 96950:107155, Memorias): degradê rosa, ícone em quadrado rosa, "Apresentamos" e "Memórias" grande, colagem de fotos, frase e Acessar */}
+      <DialogPrimitive.Popup data-slot="pre-memorias" className="fixed inset-0 z-50 flex flex-col items-center overflow-y-auto px-6 pt-[67px] pb-10 text-center outline-none" style={{ background: 'linear-gradient(to bottom, #FF9AC9 0%, #FFE2CD 100%)' }}>
+        <button type="button" aria-label="Fechar" onClick={onFechar} className="absolute top-3 right-3 grid size-[30px] place-items-center rounded-full bg-white text-[#444655] hover:bg-white/80 active:opacity-90"><IconFechar className="size-[18px]" aria-hidden /></button>
+        <img src={iconeMemorias} alt="" aria-hidden draggable={false} className="animate-in fade-in-0 zoom-in-90 size-[72px] duration-500" />
+        <p className="animate-in fade-in-0 slide-in-from-top-2 mt-2 text-2xl leading-8 font-bold text-[#5B3140] delay-150 duration-500 fill-mode-both">Apresentamos</p>
+        <DialogPrimitive.Title className="animate-in fade-in-0 zoom-in-90 text-[56px] leading-16 !font-bold !text-white delay-500 duration-700 fill-mode-both">Memórias</DialogPrimitive.Title>
+        <img src={colagem} alt="" aria-hidden draggable={false} className="animate-in fade-in-0 zoom-in-90 mt-6 h-[375px] w-[469px] max-w-full object-contain delay-700 duration-700 fill-mode-both" />
+        <div className="mt-auto flex flex-col items-center gap-8 pt-10">
+          <p className="animate-in fade-in-0 text-base leading-5 tracking-[0.5px] text-[#5B3140] delay-500 duration-500 fill-mode-both">Todos os melhores momentos em um só lugar</p>
+          <button type="button" onClick={onAcessar} className="animate-in fade-in-0 h-12 w-[234px] rounded-full bg-white text-base leading-6 font-medium tracking-[0.15px] text-[#444655] delay-500 duration-500 fill-mode-both hover:bg-white/90 active:opacity-90">Acessar</button>
+        </div>
+      </DialogPrimitive.Popup>
+    </DialogPrimitive.Portal>
+  </DialogPrimitive.Root>
   return <DialogPrimitive.Root open onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Popup data-slot="pre-memorias" className="fixed inset-x-0 top-[var(--safe-top,0px)] bottom-0 z-50 flex flex-col items-center overflow-hidden px-6 pt-[5vh] text-center outline-none md:px-10"

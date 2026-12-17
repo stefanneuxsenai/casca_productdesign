@@ -46,10 +46,12 @@ export function ModalNoticia({ aberto, onFechar, titulo, tempo, imagem, children
 export function VisualizadorMemorias({ aberto, onFechar, titulo, imagem, naMemoria, onAlternarMemoria, onEnviarEmail, onBaixar, dispositivo = 'desktop' }: {
   aberto: boolean; onFechar: () => void; titulo: string; imagem?: string; naMemoria?: boolean; onAlternarMemoria?: () => void; onEnviarEmail?: () => void; onBaixar?: () => void; dispositivo?: 'mobile' | 'desktop'
 }) {
+  const g = dispositivo === 'desktop' // Figma Desktop: botões de 40px e texto de 14
+  const tam = g ? 'h-10 px-4 text-sm leading-5 gap-2' : 'h-8 px-3 text-xs leading-4 gap-1'
   const memoria = naMemoria
-    ? <button type="button" onClick={onAlternarMemoria} className="inline-flex h-8 items-center gap-1 rounded-full border border-white/70 px-3 text-xs leading-4 font-medium text-white"><IconFechar className="size-4" />Remover das memórias</button>
-    : <button type="button" onClick={onAlternarMemoria} className="inline-flex h-8 items-center gap-1 rounded-full bg-white px-3 text-xs leading-4 font-medium text-[var(--edu-p-600)]"><IconAdicionar className="size-4" />Adicionar às memórias</button>
-  const pilula = (rotulo: string, onClick?: () => void) => <button type="button" onClick={onClick} className="inline-flex h-8 items-center rounded-full bg-[var(--edu-p-600)] px-3 text-xs leading-4 font-medium text-white">{rotulo}</button>
+    ? <button type="button" onClick={onAlternarMemoria} className={cn('inline-flex items-center rounded-full border border-white/70 font-medium text-white', tam)}><IconFechar className={g ? 'size-5' : 'size-4'} />Remover das memórias</button>
+    : <button type="button" onClick={onAlternarMemoria} className={cn('inline-flex items-center rounded-full bg-white font-medium text-[var(--edu-p-600)]', tam)}><IconAdicionar className={g ? 'size-5' : 'size-4'} />Adicionar às memórias</button>
+  const pilula = (rotulo: string, onClick?: () => void) => <button type="button" onClick={onClick} className={cn('inline-flex items-center rounded-full bg-[var(--edu-p-600)] font-medium text-white', tam)}>{rotulo}</button>
   const folha = <div className="grid h-full place-items-center overflow-hidden bg-[repeating-conic-gradient(#EAEAEA_0%_25%,#FAFAFA_0%_50%)] [background-size:24px_24px]">{imagem && <img src={imagem} alt={titulo} className="max-h-full max-w-full object-contain" />}</div>
   const fechar = <button type="button" aria-label="Fechar" onClick={onFechar} className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[#444655]"><IconFechar className="size-4" /></button>
   return <Casca aberto={aberto} onFechar={onFechar} titulo={titulo} cheio={dispositivo === 'desktop'} className={dispositivo === 'mobile' ? 'h-[min(700px,calc(100%-32px))] max-w-[328px] overflow-hidden rounded-xl bg-[#808080]' : ''}>
@@ -58,8 +60,8 @@ export function VisualizadorMemorias({ aberto, onFechar, titulo, imagem, naMemor
       <div className="min-h-0 flex-1">{folha}</div>
       <div className="flex justify-center p-3 [&>button]:h-9 [&>button]:w-full [&>button]:justify-center">{memoria}</div>
     </div> : <div className="flex h-full flex-col bg-[#808080] text-white">
-      <div className="flex items-center gap-2 p-4"><span className="min-w-0 flex-1 pl-10 text-sm leading-5">{titulo}</span>{memoria}{pilula('Enviar por e-mail', onEnviarEmail)}{pilula('Baixar', onBaixar)}{fechar}</div>
-      <div className="mx-auto min-h-0 w-full max-w-[380px] flex-1 pb-6">{folha}</div>
+      <div className="flex items-center gap-2 px-6 py-6"><span className="min-w-0 flex-1 pl-14 text-[22px] leading-7">{titulo}</span>{memoria}{pilula('Enviar por e-mail', onEnviarEmail)}{pilula('Baixar', onBaixar)}{fechar}</div>
+      <div className="mx-auto min-h-0 w-full max-w-[562px] flex-1 pb-6">{folha}</div>
     </div>}
   </Casca>
 }
