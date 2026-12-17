@@ -148,10 +148,10 @@ export function CampoArquivosMultiplos({ rotulo, arquivos, onChange, max, limite
 }
 
 /** Campo cinza de texto livre com o rótulo pequeno em cima (homolog: Seu nome, Endereço, Bairro…). erro pinta o contorno e mostra a mensagem. */
-export function CampoTextoLivre({ rotulo, valor, onChange, erro, placeholder }: { rotulo: string; valor?: string; onChange?: (v: string) => void; erro?: string; placeholder?: string }) {
+export function CampoTextoLivre({ rotulo, valor, onChange, erro, placeholder, semMensagem }: { rotulo: string; valor?: string; onChange?: (v: string) => void; erro?: string; placeholder?: string; /** Só o contorno vermelho, sem o texto (campos estreitos como o Nº). */ semMensagem?: boolean }) {
   return <div className="flex flex-col gap-1"><label className={cn('flex flex-col rounded-lg bg-[#F2F4F6] px-3 py-1.5', erro && 'border border-[#D41F1F]')}><span className="text-[11px] leading-4 tracking-[0.4px] text-[#444655]">{rotulo}</span>
     <input value={valor ?? ''} placeholder={placeholder} onChange={(e) => onChange?.(e.target.value)} aria-label={rotulo} className="min-h-6 w-full min-w-0 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#8B8B97]" /></label>
-    {erro && <p role="alert" className="px-3 text-xs leading-4 tracking-[0.4px] text-[#444655]">{erro}</p>}</div>
+    {erro && !semMensagem && <p role="alert" className="px-3 text-xs leading-4 tracking-[0.4px] text-[#444655]">{erro}</p>}</div>
 }
 /** Desktop (homolog): cartão de um dado cadastral. Marcado, ganha a borda na cor do perfil e abre o corpo com os campos do dado; vários podem ficar abertos. */
 export function CartaoDadoCadastral({ rotulo, marcado, onChange, children }: { rotulo: string; marcado: boolean; onChange: (v: boolean) => void; children?: ReactNode }) {
