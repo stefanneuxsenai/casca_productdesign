@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { cn } from '@/lib/utils'
 import IconAvancar from '~icons/material-symbols/arrow-forward-ios-rounded'
@@ -8,6 +8,7 @@ import IconVer from '~icons/material-symbols/visibility-rounded'
 import IconSeta from '~icons/material-symbols/arrow-drop-down-rounded'
 import IconBaixar from '~icons/material-symbols/download-rounded'
 import { Ilustracao } from '../ilustracoes/ilustracao'
+import { ModoDesktop } from './modo-desktop'
 import { DocumentoAnexado } from './campos'
 import { FolhaModal } from './folha-modal'
 import IconPessoa from '~icons/material-symbols/person-rounded'
@@ -29,9 +30,9 @@ export function CabecalhoTela({ icone, titulo, descricao }: { icone: string; tit
   </header>
 }
 
-export function CartaoCursoPendencia({ situacao, esquema, curso, matricula, onClick }: { situacao: string; esquema: EsquemaEtiqueta; curso: string; matricula: string; onClick?: () => void }) {
-  return <button type="button" onClick={onClick} className="flex w-full flex-col rounded-xl bg-white px-4 py-3 text-left active:bg-[#F8FAFC]">
-    <span className="flex flex-col gap-1 pb-2"><Etiqueta esquema={esquema}>{situacao}</Etiqueta><span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{curso}</span></span>
+export function CartaoCursoPendencia({ situacao, esquema, curso, matricula, onClick, etiquetaAoLado }: { situacao: string; esquema: EsquemaEtiqueta; curso: string; matricula: string; onClick?: () => void; /** Desktop (Figma Pendente): a etiqueta fica à direita do curso; nas outras abas, acima dele. */ etiquetaAoLado?: boolean }) {
+  return <button type="button" onClick={onClick} className="flex w-full flex-col rounded-xl bg-white px-4 py-3 text-left hover:bg-[#F8FAFC] active:bg-[#F8FAFC]">
+    {etiquetaAoLado ? <span className="flex items-center justify-between gap-3 pb-2"><span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{curso}</span><Etiqueta esquema={esquema}>{situacao}</Etiqueta></span> : <span className="flex flex-col gap-1 pb-2"><Etiqueta esquema={esquema}>{situacao}</Etiqueta><span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{curso}</span></span>}
     <span className="flex gap-1 border-t border-[#E1E7F8] pt-2 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><span>Matrícula:</span><span>{matricula}</span></span>
   </button>
 }
@@ -44,10 +45,11 @@ export function CabecalhoCursoDoc({ curso, matricula, tipo }: { curso: string; m
   </div>
 }
 
-export function CartaoDocumento({ titulo, situacao, reprovacoes, onClick }: { titulo: string; situacao: string; /** Quantas vezes o documento foi reprovado (mostra o aviso). */ reprovacoes?: number; onClick?: () => void }) {
-  return <button type="button" onClick={onClick} className="flex w-full flex-col gap-2 rounded-lg border border-[#E1E7F8] bg-white px-4 py-2 text-left active:bg-[#F8FAFC]">
+export function CartaoDocumento({ titulo, situacao, reprovacoes, onClick, desktop }: { titulo: string; situacao: string; /** Quantas vezes o documento foi reprovado (mostra o aviso). */ reprovacoes?: number; onClick?: () => void; /** Desktop (Figma): título à esquerda e a situação ao lado da seta. */ desktop?: boolean }) {
+  return <button type="button" onClick={onClick} className="flex w-full flex-col gap-2 rounded-lg border border-[#E1E7F8] bg-white px-4 py-2 text-left hover:bg-[#F8FAFC] active:bg-[#F8FAFC]">
     <span className="flex w-full items-center gap-2">
-      <span className="flex min-w-0 flex-1 flex-col gap-1.5"><span className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">{titulo}</span><Etiqueta esquema={esquemaDocumento[situacao] ?? 'neutro'}>{situacao}</Etiqueta></span>
+      {desktop ? <><span className="min-w-0 flex-1 text-sm leading-5 tracking-[0.25px] text-[#15161F]">{titulo}</span><Etiqueta esquema={esquemaDocumento[situacao] ?? 'neutro'}>{situacao}</Etiqueta></>
+        : <span className="flex min-w-0 flex-1 flex-col gap-1.5"><span className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">{titulo}</span><Etiqueta esquema={esquemaDocumento[situacao] ?? 'neutro'}>{situacao}</Etiqueta></span>}
       <span aria-hidden className="grid size-[30px] shrink-0 place-items-center text-[var(--edu-p-600)]"><IconAvancar className="size-[18px]" /></span>
     </span>
     {!!reprovacoes && <span className="flex items-center gap-2 rounded-lg bg-[#FFEBEB] px-2 py-1 text-xs leading-4 tracking-[0.4px] text-[#15161F]">
@@ -63,6 +65,7 @@ export type EventoStatus = { id: string; titulo: string; quando: string; autor: 
  *  o detalhe do evento. */
 export function LinhaDoTempoStatus({ eventos, onVer }: { eventos: EventoStatus[]; onVer: (e: EventoStatus) => void }) {
   const [todos, setTodos] = useState(false)
+  const desktop = useContext(ModoDesktop)
   const lista = todos ? eventos : eventos.slice(0, 3)
   const mais = eventos.length > 3
   return <section className="flex flex-col gap-2 rounded-xl border border-[#E1E7F8] bg-white px-4 py-3">
@@ -75,7 +78,9 @@ export function LinhaDoTempoStatus({ eventos, onVer }: { eventos: EventoStatus[]
       <span aria-hidden className={cn('relative z-10 grid size-6 shrink-0 place-items-center rounded-full', e.tipo === 'reprovado' ? (e.atual ? 'border-2 border-[#D41F1F] bg-white' : 'bg-[#D41F1F] text-white') : 'bg-[#F86EAB] text-white')}>
         {e.tipo === 'reprovado' ? (e.atual ? <span className="size-2 rounded-full bg-[#D41F1F]" /> : <IconFechar className="size-4" />) : <IconCheck className="size-3" />}
       </span>
-      <span className="ml-1 flex min-w-0 flex-1 flex-col gap-1 text-xs leading-4 text-[#15161F]"><span className="font-medium tracking-[0.5px]">{e.titulo}</span><span className="tracking-[0.4px]">{e.quando} • {e.autor}</span></span>
+      {desktop
+        ? <span className="ml-1 flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 text-xs leading-4 text-[#15161F]"><span className="text-sm leading-5 font-medium tracking-[0.1px]">{e.titulo}</span><span className="tracking-[0.4px]">• {e.quando} • {e.autor}</span></span>
+        : <span className="ml-1 flex min-w-0 flex-1 flex-col gap-1 text-xs leading-4 text-[#15161F]"><span className="font-medium tracking-[0.5px]">{e.titulo}</span><span className="tracking-[0.4px]">{e.quando} • {e.autor}</span></span>}
       {e.detalhe && <button type="button" onClick={() => onVer(e)} aria-label={`Ver ${e.titulo}`} className="grid size-[30px] shrink-0 place-items-center rounded-full border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] active:bg-[#F2F4F6]"><IconVer className="size-[18px]" /></button>}
     </li>)}</ol>
   </section>
@@ -135,11 +140,12 @@ export function EscolherArquivos({ arquivos, onChange, desativado, maximo = 3 }:
 /** Modal - Alerta de reprovação (77516): Feedback_Negative, "Documento reprovado", justificativa e OK. */
 export function DialogoReprovacao({ aberto, onFechar, justificativa }: { aberto: boolean; onFechar: () => void; justificativa: string }) {
   const caixa = useRef<HTMLDivElement>(null)
+  const desktop = useContext(ModoDesktop)
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="dialogo-reprovacao"
-        className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 rounded-xl bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
+        className={cn('fixed top-1/2 left-1/2 z-50 flex max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 rounded-xl bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95', desktop ? 'w-[432px]' : 'w-[328px]')}>
         <Ilustracao nome="feedback-negativo" tamanho={72} />
         <DialogPrimitive.Title className="w-full text-center text-[22px] leading-7 !font-bold !text-[#15161F]">Documento reprovado</DialogPrimitive.Title>
         <div className="flex w-full flex-col gap-0.5 rounded-lg bg-[#F2F4F6] p-2 text-xs leading-4"><p className="tracking-[0.4px] text-[#444655]">Justificativa</p><p className="font-medium tracking-[0.5px] text-[#15161F]">{justificativa}</p></div>
