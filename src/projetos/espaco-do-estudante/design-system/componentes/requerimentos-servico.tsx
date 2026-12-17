@@ -113,9 +113,9 @@ export function CartaoMarcavel({ rotulo, marcado, onChange, className }: { rotul
 //   AlertaVermelho                  = faixa rosa com o ícone de erro (data fora do contrato).
 //   RodapeResumo                    = faixa cinza com os dados escolhidos, "+07" e "Ver mais".
 //   CampoArquivosMultiplos          = vários anexos (até N), com a lista e Remover.
-export function CampoData({ rotulo, valor, onChange, desabilitado, min, max }: { rotulo: string; valor?: string; onChange?: (v: string) => void; desabilitado?: boolean; min?: string; max?: string }) {
-  return <label className={cn('flex flex-col rounded-lg bg-[#F2F4F6] px-3 py-1.5', desabilitado && 'opacity-60')}><span className="text-[11px] leading-4 tracking-[0.4px] text-[#444655]">{rotulo}</span>
-    <input type="date" value={valor ?? ''} min={min} max={max} disabled={desabilitado} onChange={(e) => onChange?.(e.target.value)} aria-label={rotulo} className="min-h-6 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none disabled:text-[#444655]" /></label>
+export function CampoData({ rotulo, valor, onChange, desabilitado, min, max, erro }: { rotulo: string; valor?: string; onChange?: (v: string) => void; desabilitado?: boolean; min?: string; max?: string; /** Homolog: contorno vermelho e a mensagem embaixo (ex.: Campo obrigatório). */ erro?: string }) {
+  return <div className="flex flex-col gap-1"><label className={cn('flex flex-col rounded-lg bg-[#F2F4F6] px-3 py-1.5', desabilitado && 'opacity-60', erro && 'border border-[#D41F1F]')}><span className="text-[11px] leading-4 tracking-[0.4px] text-[#444655]">{rotulo}</span>
+    <input type="date" value={valor ?? ''} min={min} max={max} disabled={desabilitado} onChange={(e) => onChange?.(e.target.value)} aria-label={rotulo} className="min-h-6 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none disabled:text-[#444655]" /></label>{erro && <p role="alert" className="px-3 text-xs leading-4 tracking-[0.4px] text-[#444655]">{erro}</p>}</div>
 }
 export function CampoTextoFlutuante({ rotulo, valor, onChange, sufixo, desabilitado, placeholder }: { rotulo: string; valor?: string; onChange?: (v: string) => void; sufixo?: string; desabilitado?: boolean; placeholder?: string }) {
   return <label className={cn('flex flex-col rounded-lg bg-[#F2F4F6] px-3 py-1.5', desabilitado && 'opacity-60')}><span className="text-[11px] leading-4 tracking-[0.4px] text-[#444655]">{rotulo}</span>
@@ -144,5 +144,19 @@ export function CampoArquivosMultiplos({ rotulo, arquivos, onChange, max, limite
   return <div className="flex flex-col gap-2">
     {arquivos.length < max && <CampoArquivo rotulo={rotulo} limiteMb={limiteMb} onChange={(a) => { if (a) onChange([...arquivos, a]) }} />}
     {arquivos.map((a, i) => <p key={`${a.nome}${i}`} className="flex items-center justify-between gap-2 rounded-lg border border-[#E1E7F8] px-3 py-2 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><span className="truncate">{a.nome} ({a.tamanho})</span><button type="button" onClick={() => onChange(arquivos.filter((_, j) => j !== i))} className="shrink-0 font-medium text-[#D41F1F]">Remover</button></p>)}
+  </div>
+}
+
+/** Campo cinza de texto livre com o rótulo pequeno em cima (homolog: Seu nome, Endereço, Bairro…). erro pinta o contorno e mostra a mensagem. */
+export function CampoTextoLivre({ rotulo, valor, onChange, erro, placeholder }: { rotulo: string; valor?: string; onChange?: (v: string) => void; erro?: string; placeholder?: string }) {
+  return <div className="flex flex-col gap-1"><label className={cn('flex flex-col rounded-lg bg-[#F2F4F6] px-3 py-1.5', erro && 'border border-[#D41F1F]')}><span className="text-[11px] leading-4 tracking-[0.4px] text-[#444655]">{rotulo}</span>
+    <input value={valor ?? ''} placeholder={placeholder} onChange={(e) => onChange?.(e.target.value)} aria-label={rotulo} className="min-h-6 w-full min-w-0 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#8B8B97]" /></label>
+    {erro && <p role="alert" className="px-3 text-xs leading-4 tracking-[0.4px] text-[#444655]">{erro}</p>}</div>
+}
+/** Desktop (homolog): cartão de um dado cadastral. Marcado, ganha a borda na cor do perfil e abre o corpo com os campos do dado; vários podem ficar abertos. */
+export function CartaoDadoCadastral({ rotulo, marcado, onChange, children }: { rotulo: string; marcado: boolean; onChange: (v: boolean) => void; children?: ReactNode }) {
+  return <div className={cn('overflow-hidden rounded-lg border bg-white', marcado ? 'border-[var(--edu-p-600)]' : 'border-[#E1E7F8]')}>
+    <CartaoMarcavel rotulo={rotulo} marcado={marcado} onChange={onChange} className={cn('rounded-none border-0', marcado && 'border-b border-[#E1E7F8]')} />
+    {marcado && <div className="flex flex-col gap-4 p-4">{children}</div>}
   </div>
 }
