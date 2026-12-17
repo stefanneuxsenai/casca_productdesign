@@ -39,7 +39,7 @@ export function ChipPilulaFiltro({ rotulo, selecionado, onClick }: { rotulo: str
   return <button type="button" aria-pressed={!!selecionado} onClick={onClick}
     className={cn('inline-flex h-8 items-center justify-center rounded-full border border-[#E1E7F8] px-4 text-sm leading-5 font-medium text-[var(--edu-p-600)] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]', selecionado ? 'bg-[var(--edu-p-100)]' : 'bg-white hover:bg-[#F8FAFC]')}>{rotulo}</button>
 }
-export function FiltroDependente({ valor, opcoes, onChange }: { valor: string; opcoes: { id: string; rotulo: string }[]; onChange: (id: string) => void }) {
+export function FiltroDependente({ valor, opcoes, onChange, largo }: { valor: string; opcoes: { id: string; rotulo: string }[]; onChange: (id: string) => void; /** Homolog: campo de 262px com sublinhado, rótulo 16 regular e a seta à direita. */ largo?: boolean }) {
   const [aberto, setAberto] = useState(false)
   const raiz = useRef<HTMLDivElement>(null)
   const idMenu = useId()
@@ -54,15 +54,15 @@ export function FiltroDependente({ valor, opcoes, onChange }: { valor: string; o
   const atual = opcoes.find((o) => o.id === valor) ?? opcoes[0]
   return <div ref={raiz} className="relative">
     <button type="button" aria-haspopup="listbox" aria-expanded={aberto} aria-controls={idMenu} onClick={() => setAberto((a) => !a)}
-      className="flex items-center rounded-md py-1 text-sm leading-5 font-medium text-[#15161F] outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]">{atual.rotulo}<IconSeta className={cn('size-6 transition-transform', aberto && 'rotate-180')} aria-hidden /></button>
+      className={cn('flex items-center py-1 text-[#15161F] outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]', largo ? 'w-[262px] justify-between border-b border-[#757687] text-base leading-6' : 'rounded-md text-sm leading-5 font-medium')}>{atual.rotulo}<IconSeta className={cn('size-6 transition-transform', aberto && 'rotate-180')} aria-hidden /></button>
     {aberto && <ul id={idMenu} role="listbox" aria-label="Filtrar por dependente" className="absolute top-full left-0 z-20 mt-1 w-[220px] rounded bg-[#EDEFF1] py-2 shadow-[0_2px_6px_2px_rgba(0,0,0,0.15),0_1px_2px_rgba(0,0,0,0.3)]">
       {opcoes.map((o) => <li key={o.id} role="option" aria-selected={o.id === valor}><button type="button" onClick={() => { onChange(o.id); setAberto(false) }}
         className="flex h-10 w-full items-center justify-between px-4 text-left text-base leading-6 text-[#15161F] hover:bg-[#E1E3E5] focus-visible:bg-[#E1E3E5] focus-visible:outline-none">{o.rotulo}{o.id === valor && <IconCerto className="size-5 text-[var(--edu-p-600)]" aria-hidden />}</button></li>)}
     </ul>}
   </div>
 }
-export function TituloListaConversas({ titulo, numero }: { titulo: string; numero?: number }) {
-  return <div className="flex items-center gap-2 px-4 py-2 text-[#444655]"><h2 className="text-xs font-bold uppercase">{titulo}</h2>{numero !== undefined && <span className="text-xs leading-4">{numero}</span>}</div>
+export function TituloListaConversas({ titulo, numero, semRecuo }: { titulo: string; numero?: number; /** Alinhado à borda da lista (homolog), sem os 16px de recuo. */ semRecuo?: boolean }) {
+  return <div className={cn('flex items-center gap-2 py-2 text-[#444655]', semRecuo ? 'px-0' : 'px-4')}><h2 className="text-xs font-bold uppercase">{titulo}</h2>{numero !== undefined && <span className="text-xs leading-4">{numero}</span>}</div>
 }
 // EsqueletoListaConversas = carregamento da lista (avatar de 40px e duas linhas por conversa, bloco-base Skeleton em #DADBDD). ErroCarregar (Ooops Algo deu errado...) vem da Home.
 export function EsqueletoListaConversas({ linhas = 5 }: { linhas?: number }) {
@@ -71,7 +71,7 @@ export function EsqueletoListaConversas({ linhas = 5 }: { linhas?: number }) {
 export { ErroCarregar }
 export function AreaMensagensVazia({ tipo = 'sem-selecao', className }: { tipo?: 'sem-selecao' | 'sem-nao-lidas'; className?: string }) {
   return <div className={cn('flex flex-1 flex-col items-center justify-center gap-4 rounded-xl bg-white py-6', className)}>
-    <Ilustracao nome={tipo === 'sem-selecao' ? 'vazio-conversa' : 'vazio-mensagem'} tamanho={tipo === 'sem-selecao' ? 164 : 170} />
+    <Ilustracao nome="vazio-mensagem" tamanho={170} />
     <p className="text-base leading-6 text-[#8B8B97]">{tipo === 'sem-selecao' ? 'Nenhuma conversa selecionada' : 'Você ja leu todas as mensagens'}</p>
   </div>
 }

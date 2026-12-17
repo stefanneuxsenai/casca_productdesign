@@ -16,7 +16,7 @@ import { rotasEstudante } from '../rotas-estudante'
 import { TelaCheiaDesktop } from '../tela-cheia-desktop'
 import { definirDocenteAberto, docentePorId, docentes, editarMensagem, enviarMensagem, filhosDe, marcarLida, ocultarMensagem, reagirMensagem, useConversas, useMensagens } from './dados'
 // Mensagens do Responsável (Figma ↳ Responsável › Mensagens, seção 96950:108500, quadros Desktop 1440x960; app real: messages_screen_web.dart).
-// Desktop: painel de 396px com a busca, o filtro "Todos dependentes", os chips Todas / Não lidas, a lista de conversas e o botão "Nova conversa";
+// Desktop: painel de 500px (homolog; no Figma 396) com a busca, o filtro "Todos dependentes", os chips Todas / Não lidas, a lista de conversas e o botão "Nova conversa";
 // ao lado, o chat (ou "Nenhuma conversa selecionada"). "Nova conversa" troca o painel pela busca de docentes e abre o chat vazio do docente.
 // Ao buscar, o filtro some e aparece "Cancelar". Filtro Não lidas sem resultado: "Você ja leu todas as mensagens".
 // Estados de preview (seletor da casca): vazio, carregando, erro (lista e contatos: Ooops Algo deu errado… / Tente novamente) e erro-acoes (toasts do app:
@@ -83,7 +83,7 @@ function MensagensDesktop() {
   return <TelaCheiaDesktop className="flex flex-col overflow-hidden">
     <BarraTopoDesktop ativo="mensagens" responsavel />
     <div className="flex min-h-0 flex-1">
-      <aside aria-label="Conversas" className="flex w-[396px] shrink-0 flex-col bg-white px-4 pt-6 pb-6">
+      <aside aria-label="Conversas" className="flex w-[500px] shrink-0 flex-col bg-white px-4 pt-6 pb-6">
         {nova ? <>
           <div className="flex items-center gap-4"><button type="button" aria-label="Voltar para as conversas" onClick={voltarDaNova} className="grid size-8 place-items-center rounded-full border border-[#E1E7F8] text-[var(--edu-p-600)] outline-none hover:bg-[var(--edu-p-100)] focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]"><IconVoltar className="size-[18px]" aria-hidden /></button><h1 className="text-[22px] leading-7 font-bold text-[#15161F]">Nova conversa</h1></div>
           <div className="mt-6"><CampoBusca valor={busca} onChange={setBusca} placeholder="Buscar docente" /></div>
@@ -94,17 +94,17 @@ function MensagensDesktop() {
               : contatos.map((d) => <ItemContatoConversa key={d.id} nome={d.nome} filhos={filhosDe(d)} selecionado={aberto === d.id} onClick={() => trocarConversa(d.id)} />)}
           </div>
         </> : <>
-          <CampoBusca valor={busca} onChange={setBusca} placeholder="Buscar docente" />
+          <CampoBusca valor={busca} onChange={setBusca} placeholder="Buscar" />
           <div className="mt-6 min-h-0 flex-1 overflow-y-auto">
-            {!buscando && !carregando && !comErro && <div className="flex items-center justify-between px-4 py-2">
-              <FiltroDependente valor={filtroDep} opcoes={opcoesDependente} onChange={setFiltroDep} />
+            {!buscando && !carregando && !comErro && <div className="flex items-center justify-between gap-4 py-2">
+              <FiltroDependente largo valor={filtroDep} opcoes={opcoesDependente} onChange={setFiltroDep} />
               <div className="flex items-center gap-2"><ChipPilulaFiltro rotulo="Todas" selecionado={!soNaoLidas} onClick={() => setSoNaoLidas(false)} /><ChipPilulaFiltro rotulo="Não lidas" selecionado={soNaoLidas} onClick={() => setSoNaoLidas(true)} /></div>
             </div>}
             {carregando ? <EsqueletoListaConversas />
               : comErro ? <ErroCarregar className="py-10" onTentar={() => navigate(rotasEstudante.mensagens)} />
               : lista.length === 0
               ? <p className="px-4 py-4 text-center text-sm leading-5 text-[#444655]">{buscando ? 'Nenhuma conversa encontrada' : soNaoLidas ? 'Você ja leu todas as mensagens' : 'Nenhuma conversa ainda'}</p>
-              : <><TituloListaConversas titulo="Conversas" numero={lista.length} />
+              : <><TituloListaConversas titulo="Conversas" numero={lista.length} semRecuo />
                 {lista.map(({ c, d }) => <ItemMensagemPerfil key={c.id} desktop nome={d.nome} filhos={filhosDe(d)} hora={c.hora} naoLidas={c.naoLidas} selecionada={aberto === d.id} onClick={() => abrirConversa(d.id, c.id)} />)}</>}
           </div>
         </>}
