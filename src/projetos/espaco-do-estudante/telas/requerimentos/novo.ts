@@ -81,11 +81,11 @@ export const ucsRequerimento: UcRequerimento[] = [
 export type ArquivoRequerimento = { nome: string; tamanho: string }
 type Rascunho = {
   matriculaId?: string; tipoId?: string; email?: string; formato?: Formato; salvarEmail: boolean; aceite: boolean
-  campos: Record<string, string>; dados: string[]; documentos: string[]; anexosAac: ArquivoRequerimento[]; extras: string[]
+  campos: Record<string, string>; dados: string[]; documentos: string[]; anexosAac: ArquivoRequerimento[]; /** Anexos de cada dado cadastral (desktop da Alteração Cadastral). */ anexosDados: Record<string, ArquivoRequerimento[]>; extras: string[]
   responsavelId?: string; ucs: string[]; motivo?: string; historico?: ArquivoRequerimento; ementa?: ArquivoRequerimento; observacao: string; anexo?: ArquivoRequerimento
   criado?: Requerimento; criadoTipo?: TipoRequerimento; formatoCriado?: Formato; imediato?: boolean
 }
-const vazio = (): Rascunho => ({ salvarEmail: false, aceite: false, ucs: [], observacao: '', campos: {}, dados: [], documentos: [], anexosAac: [], extras: [] })
+const vazio = (): Rascunho => ({ salvarEmail: false, aceite: false, ucs: [], observacao: '', campos: {}, dados: [], documentos: [], anexosAac: [], anexosDados: {}, extras: [] })
 let rascunho: Rascunho = vazio()
 let emailsSalvos = ['talya.fernandes@gmail.com', 'talya.silva@gmail.com']
 const ouvintes = new Set<() => void>()
@@ -96,7 +96,7 @@ export const useEmailsSalvos = () => useSyncExternalStore((o) => { ouvintes.add(
 export function atualizarRascunho(p: Partial<Rascunho>) { rascunho = { ...rascunho, ...p }; emitir() }
 /** Escolher o tipo zera o formato e as informações do serviço; com um formato só, ele já vem marcado. */
 export function escolherTipo(t: TipoRequerimento) {
-  rascunho = { ...rascunho, tipoId: t.id, formato: undefined, responsavelId: undefined, ucs: [], motivo: undefined, historico: undefined, ementa: undefined, observacao: '', anexo: undefined, campos: {}, dados: [], documentos: [], anexosAac: [], extras: [] }
+  rascunho = { ...rascunho, tipoId: t.id, formato: undefined, responsavelId: undefined, ucs: [], motivo: undefined, historico: undefined, ementa: undefined, observacao: '', anexo: undefined, campos: {}, dados: [], documentos: [], anexosAac: [], anexosDados: {}, extras: [] }
   const efetivo = tipoDo(rascunho)
   if (efetivo?.formatos.length === 1) rascunho = { ...rascunho, formato: efetivo.formatos[0] }
   emitir()
@@ -169,7 +169,7 @@ export function concluirRascunho() {
   if (rascunho.salvarEmail) adicionarEmail(rascunho.email)
   const valor = valorDoServico(rascunho)
   const porPeriodo = [1, 2, 3].map((p) => ({ periodo: `Período ${p}`, ucs: ucsMarcadas(rascunho).filter((u) => u.periodo === p).map((u) => ({ nome: u.nome, horas: '300 horas' })) })).filter((x) => x.ucs.length > 0)
-  const anexos = [rascunho.historico && { ...rascunho.historico, nome: `Histórico escolar: ${rascunho.historico.nome}` }, rascunho.ementa && { ...rascunho.ementa, nome: `Ementa: ${rascunho.ementa.nome}` }, rascunho.anexo, ...rascunho.anexosAac].filter((x): x is ArquivoRequerimento => !!x)
+  const anexos = [rascunho.historico && { ...rascunho.historico, nome: `Histórico escolar: ${rascunho.historico.nome}` }, rascunho.ementa && { ...rascunho.ementa, nome: `Ementa: ${rascunho.ementa.nome}` }, rascunho.anexo, ...rascunho.anexosAac, ...Object.values(rascunho.anexosDados).flat()].filter((x): x is ArquivoRequerimento => !!x)
   const c = rascunho.campos
   const detalhes: [string, string][] = []
   if (rascunho.motivo) detalhes.push(['Motivo da desistência:', rascunho.motivo])

@@ -51,8 +51,11 @@ export default function DadosCadastraisRequerimento() {
   const [folha, setFolha] = useState(false)
   // Valores dos campos do desktop: ficam aqui até o Salvar (Voltar descarta); depois vão para o rascunho (campos "dc.<campo>")
   const [vals, setVals] = useState<Record<string, string>>(() => Object.fromEntries(Object.entries(r.campos).filter(([k]) => k.startsWith('dc.')).map(([k, v]) => [k.slice(3), v])))
-  const [anexos, setAnexos] = useState<Record<string, ArquivoRequerimento[]>>({})
-  const [filiacoes, setFiliacoes] = useState<Filiacao[]>([{ id: 1, parentesco: 'Pai', nome: '', desconhecido: false, fixa: true }, { id: 2, parentesco: 'Mãe', nome: '', desconhecido: false, fixa: true }])
+  const [anexos, setAnexos] = useState<Record<string, ArquivoRequerimento[]>>(r.anexosDados)
+  const [filiacoes, setFiliacoes] = useState<Filiacao[]>(() => {
+    try { const salvas = r.campos['dc.filiacoes']; if (salvas) return JSON.parse(salvas) as Filiacao[] } catch { /* sem filiações salvas: usa Pai e Mãe */ }
+    return [{ id: 1, parentesco: 'Pai', nome: '', desconhecido: false, fixa: true }, { id: 2, parentesco: 'Mãe', nome: '', desconhecido: false, fixa: true }]
+  })
   const valor = (k: string) => vals[k] ?? ''
   const definir = (k: string, v: string) => setVals((s) => ({ ...s, [k]: v }))
   const voltar = () => navegar(`${rotasEstudante.requerimentoInformacoes}?p=1`, 'sair')
@@ -61,8 +64,8 @@ export default function DadosCadastraisRequerimento() {
     setSel((s) => (v ? [...s, d] : s.filter((x) => x !== d)))
   }
   const salvar = () => {
-    atualizarRascunho({ dados: dadosCadastrais.filter((d) => sel.includes(d)), documentos: sel.includes('Documento') ? docs : [] })
-    if (!modoMobile) Object.entries(vals).forEach(([k, v]) => definirCampo(`dc.${k}`, v))
+    atualizarRascunho({ dados: dadosCadastrais.filter((d) => sel.includes(d)), documentos: sel.includes('Documento') ? docs : [], ...(modoMobile ? {} : { anexosDados: anexos }) })
+    if (!modoMobile) { Object.entries(vals).forEach(([k, v]) => definirCampo(`dc.${k}`, v)); definirCampo('dc.filiacoes', JSON.stringify(filiacoes)) }
     voltar()
   }
   const anexo = (d: string, extra?: { max?: number; limiteMb?: number; formatos?: readonly string[]; apoio?: ReactNode }) =>
@@ -73,6 +76,21 @@ export default function DadosCadastraisRequerimento() {
     <CampoSuspenso rotulo={rotulo} valor={valor(k) || undefined} placeholder={rotulo} rotuloFlutuante desabilitado={desabilitado}>
       {(fechar) => opcoes.map((o) => <OpcaoSuspensa key={o} rotulo={o} selecionada={valor(k) === o} onClick={() => { if (aoEscolher) aoEscolher(o); else definir(k, o); fechar() }} />)}
     </CampoSuspenso>
+  // Desktop: o Salvar só libera com todos os campos obrigatórios (e os anexos exigidos) dos cartões marcados
+  const f = (k: string) => !!valor(k)
+  const temAnexo = (d: string) => (anexos[d]?.length ?? 0) > 0
+  const validos: Record<string, () => boolean> = {
+    'Data de Nascimento': () => f('nascimento'),
+    'Nome e identificação': () => f('nome') && (valor('nomeSocial') !== '1' || f('nomeSocialTexto')) && (valor('identidade') !== '1' || (f('generoTexto') && f('orientacaoTexto'))) && temAnexo('Nome e identificação'),
+    'Endereço': () => ['tipoEndereco', 'tipoLogradouro', 'endereco', 'cep', 'numero', 'bairro', 'estado', 'cidade'].every(f),
+    'Telefone': () => f('tipoTelefone') && f('telefone'),
+    'E-mail': () => f('tipoEmail') && f('email'),
+    'Documento': () => docs.length > 0 && tiposDocumento.filter((t) => docs.includes(t)).every((t) => camposDocumento[t].every((c) => f(`doc.${c.k}`))) && temAnexo('Documento'),
+    'Filiação e naturalidade': () => filiacoes.every((x) => x.parentesco && (x.desconhecido || x.nome)) && f('nacionalidade') && f('provincia') && f('naturalidade') && temAnexo('Filiação e naturalidade'),
+    'Foto': () => temAnexo('Foto'),
+    'Outros': () => f('outros'),
+  }
+  const tudoValido = modoMobile || sel.every((d) => validos[d]?.() ?? true)
   const atualizarFiliacao = (id: number, p: Partial<Filiacao>) => setFiliacoes((s) => s.map((f) => (f.id === id ? { ...f, ...p } : f)))
   const corpo: Record<string, ReactNode> = {
     // Figma 96862:54116: Data de Nascimento só tem o campo; Nome e identificação revela os campos ao marcar as caixas
@@ -159,7 +177,7 @@ export default function DadosCadastraisRequerimento() {
   const contador = <span className={`rounded-full px-2 py-0.5 text-xs leading-4 font-medium ${sel.length ? 'bg-[var(--edu-p-600)] text-white' : 'bg-[#E1E7F8] text-[#444655]'}`}>{sel.length}/{dadosCadastrais.length}</span>
   return <>
     <EtapaRequerimento conteudoClassName="bg-white"
-      rodape={<div className="bg-white px-2.5 py-2"><button type="button" disabled={sel.length === 0} onClick={salvar} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90 disabled:bg-[#E1E7F8] disabled:text-[#8B8B97]">Salvar</button></div>}>
+      rodape={<div className="bg-white px-2.5 py-2"><button type="button" disabled={sel.length === 0 || !tudoValido} onClick={salvar} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90 disabled:bg-[#E1E7F8] disabled:text-[#8B8B97]">Salvar</button></div>}>
       {modoMobile
         ? <>
           <BarraTopoApp titulo="Dados Cadastrais" cor="branca" onVoltar={voltar} />
