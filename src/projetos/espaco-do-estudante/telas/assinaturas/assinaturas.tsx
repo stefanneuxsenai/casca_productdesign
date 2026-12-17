@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
+import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { AbasPilula } from '../../design-system/componentes/abas'
@@ -32,11 +33,11 @@ export default function AssinaturaDocumentos() {
   const local = useLocation()
   const [confirmacao, setConfirmacao] = useState(!!(local.state as { assinado?: boolean } | null)?.assinado)
   const fecharConfirmacao = () => { setConfirmacao(false); navigate(`${local.pathname}${local.search}`, { replace: true, state: null }) }
-  const abas_ = <AbasPilula rotulo="Situação dos documentos" valor={aba} onChange={(id) => setAba(id as Aba)} abas={[{ id: 'aguardando', rotulo: 'Aguardando' }, { id: 'assinado', rotulo: 'Assinado' }]} />
+  const abas_ = <AbasPilula rotulo="Situação dos documentos" valor={aba} onChange={(id) => setAba(id as Aba)} abas={[{ id: 'aguardando', rotulo: 'Aguardando' }, { id: 'assinado', rotulo: modoMobile ? 'Assinado' : 'Assinados' }]} />
   const cartoes = lista.length
     ? <div className="flex flex-col gap-6">{lista.map((d) => <CartaoDocumentoAssinatura key={d.id} documento={d}
         onClick={d.assinadoEm ? undefined : () => navegar(`${rotasEstudante.assinaturasDocumento}?doc=${d.id}`, 'entrar')} />)}</div>
-    : <VazioAssinatura />
+    : modoMobile ? <VazioAssinatura /> : <div className="flex flex-col items-center gap-4 p-8"><Ilustracao nome="vazio-arquivo" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum documento encontrado.</p></div>
   // Desktop (app: signing_screen em 692, filtro embaixo do título): o termo abre na gaveta de 600 sobre esta lista (AssinaturaDocumento)
   if (!modoMobile) return <PaginaDesktop ativo="assinaturas" titulo="Assinatura de documentos" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
     <FaixaContexto />

@@ -41,7 +41,7 @@ export default function PesquisasFeedback() {
   </>
   // Desktop (app: survey_screen com SenaiTopAppBar web): título e subtítulo, lista em 692; responder abre na gaveta de 570 (./responder.tsx)
   if (!modoMobile) return <PaginaDesktop ativo="pesquisas" titulo="Pesquisas e Feedback" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
-    <p className="-mt-2 text-sm leading-5 tracking-[0.25px] text-[#444655]">Ajude a melhorar a qualidade dos nossos cursos e serviços através de pesquisas.</p>
+    <p className="mt-1 mb-2 text-base leading-6 tracking-[0.5px] text-[#15161F]">Ajude a melhorar a qualidade dos nossos cursos e serviços através de pesquisas.</p>
     <FaixaContexto />
     <div className="flex flex-col gap-6">{corpo}</div>
   </PaginaDesktop>

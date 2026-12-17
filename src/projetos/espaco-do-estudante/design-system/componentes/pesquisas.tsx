@@ -1,3 +1,4 @@
+import { modoMobile } from '@/hooks/use-mobile'
 import { useRef, useState, type ReactNode } from 'react'
 import { Popover } from '@base-ui/react/popover'
 import IconSeta from '~icons/material-symbols/arrow-drop-down-rounded'
@@ -36,7 +37,7 @@ export function CartaoPesquisa({ titulo, periodo, situacao, respostas, onClick, 
         <span className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">{titulo}</span>
         <span className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{periodo}</span>
       </span>
-      <Etiqueta esquema={esquemaSituacao[situacao]} tamanho="md">{situacao}</Etiqueta>
+      {situacao === 'Concluído' && !modoMobile ? <span className="text-xs leading-4 tracking-[0.4px] text-[#27862C]">Concluído</span> : <Etiqueta esquema={esquemaSituacao[situacao]} tamanho="md">{situacao}</Etiqueta>}
     </button>
     {!!respostas && <div className="px-4 pt-1 pb-3">
       <button type="button" onClick={onRespostas ?? onClick} className="flex h-8 w-full items-center justify-between rounded-lg border border-[#E1E7F8] px-2 text-left active:bg-[#F8FAFC]">
@@ -61,9 +62,9 @@ export function SeletorMatricula({ opcoes, valor, onChange }: { opcoes: OpcaoMat
   const [aberto, setAberto] = useState(false)
   const lista = useRef<HTMLDivElement>(null)
   const atual = opcoes.find((o) => o.id === valor)
-  const rotulo = !atual || !atual.numero ? 'Todas matrículas' : atual.curso
+  const rotulo = !atual || !atual.numero ? (modoMobile ? 'Todas matrículas' : 'Todas as matrículas') : atual.curso
   return <Popover.Root open={aberto} onOpenChange={setAberto}>
-    <Popover.Trigger className="flex w-fit max-w-full items-center rounded text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] leading-5 font-medium tracking-[0.1px] text-[#444655]">
+    <Popover.Trigger className={cn('flex w-fit max-w-full items-center rounded outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] text-[#444655]', modoMobile ? 'text-sm leading-5 font-medium tracking-[0.1px]' : 'mb-4 text-base leading-6 tracking-[0.5px]')}>
       <span className="truncate">{rotulo}</span><IconSeta className="size-6 shrink-0" aria-hidden />
     </Popover.Trigger>
     <Popover.Portal>
