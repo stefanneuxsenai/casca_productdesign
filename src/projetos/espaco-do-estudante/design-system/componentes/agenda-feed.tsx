@@ -57,7 +57,7 @@ export function AnexoPublicacao({ nome, tamanho, onBaixar }: { nome: string; tam
   </span>
 }
 export function PublicacaoAgenda({ autor, cargo, foto, privacidade, hora, fixada, texto, limiteTexto = 110, corDestaque = '#27862C', midia, onMidia, video, anexo, onBaixarAnexo, detalhes, acao, feita, recuado = true,
-  curtidas, curtido, util, comentarios, onCurtir, onUtil, onComentar, onCompartilhar, opcoesMais, onOpcaoMais, semInteracoes, categoria, dataHora, className }: {
+  curtidas, curtido, util, comentarios, onCurtir, onUtil, onComentar, onCompartilhar, opcoesMais, onOpcaoMais, semInteracoes, categoria, dataHora, desktop, className }: {
   autor: string
   cargo?: string
   foto?: string
@@ -98,6 +98,8 @@ export function PublicacaoAgenda({ autor, cargo, foto, privacidade, hora, fixada
   /** Cabeçalho por categoria (resultados da busca): círculo e rótulo da categoria, privacidade e Autor • cargo • data, sem a hora à direita. */
   categoria?: CategoriaPublicacao
   dataHora?: string
+  /** Desktop (Figma): reações espalhadas pela largura toda. */
+  desktop?: boolean
   className?: string
 }) {
   const [aberto, setAberto] = useState(false)
@@ -124,7 +126,7 @@ export function PublicacaoAgenda({ autor, cargo, foto, privacidade, hora, fixada
       {detalhes && <div className="flex w-full flex-col">{detalhes.map((d) => <LinhaDetalhePost key={d.identificador} {...d} aoFim />)}</div>}
       {acao && !feita && <Button variant="outline" size="sm" onClick={acao.onClick} className="w-full gap-1 border-[#E1E7F8]" style={{ color: corDestaque }}><IconFeito className="size-4" aria-hidden />{acao.rotulo}</Button>}
       {feita && <AvisoTarefaFeita />}
-      {!semInteracoes && <GrupoInteracaoPost onMais={opcoesMais ? () => setMenuAberto((v) => !v) : undefined} menu={menuAberto && opcoesMais && <>
+      {!semInteracoes && <GrupoInteracaoPost espalhado={desktop} onMais={opcoesMais ? () => setMenuAberto((v) => !v) : undefined} menu={menuAberto && opcoesMais && <>
         <button type="button" aria-label="Fechar menu" className="fixed inset-0 z-10 cursor-default" onClick={() => setMenuAberto(false)} />
         <MenuSuspenso rotulo="Opções da publicação" className="absolute top-full right-0 z-20 mt-1 w-[200px]" opcoes={opcoesMais} onEscolher={(id) => { setMenuAberto(false); onOpcaoMais?.(id) }} /></>}>
         <BotaoReacaoPost tipo="curtida" contagem={curtidas} ativo={curtido} onClick={onCurtir} />

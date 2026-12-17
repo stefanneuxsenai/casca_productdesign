@@ -94,7 +94,7 @@ export default function AgendaDigital() {
   const corDestaque = busca ? 'var(--edu-pal-aqua-800)' : sessao === 'avisos' ? 'var(--edu-pal-aqua-700)' : cor
   const publicacao = (p: Alvo, extra?: Partial<ComponentProps<typeof PublicacaoAgenda>>) => {
     const e = estados[chave(p)] ?? {}
-    return <PublicacaoAgenda {...autorAgenda} privacidade={p.privacidade} hora={p.hora} fixada={p.fixada} texto={p.texto} recuado={busca || sessao !== 'avisos'} corDestaque={categoriasAgenda[p.sessao].cor}
+    return <PublicacaoAgenda {...autorAgenda} {...(modoMobile ? {} : { cargo: 'Docente', desktop: true })} privacidade={p.privacidade} hora={p.hora} fixada={p.fixada} texto={p.texto} recuado={busca || sessao !== 'avisos' || !modoMobile} corDestaque={categoriasAgenda[p.sessao].cor}
       midia={p.imagem} onMidia={p.imagem && !p.video ? () => setImagemAberta(p) : undefined} video={p.video} anexo={p.anexo} onBaixarAnexo={() => setBaixando(true)} detalhes={p.detalhes?.map((d) => ({ identificador: d.rotulo, texto: d.valor, icone: iconesDetalheAgenda[d.tipo] }))}
       acao={p.tarefa ? { rotulo: 'Marcar como feito', onClick: () => alterarPublicacao(chave(p), (a) => ({ ...a, feita: true })) } : undefined}
       feita={p.tarefa && (e.feita || p.dia !== '' && !p.nova)}
@@ -197,11 +197,11 @@ export default function AgendaDigital() {
   // Desktop (app: digital_agenda_screen com isLg): página "Agenda digital"; no topo o CabecalhoAgendaDesktop (sessão e dependente),
   // as abas e o feed num cartão branco em 692; comentários em gaveta de 692 e compartilhar/reportar em diálogo (ModoDesktop).
   // Busca (?busca=1): página "Buscar publicações" com os filtros e os resultados
-  if (!modoMobile) return <PaginaDesktop ativo="agendaDigital" titulo={busca ? 'Buscar publicações' : 'Agenda digital'} onVoltar={busca ? fecharBusca : sair}
-    acoes={busca ? undefined : <div className="flex items-center gap-3"><BotaoTituloAgenda rotulo="Memórias" icone={IconMemorias} selo={memoriasNovas} onClick={abrirMemorias} /><BotaoTituloAgenda rotulo="Buscar publicações" icone={IconBusca} onClick={abrirBusca} /></div>}>
+  if (!modoMobile) return <PaginaDesktop ativo="agendaDigital" titulo={busca ? 'Buscar publicações' : 'Agenda Digital'} largura={608} fundo="bg-white" onVoltar={busca ? fecharBusca : sair}
+    acoes={busca ? undefined : <div className="flex items-center gap-3"><BotaoTituloAgenda rotulo="Memórias" icone={IconMemorias} selo={memoriasNovas} onClick={abrirMemorias} /><BotaoTituloAgenda rotulo="Buscar Publicações" icone={IconBusca} onClick={abrirBusca} /></div>}>
     {busca
       ? <>
-          {buscando ? <PilulaBuscando /> : <div className="rounded-2xl bg-white p-4">{cartaoFiltros}</div>}
+          {buscando ? <PilulaBuscando /> : <div className="rounded-2xl border border-[#E1E7F8] bg-white p-4">{cartaoFiltros}</div>}
           {buscando ? <CarregandoBusca /> : <div className="overflow-hidden rounded-2xl bg-white">
             {resultados.length === 0
               ? <div className="flex min-h-[260px] flex-col items-center justify-center gap-4 p-4"><Ilustracao nome="vazio-busca" tamanho={106} /><p className="text-sm leading-5 text-[#8B8B97]">Nenhuma publicação encontrada</p></div>
@@ -214,9 +214,9 @@ export default function AgendaDigital() {
             <CabecalhoAgendaDesktop sessao={sessao} nome={dependente.nome} dependente={dependente.foto} onDependente={() => setMenuAberto((v) => !v)} onSessao={(id) => setParams({ sessao: id }, { replace: true })} className="rounded-xl" />
             {menuDependentes}
           </div>
-          {abas && aba && !vazio && <AbasAgenda abas={abas.map((a) => ({ ...a, aviso: temNova(a.id) }))} valor={aba} preencher rotulo="Abas da sessão" className="rounded-full bg-white"
+          {abas && aba && !vazio && <AbasAgenda abas={abas.map((a) => ({ ...a, aviso: temNova(a.id) }))} valor={aba} preencher rotulo="Abas da sessão" className="rounded-full bg-[#F2F4F6]"
             onChange={(id) => setAba((atual) => ({ ...atual, [sessao]: id }))} />}
-          <div className="overflow-hidden rounded-2xl bg-white">{feed}</div>
+          <div className="overflow-hidden">{feed}</div>
         </>}
     {sobreposicoes}
   </PaginaDesktop>

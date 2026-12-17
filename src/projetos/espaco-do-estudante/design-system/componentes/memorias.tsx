@@ -44,7 +44,7 @@ export function FiltroMesMemorias({ valor, opcoes, onChange }: { valor: string; 
 export function BotaoTituloAgenda({ rotulo, icone: Icone, selo, onClick }: { rotulo: string; icone: ComponentType<SVGProps<SVGSVGElement>>; selo?: boolean; onClick?: () => void }) {
   return <button type="button" onClick={onClick} className="relative inline-flex h-10 items-center gap-2 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)] active:opacity-90">
     <Icone className="size-5" aria-hidden />{rotulo}
-    {selo && <span role="status" aria-label="Novidades" className="absolute top-1 right-1 size-2 rounded-full bg-[#D41F1F]" />}
+    {selo && <span role="status" aria-label="Novidades" className="absolute -top-2 -right-1.5 rounded bg-[#D41F1F] px-1.5 text-[10px] leading-4 font-bold text-white">Novo</span>}
   </button>
 }
 export { IconMemorias }

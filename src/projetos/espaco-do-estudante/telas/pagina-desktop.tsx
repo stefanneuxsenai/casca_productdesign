@@ -90,7 +90,7 @@ export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = true, c
    *  Desligado nas telas que vieram do Figma Desktop (Avaliação por competência). */
   comportamentoApp?: boolean
   /** Largura da coluna: 692 (maxContentWidth do app) ou 900 (Quadro de horários). */
-  largura?: 660 | 692 | 900
+  largura?: 608 | 660 | 692 | 900
   /** Telas sem texto de descrição abaixo do título (só filtros/abas): o homolog sobe o título para y=100 (com descrição fica em 119). */
   semDescricao?: boolean
   /** Cor de fundo da página no lugar do cinza padrão (ex.: 'bg-white', como a lista de Memórias do Figma). */
@@ -100,7 +100,7 @@ export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = true, c
 }) {
   return <ModoDesktop.Provider value={comportamentoApp}><TelaCheiaDesktop className={cn('flex flex-col', fundo)}>
     <BarraTopoDesktop ativo={ativo} />
-    <main className={cn('mx-auto flex max-w-full flex-1 flex-col gap-4 pb-12', semDescricao ? 'pt-[13px]' : 'pt-8', largura === 900 ? 'w-[900px]' : largura === 660 ? 'w-[660px]' : 'w-[692px]', className)}>
+    <main className={cn('mx-auto flex max-w-full flex-1 flex-col gap-4 pb-12', semDescricao ? 'pt-[13px]' : 'pt-8', largura === 900 ? 'w-[900px]' : largura === 660 ? 'w-[660px]' : largura === 608 ? 'w-[608px]' : 'w-[692px]', className)}>
       <CabecalhoDesktop titulo={titulo} onVoltar={onVoltar} acoes={acoes} />
       {children}
     </main>

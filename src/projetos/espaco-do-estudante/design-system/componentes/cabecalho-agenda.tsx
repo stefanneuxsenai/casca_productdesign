@@ -52,16 +52,20 @@ export function CabecalhoAgenda({ sessao, titulo, dependente, onDependente, onSe
   </header>
 }
 /** `onDependente`: o avatar e o nome viram botão (troca de dependente, change_dependents_menu web). */
+/** Nome curto do Figma Desktop ("Valentina S."): primeiro nome e a inicial do segundo. */
+const nomeCurto = (nome: string) => { const [a, b] = nome.trim().split(/\s+/); return b ? `${a} ${b[0].toUpperCase()}.` : a }
+/** `onDependente`: o avatar e o nome viram botão (troca de dependente, change_dependents_menu web). Figma Desktop: barra de 64px com o dependente
+ *  (avatar com a seta de troca e o nome curto) e as 8 sessões em ordem, a ativa numa pílula com o nome. */
 export function CabecalhoAgendaDesktop({ sessao, nome = 'Nome do...', dependente, onSessao, onDependente, className }: { sessao: CategoriaAgenda; nome?: string; dependente?: string; onSessao?: (id: CategoriaAgenda) => void; onDependente?: () => void; className?: string }) {
-  return <header className={cn('flex h-[52px] items-center gap-4 rounded-lg px-3 text-white', className)} style={{ background: categoriasAgenda[sessao].cor }}>
+  return <header className={cn('flex h-16 items-center gap-3 rounded-xl px-3 text-white', className)} style={{ background: categoriasAgenda[sessao].cor }}>
     {onDependente
-      ? <button type="button" onClick={onDependente} aria-label={`Trocar dependente: ${nome}`} className="flex items-center gap-2 rounded-full pr-2 text-xs leading-4 whitespace-nowrap hover:bg-white/15"><AvatarEdu tamanho="sm" tipo={dependente ? 'imagem' : 'usuario'} src={dependente} />{nome}</button>
-      : <span className="flex items-center gap-2 text-xs leading-4 whitespace-nowrap"><AvatarEdu tamanho="sm" tipo={dependente ? 'imagem' : 'usuario'} src={dependente} />{nome}</span>}
-    <span className="mx-auto inline-flex h-8 items-center gap-2 rounded-full whitespace-nowrap bg-white px-3 text-xs leading-4 font-medium" style={{ color: categoriasAgenda[sessao].cor }}><IconeAgenda categoria={sessao} tamanho="xs" />{tituloSessao(sessao)}</span>
-    <div className="flex items-center gap-3">{sessoesAgenda.filter((s) => s.id !== sessao).map((s) => <IconeSessao key={s.id} sessao={s.id} ativo={false} onClick={onSessao ? () => onSessao(s.id) : undefined} />)}</div>
+      ? <span className="flex items-center gap-1 text-sm leading-5 font-bold whitespace-nowrap"><TrocarDependente src={dependente} onClick={onDependente} rotulo={`Trocar dependente: ${nome}`} />{nomeCurto(nome)}</span>
+      : <span className="flex items-center gap-2 text-sm leading-5 font-bold whitespace-nowrap"><AvatarEdu tamanho="md" tipo={dependente ? 'imagem' : 'usuario'} src={dependente} />{nomeCurto(nome)}</span>}
+    <div className="flex flex-1 items-center justify-between gap-1">{sessoesAgenda.map((s) => s.id === sessao
+      ? <span key={s.id} aria-current="page" className="inline-flex h-10 items-center gap-2 rounded-full whitespace-nowrap bg-white px-4 text-sm leading-5 font-medium" style={{ color: categoriasAgenda[sessao].cor }}><IconeAgenda categoria={sessao} tamanho="xs" />{tituloSessao(sessao)}</span>
+      : <IconeSessao key={s.id} sessao={s.id} ativo={false} onClick={onSessao ? () => onSessao(s.id) : undefined} />)}</div>
   </header>
-}
-export function PulsoAviso({ cor = '#D41F1F', tamanho = 12, rotulo = 'Novidade' }: { cor?: string; tamanho?: number; rotulo?: string }) {
+}export function PulsoAviso({ cor = '#D41F1F', tamanho = 12, rotulo = 'Novidade' }: { cor?: string; tamanho?: number; rotulo?: string }) {
   return <span role="status" aria-label={rotulo} className="relative inline-flex" style={{ width: tamanho, height: tamanho }}>
     <span className="absolute inset-0 animate-ping rounded-full opacity-60" style={{ background: cor }} /><span className="relative size-full rounded-full" style={{ background: cor }} />
   </span>
