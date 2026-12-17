@@ -387,3 +387,5 @@
 /* Linha recém-inserida/alterada (DataTable destacarId): fundo azul claro, barra na lateral e pulso */
 @keyframes linha-nova { 0%, 100% { background-color: #E1E7F8; } 50% { background-color: #C0C6FE; } }
 /* Modo Mobile da casca: src/mobile.css (carregado depois do Design System do projeto, para valer por cima dele). */
+/* Gavetas e diálogos do Espaço do Estudante: o scroll lock do Base UI põe "scrollbar-gutter: stable" e "overflow: hidden scroll" no <html> (surge uma barra de rolagem vazia), mas a rolagem das telas desktop fica no contêiner fixo (TelaCheiaDesktop). Sem isto sobra uma faixa de ~15px à direita da gaveta. */
+html.ds-educaui[style*="scrollbar-gutter"] { scrollbar-gutter: auto !important; overflow: hidden !important; }

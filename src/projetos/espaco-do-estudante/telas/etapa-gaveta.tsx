@@ -32,7 +32,8 @@ function EtapaNaGaveta({ fundo, voltarPara, jaAberta, titulo, fecharFora = false
       <ModoDesktop.Provider value>
         <GavetaFolhas.Provider value={painel}>
           <div ref={setPainel} data-component="tela-mobile" className="relative flex h-full flex-col overflow-hidden border-l-2 border-[#E1E7F8] bg-white">
-            <div className={cn('min-h-0 flex-1 overflow-y-auto', conteudoClassName)}>{children}</div>
+            {/* Sem barra de rolagem nativa: o app (Flutter) não a desenha na gaveta, e ela tirava 15px de largura e descentralizava o conteúdo */}
+            <div className={cn('min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', conteudoClassName)}>{children}</div>
             {rodape && <div className="shrink-0">{rodape}</div>}
             {/* App (rematricula_screen com isXl, HeaderModalSheetWidget): fechar no canto da gaveta */}
             {!semFechar && <button type="button" aria-label="Fechar" onClick={fechar} className={cn('absolute z-20 grid place-items-center rounded-full text-[#444655] hover:bg-[#15161F]/[0.08]', abaixoDaBarra ? 'top-[11px] right-4 size-[30px] bg-[#F2F4F6]' : fecharCinza ? 'top-3 right-6 size-[30px] bg-[#F2F4F6]' : 'top-2 right-2 size-10')}><IconFechar className={abaixoDaBarra || fecharCinza ? 'size-[18px]' : 'size-6'} aria-hidden /></button>}
