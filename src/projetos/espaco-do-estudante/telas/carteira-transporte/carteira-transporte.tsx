@@ -32,7 +32,7 @@ export default function CarteiraTransporte() {
   const [removido, setRemovido] = useState(false)
   const desktop = !modoMobile
   const conteudo = status === 'vazio'
-    ? <div className="flex flex-col items-center gap-4 p-8"><Ilustracao nome="vazio-carteira" tamanho={106} /><p className="text-center text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhuma empresa de transporte disponível</p></div>
+    ? <div className="flex flex-col items-center gap-4 p-8"><Ilustracao nome={desktop ? 'vazio-certificado' : 'vazio-carteira'} tamanho={106} /><p className="text-center text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">{desktop ? 'Nenhum dado de transporte encontrado.' : 'Nenhuma empresa de transporte disponível'}</p></div>
     : <section className={desktop ? 'flex flex-col gap-3' : 'flex flex-col gap-3 px-4'}>
         <h2 className="text-sm leading-5 !font-bold tracking-[0.1px] !text-[#15161F]">{curso}</h2>
         <CartaoEmpresaTransporte desktop={desktop} empresa={{ nome: empresa, compartilhado: atual.compartilhado }}
@@ -50,7 +50,7 @@ export default function CarteiraTransporte() {
   // Desktop (app: public_transport_card_screen em 692): sem o ícone grande, introdução à esquerda; histórico em diálogo; o termo
   // abre na gaveta de 600 sobre esta página (CarteiraTermo)
   if (desktop) return <PaginaDesktop ativo="carteira" titulo="Carteira de transporte público" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
-    <p className="-mt-2 text-sm leading-5 tracking-[0.25px] text-[#444655]">Disponibilize suas informações com a empresa de transporte listada para ter acesso a carteira de transporte público</p>
+    {status !== 'vazio' && <p className="-mt-2 text-sm leading-5 tracking-[0.25px] text-[#444655]">Disponibilize suas informações com a empresa de transporte listada para ter acesso a carteira de transporte público</p>}
     <FaixaContexto />
     {conteudo}
     {sobreposicoes}
