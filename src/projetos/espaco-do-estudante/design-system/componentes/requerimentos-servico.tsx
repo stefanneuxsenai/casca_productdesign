@@ -66,13 +66,14 @@ export function CampoObservacao({ valor, onChange, obrigatoria }: { valor: strin
   return <div className="flex flex-col gap-1"><textarea value={valor} maxLength={300} onChange={(e) => onChange(e.target.value)} onBlur={() => setTocou(true)} aria-invalid={curta} placeholder="Digite aqui..." aria-label="Observação" className="h-[180px] w-full resize-none rounded-lg bg-[#F2F4F6] px-3 py-2 text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#8B8B97]" />
     <div className="flex justify-between gap-3 text-xs leading-4 tracking-[0.4px]"><span role={curta ? 'alert' : undefined} className={curta ? 'text-[#D41F1F]' : 'text-[#8B8B97]'}>{curta ? valor.trim() ? `A observação deve conter no mínimo ${observacaoMinimo} caracteres` : 'Campo obrigatório' : obrigatoria ? `Mínimo de ${observacaoMinimo} caracteres` : ''}</span><span className="text-[#8B8B97]">{valor.length}/300</span></div></div>
 }
-export function CampoArquivo({ rotulo, arquivo, onChange, limiteMb = 2 }: { rotulo: string; arquivo?: { nome: string; tamanho: string }; onChange: (a?: { nome: string; tamanho: string }) => void; limiteMb?: number }) {
+export function CampoArquivo({ rotulo, arquivo, onChange, limiteMb = 2, formatos, apoio }: { rotulo: string; arquivo?: { nome: string; tamanho: string }; onChange: (a?: { nome: string; tamanho: string }) => void; limiteMb?: number; /** Formatos aceitos (padrão: formatosAnexo). */ formatos?: readonly string[]; /** Texto de apoio no lugar do padrão (ex.: regras da foto). */ apoio?: ReactNode }) {
+  const fmts = formatos ?? formatosAnexo
   const [erro, setErro] = useState<string>()
   const escolher = (f?: File | null) => {
     if (!f) return
     const ext = f.name.split('.').pop()?.toLowerCase() ?? ''
     // App (anexo_field_widget): mensagens de erro do anexo
-    if (!formatosAnexo.includes(ext)) { setErro('Não foi possível carregar o arquivo. Tente novamente.'); return }
+    if (!fmts.includes(ext)) { setErro('Não foi possível carregar o arquivo. Tente novamente.'); return }
     if (f.size > limiteMb * 1024 * 1024) { setErro(`O arquivo excede o tamanho máximo de ${limiteMb} MB.`); return }
     setErro(undefined)
     onChange({ nome: f.name, tamanho: f.size >= 1024 * 1024 ? `${(f.size / 1024 / 1024).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(f.size / 1024))} KB` })
@@ -80,11 +81,11 @@ export function CampoArquivo({ rotulo, arquivo, onChange, limiteMb = 2 }: { rotu
   return <div className="flex flex-col items-center gap-3 rounded-xl border border-[#E1E7F8] bg-white p-4">
     <label className="flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]">
       <IconBaixarArquivo className="size-5" aria-hidden />Escolher arquivo
-      <input type="file" aria-label={rotulo} accept={formatosAnexo.map((f) => `.${f}`).join(',')} className="sr-only" onChange={(e) => { escolher(e.target.files?.[0]); e.target.value = '' }} />
+      <input type="file" aria-label={rotulo} accept={fmts.map((f) => `.${f}`).join(',')} className="sr-only" onChange={(e) => { escolher(e.target.files?.[0]); e.target.value = '' }} />
     </label>
     {arquivo && <p className="flex w-full items-center justify-between gap-2 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><span className="truncate">{arquivo.nome} ({arquivo.tamanho})</span><button type="button" onClick={() => onChange(undefined)} className="shrink-0 font-medium text-[#D41F1F]">Remover</button></p>}
     {erro && <p role="alert" className="w-full text-xs leading-4 tracking-[0.4px] text-[#D41F1F]">{erro}</p>}
-    <p className="text-center text-xs leading-4 font-bold tracking-[0.4px] text-[#8B8B97]">Devem ser enviados arquivos nos formatos: {formatosAnexo.join(', ')}. Tamanho máximo permitido é de {limiteMb} MB</p>
+    {apoio ?? <p className="text-center text-xs leading-4 font-bold tracking-[0.4px] text-[#8B8B97]">Devem ser enviados arquivos nos formatos: {fmts.join(', ')}. Tamanho máximo permitido é de {limiteMb} MB</p>}
   </div>
 }
 export function RodapeValor({ rotulo, total, linhas, email }: { rotulo: string; total: string; linhas?: [string, string][]; email?: string }) {
@@ -140,9 +141,9 @@ export function RodapeResumo({ itens }: { itens: string[] }) {
     {resto > 0 && <div className="flex items-center justify-between">{!todos && <span>+{String(resto).padStart(2, '0')}</span>}<button type="button" onClick={() => setTodos((v) => !v)} className="ml-auto text-sm font-medium text-[var(--edu-p-700)]">{todos ? 'Ver menos' : 'Ver mais'}</button></div>}
   </div>
 }
-export function CampoArquivosMultiplos({ rotulo, arquivos, onChange, max, limiteMb }: { rotulo: string; arquivos: { nome: string; tamanho: string }[]; onChange: (a: { nome: string; tamanho: string }[]) => void; max: number; limiteMb: number }) {
+export function CampoArquivosMultiplos({ rotulo, arquivos, onChange, max, limiteMb, formatos, apoio }: { rotulo: string; arquivos: { nome: string; tamanho: string }[]; onChange: (a: { nome: string; tamanho: string }[]) => void; max: number; limiteMb: number; formatos?: readonly string[]; apoio?: ReactNode }) {
   return <div className="flex flex-col gap-2">
-    {arquivos.length < max && <CampoArquivo rotulo={rotulo} limiteMb={limiteMb} onChange={(a) => { if (a) onChange([...arquivos, a]) }} />}
+    {arquivos.length < max && <CampoArquivo rotulo={rotulo} limiteMb={limiteMb} formatos={formatos} apoio={apoio} onChange={(a) => { if (a) onChange([...arquivos, a]) }} />}
     {arquivos.map((a, i) => <p key={`${a.nome}${i}`} className="flex items-center justify-between gap-2 rounded-lg border border-[#E1E7F8] px-3 py-2 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><span className="truncate">{a.nome} ({a.tamanho})</span><button type="button" onClick={() => onChange(arquivos.filter((_, j) => j !== i))} className="shrink-0 font-medium text-[#D41F1F]">Remover</button></p>)}
   </div>
 }
