@@ -41,7 +41,7 @@ export default function EditaisRematricula() {
     onConfirmar={() => { const e = ajustes; setAjustes(undefined); if (e) navegar(`${rotasEstudante.rematriculaEdital}?id=${e.id}`, 'entrar') }} />
   // Desktop (app: list_rematricula_screen com isXl): página "Rematrícula" sem o título "Editais" no corpo, filtros e cartões
   // com o selo à direita; "Aguardando rematrícula" abre o passo a passo na gaveta de 500 (./etapa.tsx)
-  if (desktop) return <PaginaDesktop ativo="rematricula" titulo="Rematrícula" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
+  if (desktop) return <PaginaDesktop semDescricao ativo="rematricula" titulo="Rematrícula" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
     <FaixaContexto />
     <AbasPilula abas={filtrosEditais.map((f) => ({ id: f.id, rotulo: f.rotulo }))} valor={filtro} onChange={setFiltro} rotulo="Situação do edital" />
     {conteudo}

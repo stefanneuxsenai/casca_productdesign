@@ -48,7 +48,7 @@ export default function Financeiro() {
     : <Contratos />
   // Desktop (homolog, app web): página em 692 com as abas em pílulas, filtros em linha e a cobrança em duas partes (ver Cobrancas);
   // Meus Cartões com "Novo cartão" à direita do título e Contratos vigentes. Folhas viram diálogo (ModoDesktop)
-  if (!modoMobile) return <PaginaDesktop ativo="financeiro" titulo="Financeiro" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
+  if (!modoMobile) return <PaginaDesktop ativo="financeiro" semDescricao titulo="Financeiro" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
     <FaixaContexto />
     <AbasPilula abas={abas} valor={aba} onChange={setAba} rotulo="Seções do financeiro" />
     <div className="flex flex-col">{conteudo}</div>

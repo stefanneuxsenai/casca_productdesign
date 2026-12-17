@@ -38,7 +38,7 @@ export default function DesempenhoLista() {
     : <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-busca" tamanho={88} />} title="Nenhuma matrícula encontrada" />
   const filtro = <AbasPilula abas={['Todos', ...situacoes].map((s) => ({ id: s, rotulo: s }))} valor={situacao} onChange={setSituacao} rotulo="Situação do curso" className={desktop ? undefined : '-mx-4 scroll-px-4 px-4'} />
   // Desktop (app: performance_list_component em 692): página da área, faixa do dependente embaixo do título, filtro e cartões
-  if (desktop) return <PaginaDesktop ativo="desempenho" titulo="Desempenho" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
+  if (desktop) return <PaginaDesktop semDescricao ativo="desempenho" titulo="Desempenho" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')}>
     <FaixaContexto />
     {filtro}
     {lista}

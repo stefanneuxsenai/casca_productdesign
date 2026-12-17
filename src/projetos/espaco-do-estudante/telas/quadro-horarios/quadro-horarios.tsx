@@ -90,7 +90,7 @@ export default function QuadroHorarios() {
         <button type="button" onClick={() => setFolhaBaixar(true)} className="flex h-8 items-center gap-2 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)]"><IconBaixarArquivo className="size-[18px]" aria-hidden />Baixar quadro</button>
       </div>
     )
-    return <PaginaDesktop ativo="quadro" titulo="Quadro de horários" onVoltar={voltar} largura={semMatricula ? 692 : 900}>
+    return <PaginaDesktop ativo="quadro" semDescricao titulo="Quadro de horários" onVoltar={voltar} largura={semMatricula ? 692 : 900}>
       <FaixaContexto />
       {barra}
       {semMatricula
