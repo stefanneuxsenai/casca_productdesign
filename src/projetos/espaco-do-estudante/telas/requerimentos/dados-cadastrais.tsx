@@ -3,7 +3,7 @@ import { EtapaRequerimento, TopoNovoRequerimentoVoltar } from './etapa'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { FolhaModal } from '../../design-system/componentes/folha-modal'
 import { AvisoLaranja, CampoArquivosMultiplos, CampoData, CampoTextoLivre, CartaoDadoCadastral, CartaoMarcavel } from '../../design-system/componentes/requerimentos-servico'
-import { CaixaMarcar } from '../../design-system/componentes/requerimentos-novo'
+import { CaixaMarcar, CampoSuspenso, OpcaoSuspensa } from '../../design-system/componentes/requerimentos-novo'
 import { modoMobile } from '@/hooks/use-mobile'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
@@ -15,6 +15,9 @@ import { atualizarRascunho, dadosCadastrais, definirCampo, tiposDocumento, useRa
 // Voltar descarta o que não foi salvo. Endereço: /requerimentos/novo/dados
 const avisoDocumentacao = 'É obrigatório anexar a documentação comprobatória para que a solicitação de alteração seja analisada.'
 const comCartao = ['Data de Nascimento', 'Nome e identificação']
+// Opções fictícias das listas (o Figma só mostra os campos)
+const identidadesGenero = ['Mulher cisgênero', 'Homem cisgênero', 'Mulher transgênero', 'Homem transgênero', 'Não binário', 'Prefiro não informar']
+const orientacoesSexuais = ['Heterossexual', 'Homossexual', 'Bissexual', 'Assexual', 'Outra', 'Prefiro não informar']
 export default function DadosCadastraisRequerimento() {
   const navegar = useNavegarComTransicao()
   const r = useRascunhoRequerimento()
@@ -38,16 +41,26 @@ export default function DadosCadastraisRequerimento() {
   }
   const anexo = (d: string) => <CampoArquivosMultiplos rotulo="Escolher arquivo" arquivos={anexos[d] ?? []} onChange={(a) => setAnexos((s) => ({ ...s, [d]: a }))} max={3} limiteMb={10} />
   const corpo: Record<string, React.ReactNode> = {
-    'Data de Nascimento': <>
-      <CampoData rotulo="dd/mm/aaaa" valor={valor('nascimento')} onChange={(v) => definir('nascimento', v)} erro={valor('nascimento') ? undefined : 'Campo obrigatório'} />
-      {anexo('Data de Nascimento')}
-    </>,
+    // Figma 96862:54116: Data de Nascimento só tem o campo; Nome e identificação revela os campos ao marcar as caixas
+    'Data de Nascimento': <CampoData rotulo="dd/mm/aaaa" valor={valor('nascimento')} onChange={(v) => definir('nascimento', v)} erro={valor('nascimento') ? undefined : 'Campo obrigatório'} />,
     'Nome e identificação': <>
       <CampoTextoLivre rotulo="Seu nome" valor={valor('nome')} onChange={(v) => definir('nome', v)} erro={valor('nome') ? undefined : 'Campo obrigatório'} />
-      <div className="flex flex-col gap-1"><CaixaMarcar rotulo="Informar nome social" marcada={valor('nomeSocial') === '1'} onChange={(v) => definir('nomeSocial', v ? '1' : '')} />
-        <p className="pl-8 text-xs leading-4 tracking-[0.4px] text-[#444655]">É o nome pelo qual você se identifica e deseja ser reconhecido(a) em sua vida social e acadêmica.</p></div>
-      <div className="flex flex-col gap-1"><CaixaMarcar rotulo="Informar identidade e orientação" marcada={valor('identidade') === '1'} onChange={(v) => definir('identidade', v ? '1' : '')} />
-        <p className="pl-8 text-xs leading-4 tracking-[0.4px] text-[#444655]">Essas informações são opcionais e servem apenas para fins de inclusão e estatísticas institucionais.</p></div>
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-1"><CaixaMarcar rotulo="Informar nome social" marcada={valor('nomeSocial') === '1'} onChange={(v) => definir('nomeSocial', v ? '1' : '')} />
+          <p className="pl-8 text-xs leading-4 tracking-[0.4px] text-[#444655]">É o nome pelo qual você se identifica e deseja ser reconhecido(a) em sua vida social e acadêmica.</p></div>
+        {valor('nomeSocial') === '1' && <CampoTextoLivre rotulo="Seu nome social" valor={valor('nomeSocialTexto')} onChange={(v) => definir('nomeSocialTexto', v)} />}
+      </div>
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-1"><CaixaMarcar rotulo="Informar identidade e orientação" marcada={valor('identidade') === '1'} onChange={(v) => definir('identidade', v ? '1' : '')} />
+          <p className="pl-8 text-xs leading-4 tracking-[0.4px] text-[#444655]">Essas informações são opcionais e servem apenas para fins de inclusão e estatísticas institucionais.</p></div>
+        {valor('identidade') === '1' && <>
+          <CampoSuspenso rotulo="Identidade de gênero" valor={valor('generoTexto') || undefined} placeholder="Identidade de gênero" rotuloFlutuante>
+            {(fechar) => identidadesGenero.map((o) => <OpcaoSuspensa key={o} rotulo={o} selecionada={valor('generoTexto') === o} onClick={() => { definir('generoTexto', o); fechar() }} />)}
+          </CampoSuspenso>
+          <CampoSuspenso rotulo="Orientação Sexual" valor={valor('orientacaoTexto') || undefined} placeholder="Orientação Sexual" rotuloFlutuante>
+            {(fechar) => orientacoesSexuais.map((o) => <OpcaoSuspensa key={o} rotulo={o} selecionada={valor('orientacaoTexto') === o} onClick={() => { definir('orientacaoTexto', o); fechar() }} />)}
+          </CampoSuspenso></>}
+      </div>
       <AvisoLaranja>{avisoDocumentacao}</AvisoLaranja>
       {anexo('Nome e identificação')}
     </>,
