@@ -88,7 +88,7 @@ export default function DescubraSeuFuturo() {
   // Desktop (Figma 96934:127822, Home › Perguntas): página azul com a barra do topo do Estudante; início, 3 perguntas e análise sobre o degradê, resultado em coluna de 692px
   if (!modoMobile) {
     const logo = <img src={logo74} alt="Espaço do Estudante" draggable={false} className="pointer-events-none -my-[14px] size-[102px] max-w-none" />
-    const azul = (filho: ReactNode, base?: boolean) => <div className="relative flex flex-1 flex-col items-center overflow-hidden" style={fundoAzul}><Quadrados src={quadradosTopo} />{base && <Quadrados src={quadradosBase} className="top-auto bottom-0" />}{filho}</div>
+    const azul = (filho: ReactNode, base?: boolean) => <div className="relative flex flex-1 flex-col items-center overflow-clip pb-10" style={fundoAzul}><Quadrados src={quadradosTopo} />{base && <Quadrados src={quadradosBase} className="top-auto bottom-0" />}{filho}</div>
     return <ModoDesktop.Provider value><TelaCheiaDesktop className="flex flex-col">
       <BarraTopoDesktop ativo="inicio" />
       {etapa === 'inicio' && azul(<>
