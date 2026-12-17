@@ -46,9 +46,27 @@ const logos: Record<Instituicao, { src: string; largura: number; altura: number;
   unisenai: [{ src: logoUni, largura: 144, altura: 24, rotulo: 'UniSENAI' }],
 }
 
-export function CarteirinhaEstudante({ instituicao, dados, escuro, etapa = 3, className }: { instituicao: Instituicao; dados: DadosCarteirinha; escuro?: boolean; etapa?: 0 | 1 | 2 | 3; className?: string }) {
+export function CarteirinhaEstudante({ instituicao, dados, escuro, etapa = 3, className, ampla }: { instituicao: Instituicao; dados: DadosCarteirinha; escuro?: boolean; etapa?: 0 | 1 | 2 | 3; className?: string; /** Painel do Desktop (homolog): a carteirinha se estica até a altura do painel, com o anel de 232px, a foto de 200px e o número do código de barras. */ ampla?: boolean }) {
   const texto = escuro ? 'text-[#F8FAFC]' : 'text-[#15161F]'
   const conteudo = etapa >= 2
+  if (ampla) return <div role="img" aria-label={`Carteirinha de ${dados.nome}, ${dados.curso}, matrícula ${dados.matricula}, validade ${dados.validade}`}
+    className={cn('relative flex h-full w-full max-w-[362px] flex-col overflow-hidden rounded-3xl backdrop-blur-[50px]', escuro ? 'bg-black/30' : 'bg-white/30', className)}
+    style={{ boxShadow: 'inset 0 0 30px rgba(255,255,255,0.3), 0 10px 34px rgba(0,0,0,0.3)' }}>
+    <div className={cn('flex flex-col gap-1 px-6 pt-6', texto)}>
+      <p className="truncate text-sm leading-5 tracking-[0.25px]">{dados.curso}</p>
+      <p className="text-[28px] leading-9 font-bold">{dados.nome}</p>
+      <div className="flex flex-col gap-1 text-sm leading-5 tracking-[0.25px]"><p>{dados.matricula}</p><p className="flex justify-between"><span>{dados.cpf}</span><span>{dados.validade}</span></p></div>
+    </div>
+    <div className="grid flex-1 place-items-center py-4">
+      <AnelIdentificacao instituicao={instituicao} tamanho={232} style={{ gridArea: '1 / 1' }} />
+      <img src={dados.foto ?? fotoPadrao} alt="" className="relative z-10 size-[200px] max-w-none rounded-full object-cover" style={{ gridArea: '1 / 1' }} />
+    </div>
+    <div className="flex flex-col items-center gap-2 px-6 pb-6">
+      <div className={cn('flex h-14 items-center', instituicao === 'sesi' ? 'gap-4' : 'justify-center')}>{logos[instituicao].map((l) => <img key={l.rotulo} src={l.src} alt="" style={{ width: l.largura, height: l.altura }} className={cn('object-contain', l.branco ? !escuro && 'brightness-0' : escuro && 'invert')} />)}</div>
+      <img src={codigoBarras} alt="" className={cn('h-[52px] w-[262px] object-fill', escuro && 'invert')} />
+      <p className={cn('text-xs leading-4 tracking-[0.4px]', texto)}>{dados.cpf.replace(/\D/g, '')}</p>
+    </div>
+  </div>
   return <div role="img" aria-label={`Carteirinha ${logos[instituicao].map((l) => l.rotulo).join(' ')} de ${dados.nome}, ${dados.curso}, matrícula ${dados.matricula}, validade ${dados.validade}`}
     data-etapa={etapa}
     className={cn('relative overflow-hidden backdrop-blur-[50px] transition-all duration-[740ms] ease-[cubic-bezier(0.2,0.9,0.3,1)]',

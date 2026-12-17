@@ -60,9 +60,11 @@ export function ConteudoIdentificacao({ onVoltar, gaveta }: { onVoltar: () => vo
             <FundoIdentificacao instituicao={instituicao} escuro={escuro} />
             <TopoIdentificacao escuro={escuro} onVoltar={voltar} />
             {/* 546px de altura com o cartão centrado: a abertura (220×356) fica no meio, como no quadro 8265 */}
-            <div className="relative mt-[47px] flex h-[546px] items-center justify-center">
+            {gaveta && !modoMobile
+              ? <div className="relative mt-6 flex flex-1 justify-center px-9 pb-2"><CarteirinhaEstudante ampla instituicao={instituicao} dados={dados[instituicao]} escuro={escuro} /></div>
+              : <div className="relative mt-[47px] flex h-[546px] items-center justify-center">
               <CarteirinhaEstudante instituicao={instituicao} dados={dados[instituicao]} escuro={escuro} etapa={etapa} />
-            </div>
+            </div>}
             <p className={cn('relative mt-auto px-6 pt-4 pb-4 text-center text-xs leading-4 tracking-[0.4px]', escuro ? 'text-[#F8FAFC]' : 'text-[#15161F]')}>Essa carteirinha é digital e não precisa ser impressa</p>
           </div>}
   </div>
