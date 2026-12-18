@@ -430,7 +430,9 @@ export function JourneyShell() {
   const [guia, setGuia] = useState(false)
   const [tourNonce, setTourNonce] = useState(0)
   const estadoInicialPerfil = (p: Profile) => ({ pid: p, jid: (journeys.find((j) => inicio(j) === p) ?? journeys.find((j) => grupoDe(inicio(j)) === grupoDe(p)) ?? FREE).id, step: 0 })
-  const trocarPerfil = (p: Profile) => { setIndicadoresOpen(false); setState(estadoInicialPerfil(p)) }
+  // Trocar perfil ou subperfil muda a jornada, mas não o dispositivo escolhido (Desktop/Mobile): só abrir uma jornada pede o dela.
+  const manterDispositivoAte = useRef(0)
+  const trocarPerfil = (p: Profile) => { setIndicadoresOpen(false); manterDispositivoAte.current = Date.now() + 1000; setState(estadoInicialPerfil(p)) }
   const linkPerfil = (p: Profile) => {
     const { pid: perfil, jid: jornada } = estadoInicialPerfil(p)
     return `#p=${encodeURIComponent(perfil)}&j=${encodeURIComponent(jornada)}&s=0`
@@ -438,6 +440,7 @@ export function JourneyShell() {
   // Subperfil (ex.: Perfil Exemplo B: Caixa 1): abre a jornada equivalente dele (mesmo título), na mesma etapa; senão, a 1ª dele.
   const trocarSubperfil = (p: Profile) => {
     setIndicadoresOpen(false)
+    manterDispositivoAte.current = Date.now() + 1000
     const eq = journeys.find((j) => inicio(j) === p && j.title === journey.title)
     if (eq) setState({ pid: p, jid: eq.id, step: Math.min(step, eq.steps.length - 1) })
     else trocarPerfil(p)
@@ -505,7 +508,7 @@ export function JourneyShell() {
     } else if (restaurada.current) {
       saveFramePath(restaurada.current)
       restaurada.current = null // recarregou: o protótipo já abre na tela salva
-    } else if (journey.dispositivo && journey.dispositivo !== device) {
+    } else if (journey.dispositivo && journey.dispositivo !== device && Date.now() > manterDispositivoAte.current) {
       // A jornada pede outro dispositivo: recarrega o protótipo nele, já na tela da etapa.
       saveFramePath(current.path)
       setDevice(journey.dispositivo, current.path)
