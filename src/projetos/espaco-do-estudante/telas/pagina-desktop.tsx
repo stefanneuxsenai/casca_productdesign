@@ -78,13 +78,14 @@ export function BarraTopoDesktop({ ativo, onNotificacoes, responsavel: forcarRes
 }
 
 /** Página Desktop de uma área: barra do topo, coluna de 692px com voltar e título, e o rodapé claro. */
-export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = true, comportamentoApp = true, largura = 692, semDescricao, fundo, className, children }: {
+export function PaginaDesktop({ ativo, titulo, onVoltar, acoes, rodape = false, comportamentoApp = true, largura = 692, semDescricao, fundo, className, children }: {
   /** Item do topo marcado (id de itensTopoEstudante/itensTopoResponsavel). */
   ativo: string
   titulo: string
   onVoltar?: () => void
   /** Botões à direita do título. */
   acoes?: ReactNode
+  /** Rodapé institucional SESI/SENAI: no Desktop só a Home mostra (home-estudante-desktop); as demais páginas ficam sem. */
   rodape?: boolean
   /** Liga o comportamento Desktop do app nos componentes de dentro (ModoDesktop: folhas viram diálogo, abas mudam).
    *  Desligado nas telas que vieram do Figma Desktop (Avaliação por competência). */
