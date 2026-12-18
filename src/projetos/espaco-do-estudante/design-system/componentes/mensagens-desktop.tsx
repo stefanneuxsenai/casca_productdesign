@@ -101,17 +101,21 @@ export function ItemContatoConversa({ nome, filhos, selecionado, onClick }: { no
 function BotaoIconeCampo({ rotulo, children, aoClicar }: { rotulo: string; children: ReactNode; aoClicar?: () => void }) {
   return <button type="button" aria-label={rotulo} onClick={aoClicar} title={aoClicar ? rotulo : `${rotulo} (apenas visual no protótipo)`} className="grid size-10 place-items-center rounded-full text-[var(--edu-p-600)] outline-none hover:bg-[var(--edu-p-100)] focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] [&_svg]:size-6">{children}</button>
 }
-export function CampoMensagemDesktop({ valor, onChange, onEnviar, editando, onCancelarEdicao, className }: { valor: string; onChange: (v: string) => void; onEnviar: () => void; /** Modo de edição: [x] no lugar dos anexos e confirmar no lugar de enviar. */ editando?: boolean; onCancelarEdicao?: () => void; className?: string }) {
+type AnexoCampo = 'imagem' | 'video' | 'audio' | 'pdf'
+export function CampoMensagemDesktop({ valor, onChange, onEnviar, editando, onCancelarEdicao, className, anexos = ['imagem', 'video', 'audio', 'pdf'], desativado, envioDesativado }: { valor: string; onChange: (v: string) => void; onEnviar: () => void; /** Modo de edição: [x] no lugar dos anexos e confirmar no lugar de enviar. */ editando?: boolean; onCancelarEdicao?: () => void; className?: string
+  /** Botões de anexo à esquerda, na ordem (Central de Relacionamento: só imagem e PDF). */ anexos?: AnexoCampo[]
+  /** Campo, anexos e enviar desativados (Central: conversa em fila ou encerrada). */ desativado?: boolean
+  /** Só o enviar desativado (Central: campo vazio). */ envioDesativado?: boolean }) {
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => { if (editando) ref.current?.focus() }, [editando])
   return <form className={cn('flex items-center gap-4 px-4 py-3', className)} onSubmit={(e) => { e.preventDefault(); onEnviar() }}>
     {editando
       ? <BotaoIconeCampo rotulo="Cancelar edição" aoClicar={onCancelarEdicao}><IconFechar /></BotaoIconeCampo>
-      : <div className="flex items-center"><BotaoIconeCampo rotulo="Enviar imagem"><IconImagem /></BotaoIconeCampo><BotaoIconeCampo rotulo="Enviar vídeo"><IconVideo /></BotaoIconeCampo><BotaoIconeCampo rotulo="Gravar áudio"><IconMic /></BotaoIconeCampo><BotaoIconeCampo rotulo="Enviar PDF"><IconPdf /></BotaoIconeCampo></div>}
-    <input ref={ref} value={valor} onChange={(e) => onChange(e.target.value)} placeholder="Escrever mensagem" aria-label={editando ? 'Editar mensagem' : 'Escrever mensagem'} enterKeyHint="send"
+      : <fieldset disabled={desativado} className="flex items-center disabled:opacity-[0.38]">{anexos.map((a) => a === 'imagem' ? <BotaoIconeCampo key={a} rotulo="Enviar imagem"><IconImagem /></BotaoIconeCampo> : a === 'video' ? <BotaoIconeCampo key={a} rotulo="Enviar vídeo"><IconVideo /></BotaoIconeCampo> : a === 'audio' ? <BotaoIconeCampo key={a} rotulo="Gravar áudio"><IconMic /></BotaoIconeCampo> : <BotaoIconeCampo key={a} rotulo="Enviar PDF"><IconPdf /></BotaoIconeCampo>)}</fieldset>}
+    <input ref={ref} value={valor} onChange={(e) => onChange(e.target.value)} placeholder="Escrever mensagem" aria-label={editando ? 'Editar mensagem' : 'Escrever mensagem'} enterKeyHint="send" disabled={desativado}
       onKeyDown={(e) => { if (e.key === 'Escape' && editando) onCancelarEdicao?.() }}
-      className={cn('h-9 min-w-0 flex-1 rounded-[28px] border bg-white px-4 text-sm leading-5 text-[#15161F] outline-none placeholder:text-[#757687] focus:border-[var(--edu-p-600)]', editando ? 'border-[var(--edu-p-600)]' : 'border-[#E1E7F8]')} />
-    <button type="submit" aria-label={editando ? 'Confirmar edição' : 'Enviar mensagem'} className="grid size-10 place-items-center rounded-full bg-[var(--edu-p-600)] text-white outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] focus-visible:ring-offset-2">{editando ? <IconCerto className="size-6" aria-hidden /> : <IconEnviar className="size-6" aria-hidden />}</button>
+      className={cn('h-9 min-w-0 flex-1 rounded-[28px] border bg-white px-4 text-sm leading-5 text-[#15161F] outline-none placeholder:text-[#757687] focus:border-[var(--edu-p-600)] disabled:bg-[#F2F4F6]', editando ? 'border-[var(--edu-p-600)]' : 'border-[#E1E7F8]')} />
+    <button type="submit" disabled={desativado || envioDesativado} aria-label={editando ? 'Confirmar edição' : 'Enviar mensagem'} className="disabled:opacity-[0.38] grid size-10 place-items-center rounded-full bg-[var(--edu-p-600)] text-white outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] focus-visible:ring-offset-2">{editando ? <IconCerto className="size-6" aria-hidden /> : <IconEnviar className="size-6" aria-hidden />}</button>
   </form>
 }
 // BalaoMensagem = Message_Type_Balloon (Figma 98089:127127): recebida branca com raio 12/12/12/4, enviada na cor principal com raio 12/12/4/12; padding 8,
@@ -145,8 +149,10 @@ function ArquivoMensagem({ nome, tamanho, formato = 'pdf', direita }: { nome: st
     <button type="button" aria-label={`Baixar ${nome}`} onClick={() => toast.success('Download simulado', { description: nome })} className="grid size-8 shrink-0 place-items-center rounded-full outline-none hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]"><IconBaixar className="size-5" aria-hidden /></button>
   </div>
 }export const emojisMensagem = ['❤', '😂', '😍', '🎉', '😮']
-export function BalaoMensagem({ lado, texto, hora, visto, editada, oculta, reacao, anexo, onReagir, onEditar, onOcultar }: {
+export function BalaoMensagem({ lado, texto, hora, visto, editada, oculta, reacao, anexo, onReagir, onEditar, onOcultar, semAcoes }: {
   lado: 'esquerda' | 'direita'; texto: string; hora: string; visto?: boolean; editada?: boolean; oculta?: boolean; reacao?: string; anexo?: AnexoMensagem
+  /** Sem a reação e o "Mais opções" ao passar o mouse (Central de Relacionamento: o app não tem essas ações). */
+  semAcoes?: boolean
   onReagir?: (emoji: string) => void; onEditar?: () => void; onOcultar?: () => void
 }) {
   const direita = lado === 'direita'
@@ -160,7 +166,7 @@ export function BalaoMensagem({ lado, texto, hora, visto, editada, oculta, reaca
     document.addEventListener('keydown', tecla)
     return () => { document.removeEventListener('mousedown', fora); document.removeEventListener('keydown', tecla) }
   }, [painel])
-  const pode = !oculta
+  const pode = !oculta && !semAcoes
   const editavel = direita && !anexo
   return <div ref={raiz} data-lado={lado} className={cn('group/msg relative flex max-w-[78%] items-center gap-2', direita ? 'flex-row-reverse self-end' : 'self-start', reacao && 'mb-3')}>
     <div className={cn('relative flex min-w-[96px] flex-col gap-1 p-2', direita ? 'rounded-[12px_12px_4px_12px] bg-[var(--edu-p-600)] text-white' : 'rounded-[12px_12px_12px_4px] bg-white text-[#15161F]', oculta && '!bg-[#E1E3E5] !text-[#444655] italic')}>
@@ -185,12 +191,12 @@ export function BalaoMensagem({ lado, texto, hora, visto, editada, oculta, reaca
 }
 // ModalConfirmarDesktop = [template] Modal_Delete (Figma 96950:108759): 570px, raio 16, padding 24, título 22/28 Bold, texto 16/24 e dois botões
 // de 40px lado a lado (Cancelar com contorno, confirmar na cor principal).
-export function ModalConfirmarDesktop({ aberto, titulo, texto, rotuloConfirmar, onFechar, onConfirmar }: { aberto: boolean; titulo: string; texto: ReactNode; rotuloConfirmar: string; onFechar: () => void; onConfirmar: () => void }) {
+export function ModalConfirmarDesktop({ aberto, titulo, texto, rotuloConfirmar, onFechar, onConfirmar, estreito }: { aberto: boolean; titulo: string; texto: ReactNode; rotuloConfirmar: string; onFechar: () => void; onConfirmar: () => void; /** 432px (showSenaiModal do app, ex.: Finalizar atendimento da Central) no lugar de 570. */ estreito?: boolean }) {
   const caixa = useRef<HTMLDivElement>(null)
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
-      <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} className="fixed top-1/2 left-1/2 z-50 flex w-[570px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-6 rounded-2xl bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
+      <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} className={cn('fixed top-1/2 left-1/2 z-50 flex max-w-[calc(100%-32px)]', estreito ? 'w-[432px]' : 'w-[570px]', '-translate-x-1/2 -translate-y-1/2 flex-col gap-6 rounded-2xl bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95')}>
         <div className="flex flex-col gap-4">
           <DialogPrimitive.Title className="text-[22px] leading-7 !font-bold !text-[#15161F]">{titulo}</DialogPrimitive.Title>
           <DialogPrimitive.Description className="text-base leading-6 text-[#15161F]">{texto}</DialogPrimitive.Description>

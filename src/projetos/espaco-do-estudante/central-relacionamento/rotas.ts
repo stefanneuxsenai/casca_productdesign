@@ -1,0 +1,15 @@
+// Rotas da Central de Relacionamento (perfil com os subperfis Operador e Gestor). Todas começam com /central para não
+// colidir com as rotas do Estudante. App real: /operador/atendimentos e /coordenador/... (lib/src/ui/central_atendimento).
+export const perfisCentral = {
+  grupo: 'Central de Relacionamento',
+  operador: 'Central de Relacionamento: Operador',
+  gestor: 'Central de Relacionamento: Gestor',
+} as const
+
+export const rotasCentral = {
+  operadorAtendimentos: '/central/operador/atendimentos',
+  gestorAcompanhamento: '/central/gestor/acompanhamento',
+} as const
+
+/** Tela inicial de cada subperfil (usada ao trocar de subperfil na casca). */
+export const rotaInicialCentral = (perfil: string) => perfil === perfisCentral.gestor ? rotasCentral.gestorAcompanhamento : rotasCentral.operadorAtendimentos

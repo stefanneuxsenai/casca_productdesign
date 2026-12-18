@@ -3,6 +3,7 @@
 // "Espaço do Estudante - EducaUI" (telas) e "EducaUI - Design System" (componentes, aplicado pela casca).
 import type { DadosProjeto } from '../tipos'
 import { educaUI } from './design-system'
+import { jornadasCentralRelacionamento, perfisCentralRelacionamento } from './central-relacionamento/dados'
 
 export const espacoDoEstudante: DadosProjeto = {
   id: 'espaco-do-estudante',
@@ -27,6 +28,8 @@ export const espacoDoEstudante: DadosProjeto = {
     { name: 'Estudante: Educação Corporativa', grupo: 'Estudante', caixa: 'Educação Corporativa', tema: 'corporativa', color: '#107CD1', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
     // Responsável: acompanha os dependentes (tema Responsável).
     { name: 'Responsável', grupo: 'Responsável', tema: 'responsavel', color: '#1A9278', user: { nome: 'Marina Fernandes', email: 'marina.fernandes@example.com', cargo: 'Responsável' } },
+    // Central de Relacionamento (subperfis Operador e Gestor): módulo isolado em ./central-relacionamento
+    ...perfisCentralRelacionamento,
   ],
   jornadas: [
     {
@@ -301,6 +304,7 @@ export const espacoDoEstudante: DadosProjeto = {
         { title: 'Home no celular', path: '/home-estudante-mobile', profile: 'Estudante', note: 'Tela de teste reproduzida do Figma (Espaço do Estudante - EducaUI, Home - Main): cabeçalho azul com busca e atalhos, quadro de horário, acessos, notas e blog, com barra de navegação inferior de 5 itens.' },
       ],
     },
+    ...jornadasCentralRelacionamento,
   ],
   // Estados de preview das telas do projeto (seletor de estado da casca; ver src/screens.ts)
   estados: {

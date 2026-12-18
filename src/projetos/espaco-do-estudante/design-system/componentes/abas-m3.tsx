@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 //                   `rolavel` = Scrollable: abas com largura do conteúdo e rolagem horizontal; sem isso (Fixed) as abas dividem a largura.
 //   AbasNeutras   = tab-item-container: abas de texto sem fundo (14 Medium), ativa e indicador na cor principal, centralizadas.
 //   AbasAgenda    = Tab_Neutral_Base (Agenda Digital): rótulos 14 Bold; a selecionada vira uma pílula branca com sombra; `aviso` põe o ponto vermelho.
-export type AbaM3 = { id: string; rotulo: string; icone?: ReactNode; aviso?: boolean }
+export type AbaM3 = { id: string; rotulo: string; icone?: ReactNode; aviso?: boolean; /** Contagem ao lado do rótulo (bolinha azul, ex.: "Em fila 5" da Central de Relacionamento). */ contador?: number }
 export function AbasM3({ abas, valor, onChange, tipo = 'primaria', rolavel, rotulo = 'Abas', className }: { abas: AbaM3[]; valor: string; onChange: (id: string) => void; tipo?: 'primaria' | 'secundaria'; rolavel?: boolean; rotulo?: string; className?: string }) {
   const comIcone = abas.some((a) => a.icone)
   const primaria = tipo === 'primaria'
@@ -19,6 +19,7 @@ export function AbasM3({ abas, valor, onChange, tipo = 'primaria', rolavel, rotu
           ativa ? (primaria ? 'text-[var(--edu-p-600)]' : 'text-[#15161F]') : 'text-[#444655]')}>
         {a.icone}
         <span className="relative">{a.rotulo}{a.aviso && <span aria-label="Novidades" className="absolute -top-0.5 -right-2 size-1.5 rounded-full bg-[#D41F1F]" />}</span>
+        {!!a.contador && <span aria-label={`${a.contador} itens`} className="grid h-4 min-w-4 place-items-center rounded-full bg-[var(--edu-p-600)] px-1 text-[11px] leading-4 font-medium text-white">{a.contador}</span>}
         {ativa && (primaria ? <span className="absolute bottom-0 h-[3px] w-10 rounded-t-full bg-[var(--edu-p-600)]" style={{ width: 'max(2rem, 60%)', maxWidth: 'calc(100% - 16px)' }} /> : <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--edu-p-600)]" />)}
       </button>
     })}

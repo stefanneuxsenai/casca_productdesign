@@ -20,8 +20,10 @@ function Chip({ children, src, desktop }: { children: ReactNode; src?: string; d
 function Contador({ n }: { n: number }) {
   return <span aria-label={`${n} mensagens não lidas`} className="grid size-4 shrink-0 place-items-center rounded-full bg-[var(--edu-p-600)] text-[10px] leading-4 font-medium text-white">{n}</span>
 }
-function Base({ avatar, topo, sub, linha, hora, naoLidas, opcoes, arquivar, onArquivar, onClick, className, desktop, selecionada }: {
+function Base({ avatar, topo, sub, linha, hora, naoLidas, opcoes, arquivar, onArquivar, onClick, className, desktop, selecionada, horaForte }: {
   avatar?: string; topo: ReactNode; sub?: ReactNode; linha: ReactNode; hora: string; naoLidas?: number; opcoes?: boolean; arquivar?: boolean; onArquivar?: () => void; onClick?: () => void; className?: string; desktop?: boolean; selecionada?: boolean
+  /** Hora sempre em azul Bold (Central de Relacionamento desktop), mesmo sem mensagens novas. */
+  horaForte?: boolean
 }) {
   const nova = !!naoLidas
   return <div className={cn('relative flex w-full items-center gap-3 px-4', selecionada ? 'bg-[#F2F4F6]' : 'bg-white', desktop && !selecionada && 'transition-colors hover:bg-[#F8FAFC]', className)}>
@@ -29,7 +31,7 @@ function Base({ avatar, topo, sub, linha, hora, naoLidas, opcoes, arquivar, onAr
       <AvatarEdu tamanho="md" tipo={avatar ? 'imagem' : 'usuario'} src={avatar} />
       <span className="min-w-0 flex-1 border-b border-[#E1E7F8] pb-2">
         <span className="flex items-center justify-between gap-2">{topo}{nova && <Contador n={naoLidas} />}</span>
-        {sub && <span className="block text-xs leading-4 text-[#444655]">{sub}</span>}<span className="mt-1 flex items-center justify-between gap-2"><span className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">{linha}</span><span className={cn('shrink-0 text-xs leading-4', nova ? 'font-bold text-[var(--edu-p-600)]' : desktop ? 'text-[#444655]' : 'text-[#8B8B97]')}>{hora}</span></span>
+        {sub && <span className="block text-xs leading-4 text-[#444655]">{sub}</span>}<span className="mt-1 flex items-center justify-between gap-2"><span className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">{linha}</span><span className={cn('shrink-0 text-xs leading-4', nova || horaForte ? 'font-bold text-[var(--edu-p-600)]' : desktop ? 'text-[#444655]' : 'text-[#8B8B97]')}>{hora}</span></span>
       </span>
     </button>
     {opcoes && <IconOpcoes aria-hidden className="absolute top-2 right-3 size-4 text-[#8B8B97]" />}
@@ -40,8 +42,13 @@ export function ItemMensagemPerfil({ nome, avatar, filhos, hora, naoLidas, opcoe
   return <Base avatar={avatar} desktop={desktop} selecionada={selecionada} topo={<span className={cn('truncate font-bold text-[#15161F]', desktop ? 'text-base leading-6' : 'text-sm leading-5')}>{nome}</span>} hora={hora} naoLidas={naoLidas} opcoes={opcoes} arquivar={arquivar} onArquivar={onArquivar} onClick={onClick}
     linha={filhos.map((f, i) => <Chip key={i} desktop={desktop} src={f.src ?? ''}>{f.nome}</Chip>)} />
 }
-export function ItemMensagemCentral({ nome, avatar, protocolo, assunto, situacao, hora, naoLidas, opcoes, arquivar, onArquivar, onClick }: { nome: string; avatar?: string; protocolo?: string; assunto: string; situacao?: 'transferencia' | 'resolvido'; hora: string; naoLidas?: number; opcoes?: boolean; arquivar?: boolean; onArquivar?: () => void; onClick?: () => void }) {
-  return <Base avatar={avatar} hora={hora} naoLidas={naoLidas} opcoes={opcoes} arquivar={arquivar} onArquivar={onArquivar} onClick={onClick}
-    topo={<><span className="min-w-0 flex-1 truncate text-sm leading-5 font-bold text-[#15161F]">{nome}</span>{situacao && <Etiqueta esquema={situacao === 'resolvido' ? 'positivo' : 'marca'}>{situacao === 'resolvido' ? 'Resolvido' : 'Transferência'}</Etiqueta>}</>}
-    sub={protocolo} linha={<Chip>{assunto}</Chip>} />
+// Desktop (`desktop`, app real item_conversa_widget.dart, homolog do Operador): nome 16/24 Bold, "#protocolo • setor (entidade)" 12, assunto numa
+// pílula 12 (#F8FAFC), hora 12 Bold sempre em azul; `selecionada` pinta a conversa aberta. Etiquetas: Transferência (marca), Em fila (aviso)
+// e Resolvido (neutra no desktop, como o app).
+const rotulosSituacao = { transferencia: 'Transferência', resolvido: 'Resolvido', 'em-fila': 'Em fila' } as const
+export function ItemMensagemCentral({ nome, avatar, protocolo, assunto, situacao, hora, naoLidas, opcoes, arquivar, onArquivar, onClick, desktop, selecionada }: { nome: string; avatar?: string; protocolo?: string; assunto: string; situacao?: keyof typeof rotulosSituacao; hora: string; naoLidas?: number; opcoes?: boolean; arquivar?: boolean; onArquivar?: () => void; onClick?: () => void; desktop?: boolean; selecionada?: boolean }) {
+  const esquema = situacao === 'resolvido' ? (desktop ? 'neutro' : 'positivo') : situacao === 'em-fila' ? 'aviso' : 'marca'
+  return <Base avatar={avatar} hora={hora} naoLidas={naoLidas} opcoes={opcoes} arquivar={arquivar} onArquivar={onArquivar} onClick={onClick} desktop={desktop} selecionada={selecionada} horaForte={desktop}
+    topo={<><span className={cn('min-w-0 flex-1 truncate font-bold text-[#15161F]', desktop ? 'text-base leading-6' : 'text-sm leading-5')}>{nome}</span>{situacao && <Etiqueta esquema={esquema}>{rotulosSituacao[situacao]}</Etiqueta>}</>}
+    sub={protocolo} linha={desktop ? <span className="min-w-0 truncate rounded-full bg-[#F8FAFC] px-1.5 py-0.5 text-xs leading-4 text-[#444655]">{assunto}</span> : <Chip>{assunto}</Chip>} />
 }
