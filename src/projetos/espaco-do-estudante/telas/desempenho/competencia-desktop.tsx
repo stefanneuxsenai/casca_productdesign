@@ -50,7 +50,7 @@ export function CursoAprendizDesktop({ cenario, abaInicial }: { cenario: Cenario
     <section className="flex flex-col gap-3 rounded-2xl bg-white px-6 pt-6">
       <CabecalhoDesempenhoDesktop className="!p-0" situacao={c.situacao} curso={c.curso}
         linhas={[{ icone: <IconInfo />, texto: c.turma }, { icone: <IconEscola />, texto: c.tipo }, { icone: <IconPessoa />, texto: c.matricula }]} abas={[]} aba="" onAba={() => undefined} />
-      <AbasPrimarias cor="clara" compacta abas={abasDesktop} valor={aba} onChange={setAba} rotulo="Seções do desempenho" />
+      <AbasPrimarias cor="clara" compacta densa={abasDesktop.length > 5} abas={abasDesktop} valor={aba} onChange={setAba} rotulo="Seções do desempenho" />
     </section>
     {aba === 'boletim' && <AbaBoletim {...propsAba} rotuloBaixar="Baixar boletim do período" ucs={ucsAprendiz} desktop />}
     {aba === 'niveis' && <AbaNiveis {...propsAba} />}

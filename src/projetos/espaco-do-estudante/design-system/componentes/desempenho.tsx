@@ -64,7 +64,7 @@ export function CartaoCurso({ curso, onClick, desktop }: { curso: CursoResumo; o
 
 export type AbaPrimaria = { id: string; rotulo: string }
 /** Abas M3 primárias na cor inversa (sobre a cor principal), em fila que desliza. */
-export function AbasPrimarias({ abas, valor, onChange, rotulo, cor = 'inversa', compacta, className }: { abas: AbaPrimaria[]; valor: string; onChange: (id: string) => void; rotulo?: string; /** inversa: sobre a cor principal; clara: sobre fundo branco (ativa na cor principal, inativas #444655). */ cor?: 'inversa' | 'clara'; /** Abas com 8px de cada lado (Avaliação por competência), em vez de 12px. */ compacta?: boolean; className?: string }) {
+export function AbasPrimarias({ abas, valor, onChange, rotulo, cor = 'inversa', compacta, densa, className }: { abas: AbaPrimaria[]; valor: string; onChange: (id: string) => void; rotulo?: string; /** inversa: sobre a cor principal; clara: sobre fundo branco (ativa na cor principal, inativas #444655). */ cor?: 'inversa' | 'clara'; /** Abas com 8px de cada lado (Avaliação por competência), em vez de 12px. */ compacta?: boolean; /** Seis abas ou mais no desktop (Aprendizagem Industrial): 6px de cada lado e rótulo de 13px, para caberem no cartão. */ densa?: boolean; className?: string }) {
   const fila = useRef<HTMLDivElement>(null)
   // Mantém a aba ativa à vista na fila (como no Figma, com a última aba selecionada a fila aparece rolada)
   useEffect(() => {
@@ -75,7 +75,7 @@ export function AbasPrimarias({ abas, valor, onChange, rotulo, cor = 'inversa', 
     {abas.map((aba) => {
       const ativa = aba.id === valor
       return <button key={aba.id} type="button" role="tab" aria-selected={ativa} onClick={() => onChange(aba.id)}
-        className={cn('flex h-12 shrink-0 items-center justify-center text-sm', compacta ? 'px-2' : 'px-3', 'leading-5 font-medium tracking-[0.1px] whitespace-nowrap', cor === 'clara' ? (ativa ? 'text-[var(--edu-p-600)]' : 'text-[#444655]') : cn('text-white', !ativa && 'opacity-60'))}>
+        className={cn('flex h-12 shrink-0 items-center justify-center text-sm', densa ? 'px-1.5 text-[13px]' : compacta ? 'px-2' : 'px-3', 'leading-5 font-medium tracking-[0.1px] whitespace-nowrap', cor === 'clara' ? (ativa ? 'text-[var(--edu-p-600)]' : 'text-[#444655]') : cn('text-white', !ativa && 'opacity-60'))}>
         <span className="relative flex h-12 items-center">{aba.rotulo}{ativa && <span aria-hidden className={cn('absolute inset-x-[2px] bottom-0 h-[3px] rounded-t-full', cor === 'clara' ? 'bg-[var(--edu-p-600)]' : 'bg-white')} />}</span>
       </button>
     })}
