@@ -432,6 +432,8 @@ export function JourneyShell() {
   const estadoInicialPerfil = (p: Profile) => ({ pid: p, jid: (journeys.find((j) => inicio(j) === p) ?? journeys.find((j) => grupoDe(inicio(j)) === grupoDe(p)) ?? FREE).id, step: 0 })
   // Trocar perfil ou subperfil muda a jornada, mas não o dispositivo escolhido (Desktop/Mobile): só abrir uma jornada pede o dela.
   const manterDispositivoAte = useRef(0)
+  // Trocar só o subperfil também não tira o protótipo da tela em que está (a casca só avisa o novo perfil).
+  const manterTelaAte = useRef(0)
   const trocarPerfil = (p: Profile) => { setIndicadoresOpen(false); manterDispositivoAte.current = Date.now() + 1000; setState(estadoInicialPerfil(p)) }
   const linkPerfil = (p: Profile) => {
     const { pid: perfil, jid: jornada } = estadoInicialPerfil(p)
@@ -441,6 +443,7 @@ export function JourneyShell() {
   const trocarSubperfil = (p: Profile) => {
     setIndicadoresOpen(false)
     manterDispositivoAte.current = Date.now() + 1000
+    manterTelaAte.current = Date.now() + 1000
     const eq = journeys.find((j) => inicio(j) === p && j.title === journey.title)
     if (eq) setState({ pid: p, jid: eq.id, step: Math.min(step, eq.steps.length - 1) })
     else trocarPerfil(p)
@@ -512,6 +515,10 @@ export function JourneyShell() {
       // A jornada pede outro dispositivo: recarrega o protótipo nele, já na tela da etapa.
       saveFramePath(current.path)
       setDevice(journey.dispositivo, current.path)
+    } else if (Date.now() < manterTelaAte.current) {
+      // Troca de subperfil: o protótipo continua na tela atual, só o registro da tela é atualizado.
+      const atual = win?.location.hash.slice(1)
+      if (atual) saveFramePath(atual)
     } else if (win) {
       // A casca mandou o protótipo para esta rota: ignora os ecos de rota por um instante (evita pular de etapa
       // quando a mesma rota aparece em mais de uma etapa ou quando uma modal fecha sozinha).
