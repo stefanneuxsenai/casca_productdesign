@@ -142,7 +142,8 @@ export function EstadoVazioRegistro({ imagem, texto, rotuloBotao, onAdicionar }:
   </div>
 }
 export function CartaoRegistro({ imagem, titulo, apoio, descricao, onClick }: { imagem: string; titulo: string; /** Linha cinza entre o título e a descrição (ex.: Horário). */ apoio?: string; descricao?: string; onClick: () => void }) {
-  return <button type="button" onClick={onClick} className="flex w-full items-stretch gap-4 overflow-hidden rounded-xl bg-white p-2 text-left active:bg-[#F8FAFC]">
+  const desktop = useModoDesktop()
+  return <button type="button" onClick={onClick} className={cn('flex w-full items-stretch gap-4 overflow-hidden rounded-xl bg-white p-2 text-left active:bg-[#F8FAFC]', desktop && 'border border-[#E1E7F8]')}>
     <span className="grid w-[62px] shrink-0 place-items-center self-stretch rounded-md bg-[#CDF5EC]"><ImagemRegistro src={imagem} tamanho={52} /></span>
     <span className="flex min-w-0 flex-1 flex-col justify-center gap-2 py-1 pr-2">
       <span className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{titulo}</span>

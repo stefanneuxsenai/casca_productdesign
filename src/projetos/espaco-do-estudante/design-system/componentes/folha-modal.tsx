@@ -15,7 +15,7 @@ import { useGavetaFolhas, useModoDesktop } from './modo-desktop'
 // Usa o Dialog do Base UI direto (data-slot próprio): o estilo de folha da casca (#EAEFF3, padding) não se aplica.
 // Numa página Desktop (useModoDesktop) vira o diálogo do app na web (showSenaiModal com WoltDialogType): 500px centralizado,
 // raio 28, título 16 Bold à esquerda, sem alça e sempre com o fechar.
-export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFechar, voltarCirculo, rodape, children, className }: {
+export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFechar, voltarCirculo, fecharX, rodape, children, className }: {
   aberto: boolean
   onFechar: () => void
   titulo?: string
@@ -26,6 +26,8 @@ export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFec
   semFechar?: boolean
   /** Na gaveta do desktop: botão de voltar circular com borda (Novo requerimento no homolog). */
   voltarCirculo?: boolean
+  /** Na gaveta do desktop: título à esquerda e X redondo à direita, sem seta de voltar (Figma Meus dependentes › Detalhes). */
+  fecharX?: boolean
   rodape?: ReactNode
   children: ReactNode
   className?: string
@@ -39,11 +41,14 @@ export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFec
     <DialogPrimitive.Portal container={gaveta}>
       <DialogPrimitive.Popup ref={folha} tabIndex={-1} initialFocus={folha} data-slot="folha-modal"
         className="absolute inset-0 z-30 flex flex-col bg-white text-[#15161F] outline-none duration-300 data-open:animate-in data-open:slide-in-from-right data-closed:animate-out data-closed:slide-out-to-right">
-        <div className={cn('flex h-14 shrink-0 items-center gap-1 px-2', divisoria && 'border-b border-[#E1E7F8]')}>
+        {fecharX ? <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[#E1E7F8] pr-4 pl-6">
+          <DialogPrimitive.Title className="min-w-0 flex-1 truncate text-base leading-6 !font-medium !text-[#15161F]">{titulo ?? rotulo}</DialogPrimitive.Title>
+          <FabFechar onClick={onFechar} />
+        </div> : <div className={cn('flex h-14 shrink-0 items-center gap-1 px-2', divisoria && 'border-b border-[#E1E7F8]')}>
           <button type="button" aria-label="Voltar" onClick={onFechar} className={cn("grid place-items-center rounded-full text-[#444655] hover:bg-[#15161F]/[0.08]", voltarCirculo ? "size-9 border border-[#E1E7F8] text-[var(--edu-p-600)]" : "size-10")}><IconVoltar className="size-6" aria-hidden /></button>
           <DialogPrimitive.Title className="min-w-0 flex-1 truncate text-base leading-6 !font-bold tracking-[0.2px] !text-[#15161F]">{titulo ?? rotulo}</DialogPrimitive.Title>
-        </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
+        </div>}
+        <div className={fecharX ? 'shrink-0' : 'min-h-0 flex-1 overflow-y-auto overscroll-contain'}>{children}</div>
         {rodape && <div className="shrink-0">{rodape}</div>}
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>

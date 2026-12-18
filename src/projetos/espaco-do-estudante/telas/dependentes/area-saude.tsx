@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { EtapaDependente } from './etapa'
-import { BarraTopoApp } from '../../design-system/componentes/desempenho'
+import { EtapaDependente, TopoDependente } from './etapa'
+import { modoMobile } from '@/hooks/use-mobile'
 import { BarraAcoes } from '../../design-system/componentes/desempenho-conteudo'
 import { DialogoConfirmacao } from '../../design-system/componentes/desempenho-regime'
 import { CampoTextoLongo, DocumentoAnexado } from '../../design-system/componentes/campos'
@@ -84,8 +84,8 @@ function TelaSaude({ config }: { config: Config }) {
   const form = tela.tipo === 'form'
   return <>
     <EtapaDependente conteudoClassName={form ? 'bg-white' : 'bg-[#F2F4F6]'}
-      rodape={form ? <BarraAcoes><Button disabled={!tipo.trim()} onClick={salvar} semTooltip>Salvar</Button></BarraAcoes> : undefined}>
-      <BarraTopoApp titulo={config.titulo} cor={form ? 'branca' : 'clara'} onVoltar={voltar} />
+      rodape={form ? <BarraAcoes><Button disabled={!tipo.trim()} onClick={salvar} semTooltip>Salvar</Button></BarraAcoes> : !modoMobile && lista.length > 0 ? <BarraAcoes><BotaoAdicionarNovo onClick={() => abrirForm()} /></BarraAcoes> : undefined}>
+      <TopoDependente titulo={config.titulo} cor={form ? 'branca' : 'clara'} onVoltar={voltar} />
       {form ? <div className="flex flex-col items-center gap-6 p-4">
         <ImagemRegistro src={config.imagem} />
         <div className="flex w-full flex-col gap-4">
@@ -98,9 +98,9 @@ function TelaSaude({ config }: { config: Config }) {
           ? <div className="flex min-h-[560px] flex-col"><EstadoVazioRegistro imagem={config.imagem} texto={config.vazio(nome)} rotuloBotao={config.adicionar} onAdicionar={() => abrirForm()} /></div>
           : <div className="flex flex-col gap-2 p-4">
             {lista.map((r) => <CartaoRegistro key={r.id} imagem={config.imagem} titulo={r.tipo} descricao={r.descricao} onClick={() => setDetalhe(r)} />)}
-            <BotaoAdicionarNovo onClick={() => abrirForm()} />
+            {modoMobile && <BotaoAdicionarNovo onClick={() => abrirForm()} />}
           </div>}
-    <FolhaModal aberto={!!detalhe} onFechar={() => setDetalhe(undefined)} titulo="Detalhes"
+    <FolhaModal aberto={!!detalhe} onFechar={() => setDetalhe(undefined)} titulo="Detalhes" fecharX
       rodape={detalhe && <div className="flex gap-4 px-4 pt-2 pb-4">
         <button type="button" onClick={() => { setExcluir(detalhe); setDetalhe(undefined) }} className="h-10 flex-1 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F] active:bg-[#F9FAFB]">Deletar</button>
         <button type="button" onClick={() => abrirForm(detalhe)} className="h-10 flex-1 rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Editar</button>

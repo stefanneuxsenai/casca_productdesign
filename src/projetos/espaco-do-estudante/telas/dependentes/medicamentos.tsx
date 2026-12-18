@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { EtapaDependente } from './etapa'
-import { BarraTopoApp } from '../../design-system/componentes/desempenho'
+import { EtapaDependente, TopoDependente } from './etapa'
+import { modoMobile } from '@/hooks/use-mobile'
+import { BarraAcoes } from '../../design-system/componentes/desempenho-conteudo'
 import { AvisoInfo } from '../../design-system/componentes/financeiro'
 import { DialogoConfirmacao } from '../../design-system/componentes/desempenho-regime'
 import { CampoTextoLongo } from '../../design-system/componentes/campos'
@@ -104,8 +105,8 @@ export default function Medicamentos() {
   }
   const meses = useMemo(() => { const h = hoje(); const ant = new Date(h.getFullYear(), h.getMonth() - 1, 1); return [{ ano: ant.getFullYear(), mes: ant.getMonth() }, { ano: h.getFullYear(), mes: h.getMonth() }] }, [])
   return <>
-    <EtapaDependente conteudoClassName="bg-[#F2F4F6]">
-      <BarraTopoApp titulo={historico ? 'Histórico de administração' : 'Medicamentos'} cor={historico ? 'branca' : 'clara'} onVoltar={voltar} />
+    <EtapaDependente conteudoClassName="bg-[#F2F4F6]" rodape={!modoMobile && !historico && lista.length > 0 ? <BarraAcoes><BotaoAdicionarNovo onClick={() => abrirAssistente()} /></BarraAcoes> : undefined}>
+      <TopoDependente titulo={historico ? 'Histórico de administração' : 'Medicamentos'} cor={historico ? 'branca' : 'clara'} onVoltar={voltar} />
       {historico
         ? <div className="flex flex-col gap-4 pb-4">
           <p className="px-4 pt-2 text-base leading-6 tracking-[0.5px] text-[#15161F]">{historico.nome}</p>
@@ -116,7 +117,7 @@ export default function Medicamentos() {
           : <div className="flex flex-col gap-4 p-4">
             {lista.map((m) => <CartaoMedicamento key={m.id} imagem={imagemMedicamento} nome={m.nome} uso={rotuloUso[m.uso]} situacao={situacao(m)} dosagem={m.dosagem} dias={diasTexto(m)} prazo={curto(m.dataFinal)}
               onHistorico={() => comTransicao('entrar', () => setHistorico(m))} onEditar={() => abrirAssistente(m)} onExcluir={m.desativado ? undefined : () => setExcluir(m)} />)}
-            <BotaoAdicionarNovo onClick={() => abrirAssistente()} />
+            {modoMobile && <BotaoAdicionarNovo onClick={() => abrirAssistente()} />}
           </div>}
     <FolhaModal aberto={aberto} onFechar={() => setAberto(false)} titulo={editando ? 'Editar medicamento' : 'Novo medicamento'} semFechar className="h-[650px]"
       rodape={<RodapeAssistente rotuloEsquerda={passo === 0 ? 'Cancelar' : 'Voltar'} onEsquerda={() => (passo === 0 ? setAberto(false) : setPasso(passo - 1))} progresso={((passo + 1) / etapas.length) * 100}

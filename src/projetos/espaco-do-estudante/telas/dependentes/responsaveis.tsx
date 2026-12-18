@@ -1,13 +1,12 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { EtapaDependente } from './etapa'
+import { EtapaDependente, TopoDependente } from './etapa'
 import IconCamera from '~icons/material-symbols/photo-camera-rounded'
 import IconGaleria from '~icons/material-symbols/image-rounded'
 import IconLixeira from '~icons/material-symbols/delete-rounded'
 import IconEmail from '~icons/material-symbols/mail-outline-rounded'
 import IconMais from '~icons/material-symbols/add'
-import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { BarraAcoes } from '../../design-system/componentes/desempenho-conteudo'
 import { DialogoConfirmacao } from '../../design-system/componentes/desempenho-regime'
 import { FolhaModal } from '../../design-system/componentes/folha-modal'
@@ -128,12 +127,12 @@ export default function Responsaveis() {
     <EtapaDependente conteudoClassName={tela === 'lista' ? 'bg-white' : tela === 'foto' ? 'bg-white' : 'bg-white'}
       rodape={tela === 'form' ? <BarraAcoes><Button disabled={!valido} onClick={salvar} semTooltip>Salvar</Button></BarraAcoes> : tela === 'lista' ? <BarraAcoes><button type="button" onClick={() => abrirForm()} className="flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90"><IconMais className="size-[18px]" aria-hidden />Adicionar responsável</button></BarraAcoes> : undefined}>
       {tela === 'foto'
-        ? <BarraTopoApp titulo={titulo} cor="branca" onVoltar={voltar} />
-        : <BarraTopoApp titulo={titulo} cor="branca" onVoltar={voltar} />}
+        ? <TopoDependente titulo={titulo} cor="branca" onVoltar={voltar} />
+        : <TopoDependente titulo={titulo} cor="branca" onVoltar={voltar} />}
       {tela === 'lista' && <div className="flex flex-col items-center gap-6 px-4 pt-4 pb-6">
         <div className="flex flex-col items-center gap-4">
           <img src={imagemGrupo} alt="" aria-hidden className="h-[51px] w-[112px] object-contain" />
-          <p className="text-center text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{lista.length ? 'Adicionar responsáveis autorizados a buscar o estudante ou acessar a agenda digital' : 'Adicione responsáveis autorizados para buscar ou acesso a agenda digital'}</p>
+          <p className="text-center text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{lista.length && !desktop ? 'Adicionar responsáveis autorizados a buscar o estudante ou acessar a agenda digital' : 'Adicione responsáveis autorizados para buscar ou acesso a agenda digital'}</p>
         </div>
         <div className="grid w-full grid-cols-3 gap-x-2 gap-y-4">{lista.map((r) => <CartaoResponsavel key={r.id} nome={r.nome} foto={r.foto} expirado={expirado(r)} onClick={() => setDetalhe(r)} />)}</div>
       </div>}
