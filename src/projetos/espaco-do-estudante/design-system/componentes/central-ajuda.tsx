@@ -50,7 +50,7 @@ export function CabecalhoCentralAjuda({ aba, onAba, busca, onBusca, naoLidas, on
     {rotulo}{ponto && <span aria-label="conversas não lidas" className="size-1.5 rounded-full bg-[#D41F1F]" />}
     {aba === id && <span aria-hidden className="absolute bottom-0 left-1/2 h-[3px] w-[22px] -translate-x-1/2 rounded-t-full bg-white" />}
   </button>
-  return <header className="relative overflow-hidden bg-[var(--edu-p-600)] pt-1 text-white">
+  return <header className="relative shrink-0 overflow-hidden bg-[var(--edu-p-600)] pt-1 text-white">
     <img src={logoFundo} alt="" aria-hidden draggable={false} className="pointer-events-none absolute top-[10px] left-0 h-[186px] w-[146px] max-w-none" />
     <div className="relative">{gaveta
       ? <div className="flex h-[41px] items-center justify-between px-4"><span className="text-base leading-6 font-medium tracking-[0.15px]">Central de ajuda</span><button type="button" aria-label="Fechar" onClick={onVoltar} className="grid size-7 place-items-center rounded-full bg-white text-[#444655] active:opacity-90"><IconFechar className="size-[18px]" aria-hidden /></button></div>
@@ -68,7 +68,7 @@ export function CabecalhoCentralAjuda({ aba, onAba, busca, onBusca, naoLidas, on
 }
 
 export function CabecalhoTopicoAjuda({ titulo, onVoltar }: { titulo: string; onVoltar: () => void }) {
-  return <header className="relative overflow-hidden bg-[var(--edu-p-600)] pt-1 pb-6 text-white">
+  return <header className="relative shrink-0 overflow-hidden bg-[var(--edu-p-600)] pt-1 pb-6 text-white">
     <img src={logoFundo} alt="" aria-hidden draggable={false} className="pointer-events-none absolute top-[10px] left-0 h-[186px] w-[146px] max-w-none" />
     <div className="relative"><BarraTopo onVoltar={onVoltar} /></div>
     <h2 className="relative mt-4 px-4 text-center text-[22px] leading-7 !font-normal !text-white">{titulo}</h2>
