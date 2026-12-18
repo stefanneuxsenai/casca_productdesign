@@ -69,9 +69,9 @@ export function EsqueletoListaConversas({ linhas = 5 }: { linhas?: number }) {
   return <div role="status" aria-label="Carregando conversas" className="flex flex-col">{Array.from({ length: linhas }, (_, i) => <div key={i} className="flex items-center gap-4 px-4 py-3"><Skeleton className="size-10 shrink-0 rounded-full bg-[#DADBDD]" /><div className="flex flex-1 flex-col gap-2"><Skeleton className="h-4 w-2/3 bg-[#DADBDD]" /><Skeleton className="h-4 w-1/2 bg-[#DADBDD]" /></div></div>)}</div>
 }
 export { ErroCarregar }
-export function AreaMensagensVazia({ tipo = 'sem-selecao', className }: { tipo?: 'sem-selecao' | 'sem-nao-lidas'; className?: string }) {
+export function AreaMensagensVazia({ tipo = 'sem-selecao', ilustracao = 'vazio-mensagem', className }: { tipo?: 'sem-selecao' | 'sem-nao-lidas'; /** Central de Relacionamento: 'vazio-conversa' (balões), como o homolog do Operador. */ ilustracao?: 'vazio-mensagem' | 'vazio-conversa'; className?: string }) {
   return <div className={cn('flex flex-1 flex-col items-center justify-center gap-4 rounded-xl bg-white py-6', className)}>
-    <Ilustracao nome="vazio-mensagem" tamanho={170} />
+    <Ilustracao nome={ilustracao} tamanho={170} />
     <p className="text-base leading-6 text-[#8B8B97]">{tipo === 'sem-selecao' ? 'Nenhuma conversa selecionada' : 'Você ja leu todas as mensagens'}</p>
   </div>
 }

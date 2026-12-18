@@ -10,8 +10,10 @@ import { ItemMensagemCentral } from '../../design-system/componentes/mensagens-l
 import { CabecalhoChatOperador, ListaMensagens } from '../componentes/chat'
 import { filtroAtivo, filtroPadrao, ModalFiltroConversas, type FiltroConversas } from '../componentes/filtro-conversas'
 import { GavetaDetalhes, GavetaHistorico } from '../componentes/gavetas'
+import { GavetaIniciarConversa, type EnvioConversa } from '../componentes/iniciar-conversa'
+import { GavetaTransferir } from '../componentes/transferir-conversa'
 import { TelaCentral } from '../componentes/tela-central'
-import { conversasOperador, identificacaoDe, secaoDe, secoesConversa, situacaoDe, type ConversaOperador, type SecaoConversa } from '../dados/conversas'
+import { conversasOperador, identificacaoDe, secaoDe, secoesConversa, situacaoDe, type ConversaOperador, type SecaoConversa, type SetorAtendimento } from '../dados/conversas'
 import { assumiu, mensagensIniciais, novoId, operadorAtual, type MensagemAtendimento, type NovaMensagem } from '../dados/mensagens'
 
 // Atendimentos do Operador (app real: operador/operador_atendimento_screen.dart, widgets/barra_lateral_widget.dart e chat/operador_chat_screen.dart;
@@ -22,7 +24,8 @@ import { assumiu, mensagensIniciais, novoId, operadorAtual, type MensagemAtendim
 // o cabeçalho (ações pelo status), as mensagens e o campo (imagem, PDF, texto e enviar; desativado fora de "em atendimento").
 // Ações simuladas: Assumir (modal "Atendimento assumido!", a conversa vai para Em atendimento já aberta), Finalizar (confirmação; vira
 // "Encerramento solicitado", o campo trava e entra o evento "Formulário de Finalização enviado"), enviar mensagem, Filtrar, Histórico e Detalhes.
-// Iniciar conversa e Transferência vêm na fase 3.3.
+// Iniciar conversa (gaveta em 2 etapas; ao enviar, "Mensagens enviadas!" e uma conversa nova por destinatário, a primeira aberta) e
+// Transferência (gaveta; ao salvar, aviso "Conversa transferida" e a conversa sai da lista do operador).
 
 const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const hoje = '2026-12-15'
@@ -47,8 +50,8 @@ export default function AtendimentosOperador() {
   const [filtro, setFiltro] = useState<FiltroConversas>(filtroPadrao)
   const [aberta, setAberta] = useState<number | null>(null)
   const [texto, setTexto] = useState('')
-  const [modal, setModal] = useState<'filtro' | 'finalizar' | 'assumido' | null>(null)
-  const [gaveta, setGaveta] = useState<'detalhes' | 'historico' | null>(null)
+  const [modal, setModal] = useState<'filtro' | 'finalizar' | 'assumido' | 'enviadas' | null>(null)
+  const [gaveta, setGaveta] = useState<'detalhes' | 'historico' | 'transferir' | 'iniciar' | null>(null)
   const buscando = busca.trim() !== ''
   const conversa = conversas.find((c) => c.id === aberta) ?? null
   const totalEmFila = conversas.filter((c) => secaoDe(c.status) === 'em-fila').length
@@ -61,7 +64,6 @@ export default function AtendimentosOperador() {
     return [...l].sort((a, b) => filtro.ordenar === 'recentes' ? chaveQuando(b.quando).localeCompare(chaveQuando(a.quando)) : chaveQuando(a.quando).localeCompare(chaveQuando(b.quando)))
   }, [conversas, secao, busca, buscando, filtro])
   const abas = secoesConversa.map((s) => ({ ...s, contador: s.id === 'em-fila' ? totalEmFila : undefined }))
-  const emConstrucao = (o: string) => toast.info(`${o}: em construção no protótipo`)
 
   const atualizar = (id: number, mudanca: Partial<ConversaOperador>, nova?: NovaMensagem) => {
     setConversas((cs) => cs.map((c) => c.id === id ? { ...c, ...mudanca } : c))
@@ -83,6 +85,26 @@ export default function AtendimentosOperador() {
     atualizar(conversa.id, { quando: agora(), mensagem: texto.trim() }, { tipo: 'texto', de: 'operador', nome: operadorAtual.nome, setor: conversa.setor, eu: true, texto: texto.trim(), hora: agora() })
     setTexto('')
   }
+  const iniciarConversa = (e: EnvioConversa) => {
+    const base = Math.max(...conversas.map((c) => c.id)) + 1
+    const hora = agora()
+    const novas: ConversaOperador[] = e.destinatarios.map(({ destinatario }, i) => ({ id: base + i, solicitante: destinatario.nome, setor: e.setor, entidade: 'SENAI', mensagem: e.mensagem, status: 'em_atendimento', quando: hora }))
+    setConversas((cs) => [...novas, ...cs])
+    setMensagens((ms) => ({ ...ms, ...Object.fromEntries(novas.map((c) => [c.id, [
+      { id: novoId(), dia: 'Hoje', tipo: 'evento', evento: 'atendimentoIniciado' },
+      { id: novoId(), dia: 'Hoje', tipo: 'texto', de: 'operador', nome: operadorAtual.nome, setor: e.setor, eu: true, texto: e.mensagem, hora },
+    ] satisfies MensagemAtendimento[]])) }))
+    setGaveta(null)
+    setSecao('em-atendimento')
+    setAberta(novas[0].id)
+    setModal('enviadas')
+  }
+  const transferir = (setor: SetorAtendimento) => {
+    if (!conversa) return
+    setConversas((cs) => cs.filter((c) => c.id !== conversa.id))
+    abrir(null)
+    toast.success('Conversa transferida', { description: `O chamado foi enviado para a fila do setor ${setor}.` })
+  }
   const podeEscrever = conversa?.status === 'em_atendimento' || conversa?.status === 'aguardando_retorno'
 
   return <TelaCentral ativo="atendimentos" subperfil="operador">
@@ -100,22 +122,25 @@ export default function AtendimentosOperador() {
             onClick={() => { abrir(c.id); if (c.naoLidas) atualizar(c.id, { naoLidas: undefined }) }} />)}
       </div>
       <div className="border-t border-[#E1E7F8] px-4 pt-6 pb-5">
-        <BotaoCheio onClick={() => emConstrucao('Iniciar conversa')} className="w-full gap-1 [&_svg]:size-[18px]"><IconNova aria-hidden />Iniciar conversa</BotaoCheio>
+        <BotaoCheio onClick={() => setGaveta('iniciar')} className="w-full gap-1 [&_svg]:size-[18px]"><IconNova aria-hidden />Iniciar conversa</BotaoCheio>
       </div>
     </aside>
     <main className="flex min-w-0 flex-1 flex-col px-8 py-6">
       {conversa
         ? <section aria-label={`Atendimento #${conversa.id}`} className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-white">
           <CabecalhoChatOperador conversa={conversa} onVoltar={() => abrir(null)} onAssumir={assumir} onFinalizar={() => setModal('finalizar')}
-            onTransferir={() => emConstrucao('Transferência')} onHistorico={() => setGaveta('historico')} onDetalhes={() => setGaveta('detalhes')} />
+            onTransferir={() => setGaveta('transferir')} onHistorico={() => setGaveta('historico')} onDetalhes={() => setGaveta('detalhes')} />
           <ListaMensagens key={conversa.id} mensagens={mensagens[conversa.id] ?? []} className="mx-2" />
           <CampoMensagemDesktop valor={texto} onChange={setTexto} onEnviar={enviar} anexos={['imagem', 'pdf']} desativado={!podeEscrever} envioDesativado={!texto.trim()} />
         </section>
-        : <AreaMensagensVazia />}
+        : <AreaMensagensVazia ilustracao="vazio-conversa" />}
     </main>
     <ModalFiltroConversas aberto={modal === 'filtro'} valor={filtro} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltro(f); setModal(null) }} />
     <ModalConfirmarDesktop estreito aberto={modal === 'finalizar'} titulo="Deseja solicitar a finalização do atendimento?" texto="Você tem certeza que quer finalizar o atendimento?" rotuloConfirmar="Finalizar" onFechar={() => setModal(null)} onConfirmar={finalizar} />
     <DialogoSucesso aberto={modal === 'assumido'} onFechar={() => setModal(null)} titulo="Atendimento assumido!" botaoOk />
+    <DialogoSucesso aberto={modal === 'enviadas'} onFechar={() => setModal(null)} titulo="Mensagens enviadas!" botaoOk />
+    <GavetaIniciarConversa aberto={gaveta === 'iniciar'} onFechar={() => setGaveta(null)} onEnviar={iniciarConversa} />
+    <GavetaTransferir conversa={gaveta === 'transferir' ? conversa : null} onFechar={() => setGaveta(null)} onTransferir={transferir} />
     <GavetaDetalhes conversa={gaveta === 'detalhes' ? conversa : null} onFechar={() => setGaveta(null)} />
     <GavetaHistorico aberto={gaveta === 'historico'} mensagens={conversa ? mensagens[conversa.id] ?? [] : []} onFechar={() => setGaveta(null)} />
   </TelaCentral>

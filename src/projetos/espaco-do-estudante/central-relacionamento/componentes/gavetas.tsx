@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { cn } from '@/lib/utils'
 import { AvatarEdu } from '../../design-system/componentes/avatar'
 import { CabecalhoFolha } from '../../design-system/componentes/cabecalhos'
 import { CampoLeitura } from '../../design-system/componentes/central-ajuda-conversa'
@@ -15,11 +16,25 @@ import { ListaMensagens } from './chat'
 //   GavetaDetalhes       = Detalhes do atendimento: solicitante, caixa "Status da conversa" (linha do tempo) e os campos Assunto, Setor e Mensagem.
 //   GavetaHistorico      = Histórico de conversa: as mensagens na visão do histórico (solicitante à direita, todos identificados).
 
-export function GavetaCentral({ aberto, onFechar, titulo, children }: { aberto: boolean; onFechar: () => void; titulo: string; children: ReactNode }) {
+export function GavetaCentral({ aberto, onFechar, titulo, rodape, children }: { aberto: boolean; onFechar: () => void; titulo: string; /** Barra fixa embaixo (botões do formulário). */ rodape?: ReactNode; children: ReactNode }) {
   return <SideSheetModal aberto={aberto} onFechar={onFechar} titulo={titulo} largura={570} semCabecalho>
     <CabecalhoFolha titulo={titulo} onFechar={onFechar} className="shrink-0" />
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4 [scrollbar-width:none]">{children}</div>
+    {rodape && <div className="shrink-0 border-t border-[#E1E7F8] bg-white px-4 py-4">{rodape}</div>}
   </SideSheetModal>
+}
+
+/** Campo de texto com o rótulo fixo em cima e a dica dentro (CPF, RNM e Matrícula do Iniciar conversa), no visual dos campos flutuantes do EE. */
+export function CampoRotulado({ rotulo, valor, onChange, placeholder, inputMode }: { rotulo: string; valor: string; onChange: (v: string) => void; placeholder?: string; inputMode?: 'text' | 'numeric' }) {
+  return <label className="flex flex-col rounded-lg bg-[#F2F4F6] px-3 py-1.5 focus-within:ring-2 focus-within:ring-[var(--edu-p-600)]"><span className="text-[11px] leading-4 tracking-[0.4px] text-[#15161F]">{rotulo}</span>
+    <input value={valor} inputMode={inputMode} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} aria-label={rotulo} className="min-h-6 w-full min-w-0 bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#8B8B97]" />
+  </label>
+}
+
+/** Botões do rodapé das gavetas (contorno e cheio, 40px, como os modais do EE). */
+export function BotaoRodape({ children, onClick, cheio, desativado }: { children: ReactNode; onClick: () => void; cheio?: boolean; desativado?: boolean }) {
+  return <button type="button" onClick={onClick} disabled={desativado} className={cn('h-10 flex-1 rounded-full px-4 text-sm leading-5 font-medium outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] disabled:bg-[#E1E3E5] disabled:text-[#8B8B97]',
+    cheio ? 'bg-[var(--edu-p-600)] text-white focus-visible:ring-offset-2' : 'border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] hover:bg-[var(--edu-p-100)] disabled:border-transparent')}>{children}</button>
 }
 
 export function CabecalhoSolicitante({ conversa }: { conversa: ConversaOperador }) {
