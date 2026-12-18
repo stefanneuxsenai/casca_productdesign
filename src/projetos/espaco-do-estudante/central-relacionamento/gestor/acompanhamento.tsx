@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { toast } from 'sonner'
 import IconSetores from '~icons/material-symbols/list-alt-add-outline-rounded'
 import IconGrupos from '~icons/material-symbols/info-outline-rounded'
 import IconGerenciar from '~icons/material-symbols/settings-outline-rounded'
@@ -10,6 +9,7 @@ import { BotaoCheio, BotaoContorno, IconFiltro, Paginacao } from '../../design-s
 import { TituloListaConversas } from '../../design-system/componentes/mensagens-desktop'
 import { algumFiltro, filtroOperadoresPadrao, filtroTicketsPadrao, ModalFiltroOperadores, ModalFiltroTickets, type FiltroOperadores, type FiltroTickets } from '../componentes/filtro-gestor'
 import { GavetaGerenciarOperadores, GavetaGerenciarSetores } from '../componentes/gerenciar-gestor'
+import { GavetaGruposTransmissao } from '../componentes/grupos-transmissao'
 import { CabecalhoPainel, CartaoIndicador, CartaoOperador, iconeSetor, IconeFila, TabelaTickets } from '../componentes/painel-gestor'
 import { TelaCentral } from '../componentes/tela-central'
 import { setoresAtendimento } from '../dados/destinatarios'
@@ -23,7 +23,7 @@ import { rotasCentral } from '../rotas'
 // "Operadores". Atendimentos: busca por ticket, ID, nome ou assunto, Filtrar, "TICKETS n" e a tabela com 10 por página. Operadores: busca,
 // Filtrar, "OPERADORES n", "Gerenciar operadores" e um cartão por operador.
 // O olho abre o ticket e o cartão do operador abre as mensagens dele (?aba=operadores volta direto para a aba Operadores); "Gerenciar Setores"
-// e "Gerenciar operadores" abrem as gavetas de gestão. Grupos de Transmissão fica para a fase das transmissões.
+// e "Gerenciar operadores" abrem as gavetas de gestão e "Grupos de Transmissão" abre a gaveta dos grupos.
 
 const porPagina = 10
 const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -33,7 +33,7 @@ export default function AcompanhamentoGestor() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const { tickets: ticketsGestor, operadores: operadoresGestor } = useEstadoGestor()
-  const [gaveta, setGaveta] = useState<'setores' | 'operadores' | null>(null)
+  const [gaveta, setGaveta] = useState<'setores' | 'operadores' | 'grupos' | null>(null)
   const [aba, setAba] = useState<'tickets' | 'operadores'>(params.get('aba') === 'operadores' ? 'operadores' : 'tickets')
   const [buscaTicket, setBuscaTicket] = useState('')
   const [buscaOperador, setBuscaOperador] = useState('')
@@ -41,7 +41,6 @@ export default function AcompanhamentoGestor() {
   const [filtroO, setFiltroO] = useState<FiltroOperadores>(filtroOperadoresPadrao)
   const [modal, setModal] = useState<'tickets' | 'operadores' | null>(null)
   const [pagina, setPagina] = useState(1)
-  const emConstrucao = (o: string, fase: string) => toast.info(`${o}: em construção no protótipo`, { description: fase })
 
   const tickets = useMemo(() => {
     const termo = normalizar(buscaTicket.trim().replace(/^#/, ''))
@@ -64,7 +63,7 @@ export default function AcompanhamentoGestor() {
     <div className="mx-auto flex w-full max-w-[1164px] flex-col gap-8 p-8">
       <CabecalhoPainel titulo="Acompanhamento" acoes={<>
         {aba === 'tickets' && <BotaoContorno icone={<IconSetores aria-hidden />} onClick={() => setGaveta('setores')}>Gerenciar Setores</BotaoContorno>}
-        <BotaoCheio onClick={() => emConstrucao('Grupos de Transmissão', 'Fase das transmissões')} className="gap-1 [&_svg]:size-[18px]"><IconGrupos aria-hidden />Grupos de Transmissão</BotaoCheio>
+        <BotaoCheio onClick={() => setGaveta('grupos')} className="gap-1 [&_svg]:size-[18px]"><IconGrupos aria-hidden />Grupos de Transmissão</BotaoCheio>
       </>}>
         <div className="grid grid-cols-5 gap-6">
           <CartaoIndicador icone={IconeFila} titulo="Em fila" apoio="Tickets gerais" valor={emFila} />
@@ -99,6 +98,7 @@ export default function AcompanhamentoGestor() {
     <ModalFiltroTickets aberto={modal === 'tickets'} valor={filtroT} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroT(f); setPagina(1); setModal(null) }} />
     <GavetaGerenciarSetores aberto={gaveta === 'setores'} onFechar={() => setGaveta(null)} />
     <GavetaGerenciarOperadores aberto={gaveta === 'operadores'} onFechar={() => setGaveta(null)} />
+    <GavetaGruposTransmissao aberto={gaveta === 'grupos'} onFechar={() => setGaveta(null)} />
     <ModalFiltroOperadores aberto={modal === 'operadores'} valor={filtroO} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroO(f); setModal(null) }} />
   </TelaCentral>
 }
