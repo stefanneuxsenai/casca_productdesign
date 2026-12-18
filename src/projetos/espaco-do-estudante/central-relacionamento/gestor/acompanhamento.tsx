@@ -1,12 +1,93 @@
+import { useMemo, useState } from 'react'
+import { toast } from 'sonner'
+import IconSetores from '~icons/material-symbols/list-alt-add-outline-rounded'
+import IconGrupos from '~icons/material-symbols/info-outline-rounded'
+import IconGerenciar from '~icons/material-symbols/settings-outline-rounded'
+import { AbasM3 } from '../../design-system/componentes/abas-m3'
+import { BarraBusca } from '../../design-system/componentes/busca-educaui'
+import { BotaoCheio, BotaoContorno, IconFiltro, Paginacao } from '../../design-system/componentes/desempenho-conteudo'
+import { TituloListaConversas } from '../../design-system/componentes/mensagens-desktop'
+import { algumFiltro, filtroOperadoresPadrao, filtroTicketsPadrao, ModalFiltroOperadores, ModalFiltroTickets, type FiltroOperadores, type FiltroTickets } from '../componentes/filtro-gestor'
+import { CabecalhoPainel, CartaoIndicador, CartaoOperador, iconeSetor, IconeFila, TabelaTickets } from '../componentes/painel-gestor'
 import { TelaCentral } from '../componentes/tela-central'
+import { setoresAtendimento } from '../dados/destinatarios'
+import { operadoresGestor, ticketAtivo, ticketsGestor } from '../dados/gestor'
 
-// Acompanhamento geral do Gestor (app real: coordenador/coordenador_acompanhamento_geral_screen.dart). Provisório: a tela do Gestor é a
-// próxima fase (acompanhamento, dashboard, tickets e setores).
+// Acompanhamento do Gestor (app real: coordenador/coordenador_acompanhamento_geral_screen.dart e components/; homolog /coordenador/painel).
+// Coluna de até 1164px com 32 de margem: cartão "Acompanhamento" com "Gerenciar Setores" (só na aba de atendimentos) e "Grupos de Transmissão",
+// os indicadores (Em fila = tickets gerais aguardando; um cartão por setor com os tickets ativos) e as abas "Todos atendimentos (n)" e
+// "Operadores". Atendimentos: busca por ticket, ID, nome ou assunto, Filtrar, "TICKETS n" e a tabela com 10 por página. Operadores: busca,
+// Filtrar, "OPERADORES n", "Gerenciar operadores" e um cartão por operador.
+// Fase 4.1: o olho do ticket, o cartão do operador e as gavetas de gestão vêm nas fases 4.2 e 4.3; Grupos de Transmissão, na fase das transmissões.
+
+const porPagina = 10
+const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+const chaveData = (d: string) => d.split('/').reverse().join('')
+
 export default function AcompanhamentoGestor() {
-  return <TelaCentral ativo="acompanhamento" subperfil="gestor" className="items-center justify-center p-8">
-    <div className="flex max-w-md flex-col items-center gap-2 rounded-2xl bg-white px-10 py-12 text-center">
-      <p className="text-[22px] leading-7 text-[#15161F]">Acompanhamento geral</p>
-      <p className="text-sm leading-5 text-[#444655]">A área do Gestor ainda está em construção no protótipo.</p>
+  const [aba, setAba] = useState<'tickets' | 'operadores'>('tickets')
+  const [buscaTicket, setBuscaTicket] = useState('')
+  const [buscaOperador, setBuscaOperador] = useState('')
+  const [filtroT, setFiltroT] = useState<FiltroTickets>(filtroTicketsPadrao)
+  const [filtroO, setFiltroO] = useState<FiltroOperadores>(filtroOperadoresPadrao)
+  const [modal, setModal] = useState<'tickets' | 'operadores' | null>(null)
+  const [pagina, setPagina] = useState(1)
+  const emConstrucao = (o: string, fase: string) => toast.info(`${o}: em construção no protótipo`, { description: fase })
+
+  const tickets = useMemo(() => {
+    const termo = normalizar(buscaTicket.trim().replace(/^#/, ''))
+    const l = ticketsGestor.filter((t) => (!termo || [String(t.id), t.requisitante, t.operador ?? '', t.assunto].some((c) => normalizar(c).includes(termo)))
+      && (filtroT.setor === 'todos' || t.setor === filtroT.setor)
+      && (filtroT.entidade === 'todas' || t.entidade === filtroT.entidade)
+      && (filtroT.exibir === 'todos' || t.status === filtroT.exibir))
+    return [...l].sort((a, b) => (filtroT.ordenar === 'recentes' ? -1 : 1) * (chaveData(a.data).localeCompare(chaveData(b.data)) || a.id - b.id))
+  }, [buscaTicket, filtroT])
+  const operadores = useMemo(() => operadoresGestor.filter((o) => (!buscaOperador.trim() || normalizar(o.nome).includes(normalizar(buscaOperador.trim())))
+    && (filtroO.setor === 'todos' || o.setores.some((s) => s.setor === filtroO.setor))
+    && (filtroO.entidade === 'todas' || o.setores.some((s) => s.entidade === filtroO.entidade || s.entidade === 'Ambos'))
+    && (filtroO.exibir === 'todos' || o.status === filtroO.exibir)), [buscaOperador, filtroO])
+  const paginas = Math.max(1, Math.ceil(tickets.length / porPagina))
+  const paginaAtual = Math.min(pagina, paginas)
+  const emFila = ticketsGestor.filter((t) => t.status === 'aberto').length
+  const abas = [{ id: 'tickets', rotulo: `Todos atendimentos (${ticketsGestor.length})` }, { id: 'operadores', rotulo: 'Operadores' }]
+
+  return <TelaCentral ativo="acompanhamento" subperfil="gestor" className="overflow-y-auto [scrollbar-width:none]">
+    <div className="mx-auto flex w-full max-w-[1164px] flex-col gap-8 p-8">
+      <CabecalhoPainel titulo="Acompanhamento" acoes={<>
+        {aba === 'tickets' && <BotaoContorno icone={<IconSetores aria-hidden />} onClick={() => emConstrucao('Gerenciar Setores', 'Fase 4.3')}>Gerenciar Setores</BotaoContorno>}
+        <BotaoCheio onClick={() => emConstrucao('Grupos de Transmissão', 'Fase das transmissões')} className="gap-1 [&_svg]:size-[18px]"><IconGrupos aria-hidden />Grupos de Transmissão</BotaoCheio>
+      </>}>
+        <div className="grid grid-cols-5 gap-6">
+          <CartaoIndicador icone={IconeFila} titulo="Em fila" apoio="Tickets gerais" valor={emFila} />
+          {setoresAtendimento.map((s) => <CartaoIndicador key={s} icone={iconeSetor[s]} titulo={s} apoio="Tickets ativos" valor={ticketsGestor.filter((t) => t.setor === s && ticketAtivo(t)).length} />)}
+        </div>
+        <AbasM3 abas={abas} valor={aba} onChange={(v) => setAba(v as typeof aba)} rolavel rotulo="Acompanhamento" className="border-b-0 bg-white" />
+      </CabecalhoPainel>
+
+      {aba === 'tickets' ? <section aria-label="Todos atendimentos" className="flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-4">
+          <BarraBusca valor={buscaTicket} onChange={(v) => { setBuscaTicket(v); setPagina(1) }} placeholder="Buscar ticket, ID, nome, assunto" grande className="h-12 max-w-[590px] border border-[#757687]" />
+          <BotaoContorno icone={<IconFiltro aria-hidden />} onClick={() => setModal('tickets')} className={algumFiltro(filtroT, filtroTicketsPadrao) ? 'w-[196px] border-[var(--edu-p-600)] bg-white' : 'w-[196px] bg-white'}>Filtrar</BotaoContorno>
+        </div>
+        <TituloListaConversas titulo="Tickets" numero={tickets.length} semRecuo />
+        <TabelaTickets tickets={tickets.slice((paginaAtual - 1) * porPagina, paginaAtual * porPagina)} onVisualizar={(id) => emConstrucao(`Chamado #${id}`, 'Fase 4.2')} />
+        {paginas > 1 && <Paginacao total={paginas} atual={paginaAtual} onChange={setPagina} />}
+      </section>
+        : <section aria-label="Operadores" className="flex flex-col gap-4">
+          <div className="flex items-center justify-between gap-4">
+            <BarraBusca valor={buscaOperador} onChange={setBuscaOperador} placeholder="Buscar operador" grande className="h-12 max-w-[590px] border border-[#757687]" />
+            <BotaoContorno icone={<IconFiltro aria-hidden />} onClick={() => setModal('operadores')} className={algumFiltro(filtroO, filtroOperadoresPadrao) ? 'w-[196px] border-[var(--edu-p-600)] bg-white' : 'w-[196px] bg-white'}>Filtrar</BotaoContorno>
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <TituloListaConversas titulo="Operadores" numero={operadores.length} semRecuo />
+            <BotaoContorno icone={<IconGerenciar aria-hidden />} onClick={() => emConstrucao('Gerenciar operadores', 'Fase 4.3')} className="bg-white">Gerenciar operadores</BotaoContorno>
+          </div>
+          {operadores.length === 0
+            ? <p className="py-10 text-center text-sm leading-5 text-[#444655]">Nenhum operador disponível</p>
+            : operadores.map((o) => <CartaoOperador key={o.id} operador={o} onClick={() => emConstrucao(`Mensagens de ${o.nome}`, 'Fase 4.2')} />)}
+        </section>}
     </div>
+    <ModalFiltroTickets aberto={modal === 'tickets'} valor={filtroT} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroT(f); setPagina(1); setModal(null) }} />
+    <ModalFiltroOperadores aberto={modal === 'operadores'} valor={filtroO} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroO(f); setModal(null) }} />
   </TelaCentral>
 }

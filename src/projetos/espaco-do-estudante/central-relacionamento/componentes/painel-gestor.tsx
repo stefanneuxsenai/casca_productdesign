@@ -1,0 +1,104 @@
+import type { ComponentType, ReactNode, SVGProps } from 'react'
+import IconFila from '~icons/material-symbols/forum-rounded'
+import IconFinanceiro from '~icons/material-symbols/wallet-rounded'
+import IconPedagogico from '~icons/material-symbols/school-rounded'
+import IconSecretaria from '~icons/material-symbols/description-rounded'
+import IconSupervisao from '~icons/material-symbols/plagiarism-rounded'
+import IconVer from '~icons/material-symbols/visibility-outline-rounded'
+import IconAtendimento from '~icons/material-symbols/chat-outline-rounded'
+import IconResolvidos from '~icons/material-symbols/check-circle-outline-rounded'
+import { cn } from '@/lib/utils'
+import { BotaoIcone } from '../../design-system/componentes/acoes'
+import { AvatarEdu } from '../../design-system/componentes/avatar'
+import { Etiqueta, type EsquemaEtiqueta } from '../../design-system/componentes/desempenho-conteudo'
+import type { SetorAtendimento, StatusAtendimento } from '../dados/conversas'
+import { rotuloStatusOperador, rotuloStatusTicket, type OperadorGestor, type TicketGestor } from '../dados/gestor'
+
+// Peças do painel de Acompanhamento do Gestor (app real: coordenador/components; homolog /coordenador/painel).
+//   CartaoIndicador = cartão com borda (raio 12): ícone num quadrado #E1E7F8, título 14 Medium e apoio 11, número 32 à direita.
+//   TabelaTickets   = tabela "TICKETS": cabeçalho #E1E7F8, linhas #F8FAFC com divisória; Ação (olho), ID (etiqueta), Setor (ícone, nome
+//                     na cor principal e a entidade), Assunto, Status (etiqueta pela situação), Data, Operador (avatar e nome, ou "Sem
+//                     operador") e Requisitante.
+//   CartaoOperador  = linha branca (raio 12): avatar, nome 20, setores separados por "•", etiqueta Online/Offline/Ausente e "Última vez
+//                     online …"; à direita, os cartões Em atendimento (Tickets ativos) e Resolvidos (Tickets desativados) com 2 dígitos.
+
+type Icone = ComponentType<SVGProps<SVGSVGElement>>
+export const iconeSetor: Record<SetorAtendimento, Icone> = { Financeiro: IconFinanceiro, Pedagógico: IconPedagogico, Secretaria: IconSecretaria, Supervisão: IconSupervisao }
+export const IconeFila = IconFila
+
+export function CartaoIndicador({ icone: Icone, titulo, apoio, valor }: { icone: Icone; titulo: string; apoio: string; valor: number }) {
+  return <div className="flex items-center gap-3 rounded-xl border border-[#E1E7F8] bg-white px-4 py-3">
+    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#E1E7F8] text-[var(--edu-p-600)]"><Icone className="size-5" aria-hidden /></span>
+    <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-sm leading-5 font-medium text-[#15161F]">{titulo}</span><span className="truncate text-[11px] leading-4 text-[#444655]">{apoio}</span></span>
+    <span className="text-[32px] leading-10 text-[#15161F] tabular-nums">{valor}</span>
+  </div>
+}
+
+export const esquemaStatusTicket: Record<StatusAtendimento, EsquemaEtiqueta> = {
+  aberto: 'aviso', em_atendimento: 'info', aguardando_retorno: 'info', encerramento_solicitado: 'neutro', resolvido: 'positivo', fechado: 'neutro',
+}
+
+export function TabelaTickets({ tickets, onVisualizar }: { tickets: TicketGestor[]; onVisualizar: (id: number) => void }) {
+  const th = 'px-4 py-4 text-left text-base leading-6 font-medium text-[#15161F]'
+  return <div className="overflow-hidden rounded-t-xl">
+    <table className="w-full table-fixed border-collapse">
+      <colgroup><col className="w-[6%]" /><col className="w-[7%]" /><col className="w-[12%]" /><col className="w-[17%]" /><col className="w-[17%]" /><col className="w-[10%]" /><col className="w-[17%]" /><col className="w-[14%]" /></colgroup>
+      <thead className="bg-[#E1E7F8]"><tr>{['Ação', 'ID', 'Setor', 'Assunto', 'Status', 'Data', 'Operador', 'Requisitante'].map((c) => <th key={c} scope="col" className={th}>{c}</th>)}</tr></thead>
+      <tbody>
+        {tickets.length === 0 && <tr><td colSpan={8} className="bg-[#F8FAFC] px-4 py-10 text-center text-sm leading-5 text-[#444655]">Nenhum ticket disponível</td></tr>}
+        {tickets.map((t) => {
+          const Icone = iconeSetor[t.setor]
+          return <tr key={t.id} className="border-b border-[#E1E7F8] bg-[#F8FAFC] text-base leading-6 text-[#15161F]">
+            <td className="px-4 py-3"><BotaoIcone rotulo={`Visualizar chamado #${t.id}`} onClick={() => onVisualizar(t.id)} icone={<IconVer aria-hidden />} /></td>
+            <td className="px-4 py-3"><Etiqueta esquema="marca" tamanho="md" className="!font-normal">#{t.id}</Etiqueta></td>
+            <td className="px-4 py-3"><span className="flex items-center gap-2 font-medium text-[var(--edu-p-600)]"><Icone className="size-6 shrink-0" aria-hidden />{t.setor}</span><span className="block text-sm leading-5 text-[#444655]">{t.entidade}</span></td>
+            <td className="truncate px-4 py-3">{t.assunto}</td>
+            <td className="px-4 py-3"><Etiqueta esquema={esquemaStatusTicket[t.status]} tamanho="md" className="!font-normal whitespace-nowrap">{rotuloStatusTicket[t.status]}</Etiqueta></td>
+            <td className="px-4 py-3 tabular-nums">{t.data}</td>
+            <td className="px-4 py-3">{t.operador
+              ? <span className="flex min-w-0 items-center gap-3"><AvatarEdu tamanho="md" tipo="usuario" /><span className="truncate">{t.operador}</span></span>
+              : <span className="text-[#444655]">Sem operador</span>}</td>
+            <td className="truncate px-4 py-3">{t.requisitante}</td>
+          </tr>
+        })}
+      </tbody>
+    </table>
+  </div>
+}
+
+const esquemaStatusOperador = { online: 'positivo', offline: 'perigo', ausente: 'aviso' } as const
+
+function NumeroOperador({ icone: Icone, titulo, apoio, valor }: { icone: Icone; titulo: string; apoio: string; valor: number }) {
+  return <div className="flex flex-1 items-center gap-3 rounded-xl border border-[#E1E7F8] bg-white px-4 py-3">
+    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#F2F4F6] text-[var(--edu-p-600)]"><Icone className="size-5" aria-hidden /></span>
+    <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-sm leading-5 font-medium text-[#15161F]">{titulo}</span><span className="truncate text-[11px] leading-4 text-[#444655]">{apoio}</span></span>
+    <span className="text-[32px] leading-10 text-[#15161F] tabular-nums">{String(valor).padStart(2, '0')}</span>
+  </div>
+}
+
+export function CartaoOperador({ operador, onClick }: { operador: OperadorGestor; onClick: () => void }) {
+  const o = operador
+  return <div role="group" aria-label={o.nome} className="flex items-stretch overflow-hidden rounded-xl bg-white">
+    <button type="button" onClick={onClick} className="flex min-w-0 flex-1 items-center gap-4 px-5 py-4 text-left outline-none hover:bg-[#F8FAFC] focus-visible:bg-[#F8FAFC]">
+      <AvatarEdu tamanho="md" tipo="usuario" className="size-10" />
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="truncate text-xl leading-7 text-[#15161F]">{o.nome}</span>
+        <span className="truncate text-sm leading-5 text-[#444655]">{o.setores.map((s) => s.setor).join(' • ') || 'Sem setor'}</span>
+        {o.status === 'offline' && o.ultimaVez && <span className="text-xs leading-4 text-[#8B8B97]">Última vez online {o.ultimaVez}</span>}
+      </span>
+      <Etiqueta esquema={esquemaStatusOperador[o.status]} tamanho="md">{rotuloStatusOperador[o.status]}</Etiqueta>
+    </button>
+    <div className="flex w-[48%] shrink-0 gap-3 border-l border-[#E1E7F8] p-4">
+      <NumeroOperador icone={IconAtendimento} titulo="Em atendimento" apoio="Tickets ativos" valor={o.emAtendimento} />
+      <NumeroOperador icone={IconResolvidos} titulo="Resolvidos" apoio="Tickets desativados" valor={o.resolvidos} />
+    </div>
+  </div>
+}
+
+/** Cartão branco do topo do painel (raio 16) com o título e as ações. */
+export function CabecalhoPainel({ titulo, acoes, children }: { titulo: string; acoes?: ReactNode; children?: ReactNode }) {
+  return <section className={cn('flex flex-col gap-6 rounded-2xl bg-white px-8 pt-6')}>
+    <div className="flex items-center justify-between gap-4"><h1 className="text-[28px] leading-9 !font-normal !text-[#15161F]">{titulo}</h1><div className="flex items-center gap-4">{acoes}</div></div>
+    {children}
+  </section>
+}

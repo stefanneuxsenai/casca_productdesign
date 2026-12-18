@@ -6,8 +6,8 @@ import IconChat from '~icons/material-symbols/chat-rounded'
 import IconChatContorno from '~icons/material-symbols/chat-outline-rounded'
 import IconSino from '~icons/material-symbols/notifications-rounded'
 import IconSinoContorno from '~icons/material-symbols/notifications-outline-rounded'
-import IconPainel from '~icons/material-symbols/dashboard-rounded'
-import IconPainelContorno from '~icons/material-symbols/dashboard-outline-rounded'
+import IconAcompanhamento from '~icons/material-symbols/forum-rounded'
+import IconAcompanhamentoContorno from '~icons/material-symbols/forum-outline-rounded'
 import { useProfile } from '@/journey/profile'
 import { profileOf } from '@/journey/profiles'
 import { cn } from '@/lib/utils'
@@ -25,7 +25,7 @@ const itensOperador: ItemTopo[] = [
   { id: 'notificacoes', rotulo: 'Notificações', icone: <IconSinoContorno />, iconeAtivo: <IconSino />, aviso: true },
 ]
 const itensGestor: ItemTopo[] = [
-  { id: 'acompanhamento', rotulo: 'Acompanhamento', icone: <IconPainelContorno />, iconeAtivo: <IconPainel /> },
+  { id: 'acompanhamento', rotulo: 'Acompanhamento', icone: <IconAcompanhamentoContorno />, iconeAtivo: <IconAcompanhamento /> },
   { id: 'notificacoes', rotulo: 'Notificações', icone: <IconSinoContorno />, iconeAtivo: <IconSino />, aviso: true },
 ]
 const destinos: Record<string, string> = { atendimentos: rotasCentral.operadorAtendimentos, acompanhamento: rotasCentral.gestorAcompanhamento }

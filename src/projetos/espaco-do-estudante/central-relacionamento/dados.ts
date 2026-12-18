@@ -31,11 +31,11 @@ export const jornadasCentralRelacionamento: Journey[] = [
   {
     id: 'central-gestor-acompanhamento',
     title: 'Gestor: acompanhamento',
-    description: 'Acompanhamento geral do gestor da Central de Relacionamento (próxima fase).',
+    description: 'Acompanhamento do gestor da Central de Relacionamento (app real: coordenador_acompanhamento_geral_screen.dart).',
     profile: perfisCentral.gestor,
     dispositivo: 'desktop',
     steps: [
-      { title: 'Acompanhamento geral', path: rotasCentral.gestorAcompanhamento, profile: perfisCentral.gestor, note: 'Tela do Gestor ainda em construção.', availability: 'previsto' },
+      { title: 'Acompanhamento', path: rotasCentral.gestorAcompanhamento, profile: perfisCentral.gestor, note: 'Indicadores (Em fila e tickets ativos por setor) e as abas Todos atendimentos (tabela com 10 por página) e Operadores.', action: 'Busque um ticket, use Filtrar ou troque para a aba Operadores.', result: 'A tabela e os cartões de operador mostram só o que bate com a busca e o filtro.', availability: 'simulado' },
     ],
   },
 ]
