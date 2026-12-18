@@ -1062,9 +1062,9 @@ export function JourneyShell() {
             <div
               ref={frameRef}
               style={comAparelho ? { width: aparelho.largura + 20, height: aparelho.altura + 20, transform: escalaAparelho < 1 ? `scale(${escalaAparelho})` : undefined, transformOrigin: 'top left' } : undefined}
-              className={cn('flex min-h-0 flex-1 flex-col', designSystemOpen || knowledgeOpen ? 'bg-transparent p-0 shadow-none' : aparelho ? cn('flex-none bg-[#5b5f66] p-2.5 transition-all duration-300 ease-out', device === 'tablet' ? 'rounded-[1.75rem]' : 'rounded-[2.5rem]', 'shadow-[0_20px_40px_-12px_rgb(0_0_0/0.6),inset_0_1px_0_rgb(255_255_255/0.25),inset_0_0_0_1px_rgb(255_255_255/0.12)]') : 'min-h-[min(70svh,760px)] rounded-[1.25rem] bg-[#5b5f66] p-2.5 shadow-[0_20px_40px_-12px_rgb(0_0_0/0.6),inset_0_1px_0_rgb(255_255_255/0.25),inset_0_0_0_1px_rgb(255_255_255/0.12)]')}
+              className={cn('flex min-h-0 flex-1 flex-col', designSystemOpen || knowledgeOpen ? 'bg-transparent p-0 shadow-none' : aparelho ? cn('flex-none bg-[#5b5f66] p-2.5 transition-all duration-300 ease-out', device === 'tablet' ? 'rounded-[1.75rem]' : 'rounded-[2.5rem]', 'shadow-[0_20px_40px_-12px_rgb(0_0_0/0.6),inset_0_1px_0_rgb(255_255_255/0.25),inset_0_0_0_1px_rgb(255_255_255/0.12)]') : 'min-h-[min(70svh,760px)] rounded-lg border border-neutral-300 bg-background shadow-sm')}
             >
-              <div className={cn('flex min-h-0 flex-1 flex-col overflow-hidden', knowledgeOpen ? 'bg-transparent' : 'bg-background', !designSystemOpen && !knowledgeOpen && (device === 'mobile' ? 'rounded-[2rem] ring-1 ring-black/60' : device === 'tablet' ? 'rounded-[1.25rem] ring-1 ring-black/60' : 'rounded-md ring-1 ring-black/60'))}>
+              <div className={cn('flex min-h-0 flex-1 flex-col overflow-hidden', knowledgeOpen ? 'bg-transparent' : 'bg-background', !designSystemOpen && !knowledgeOpen && (device === 'mobile' ? 'rounded-[2rem] ring-1 ring-black/60' : device === 'tablet' ? 'rounded-[1.25rem] ring-1 ring-black/60' : 'rounded-[calc(var(--radius-lg,0.5rem)-1px)]'))}>
               {/* Barra de navegador simulada */}
               {device === 'desktop' && !designSystemOpen && !knowledgeOpen && <div className="flex shrink-0 items-center gap-3 border-b border-neutral-200 bg-neutral-100 px-3 py-1.5">
                 <div className="flex gap-1.5">
@@ -1092,13 +1092,6 @@ export function JourneyShell() {
             </div>
             </div>
             ) })()}
-            {/* Pé do monitor (fora da tela cheia) */}
-            {!cheia && !designSystemOpen && !knowledgeOpen && device === 'desktop' && (
-              <div className="flex shrink-0 flex-col items-center" aria-hidden>
-                <div className="h-3 w-24 bg-gradient-to-b from-[#3f4247] to-[#6b6f76]" />
-                <div className="h-3 w-56 rounded-t-md bg-[#6b6f76]" />
-              </div>
-            )}
             </div>
           </div>
           {panel && (

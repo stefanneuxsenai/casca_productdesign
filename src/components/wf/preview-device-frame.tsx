@@ -20,8 +20,8 @@ export function PreviewDeviceFrame({ children, device, address = 'protoshell.app
   </div>
 
   return <div className={cn('flex min-w-0 flex-col', className)}>
-    <div className="flex min-w-0 flex-col rounded-[1.25rem] bg-[#5b5f66] p-2.5 shadow-[0_20px_40px_-12px_rgb(0_0_0/0.6),inset_0_1px_0_rgb(255_255_255/0.25),inset_0_0_0_1px_rgb(255_255_255/0.12)]">
-      <div className="flex min-w-0 flex-col overflow-hidden rounded-md bg-background ring-1 ring-black/60">
+    <div className="flex min-w-0 flex-col rounded-lg border border-neutral-300 bg-background shadow-sm">
+      <div className="flex min-w-0 flex-col overflow-hidden rounded-[calc(var(--radius-lg,0.5rem)-1px)]">
         <div className="flex shrink-0 items-center gap-3 border-b border-neutral-200 bg-neutral-100 px-3 py-1.5">
           <div className="flex gap-1.5" aria-hidden="true"><span className="size-2.5 rounded-full bg-[#ff5f57]" /><span className="size-2.5 rounded-full bg-[#febc2e]" /><span className="size-2.5 rounded-full bg-[#28c840]" /></div>
           <div className="flex gap-2 text-neutral-400" aria-hidden="true"><ChevronLeft className="size-4" /><ChevronRight className="size-4" /></div>
@@ -30,6 +30,5 @@ export function PreviewDeviceFrame({ children, device, address = 'protoshell.app
         {children}
       </div>
     </div>
-    <div className="flex shrink-0 flex-col items-center" aria-hidden="true"><div className="h-3 w-24 bg-gradient-to-b from-[#3f4247] to-[#6b6f76]" /><div className="h-3 w-56 rounded-t-md bg-[#6b6f76]" /></div>
   </div>
 }
