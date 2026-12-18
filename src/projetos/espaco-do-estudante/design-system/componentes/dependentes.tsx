@@ -192,19 +192,19 @@ export function CampoAnexo({ anexos, onChange }: { anexos: AnexoRegistro[]; onCh
     <p className="text-center text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">Devem ser enviados arquivos nos formatos: {FORMATOS}.</p>
   </div>
 }
-export function DialogoExcluir({ aberto, titulo, texto, rotuloExcluir = 'Deletar', corPositiva, onFechar, onExcluir }: { aberto: boolean; titulo: string; texto: ReactNode; rotuloExcluir?: string; /** Botão principal na cor principal (confirmação sem risco, ex.: enviar). */ corPositiva?: boolean; onFechar: () => void; onExcluir: () => void }) {
+export function DialogoExcluir({ aberto, titulo, texto, rotuloExcluir = 'Deletar', corPositiva, onFechar, onExcluir, larga }: { aberto: boolean; titulo: string; texto: ReactNode; rotuloExcluir?: string; /** Botão principal na cor principal (confirmação sem risco, ex.: enviar). */ corPositiva?: boolean; onFechar: () => void; onExcluir: () => void; /** Desktop (Figma Agenda digital, Modal excluir 570px): título normal e botões à direita, sem esticar. */ larga?: boolean }) {
   const caixa = useRef<HTMLDivElement>(null)
   // Desktop (app: early_exit_details_screen com isXl): Cancelar e a ação lado a lado; no mobile, empilhados com a ação em cima.
   const desktop = useModoDesktop()
-  const acao = <button type="button" onClick={onExcluir} className={cn('h-10 rounded-full px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#F2F4F6] active:opacity-90', desktop && 'flex-1', corPositiva ? 'bg-[var(--edu-p-600)]' : 'bg-[#D41F1F]')}>{rotuloExcluir}</button>
+  const acao = <button type="button" onClick={onExcluir} className={cn('h-10 rounded-full px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#F2F4F6] active:opacity-90', desktop && !larga && 'flex-1', corPositiva ? 'bg-[var(--edu-p-600)]' : 'bg-[#D41F1F]')}>{rotuloExcluir}</button>
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
-      <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} className={cn('fixed top-1/2 left-1/2 z-50 flex', desktop ? 'w-[400px]' : 'w-[328px]', 'max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-[18px] bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95')}>
-        <DialogPrimitive.Title className="text-[22px] leading-7 !font-bold !text-[#15161F]">{titulo}</DialogPrimitive.Title>
+      <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} className={cn('fixed top-1/2 left-1/2 z-50 flex', desktop ? (larga ? 'w-[570px]' : 'w-[400px]') : 'w-[328px]', 'max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-[18px] bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95')}>
+        <DialogPrimitive.Title className={cn('text-[22px] leading-7 !text-[#15161F]', larga && desktop ? '!font-normal' : '!font-bold')}>{titulo}</DialogPrimitive.Title>
         <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">{texto}</DialogPrimitive.Description>
         {desktop
-          ? <div className="flex gap-2"><BotaoContorno className="flex-1" onClick={onFechar}>Cancelar</BotaoContorno>{acao}</div>
+          ? <div className={cn('flex gap-2', larga && 'justify-end')}><BotaoContorno className={larga ? 'px-6' : 'flex-1'} onClick={onFechar}>Cancelar</BotaoContorno>{acao}</div>
           : <div className="flex flex-col gap-2">{acao}<BotaoContorno className="w-full" onClick={onFechar}>Cancelar</BotaoContorno></div>}
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>

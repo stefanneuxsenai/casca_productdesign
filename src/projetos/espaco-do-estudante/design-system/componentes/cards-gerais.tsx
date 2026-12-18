@@ -20,7 +20,7 @@ export function CartaoNoticiaData({ mes, dia, titulo, data, onClick }: { mes: st
 
 /** Card_Alert_Feedback_Updated: estado "tudo atualizado" (ícone verde de 48px, título 14 Bold `#27862C` e apoio 12 `#8B8B97`), com contorno `#F2F4F6`. */
 export function EstadoAtualizado({ titulo = 'Você já está atualizado', apoio = 'Você já viu todas as novas publicações' }: { titulo?: string; apoio?: string }) {
-  return <div role="status" className="flex w-full flex-col items-center gap-3 border border-[#F2F4F6] py-4 text-center"><IconAtualizado className="size-12 text-[#27862C]" aria-hidden /><span className="flex flex-col gap-1"><span className="text-sm leading-5 font-bold text-[#27862C]">{titulo}</span><span className="text-xs leading-4 text-[#8B8B97]">{apoio}</span></span></div>
+  return <div role="status" className="flex w-full flex-col items-center gap-3 border-y border-[#F2F4F6] py-4 text-center"><IconAtualizado className="size-12 text-[#27862C]" aria-hidden /><span className="flex flex-col gap-1"><span className="text-sm leading-5 font-bold text-[#27862C]">{titulo}</span><span className="text-xs leading-4 text-[#8B8B97]">{apoio}</span></span></div>
 }
 
 /** Card_File_Folder_Collapsible: pasta (`Card_File_Folder`) em cartão de 540px (raio 12, padding 16/24) com a seta; aberto mostra os arquivos em `children`. */

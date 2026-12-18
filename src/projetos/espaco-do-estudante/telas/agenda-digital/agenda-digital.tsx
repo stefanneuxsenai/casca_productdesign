@@ -32,7 +32,7 @@ import { abasDaSessao, adicionarComentario, buscarPublicacoes, dataBrasileira, f
 // Agenda digital do Responsável (Figma ↳ Responsável › Agenda digital, 96910:71023), só leitura. Cabeçalho na cor da sessão com o
 // dependente, as 8 sessões e as abas; feed com publicações novas, o aviso "Você já está atualizado" e as anteriores separadas por dia.
 // A sessão vem de ?sessao= (a Home abre pelas categorias). Curtir, "útil" e "Marcar como feito" ficam em memória.
-const mensagemVazio: Record<CategoriaAgenda, string> = { avisos: 'Nenhum registro de aviso', alimentacao: 'Nenhum registro de alimentação', cardapio: 'Nenhum registro de cardápio', banheiro: 'Nenhum registro de banheiro', sono: 'Nenhum registro de sono',
+const mensagemVazio: Record<CategoriaAgenda, string> = { avisos: 'Nenhum registro de avisos', alimentacao: 'Nenhum registro de alimentação', cardapio: 'Nenhum registro de cardápio', banheiro: 'Nenhum registro de banheiro', sono: 'Nenhum registro de sono',
   'atividade-e-avaliacoes': 'Nenhum registro de tarefa', medicamento: 'Nenhum registro de medicamento', 'entradas-e-saidas': 'Nenhum registro de entrada e saída', ocorrencias: 'Nenhum registro de ocorrência' }
 const categoriaPublicacao = (p: PublicacaoAgendaDado): CategoriaPublicacao => p.sessao === 'avisos' ? 'geral' : p.sessao === 'alimentacao' ? (p.aba === 'cardapio' ? 'cardapio' : 'alimentacao') : p.sessao === 'atividade-e-avaliacoes' ? 'tarefas'
   : p.sessao === 'medicamento' ? 'medicamentos' : p.sessao === 'entradas-e-saidas' ? 'acesso' : p.sessao === 'ocorrencias' ? 'ocorrencia' : p.sessao
@@ -157,21 +157,21 @@ export default function AgendaDigital() {
         onSalvar={(c, texto) => { if (comentando && texto.trim()) { editarComentario(chave(comentando), comentando.id, c.id, texto.trim()); setEditandoId(undefined) } }}
         onEnviar={(texto, respondendoA) => comentando && texto && adicionarComentario(chave(comentando), comentando.id, texto, respondendoA)} />
       </FolhaPainel>
-      : <SideSheetModal aberto={!!comentando} onFechar={fecharComentarios} titulo="Comentários" largura={692} semCabecalho>
+      : <SideSheetModal aberto={!!comentando} onFechar={fecharComentarios} titulo="Comentários" largura={570} semCabecalho>
   <FolhaComentarios cor={corDestaque} comentarios={comentariosAbertos} onFechar={fecharComentarios} editandoId={editandoId} onMenu={setOpcoesDe} onCancelar={() => setEditandoId(undefined)}
         onSalvar={(c, texto) => { if (comentando && texto.trim()) { editarComentario(chave(comentando), comentando.id, c.id, texto.trim()); setEditandoId(undefined) } }}
         onEnviar={(texto, respondendoA) => comentando && texto && adicionarComentario(chave(comentando), comentando.id, texto, respondendoA)} />
         </SideSheetModal>}
-    <FolhaPainel aberto={!!opcoesDe} onFechar={() => setOpcoesDe(null)} rotulo="Opções do comentário">
+    <FolhaPainel largura={570} aberto={!!opcoesDe} onFechar={() => setOpcoesDe(null)} rotulo="Opções do comentário">
       <FolhaOpcoesComentario cor={corDestaque} onFechar={() => setOpcoesDe(null)} onEditar={() => { setEditandoId(opcoesDe?.id); setOpcoesDe(null) }} onExcluir={() => { setExcluindo(opcoesDe); setOpcoesDe(null) }} />
     </FolhaPainel>
-    <DialogoExcluir aberto={!!excluindo} titulo="Excluir" texto="Você deseja realmente excluir este comentário?" rotuloExcluir="Excluir" onFechar={() => setExcluindo(null)}
+    <DialogoExcluir larga aberto={!!excluindo} titulo="Excluir" texto="Você deseja realmente excluir este comentário?" rotuloExcluir="Excluir" onFechar={() => setExcluindo(null)}
       onExcluir={() => { if (comentando && excluindo) excluirComentario(chave(comentando), comentando.id, excluindo.id); setExcluindo(null); avisar('Comentário excluído') }} />
-    <FolhaPainel aberto={!!compartilhando} onFechar={() => setCompartilhando(null)} rotulo="Compartilhar">
+    <FolhaPainel largura={570} aberto={!!compartilhando} onFechar={() => setCompartilhando(null)} rotulo="Compartilhar">
       <FolhaCompartilhar cor={corDestaque} onFechar={() => setCompartilhando(null)} previa={compartilhando && publicacao(compartilhando, { semInteracoes: true, opcoesMais: undefined, className: 'border-b-0' })}
         onWhatsapp={() => { setCompartilhando(null); avisar('Abrindo o WhatsApp') }} onCopiar={() => { setCompartilhando(null); avisar('Link para postagem copiado!') }} />
     </FolhaPainel>
-    <FolhaPainel aberto={!!reportando} onFechar={() => setReportando(null)} rotulo="Reportar publicação">
+    <FolhaPainel largura={570} aberto={!!reportando} onFechar={() => setReportando(null)} rotulo="Reportar publicação">
       <FolhaReportar cor={corDestaque} valor={motivo} onChange={setMotivo} onFechar={() => setReportando(null)} onEnviar={() => { setReportando(null); setReportado(true) }} />
     </FolhaPainel>
     <DialogoSucesso aberto={reportado} onFechar={() => setReportado(false)} titulo="Publicação reportada!" />
@@ -201,7 +201,7 @@ export default function AgendaDigital() {
     acoes={busca ? undefined : <div className="flex items-center gap-3"><BotaoTituloAgenda rotulo="Memórias" icone={IconMemorias} selo={memoriasNovas} onClick={abrirMemorias} /><BotaoTituloAgenda rotulo="Buscar Publicações" icone={IconBusca} onClick={abrirBusca} /></div>}>
     {busca
       ? <>
-          {buscando ? <PilulaBuscando /> : <div className="rounded-2xl border border-[#E1E7F8] bg-white p-4">{cartaoFiltros}</div>}
+          {buscando ? <PilulaBuscando /> : cartaoFiltros}
           {buscando ? <CarregandoBusca /> : <div className="overflow-hidden rounded-2xl bg-white">
             {resultados.length === 0
               ? <div className="flex min-h-[260px] flex-col items-center justify-center gap-4 p-4"><Ilustracao nome="vazio-busca" tamanho={106} /><p className="text-sm leading-5 text-[#8B8B97]">Nenhuma publicação encontrada</p></div>

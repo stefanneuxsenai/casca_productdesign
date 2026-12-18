@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Radio } from './radio-select'
+import { useModoDesktop } from './modo-desktop'
 import { AvatarEdu } from './avatar'
 import { CaixaSelecao } from './caixa-selecao'
 import { BarraBusca } from './busca-educaui'
@@ -35,6 +36,16 @@ import IconCopiar from '~icons/material-symbols/file-copy-rounded'
 //   FolhaComentarios / ComentarioItem / CampoComentar = ModalSheet_Comment_Variable, Comment_Types e Cursor_Focus: comentários, respostas aninhadas,
 //                            edição com Salvar e Cancelar, vazio ("Nenhum comentário ainda") e o campo "Comentar" com emoji e enviar.
 export function PainelFolha({ titulo, onFechar, voltar, onVoltar, cor, children, className }: { titulo: string; /** Cor do Voltar (padrão azul do produto). */ cor?: string; onFechar?: () => void; voltar?: boolean; onVoltar?: () => void; children: ReactNode; className?: string }) {
+  const desktop = useModoDesktop()
+  // Desktop (Figma Modal sheet - …, 570px): sem alça nem barra de início, título à esquerda sobre uma linha e o fechar à direita
+  if (desktop) return <section className={cn('flex w-full flex-col bg-white text-[#15161F]', className)}>
+    <header className="relative flex min-h-14 shrink-0 items-center border-b border-[#E1E7F8] py-3 pr-14 pl-6">
+      {voltar && <button type="button" onClick={onVoltar} style={cor ? { color: cor } : undefined} className="mr-4 flex items-center gap-0.5 text-sm leading-5 font-medium text-[var(--edu-p-600)]"><IconVoltar className="size-3.5" />Voltar</button>}
+      <h2 className="text-base leading-6 !font-bold !text-[#15161F]">{titulo}</h2>
+      {onFechar && <button type="button" aria-label="Fechar" onClick={onFechar} className="absolute right-4 grid size-[30px] place-items-center rounded-full bg-[#F2F4F6] text-[#444655] hover:bg-[#E1E3E5]"><IconFechar className="size-[18px]" /></button>}
+    </header>
+    <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+  </section>
   return <section className={cn('flex w-[360px] max-w-full flex-col rounded-t-3xl bg-white text-[#15161F]', className)}>
     <div aria-hidden className="flex justify-center pt-2"><span className="h-1 w-8 rounded-full bg-[#DADDE3]" /></div>
     <header className="relative flex min-h-12 items-center justify-center border-b border-[#E1E7F8] px-4 py-3">
@@ -126,18 +137,19 @@ export function FolhaComentarios({ comentarios, onEnviar, onFechar, className, c
   /** Menu (Editar e Excluir), edição inline e Salvar dos comentários próprios (`meu`). */
   onMenu?: (c: Comentario) => void; editandoId?: string; onSalvar?: (c: Comentario, texto: string) => void; onCancelar?: () => void
 }) {
+  const desktop = useModoDesktop()
   const [valor, setValor] = useState('')
   const [respId, setRespId] = useState<string | null>(null)
   const resp = comentarios.find((c) => c.id === respId) ?? null
   const total = comentarios.reduce((n, c) => n + 1 + (c.respostas?.length ?? 0), 0)
   const titulo = resp ? 'Responder' : total ? `${total} ${total === 1 ? 'Comentário' : 'Comentários'}` : 'Comentários'
   const itemProps = { cor, editandoId, onMenuItem: onMenu, onSalvarItem: onSalvar, onCancelar }
-  return <PainelFolha titulo={titulo} onFechar={resp ? undefined : onFechar} voltar={!!resp} onVoltar={() => setRespId(null)} cor={cor} className={cn('h-[420px]', className)}>
-    <div className="flex h-full flex-col"><div className="min-h-0 flex-1 overflow-y-auto px-3 pt-3">
+  return <PainelFolha titulo={titulo} onFechar={resp ? undefined : onFechar} voltar={!!resp} onVoltar={() => setRespId(null)} cor={cor} className={cn(desktop ? 'h-full' : 'h-[420px]', className)}>
+    <div className="flex h-full flex-col"><div className={cn('min-h-0 flex-1 overflow-y-auto px-3 pt-3', desktop && 'px-6')}>
       {resp ? <ComentarioItem comentario={resp} onMenu={() => onMenu?.(resp)} editando={editandoId === resp.id} onSalvar={(t) => onSalvar?.(resp, t)} {...itemProps} />
         : total ? comentarios.map((c) => <div key={c.id} className="border-b border-[#E1E7F8] py-2 last:border-b-0"><ComentarioItem comentario={c} onResponder={() => setRespId(c.id)} onMenu={() => onMenu?.(c)} editando={editandoId === c.id} onSalvar={(t) => onSalvar?.(c, t)} {...itemProps} /></div>)
         : <p className="grid h-full place-items-center text-base leading-6 font-bold">Nenhum comentário ainda</p>}</div>
-      <div className="pt-2"><CampoComentar cor={cor} valor={valor} onChange={setValor} responderPara={resp ? `@${resp.autor.split(' ')[0]} ${resp.autor.split(' ')[1]?.[0] ?? ''}` : undefined} onEnviar={() => { onEnviar(valor.trim(), resp?.id); setValor('') }} /></div></div>
+      <div className={desktop ? 'p-4' : 'pt-2'}><CampoComentar cor={cor} valor={valor} onChange={setValor} responderPara={resp ? `@${resp.autor.split(' ')[0]} ${resp.autor.split(' ')[1]?.[0] ?? ''}` : undefined} onEnviar={() => { onEnviar(valor.trim(), resp?.id); setValor('') }} /></div></div>
   </PainelFolha>
 }
 /** ModalSheet de opções do comentário próprio: Editar e Excluir (quadro de 40px `#F2F4F6` com o ícone na cor do produto). */
@@ -165,9 +177,13 @@ export function FolhaReportar({ valor, onChange, onEnviar, onFechar, cor = 'var(
 /** ModalSheet "Compartilhar": a publicação em prévia (contorno `#E1E7F8`, raio 12) e os atalhos Whatsapp e Copiar link. */
 export function FolhaCompartilhar({ previa, onWhatsapp, onCopiar, onFechar, cor = 'var(--edu-p-600)' }: { previa: ReactNode; onWhatsapp?: () => void; onCopiar?: () => void; onFechar?: () => void; cor?: string }) {
   const atalhos = [{ id: 'whatsapp', rotulo: 'Whatsapp', icone: <IconWhatsapp />, onClick: onWhatsapp }, { id: 'copiar', rotulo: 'Copiar link', icone: <IconCopiar />, onClick: onCopiar }]
+  const desktop = useModoDesktop()
   return <PainelFolha titulo="Compartilhar" onFechar={onFechar}>
     <div className="p-4"><div className="max-h-[260px] overflow-hidden rounded-xl border border-[#E1E7F8]">{previa}</div></div>
-    <ul className="flex justify-center gap-8 px-4 pb-4">{atalhos.map((a) => <li key={a.id}><button type="button" onClick={a.onClick} className="flex w-20 flex-col items-center gap-2 text-xs leading-4">
-      <span className="grid size-14 place-items-center rounded-xl bg-[#F2F4F6] [&_svg]:size-7" style={{ color: cor }}>{a.icone}</span>{a.rotulo}</button></li>)}</ul>
+    {desktop
+      ? <ul className="flex justify-center gap-6 px-4 pb-6">{atalhos.map((a) => <li key={a.id}><button type="button" onClick={a.onClick} className="flex items-center gap-3 text-sm leading-5">
+        <span className="grid size-12 place-items-center rounded-xl bg-[#F2F4F6] [&_svg]:size-6" style={{ color: cor }}>{a.icone}</span>{a.rotulo}</button></li>)}</ul>
+      : <ul className="flex justify-center gap-8 px-4 pb-4">{atalhos.map((a) => <li key={a.id}><button type="button" onClick={a.onClick} className="flex w-20 flex-col items-center gap-2 text-xs leading-4">
+        <span className="grid size-14 place-items-center rounded-xl bg-[#F2F4F6] [&_svg]:size-7" style={{ color: cor }}>{a.icone}</span>{a.rotulo}</button></li>)}</ul>}
   </PainelFolha>
 }
