@@ -21,6 +21,7 @@ import { textoEvento, type MensagemAtendimento, type TipoEvento } from '../dados
 //   ListaMensagens        = separador de dia, balões (sem reação/edição), cartão da EducaIA, nota de transferência, eventos como etiqueta
 //                           centralizada (info, aviso, perigo, positivo ou neutra, como o app) e o cartão de avaliação só leitura.
 //                           `visao="historico"` (gaveta Histórico de conversa): o solicitante fica à direita e cada balão mostra quem enviou.
+//                           `visao="gestor"` (ticket do Gestor, só leitura): operadores e EducaIA à direita com identificação, o solicitante à esquerda.
 
 export function CabecalhoChatOperador({ conversa, onVoltar, onAssumir, onFinalizar, onTransferir, onHistorico, onDetalhes }: {
   conversa: ConversaOperador
@@ -69,7 +70,7 @@ function CartaoMensagem({ nome, setor, ia, texto }: { nome: string; setor: strin
   </div>
 }
 
-export function ListaMensagens({ mensagens, visao = 'chat', className }: { mensagens: MensagemAtendimento[]; visao?: 'chat' | 'historico'; className?: string }) {
+export function ListaMensagens({ mensagens, visao = 'chat', className }: { mensagens: MensagemAtendimento[]; visao?: 'chat' | 'historico' | 'gestor'; className?: string }) {
   const fim = useRef<HTMLDivElement>(null)
   useEffect(() => { fim.current?.scrollIntoView({ block: 'end' }) }, [mensagens.length])
   const historico = visao === 'historico'
@@ -83,10 +84,10 @@ export function ListaMensagens({ mensagens, visao = 'chat', className }: { mensa
         {m.tipo === 'avaliacao' && <div className="mx-auto w-full max-w-[420px]"><CartaoResolvido resposta={m.resposta} /></div>}
         {m.tipo === 'texto' && (() => {
           // Chat: o operador logado à direita e o solicitante à esquerda. Histórico: o solicitante à direita e todos com identificação.
-          const direita = historico ? m.de === 'solicitante' : !!m.eu
-          const identificar = historico || (m.de === 'operador' && !m.eu)
+          const direita = visao === 'gestor' ? m.de === 'operador' : historico ? m.de === 'solicitante' : !!m.eu
+          const identificar = historico || (m.de === 'operador' && (visao === 'gestor' || !m.eu))
           return <div className={cn('flex flex-col gap-2', direita ? 'items-end' : 'items-start')}>
-            {identificar && <Remetente nome={m.nome} setor={m.de === 'solicitante' ? 'Solicitante' : m.setor} direita={direita} />}
+            {identificar && <Remetente nome={m.nome} setor={m.de === 'solicitante' ? 'Solicitante' : m.setor} ia={m.nome === 'EducaIA'} direita={direita} />}
             <BalaoMensagem lado={direita ? 'direita' : 'esquerda'} texto={m.texto} hora={m.hora} visto semAcoes />
           </div>
         })()}

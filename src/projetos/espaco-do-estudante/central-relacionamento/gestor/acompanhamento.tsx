@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import IconSetores from '~icons/material-symbols/list-alt-add-outline-rounded'
 import IconGrupos from '~icons/material-symbols/info-outline-rounded'
@@ -11,21 +12,27 @@ import { algumFiltro, filtroOperadoresPadrao, filtroTicketsPadrao, ModalFiltroOp
 import { CabecalhoPainel, CartaoIndicador, CartaoOperador, iconeSetor, IconeFila, TabelaTickets } from '../componentes/painel-gestor'
 import { TelaCentral } from '../componentes/tela-central'
 import { setoresAtendimento } from '../dados/destinatarios'
-import { operadoresGestor, ticketAtivo, ticketsGestor } from '../dados/gestor'
+import { useEstadoGestor } from '../dados/estado-gestor'
+import { operadoresGestor, ticketAtivo } from '../dados/gestor'
+import { rotasCentral } from '../rotas'
 
 // Acompanhamento do Gestor (app real: coordenador/coordenador_acompanhamento_geral_screen.dart e components/; homolog /coordenador/painel).
 // Coluna de até 1164px com 32 de margem: cartão "Acompanhamento" com "Gerenciar Setores" (só na aba de atendimentos) e "Grupos de Transmissão",
 // os indicadores (Em fila = tickets gerais aguardando; um cartão por setor com os tickets ativos) e as abas "Todos atendimentos (n)" e
 // "Operadores". Atendimentos: busca por ticket, ID, nome ou assunto, Filtrar, "TICKETS n" e a tabela com 10 por página. Operadores: busca,
 // Filtrar, "OPERADORES n", "Gerenciar operadores" e um cartão por operador.
-// Fase 4.1: o olho do ticket, o cartão do operador e as gavetas de gestão vêm nas fases 4.2 e 4.3; Grupos de Transmissão, na fase das transmissões.
+// O olho abre o ticket e o cartão do operador abre as mensagens dele (?aba=operadores volta direto para a aba Operadores). As gavetas de
+// gestão vêm na fase 4.3; Grupos de Transmissão, na fase das transmissões.
 
 const porPagina = 10
 const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const chaveData = (d: string) => d.split('/').reverse().join('')
 
 export default function AcompanhamentoGestor() {
-  const [aba, setAba] = useState<'tickets' | 'operadores'>('tickets')
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const { tickets: ticketsGestor } = useEstadoGestor()
+  const [aba, setAba] = useState<'tickets' | 'operadores'>(params.get('aba') === 'operadores' ? 'operadores' : 'tickets')
   const [buscaTicket, setBuscaTicket] = useState('')
   const [buscaOperador, setBuscaOperador] = useState('')
   const [filtroT, setFiltroT] = useState<FiltroTickets>(filtroTicketsPadrao)
@@ -41,7 +48,7 @@ export default function AcompanhamentoGestor() {
       && (filtroT.entidade === 'todas' || t.entidade === filtroT.entidade)
       && (filtroT.exibir === 'todos' || t.status === filtroT.exibir))
     return [...l].sort((a, b) => (filtroT.ordenar === 'recentes' ? -1 : 1) * (chaveData(a.data).localeCompare(chaveData(b.data)) || a.id - b.id))
-  }, [buscaTicket, filtroT])
+  }, [ticketsGestor, buscaTicket, filtroT])
   const operadores = useMemo(() => operadoresGestor.filter((o) => (!buscaOperador.trim() || normalizar(o.nome).includes(normalizar(buscaOperador.trim())))
     && (filtroO.setor === 'todos' || o.setores.some((s) => s.setor === filtroO.setor))
     && (filtroO.entidade === 'todas' || o.setores.some((s) => s.entidade === filtroO.entidade || s.entidade === 'Ambos'))
@@ -70,7 +77,7 @@ export default function AcompanhamentoGestor() {
           <BotaoContorno icone={<IconFiltro aria-hidden />} onClick={() => setModal('tickets')} className={algumFiltro(filtroT, filtroTicketsPadrao) ? 'w-[196px] border-[var(--edu-p-600)] bg-white' : 'w-[196px] bg-white'}>Filtrar</BotaoContorno>
         </div>
         <TituloListaConversas titulo="Tickets" numero={tickets.length} semRecuo />
-        <TabelaTickets tickets={tickets.slice((paginaAtual - 1) * porPagina, paginaAtual * porPagina)} onVisualizar={(id) => emConstrucao(`Chamado #${id}`, 'Fase 4.2')} />
+        <TabelaTickets tickets={tickets.slice((paginaAtual - 1) * porPagina, paginaAtual * porPagina)} onVisualizar={(id) => navigate(`${rotasCentral.gestorTicket}?id=${id}`)} />
         {paginas > 1 && <Paginacao total={paginas} atual={paginaAtual} onChange={setPagina} />}
       </section>
         : <section aria-label="Operadores" className="flex flex-col gap-4">
@@ -84,7 +91,7 @@ export default function AcompanhamentoGestor() {
           </div>
           {operadores.length === 0
             ? <p className="py-10 text-center text-sm leading-5 text-[#444655]">Nenhum operador disponível</p>
-            : operadores.map((o) => <CartaoOperador key={o.id} operador={o} onClick={() => emConstrucao(`Mensagens de ${o.nome}`, 'Fase 4.2')} />)}
+            : operadores.map((o) => <CartaoOperador key={o.id} operador={o} onClick={() => navigate(`${rotasCentral.gestorMensagensOperador}?id=${o.id}`)} />)}
         </section>}
     </div>
     <ModalFiltroTickets aberto={modal === 'tickets'} valor={filtroT} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroT(f); setPagina(1); setModal(null) }} />

@@ -9,6 +9,10 @@ export const perfisCentral = {
 export const rotasCentral = {
   operadorAtendimentos: '/central/operador/atendimentos',
   gestorAcompanhamento: '/central/gestor/acompanhamento',
+  /** ?id=<ticket>&operador=<id do operador, quando aberto pelas mensagens dele> */
+  gestorTicket: '/central/gestor/ticket',
+  /** ?id=<id do operador> */
+  gestorMensagensOperador: '/central/gestor/operador',
 } as const
 
 /** Tela inicial de cada subperfil (usada ao trocar de subperfil na casca). */

@@ -36,6 +36,8 @@ export const jornadasCentralRelacionamento: Journey[] = [
     dispositivo: 'desktop',
     steps: [
       { title: 'Acompanhamento', path: rotasCentral.gestorAcompanhamento, profile: perfisCentral.gestor, note: 'Indicadores (Em fila e tickets ativos por setor) e as abas Todos atendimentos (tabela com 10 por página) e Operadores.', action: 'Busque um ticket, use Filtrar ou troque para a aba Operadores.', result: 'A tabela e os cartões de operador mostram só o que bate com a busca e o filtro.', availability: 'simulado' },
+      { title: 'Ticket', path: `${rotasCentral.gestorTicket}?id=60`, profile: perfisCentral.gestor, note: 'Detalhes, linha do tempo e o chat só leitura do ticket.', action: 'Use Transferência ou EducaIA.', result: 'Transferência troca o setor/operador; EducaIA abre o Histórico de conversa.', availability: 'simulado' },
+      { title: 'Mensagens do operador', path: `${rotasCentral.gestorMensagensOperador}?id=o6`, profile: perfisCentral.gestor, note: 'Conversas de um operador, abertas pelo cartão dele na aba Operadores.', action: 'Abra uma conversa.', result: 'Abre o ticket; o voltar retorna para as mensagens do operador.', availability: 'simulado' },
     ],
   },
 ]
