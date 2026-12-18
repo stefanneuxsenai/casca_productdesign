@@ -7,6 +7,7 @@ import IconLixeira from '~icons/material-symbols/delete-rounded'
 import IconRelogio from '~icons/material-symbols/schedule-rounded'
 import IconMais from '~icons/material-symbols/add'
 import { Etiqueta } from './desempenho-conteudo'
+import { useModoDesktop } from './modo-desktop'
 import { SeletorRelogio } from './relogio'
 // Medicamentos do dependente (Figma ↳ Responsável › Meus dependentes › Medicamentos, 96910:73232):
 //   CartaoMedicamento   = Nome 16/24 Bold, "Uso …" com a etiqueta de situação (Ativo, Desativado ou Expirado), dosagem, dias,
@@ -26,6 +27,7 @@ export function CartaoMedicamento({ imagem, nome, uso, situacao, dosagem, dias, 
   imagem: string; nome: string; uso: string; situacao: SituacaoMedicamento; dosagem: string; dias: string; prazo: string
   onHistorico: () => void; onEditar: () => void; onExcluir?: () => void
 }) {
+  const desktop = useModoDesktop()
   return <article className="flex items-stretch gap-4 overflow-hidden rounded-xl bg-white p-2">
     <span className="grid w-[62px] shrink-0 place-items-center self-stretch rounded-md bg-[#CDF5EC]"><img src={imagem} alt="" aria-hidden className="size-[52px] object-cover" /></span>
     <div className="flex min-w-0 flex-1 flex-col gap-1 py-1 pr-1">
@@ -35,7 +37,7 @@ export function CartaoMedicamento({ imagem, nome, uso, situacao, dosagem, dias, 
       <p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Dias: {dias}</p>
       <p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Prazo final: até {prazo}</p>
       <div className="flex items-center gap-2 pt-2">
-        <button type="button" onClick={onHistorico} className={cn('flex h-8 items-center justify-center gap-1 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] active:bg-[#F9FAFB]', onExcluir ? '' : 'flex-1')}><IconHistorico className="size-[18px]" aria-hidden />Histórico</button>
+        <button type="button" onClick={onHistorico} className={cn('flex h-8 items-center justify-center gap-1 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] active:bg-[#F9FAFB]', onExcluir && !desktop ? '' : 'flex-1')}><IconHistorico className="size-[18px]" aria-hidden />Histórico</button>
         <button type="button" aria-label={`Editar ${nome}`} onClick={onEditar} className={botaoRedondo}><IconEditar className="size-[18px]" aria-hidden /></button>
         {onExcluir && <button type="button" aria-label={`Deletar ${nome}`} onClick={onExcluir} className={botaoRedondo}><IconLixeira className="size-[18px]" aria-hidden /></button>}
       </div>
@@ -43,7 +45,9 @@ export function CartaoMedicamento({ imagem, nome, uso, situacao, dosagem, dias, 
   </article>
 }
 export function RodapeAssistente({ rotuloEsquerda, onEsquerda, progresso, rotuloDireita, onDireita, desativado }: { rotuloEsquerda: string; onEsquerda: () => void; progresso: number; rotuloDireita: string; onDireita: () => void; desativado?: boolean }) {
-  return <div className="flex items-center gap-4 rounded-t-[28px] border-t border-[#E1E7F8] bg-white px-4 py-3 shadow-[0_-1px_3px_rgb(0_0_0/0.1)]">
+  const desktop = useModoDesktop()
+  // Desktop (Figma Novo medicamento): rodapé limpo, sem sombra nem contorno
+  return <div className={cn('flex items-center gap-4 bg-white px-4 py-3', !desktop && 'rounded-t-[28px] border-t border-[#E1E7F8] shadow-[0_-1px_3px_rgb(0_0_0/0.1)]')}>
     <button type="button" onClick={onEsquerda} className="h-10 shrink-0 rounded-full border border-[#E1E7F8] bg-white px-6 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] active:bg-[#F9FAFB]">{rotuloEsquerda}</button>
     <div role="progressbar" aria-valuenow={Math.round(progresso)} aria-valuemin={0} aria-valuemax={100} aria-label="Progresso do cadastro" className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-[#FBD5E5]"><div className="h-full rounded-full bg-[#F86EAB] transition-[width] duration-300" style={{ width: `${progresso}%` }} /></div>
     <button type="button" onClick={onDireita} disabled={desativado} className="h-10 shrink-0 rounded-full bg-[var(--edu-p-600)] px-6 text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90 disabled:bg-[#E1E3E5] disabled:text-[#8B8B97]">{rotuloDireita}</button>

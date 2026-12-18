@@ -119,7 +119,7 @@ export default function Medicamentos() {
               onHistorico={() => comTransicao('entrar', () => setHistorico(m))} onEditar={() => abrirAssistente(m)} onExcluir={m.desativado ? undefined : () => setExcluir(m)} />)}
             {modoMobile && <BotaoAdicionarNovo onClick={() => abrirAssistente()} />}
           </div>}
-    <FolhaModal aberto={aberto} onFechar={() => setAberto(false)} titulo={editando ? 'Editar medicamento' : 'Novo medicamento'} semFechar className="h-[650px]"
+    <FolhaModal aberto={aberto} onFechar={() => setAberto(false)} titulo={editando ? 'Editar medicamento' : 'Novo medicamento'} semFechar fecharX className="h-[650px]"
       rodape={<RodapeAssistente rotuloEsquerda={passo === 0 ? 'Cancelar' : 'Voltar'} onEsquerda={() => (passo === 0 ? setAberto(false) : setPasso(passo - 1))} progresso={((passo + 1) / etapas.length) * 100}
         rotuloDireita={ultima ? 'Concluir' : 'Próximo'} desativado={!valido} onDireita={() => (ultima ? concluir() : setPasso(passo + 1))} />}>
       <div className="flex flex-col items-center gap-6 px-4 pt-3 pb-6">

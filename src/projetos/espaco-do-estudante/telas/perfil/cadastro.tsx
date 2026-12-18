@@ -23,7 +23,7 @@ import { contato, dadosPessoais, endereco, polo, responsaveis } from './dados'
 //   Polo EaD (7052): nome do polo e o endereço; estado de preview "vazio" mostra o texto do app "Nenhum Polo Ead localizado para esta matrícula." (Figma 7080: "Nenhum Polo Ead cadastrado").
 // Topo branco com Voltar (sai pela direita para o Perfil), fundo branco.
 /** `fundo` e `voltarPara`: tela de trás da gaveta no Desktop e destino do fechar (padrão: o Perfil; o dependente passa o perfil dele). */
-export function TelaCadastro({ titulo, children, rodape, fundo, voltarPara = rotasEstudante.perfil }: { titulo: string; children: ReactNode; rodape?: ReactNode; fundo?: ReactNode; voltarPara?: string }) {
+export function TelaCadastro({ titulo, children, rodape, fundo, voltarPara = rotasEstudante.perfil, largura }: { titulo: string; children: ReactNode; rodape?: ReactNode; fundo?: ReactNode; voltarPara?: string; /** Largura da gaveta no desktop (570 nos dependentes, Figma Meus dependentes). */ largura?: 500 | 570 }) {
   const navigate = useNavigate()
   const navegar = useNavegarComTransicao()
   const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(voltarPara, 'sair'))
@@ -36,7 +36,7 @@ export function TelaCadastro({ titulo, children, rodape, fundo, voltarPara = rot
       : <div className="flex flex-col gap-6 p-4">{children}</div>
   // Desktop (app: SenaiDialogPageWeb + SenaiHeaderModalSheet desktop): o Perfil ao fundo e o formulário numa gaveta de 500 que
   // fecha clicando fora, no X ou no Esc; título à esquerda, sem o Voltar
-  if (!modoMobile) return <EtapaGaveta fundo={fundo ?? <Perfil />} voltarPara={voltarPara} titulo={titulo} fecharFora fecharCinza conteudoClassName="bg-white" rodape={rodape}>
+  if (!modoMobile) return <EtapaGaveta fundo={fundo ?? <Perfil />} voltarPara={voltarPara} titulo={titulo} largura={largura} fecharFora fecharCinza conteudoClassName="bg-white" rodape={rodape}>
     <div className="flex h-[54px] items-center border-b border-[#E1E7F8] pr-14 pl-4"><h2 className="truncate text-base leading-6 !font-bold tracking-[0.15px] !text-[#15161F]">{titulo}</h2></div>
     {corpo}
   </EtapaGaveta>

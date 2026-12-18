@@ -111,7 +111,7 @@ export default function SaidaAntecipadaTela() {
             {lista.map((s) => <CartaoRegistro key={s.id} imagem={imagemSaida} titulo={`Dias: ${diasTexto(s.dias)}`} apoio={`Horário: ${s.horario}`} descricao={s.justificativa} onClick={() => setDetalhe(s)} />)}
             {modoMobile && <BotaoAdicionarNovo onClick={() => abrirForm()} />}
           </div>}
-    <FolhaModal aberto={!!detalhe} onFechar={() => setDetalhe(undefined)} titulo="Detalhes" divisoria fecharX
+    <FolhaModal aberto={!!detalhe} onFechar={() => setDetalhe(undefined)} titulo="Detalhes" divisoria fecharX rodapeJunto
       rodape={detalhe && <div className="flex gap-4 px-4 pt-2 pb-4">
         <button type="button" onClick={() => { setExcluir(detalhe); setDetalhe(undefined) }} className="h-10 flex-1 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F] active:bg-[#F9FAFB]">Deletar</button>
         <button type="button" onClick={() => abrirForm(detalhe)} className="h-10 flex-1 rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Editar</button>

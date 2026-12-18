@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
+import { cn } from '@/lib/utils'
 import IconPessoa from '~icons/material-symbols/account-circle-outline'
 import IconDesempenho from '~icons/material-symbols/mark-email-read-rounded'
 import IconFinanceiro from '~icons/material-symbols/credit-card-rounded'
@@ -145,22 +146,22 @@ export function PerfilDependente() {
 // que manda falar com a secretaria.
 export function DadosDependente() {
   const [d] = useDependenteAtual()
-  return <TelaCadastro titulo="Dados pessoais" fundo={<PerfilDependente />} voltarPara={rotasEstudante.dependentesPerfil}>
+  return <TelaCadastro titulo="Dados pessoais" largura={570} fundo={<PerfilDependente />} voltarPara={rotasEstudante.dependentesPerfil}>
     <Campos lista={d.pessoal} />
     <AvisoInfo esquema="aviso" tituloRegular titulo="Para alterar as informações, entre em contato com a secretaria da sua unidade." />
   </TelaCadastro>
 }
 export function EnderecoDependente() {
   const [d] = useDependenteAtual()
-  return <TelaCadastro titulo="Endereço" fundo={<PerfilDependente />} voltarPara={rotasEstudante.dependentesPerfil}>
+  return <TelaCadastro titulo="Endereço" largura={570} fundo={<PerfilDependente />} voltarPara={rotasEstudante.dependentesPerfil}>
     <Campos lista={d.endereco} />
     <AvisoInfo esquema="aviso" tituloRegular titulo="Para realizar a atualização do seu endereço, contate a secretaria da sua unidade." />
   </TelaCadastro>
 }
 export function ContatoDependente() {
   const [d] = useDependenteAtual()
-  const titulo = (t: string) => <h2 className="text-base leading-6 !font-bold tracking-[0.5px] !text-[#15161F]">{t}</h2>
-  return <TelaCadastro titulo="Contato" fundo={<PerfilDependente />} voltarPara={rotasEstudante.dependentesPerfil}>
+  const titulo = (t: string) => <h2 className={cn('text-base leading-6 !font-bold tracking-[0.5px]', modoMobile ? '!text-[#15161F]' : '!text-[#8B8B97]')}>{t}</h2>
+  return <TelaCadastro titulo="Contato" largura={570} fundo={<PerfilDependente />} voltarPara={rotasEstudante.dependentesPerfil}>
     <section className="flex flex-col gap-4 pt-4">
       {titulo('E-mail')}
       <ListaEmails emails={d.contato.emails} preferencial={0} onPreferencial={() => {}} />
@@ -169,6 +170,6 @@ export function ContatoDependente() {
       {titulo('Telefone')}
       <ListaTelefones telefones={d.contato.telefones} onTipo={() => {}} />
     </section>
-    <AvisoInfo esquema="aviso" tituloRegular titulo="Para adicionar um contato, fale com a secretaria da sua unidade." />
+    <AvisoInfo esquema="aviso" tituloRegular titulo={modoMobile ? 'Para adicionar um contato, fale com a secretaria da sua unidade.' : 'Para adicionar um contato, entre em contato com a secretaria da sua unidade.'} />
   </TelaCadastro>
 }

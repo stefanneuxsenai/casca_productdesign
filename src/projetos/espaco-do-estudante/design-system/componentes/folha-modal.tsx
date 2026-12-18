@@ -15,7 +15,7 @@ import { useGavetaFolhas, useModoDesktop } from './modo-desktop'
 // Usa o Dialog do Base UI direto (data-slot próprio): o estilo de folha da casca (#EAEFF3, padding) não se aplica.
 // Numa página Desktop (useModoDesktop) vira o diálogo do app na web (showSenaiModal com WoltDialogType): 500px centralizado,
 // raio 28, título 16 Bold à esquerda, sem alça e sempre com o fechar.
-export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFechar, voltarCirculo, fecharX, rodape, children, className }: {
+export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFechar, voltarCirculo, fecharX, rodapeJunto, rodape, children, className }: {
   aberto: boolean
   onFechar: () => void
   titulo?: string
@@ -28,6 +28,8 @@ export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFec
   voltarCirculo?: boolean
   /** Na gaveta do desktop: título à esquerda e X redondo à direita, sem seta de voltar (Figma Meus dependentes › Detalhes). */
   fecharX?: boolean
+  /** Na gaveta: o rodapé acompanha o fim do conteúdo, em vez de ficar na base (botões do Detalhes). */
+  rodapeJunto?: boolean
   rodape?: ReactNode
   children: ReactNode
   className?: string
@@ -48,7 +50,7 @@ export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFec
           <button type="button" aria-label="Voltar" onClick={onFechar} className={cn("grid place-items-center rounded-full text-[#444655] hover:bg-[#15161F]/[0.08]", voltarCirculo ? "size-9 border border-[#E1E7F8] text-[var(--edu-p-600)]" : "size-10")}><IconVoltar className="size-6" aria-hidden /></button>
           <DialogPrimitive.Title className="min-w-0 flex-1 truncate text-base leading-6 !font-bold tracking-[0.2px] !text-[#15161F]">{titulo ?? rotulo}</DialogPrimitive.Title>
         </div>}
-        <div className={fecharX ? 'shrink-0' : 'min-h-0 flex-1 overflow-y-auto overscroll-contain'}>{children}</div>
+        <div className={rodapeJunto ? 'shrink-0' : 'min-h-0 flex-1 overflow-y-auto overscroll-contain'}>{children}</div>
         {rodape && <div className="shrink-0">{rodape}</div>}
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
