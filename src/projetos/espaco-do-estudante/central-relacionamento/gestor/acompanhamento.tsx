@@ -9,11 +9,12 @@ import { BarraBusca } from '../../design-system/componentes/busca-educaui'
 import { BotaoCheio, BotaoContorno, IconFiltro, Paginacao } from '../../design-system/componentes/desempenho-conteudo'
 import { TituloListaConversas } from '../../design-system/componentes/mensagens-desktop'
 import { algumFiltro, filtroOperadoresPadrao, filtroTicketsPadrao, ModalFiltroOperadores, ModalFiltroTickets, type FiltroOperadores, type FiltroTickets } from '../componentes/filtro-gestor'
+import { GavetaGerenciarOperadores, GavetaGerenciarSetores } from '../componentes/gerenciar-gestor'
 import { CabecalhoPainel, CartaoIndicador, CartaoOperador, iconeSetor, IconeFila, TabelaTickets } from '../componentes/painel-gestor'
 import { TelaCentral } from '../componentes/tela-central'
 import { setoresAtendimento } from '../dados/destinatarios'
 import { useEstadoGestor } from '../dados/estado-gestor'
-import { operadoresGestor, ticketAtivo } from '../dados/gestor'
+import { ticketAtivo } from '../dados/gestor'
 import { rotasCentral } from '../rotas'
 
 // Acompanhamento do Gestor (app real: coordenador/coordenador_acompanhamento_geral_screen.dart e components/; homolog /coordenador/painel).
@@ -21,8 +22,8 @@ import { rotasCentral } from '../rotas'
 // os indicadores (Em fila = tickets gerais aguardando; um cartão por setor com os tickets ativos) e as abas "Todos atendimentos (n)" e
 // "Operadores". Atendimentos: busca por ticket, ID, nome ou assunto, Filtrar, "TICKETS n" e a tabela com 10 por página. Operadores: busca,
 // Filtrar, "OPERADORES n", "Gerenciar operadores" e um cartão por operador.
-// O olho abre o ticket e o cartão do operador abre as mensagens dele (?aba=operadores volta direto para a aba Operadores). As gavetas de
-// gestão vêm na fase 4.3; Grupos de Transmissão, na fase das transmissões.
+// O olho abre o ticket e o cartão do operador abre as mensagens dele (?aba=operadores volta direto para a aba Operadores); "Gerenciar Setores"
+// e "Gerenciar operadores" abrem as gavetas de gestão. Grupos de Transmissão fica para a fase das transmissões.
 
 const porPagina = 10
 const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -31,7 +32,8 @@ const chaveData = (d: string) => d.split('/').reverse().join('')
 export default function AcompanhamentoGestor() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const { tickets: ticketsGestor } = useEstadoGestor()
+  const { tickets: ticketsGestor, operadores: operadoresGestor } = useEstadoGestor()
+  const [gaveta, setGaveta] = useState<'setores' | 'operadores' | null>(null)
   const [aba, setAba] = useState<'tickets' | 'operadores'>(params.get('aba') === 'operadores' ? 'operadores' : 'tickets')
   const [buscaTicket, setBuscaTicket] = useState('')
   const [buscaOperador, setBuscaOperador] = useState('')
@@ -52,7 +54,7 @@ export default function AcompanhamentoGestor() {
   const operadores = useMemo(() => operadoresGestor.filter((o) => (!buscaOperador.trim() || normalizar(o.nome).includes(normalizar(buscaOperador.trim())))
     && (filtroO.setor === 'todos' || o.setores.some((s) => s.setor === filtroO.setor))
     && (filtroO.entidade === 'todas' || o.setores.some((s) => s.entidade === filtroO.entidade || s.entidade === 'Ambos'))
-    && (filtroO.exibir === 'todos' || o.status === filtroO.exibir)), [buscaOperador, filtroO])
+    && (filtroO.exibir === 'todos' || o.status === filtroO.exibir)), [operadoresGestor, buscaOperador, filtroO])
   const paginas = Math.max(1, Math.ceil(tickets.length / porPagina))
   const paginaAtual = Math.min(pagina, paginas)
   const emFila = ticketsGestor.filter((t) => t.status === 'aberto').length
@@ -61,7 +63,7 @@ export default function AcompanhamentoGestor() {
   return <TelaCentral ativo="acompanhamento" subperfil="gestor" className="overflow-y-auto [scrollbar-width:none]">
     <div className="mx-auto flex w-full max-w-[1164px] flex-col gap-8 p-8">
       <CabecalhoPainel titulo="Acompanhamento" acoes={<>
-        {aba === 'tickets' && <BotaoContorno icone={<IconSetores aria-hidden />} onClick={() => emConstrucao('Gerenciar Setores', 'Fase 4.3')}>Gerenciar Setores</BotaoContorno>}
+        {aba === 'tickets' && <BotaoContorno icone={<IconSetores aria-hidden />} onClick={() => setGaveta('setores')}>Gerenciar Setores</BotaoContorno>}
         <BotaoCheio onClick={() => emConstrucao('Grupos de Transmissão', 'Fase das transmissões')} className="gap-1 [&_svg]:size-[18px]"><IconGrupos aria-hidden />Grupos de Transmissão</BotaoCheio>
       </>}>
         <div className="grid grid-cols-5 gap-6">
@@ -87,7 +89,7 @@ export default function AcompanhamentoGestor() {
           </div>
           <div className="flex items-center justify-between gap-4">
             <TituloListaConversas titulo="Operadores" numero={operadores.length} semRecuo />
-            <BotaoContorno icone={<IconGerenciar aria-hidden />} onClick={() => emConstrucao('Gerenciar operadores', 'Fase 4.3')} className="bg-white">Gerenciar operadores</BotaoContorno>
+            <BotaoContorno icone={<IconGerenciar aria-hidden />} onClick={() => setGaveta('operadores')} className="bg-white">Gerenciar operadores</BotaoContorno>
           </div>
           {operadores.length === 0
             ? <p className="py-10 text-center text-sm leading-5 text-[#444655]">Nenhum operador disponível</p>
@@ -95,6 +97,8 @@ export default function AcompanhamentoGestor() {
         </section>}
     </div>
     <ModalFiltroTickets aberto={modal === 'tickets'} valor={filtroT} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroT(f); setPagina(1); setModal(null) }} />
+    <GavetaGerenciarSetores aberto={gaveta === 'setores'} onFechar={() => setGaveta(null)} />
+    <GavetaGerenciarOperadores aberto={gaveta === 'operadores'} onFechar={() => setGaveta(null)} />
     <ModalFiltroOperadores aberto={modal === 'operadores'} valor={filtroO} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroO(f); setModal(null) }} />
   </TelaCentral>
 }

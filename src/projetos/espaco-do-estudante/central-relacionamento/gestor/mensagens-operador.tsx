@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { toast } from 'sonner'
 import IconVoltar from '~icons/material-symbols/arrow-back-rounded'
 import IconEditar from '~icons/material-symbols/edit-rounded'
 import { AbasM3 } from '../../design-system/componentes/abas-m3'
@@ -10,14 +9,15 @@ import { BarraBusca } from '../../design-system/componentes/busca-educaui'
 import { Etiqueta } from '../../design-system/componentes/desempenho-conteudo'
 import { AreaMensagensVazia, TituloListaConversas } from '../../design-system/componentes/mensagens-desktop'
 import { ItemMensagemCentral } from '../../design-system/componentes/mensagens-lista'
+import { GavetaGerenciarOperadores } from '../componentes/gerenciar-gestor'
 import { TelaCentral } from '../componentes/tela-central'
 import { useEstadoGestor } from '../dados/estado-gestor'
-import { operadoresGestor, type TicketGestor } from '../dados/gestor'
+import type { TicketGestor } from '../dados/gestor'
 import { rotasCentral } from '../rotas'
 
 // Mensagens do operador, vistas pelo Gestor (app real: coordenador/mensagens_operador; homolog /coordenador/painel/operadores/:id/mensagens),
 // abertas pelo cartão do operador. Barra lateral: "← Atendimentos" (volta para a aba Operadores), o operador com as etiquetas dos setores e o
-// lápis de editar (Gerenciar operadores, fase 4.3), a busca, as abas Em atendimento e Resolvidas e a lista; a conversa abre o ticket.
+// lápis de editar (abre o Gerenciar operadores já no operador), a busca, as abas Em atendimento e Resolvidas e a lista; a conversa abre o ticket.
 // Operador sem setor: o aviso "Operador sem setor" do app.
 
 const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -26,7 +26,8 @@ const resolvido = (t: TicketGestor) => t.status === 'resolvido' || t.status === 
 export default function MensagensOperadorGestor() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const { tickets } = useEstadoGestor()
+  const { tickets, operadores: operadoresGestor } = useEstadoGestor()
+  const [editar, setEditar] = useState(false)
   const [aba, setAba] = useState<'abertas' | 'resolvidas'>('abertas')
   const [busca, setBusca] = useState('')
   const operador = operadoresGestor.find((o) => o.id === params.get('id'))
@@ -46,7 +47,7 @@ export default function MensagensOperadorGestor() {
           <p className="text-[22px] leading-7 font-medium text-[#15161F]">{operador.nome}</p>
           <div className="flex flex-wrap items-center gap-2">
             {operador.setores.map((s) => <Etiqueta key={s.setor} esquema="marca" tamanho="md" className="!font-normal">{s.setor}</Etiqueta>)}
-            <BotaoIcone rotulo="Editar setores do operador" tamanho="pequeno" onClick={() => toast.info('Gerenciar operadores: em construção no protótipo', { description: 'Fase 4.3' })} icone={<IconEditar aria-hidden />} />
+            <BotaoIcone rotulo="Editar setores do operador" tamanho="pequeno" onClick={() => setEditar(true)} icone={<IconEditar aria-hidden />} />
           </div>
         </div>
       </div>
@@ -65,5 +66,6 @@ export default function MensagensOperadorGestor() {
         </>}
     </aside>
     <main className="flex min-w-0 flex-1 flex-col px-8 py-6"><AreaMensagensVazia ilustracao="vazio-conversa" /></main>
+    <GavetaGerenciarOperadores aberto={editar} onFechar={() => setEditar(false)} operadorInicial={operador.id} />
   </TelaCentral>
 }

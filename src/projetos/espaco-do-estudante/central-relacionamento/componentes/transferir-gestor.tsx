@@ -4,7 +4,8 @@ import { ModalDesktop } from '../../design-system/componentes/modais-extras'
 import { CampoSuspenso, OpcaoSuspensa } from '../../design-system/componentes/requerimentos-novo'
 import type { SetorAtendimento } from '../dados/conversas'
 import { setoresAtendimento } from '../dados/destinatarios'
-import { operadoresGestor, type TicketGestor } from '../dados/gestor'
+import { useEstadoGestor } from '../dados/estado-gestor'
+import type { TicketGestor } from '../dados/gestor'
 import { BotaoRodape } from './gavetas'
 import { BlocoSolicitante } from './ticket-gestor'
 
@@ -21,6 +22,7 @@ export function ModalTransferirGestor({ ticket, onFechar, onTransferir }: { tick
 }
 
 function Formulario({ ticket, onTransferir }: { ticket: TicketGestor; onTransferir: (setor: SetorAtendimento, operador?: string) => void }) {
+  const { operadores: operadoresGestor } = useEstadoGestor()
   const [setor, setSetor] = useState<SetorAtendimento>()
   const [operador, setOperador] = useState<string>()
   const [mensagem, setMensagem] = useState('')
