@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { FiltrosAtivos, ModalFiltroDashboard } from '../componentes/dashboard-filtro'
+import { DetalhamentoPorSetor } from '../componentes/dashboard-detalhamento'
 import { CartaoMetrica, SecaoDashboard } from '../componentes/dashboard-geral'
+import { GraficoAtendidos, GraficoEncerrados, GraficoEvolucao, GraficoResolucao, GraficoTempoMedio, GraficoTicketsPorSetor, GraficoTopAssuntos } from '../componentes/dashboard-graficos'
 import { TelaCentral } from '../componentes/tela-central'
 import { filtroDashboardPadrao, indicadores, type FiltroDashboard } from '../dados/dashboard'
 
@@ -18,7 +20,26 @@ export default function DashboardGestor() {
     <div className="mx-auto flex w-full max-w-[1164px] flex-col gap-10 px-8 pt-10 pb-16">
       <h1 className="text-[28px] leading-9 !font-medium !text-[#15161F]">Dashboard</h1>
       <div className="grid grid-cols-4 gap-6 [&>*]:min-w-0">{cartoes.map((c) => <CartaoMetrica key={c.id} indicador={c} />)}</div>
-      <SecaoDashboard titulo="Dados Gerais de Tickets" acoes={<FiltrosAtivos filtro={filtro} onChange={setFiltro} onAbrir={() => setModal(true)} />} />
+      <SecaoDashboard titulo="Dados Gerais de Tickets" acoes={<FiltrosAtivos filtro={filtro} onChange={setFiltro} onAbrir={() => setModal(true)} />}>
+        <div className="grid grid-cols-3 gap-6 [&>*]:min-w-0">
+          <GraficoEvolucao filtro={filtro} className="col-span-2" />
+          <GraficoTicketsPorSetor filtro={filtro} />
+          <GraficoResolucao filtro={filtro} />
+          <GraficoTempoMedio filtro={filtro} className="col-span-2" />
+        </div>
+      </SecaoDashboard>
+      <SecaoDashboard titulo="Assuntos Mais Frequentes">
+        <div className="grid grid-cols-5 gap-6 [&>*]:min-w-0">
+          <GraficoTopAssuntos filtro={filtro} className="col-span-2" />
+          <DetalhamentoPorSetor filtro={filtro} className="col-span-3" />
+        </div>
+      </SecaoDashboard>
+      <SecaoDashboard titulo="Operadores">
+        <div className="grid grid-cols-2 gap-6 [&>*]:min-w-0">
+          <GraficoEncerrados filtro={filtro} />
+          <GraficoAtendidos filtro={filtro} />
+        </div>
+      </SecaoDashboard>
     </div>
     <ModalFiltroDashboard aberto={modal} valor={filtro} onFechar={() => setModal(false)} onAplicar={(f) => { setFiltro(f); setModal(false) }} />
   </TelaCentral>
