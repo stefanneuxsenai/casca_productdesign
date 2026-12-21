@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { toast } from 'sonner'
+import { avisarCentral } from './feedback-central'
 import IconAdicionar from '~icons/material-symbols/add-rounded'
 import IconVoltar from '~icons/material-symbols/arrow-back-rounded'
 import IconVer from '~icons/material-symbols/visibility-outline-rounded'
@@ -60,7 +60,7 @@ export function ListaTransmissao({ autor, onVoltar, podeAdicionar, perfil }: { a
     <GavetaTransmissao key={gaveta?.tipo === 'editar' ? `e${gaveta.t.id}` : gaveta?.tipo ?? 'x'} aberto={gaveta?.tipo === 'nova' || gaveta?.tipo === 'editar'} transmissao={gaveta?.tipo === 'editar' ? gaveta.t : undefined} autor={autor} onFechar={() => setGaveta(null)} />
     <GavetaVisualizarTransmissao transmissao={gaveta?.tipo === 'ver' ? gaveta.t : null} onFechar={() => setGaveta(null)} />
     <ModalConfirmarDesktop estreito aberto={!!excluindo} titulo={`Deletar transmissão #${excluindo?.id ?? ''}`} texto={<>Você tem certeza que deseja deletar a transmissão para o grupo <strong>{excluindo?.grupoNome}</strong>?</>} rotuloConfirmar="Deletar"
-      onFechar={() => setExcluindo(null)} onConfirmar={() => { if (excluindo) { deletarTransmissao(excluindo.id); toast.success('Transmissão deletada') } setExcluindo(null) }} />
+      onFechar={() => setExcluindo(null)} onConfirmar={() => { if (excluindo) { deletarTransmissao(excluindo.id); avisarCentral({ tipo: 'positivo', titulo: 'Transmissão deletada!' }) } setExcluindo(null) }} />
   </div>
 }
 
@@ -110,7 +110,7 @@ function GavetaTransmissao({ aberto, transmissao, autor, onFechar }: { aberto: b
   const salvar = () => {
     if (!grupo) return
     salvarTransmissao({ id: transmissao?.id, grupoId: grupo.id, grupoNome: grupo.nome, participantes: grupo.participantes.length, mensagem: mensagem.trim(), data, hora, status: 'programado', autor })
-    toast.success(editar ? 'Transmissão atualizada com sucesso!' : 'Transmissão salva com sucesso!')
+    avisarCentral({ tipo: 'positivo', titulo: editar ? 'Transmissão atualizada!' : 'Transmissão salva!' })
     onFechar()
   }
   const titulo = editar ? 'Editar transmissão' : 'Nova transmissão'

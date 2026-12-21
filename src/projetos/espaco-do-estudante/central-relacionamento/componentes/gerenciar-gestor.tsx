@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { toast } from 'sonner'
+import { avisarCentral } from './feedback-central'
 import IconAdicionar from '~icons/material-symbols/add-rounded'
 import { cn } from '@/lib/utils'
 import { BotaoIcone } from '../../design-system/componentes/acoes'
@@ -66,7 +66,7 @@ function FluxoOperadores({ aberto, onFechar, operadorInicial }: { aberto: boolea
   const salvar = () => {
     if (!operador || !rascunho) return
     salvarSetoresOperador(operador.id, rascunho)
-    toast.success('Setores salvos!')
+    avisarCentral({ tipo: 'positivo', titulo: 'Setores salvos!' })
     voltar()
   }
   const rodape = operador && rascunho ? <div className="flex gap-2"><BotaoRodape onClick={voltar}>Cancelar</BotaoRodape><BotaoRodape cheio onClick={salvar}>Salvar</BotaoRodape></div> : undefined
@@ -132,9 +132,9 @@ function GavetaCentralSetores({ aberto, onFechar, inicial }: { aberto: boolean; 
   const habilitados = rascunho.filter((s) => s.habilitado).length
   const mudar = (s: SetorAtendimento, m: Partial<SetorCentral>) => setRascunho(rascunho.map((x) => x.setor === s ? { ...x, ...m } : x))
   const salvar = () => {
-    if (habilitados === 0) return toast.error('Erro ao salvar', { description: 'Habilite ao menos um setor para salvar.' })
+    if (habilitados === 0) return avisarCentral({ tipo: 'negativo', titulo: 'Erro ao salvar', texto: 'Habilite ao menos um setor para salvar.' })
     salvarSetoresCentral(rascunho)
-    toast.success('Setores salvos!', { description: 'As alterações nos setores foram aplicadas.' })
+    avisarCentral({ tipo: 'positivo', titulo: 'Setores salvos!' })
     onFechar()
   }
   return <GavetaCentral aberto={aberto} onFechar={onFechar} titulo="Gerenciar Setores" rodape={<div className="flex gap-2"><BotaoRodape onClick={onFechar}>Cancelar</BotaoRodape><BotaoRodape cheio onClick={salvar}>Salvar</BotaoRodape></div>}>

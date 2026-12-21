@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import IconTransmissao from '~icons/material-symbols/campaign-outline-rounded'
 import { rotasCentral } from '../rotas'
-import { toast } from 'sonner'
+import { avisarCentral } from '../componentes/feedback-central'
 import IconNova from '~icons/material-symbols/add-rounded'
 import { AbasM3 } from '../../design-system/componentes/abas-m3'
 import { DialogoSucesso } from '../../design-system/componentes/assinaturas'
@@ -107,7 +107,7 @@ export default function AtendimentosOperador() {
     if (!conversa) return
     setConversas((cs) => cs.filter((c) => c.id !== conversa.id))
     abrir(null)
-    toast.success('Conversa transferida', { description: `O chamado foi enviado para a fila do setor ${setor}.` })
+    avisarCentral({ tipo: 'positivo', titulo: 'Conversa transferida!', texto: `O chamado foi enviado para a fila do setor ${setor}.` })
   }
   const podeEscrever = conversa?.status === 'em_atendimento' || conversa?.status === 'aguardando_retorno'
 

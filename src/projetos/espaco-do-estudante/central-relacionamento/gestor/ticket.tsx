@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { toast } from 'sonner'
+import { avisarCentral } from '../componentes/feedback-central'
 import IconVoltar from '~icons/material-symbols/arrow-back-rounded'
 import IconTransferir from '~icons/material-symbols/forward-to-inbox-outline-rounded'
 import IconHistorico from '~icons/material-symbols/history-rounded'
@@ -52,7 +52,7 @@ export default function TicketGestor() {
         </div>
       </div>
       <div className="shrink-0 border-t border-[#E1E7F8] p-4">
-        <BotaoContorno icone={<IconImprimir aria-hidden />} onClick={() => toast.success('Impressão simulada', { description: `Atendimento #${ticket.id}` })} className="w-full">Imprimir atendimento</BotaoContorno>
+        <BotaoContorno icone={<IconImprimir aria-hidden />} onClick={() => avisarCentral({ tipo: 'positivo', titulo: 'Impressão simulada', texto: `Atendimento #${ticket.id}` })} className="w-full">Imprimir atendimento</BotaoContorno>
       </div>
     </aside>
     <main className="flex min-w-0 flex-1 flex-col px-8 py-6">
@@ -71,7 +71,7 @@ export default function TicketGestor() {
     <ModalTransferirGestor ticket={transferir ? ticket : null} onFechar={() => setTransferir(false)} onTransferir={(setor, operador) => {
       transferirTicket(ticket.id, setor, operador)
       setTransferir(false)
-      toast.success('Conversa transferida', { description: 'O chamado foi transferido com sucesso.' })
+      avisarCentral({ tipo: 'positivo', titulo: 'Conversa transferida!', texto: 'O chamado foi transferido com sucesso.' })
     }} />
     <GavetaHistorico aberto={historico} mensagens={msgs} onFechar={() => setHistorico(false)} />
   </TelaCentral>

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Navigate, useNavigate } from 'react-router-dom'
-import { toast } from 'sonner'
 import IconChat from '~icons/material-symbols/chat-rounded'
 import IconChatContorno from '~icons/material-symbols/chat-outline-rounded'
 import IconSino from '~icons/material-symbols/notifications-rounded'
@@ -15,6 +14,7 @@ import { profileOf } from '@/journey/profiles'
 import { cn } from '@/lib/utils'
 import { NavTopoEE, type ItemTopo } from '../../design-system/componentes/nav-desktop'
 import { perfisCentral, rotaInicialCentral, rotasCentral } from '../rotas'
+import { avisarCentral, FeedbackCentral } from './feedback-central'
 
 // Base das telas da Central de Relacionamento (só Desktop), como o app real (operador_atendimento_screen.dart e o homolog):
 //   TelaCentral      = tela inteira por cima do menu e do topo da casca (portal no <body>, como o TelaCheiaDesktop do EE, para não
@@ -38,7 +38,7 @@ export function BarraTopoCentral({ ativo }: { ativo: string }) {
   const perfil = useProfile()
   const gestor = perfil === perfisCentral.gestor
   const usuario = profileOf(perfil).user
-  const emConstrucao = (o: string) => toast.info(`${o}: em construção no protótipo`)
+  const emConstrucao = (o: string) => avisarCentral({ tipo: 'info', titulo: o, texto: 'Em construção no protótipo.' })
   const ir = (id: string) => destinos[id] ? navigate(destinos[id]) : emConstrucao('Notificações')
   return <NavTopoEE itens={gestor ? itensGestor : itensOperador} ativo={ativo} onSelect={ir} onLogo={() => navigate(rotaInicialCentral(perfil))}
     usuario={{ nome: usuario?.nome, perfil: gestor ? 'Gestor(a)' : 'Operador(a)', onPerfil: () => emConstrucao('Troca de perfil') }}
@@ -59,5 +59,6 @@ export function TelaCentral({ ativo, subperfil, className, children }: {
   return createPortal(<div className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-[#F2F4F6]">
     <BarraTopoCentral ativo={ativo} />
     <div className={cn('flex min-h-0 flex-1', className)}>{children}</div>
+    <FeedbackCentral />
   </div>, document.body)
 }

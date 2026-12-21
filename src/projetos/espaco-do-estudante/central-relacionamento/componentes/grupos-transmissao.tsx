@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { toast } from 'sonner'
+import { avisarCentral } from './feedback-central'
 import IconAdicionar from '~icons/material-symbols/add-rounded'
 import IconGrupo from '~icons/material-symbols/group-outline-rounded'
 import IconEditar from '~icons/material-symbols/edit-rounded'
@@ -52,7 +52,7 @@ export function GavetaGruposTransmissao({ aberto, onFechar }: { aberto: boolean;
     {tela.tipo === 'criar' && <FormularioGrupo aberto={aberto} onSair={lista} onConcluir={(g) => concluir(g, false)} />}
     {tela.tipo === 'editar' && grupo && <FormularioGrupo aberto={aberto} grupo={grupo} onSair={lista} onConcluir={(g) => concluir(g, true)} />}
     <ModalConfirmarDesktop estreito aberto={!!excluindo} titulo={`Deletar ${excluindo?.nome ?? ''}`} texto={<>Você tem certeza que deseja deletar o grupo <strong>{excluindo?.nome}</strong>?</>} rotuloConfirmar="Deletar"
-      onFechar={() => setExcluindo(null)} onConfirmar={() => { if (excluindo) { excluirGrupo(excluindo.id); toast.success('Grupo deletado') } setExcluindo(null) }} />
+      onFechar={() => setExcluindo(null)} onConfirmar={() => { if (excluindo) { excluirGrupo(excluindo.id); avisarCentral({ tipo: 'positivo', titulo: 'Grupo deletado!' }) } setExcluindo(null) }} />
     <DialogoSucesso aberto={!!sucesso} onFechar={() => setSucesso(null)} titulo={sucesso ?? ''} botaoOk />
   </>
 }
