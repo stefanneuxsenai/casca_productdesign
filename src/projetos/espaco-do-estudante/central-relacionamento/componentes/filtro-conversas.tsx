@@ -16,7 +16,7 @@ const entidades = [{ id: 'SESI', rotulo: 'SESI' }, { id: 'SENAI', rotulo: 'SENAI
 
 export function ModalFiltroConversas({ aberto, valor, onFechar, onAplicar }: { aberto: boolean; valor: FiltroConversas; onFechar: () => void; onAplicar: (f: FiltroConversas) => void }) {
   // O rascunho recomeça do filtro aplicado a cada abertura (a chave remonta o conteúdo)
-  return <ModalDesktop aberto={aberto} onFechar={onFechar} titulo="Filtrar" tamanho="medio" className="flex flex-col gap-4">
+  return <ModalDesktop aberto={aberto} onFechar={onFechar} titulo="Filtrar" tamanho="medio" menusParaFora className="flex flex-col gap-4">
     {aberto && <Conteudo key={JSON.stringify(valor)} valor={valor} onAplicar={onAplicar} />}
   </ModalDesktop>
 }

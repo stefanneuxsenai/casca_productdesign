@@ -4,7 +4,8 @@ import { DetalhamentoPorSetor } from '../componentes/dashboard-detalhamento'
 import { CartaoMetrica, SecaoDashboard } from '../componentes/dashboard-geral'
 import { GraficoAtendidos, GraficoEncerrados, GraficoEvolucao, GraficoResolucao, GraficoTempoMedio, GraficoTicketsPorSetor, GraficoTopAssuntos } from '../componentes/dashboard-graficos'
 import { TelaCentral } from '../componentes/tela-central'
-import { filtroDashboardPadrao, indicadores, type FiltroDashboard } from '../dados/dashboard'
+import { filtroDashboardPadrao, type FiltroDashboard } from '../dados/dashboard'
+import { indicadores } from '../dados/dashboard-graficos'
 
 // Dashboard do Gestor (Figma "Central de Relacionamento" > Dashboard, nó 104002:31606; app real: coordenador/dashboard/coordenador_dashboard_screen.dart).
 // Coluna de 1164px: título "Dashboard", os 4 cartões (Tickets Resolvidos, Tempo Médio, Atendimentos Em fila e Satisfação Média) e a seção

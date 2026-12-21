@@ -25,10 +25,12 @@ function Casca({ aberto, onFechar, titulo, className, children, cheio }: { abert
   </DialogPrimitive.Root>
 }
 const larguras = { pequeno: 'max-w-[328px]', medio: 'max-w-[431px]', grande: 'max-w-[570px]' } as const
-export function ModalDesktop({ aberto, onFechar, titulo, tamanho = 'pequeno', cabecalho = 'fechar', onVoltar, children, className }: {
+export function ModalDesktop({ aberto, onFechar, titulo, tamanho = 'pequeno', cabecalho = 'fechar', onVoltar, children, className, menusParaFora }: {
   aberto: boolean; onFechar: () => void; titulo: string; tamanho?: 'pequeno' | 'medio' | 'grande'; cabecalho?: 'fechar' | 'voltar'; onVoltar?: () => void; children: ReactNode; className?: string
+  /** Modal de filtros: os menus dos campos (CampoFiltroSelecao) podem passar da borda do modal em vez de ficarem cortados. */
+  menusParaFora?: boolean
 }) {
-  return <Casca aberto={aberto} onFechar={onFechar} titulo={titulo} className={cn('overflow-hidden rounded-xl bg-white', larguras[tamanho])}>
+  return <Casca aberto={aberto} onFechar={onFechar} titulo={titulo} className={cn(menusParaFora ? 'overflow-visible' : 'overflow-hidden', 'rounded-xl bg-white', larguras[tamanho])}>
     <CabecalhoFolha titulo={titulo} tipo={cabecalho} onFechar={cabecalho === 'fechar' ? onFechar : undefined} onVoltar={cabecalho === 'voltar' ? (onVoltar ?? onFechar) : undefined} />
     <div className={cn('p-6', className)}>{children}</div>
   </Casca>

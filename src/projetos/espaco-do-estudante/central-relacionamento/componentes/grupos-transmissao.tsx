@@ -15,7 +15,7 @@ import { ChipPilulaFiltro, ModalConfirmarDesktop, TituloListaConversas } from '.
 import { InterruptorEduca } from '../../design-system/componentes/perfil'
 import { CampoSuspenso, OpcaoSuspensa } from '../../design-system/componentes/requerimentos-novo'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
-import { categoriasGrupo, excluirGrupo, novoIdGrupo, opcoesFiltroGrupo, participantesDasTurmas, salvarGrupo, turmasGrupo, useGruposTransmissao, type CategoriaGrupo, type GrupoTransmissao } from '../dados/transmissao'
+import { camposFiltroGrupo, categoriasGrupo, excluirGrupo, novoIdGrupo, opcoesFiltroGrupo, participantesDasTurmas, salvarGrupo, turmasDoFiltro, useGruposTransmissao, type CategoriaGrupo, type FiltrosGrupo, type GrupoTransmissao } from '../dados/transmissao'
 import { BotaoRodape, CampoRotulado, GavetaCentral } from './gavetas'
 
 // Grupos de Transmissão do Gestor (gaveta de 570; app real: coordenador/grupos_transmissao, criar/editar/visualizar_grupo_transmissao e
@@ -29,7 +29,6 @@ import { BotaoRodape, CampoRotulado, GavetaCentral } from './gavetas'
 //   Editar   = 2 etapas: destinatários e dados ("Nome: …", trocar nome opcional); Concluir = "Grupo editado!".
 // O X das telas internas volta para a lista, como no homolog. Deletar pede confirmação ("Deletar <grupo>").
 
-type FiltrosGrupo = { entidade?: string; unidade?: string; modalidade?: string; modalidadeDN?: string }
 type Tela = { tipo: 'lista' } | { tipo: 'ver'; id: string } | { tipo: 'criar' } | { tipo: 'editar'; id: string }
 const traco = (v?: string) => v || '—'
 
@@ -129,7 +128,7 @@ function FormularioGrupo({ aberto, grupo, onSair, onConcluir }: { aberto: boolea
   </div>
   return <GavetaCentral aberto={aberto} onFechar={onSair} titulo={editar ? 'Grupo de avisos' : 'Grupo de Transmissão'} rodape={rodape}>
     {etapa === 1 && !editar && <EtapaFiltros filtros={filtros} onChange={setFiltros} />}
-    {etapa === etapaDestinatarios && <EtapaDestinatarios titulo={editar ? 'Editar grupo de avisos' : 'Criar novo grupo de transmissão'} turmas={turmas} onTurmas={setTurmas} responsaveis={responsaveis} onResponsaveis={setResponsaveis} />}
+    {etapa === etapaDestinatarios && <EtapaDestinatarios filtros={filtros} titulo={editar ? 'Editar grupo de avisos' : 'Criar novo grupo de transmissão'} turmas={turmas} onTurmas={setTurmas} responsaveis={responsaveis} onResponsaveis={setResponsaveis} />}
     {etapa === total && <div className="flex flex-col gap-4">
       <h2 className="text-[28px] leading-9 !font-medium !text-[#15161F]">{editar ? 'Editar grupo de avisos' : 'Criar novo grupo de transmissão'}</h2>
       {editar && <p className="text-base leading-6 text-[#444655]">Nome: {grupo.nome}</p>}
@@ -141,7 +140,9 @@ function FormularioGrupo({ aberto, grupo, onSair, onConcluir }: { aberto: boolea
 }
 
 function EtapaFiltros({ filtros, onChange }: { filtros: FiltrosGrupo; onChange: (f: FiltrosGrupo) => void }) {
-  const campos = [['entidade', 'Entidade'], ['unidade', 'Unidade'], ['modalidade', 'Modalidade'], ['modalidadeDN', 'Modalidade DN']] as const
+  const rotulos = { entidade: 'Entidade', unidade: 'Unidade', modalidade: 'Modalidade', modalidadeDN: 'Modalidade DN' }
+  const campos = camposFiltroGrupo.map((c) => [c, rotulos[c]] as const)
+  const encontradas = turmasDoFiltro(filtros).length
   return <div className="flex flex-col gap-4">
     <h2 className="text-[28px] leading-9 !font-medium !text-[#15161F]">Criar novo grupo de transmissão</h2>
     {campos.map(([chave, rotulo], i) => {
@@ -149,7 +150,7 @@ function EtapaFiltros({ filtros, onChange }: { filtros: FiltrosGrupo; onChange: 
       return <div key={chave} className={i > 0 ? 'flex flex-col gap-3 border-t border-[#E1E7F8] pt-4' : 'flex flex-col gap-3'}>
         <h3 className={liberado ? 'text-lg leading-6 !font-medium !text-[#15161F]' : 'text-lg leading-6 !font-medium !text-[#8B8B97]'}>{rotulo}</h3>
         <CampoSuspenso rotulo={rotulo} valor={filtros[chave]} placeholder="Selecione" desabilitado={!liberado}>
-          {(fechar) => opcoesFiltroGrupo[chave].map((o) => <OpcaoSuspensa key={o} rotulo={o} selecionada={filtros[chave] === o} onClick={() => {
+          {(fechar) => opcoesFiltroGrupo(chave, filtros).map((o) => <OpcaoSuspensa key={o} rotulo={o} selecionada={filtros[chave] === o} onClick={() => {
             // Trocar um filtro limpa os que vêm depois (o app recarrega as opções seguintes)
             const novo = { ...filtros, [chave]: o }
             campos.slice(i + 1).forEach(([c]) => { novo[c] = undefined })
@@ -158,21 +159,24 @@ function EtapaFiltros({ filtros, onChange }: { filtros: FiltrosGrupo; onChange: 
         </CampoSuspenso>
       </div>
     })}
+    <p aria-live="polite" className="text-sm leading-5 text-[#444655]">{encontradas === 1 ? '1 turma encontrada' : `${encontradas} turmas encontradas`}</p>
   </div>
 }
 
-function EtapaDestinatarios({ titulo, turmas, onTurmas, responsaveis, onResponsaveis }: { titulo: string; turmas: string[]; onTurmas: (t: string[]) => void; responsaveis: boolean; onResponsaveis: (v: boolean) => void }) {
+function EtapaDestinatarios({ filtros, titulo, turmas, onTurmas, responsaveis, onResponsaveis }: { filtros: FiltrosGrupo; titulo: string; turmas: string[]; onTurmas: (t: string[]) => void; responsaveis: boolean; onResponsaveis: (v: boolean) => void }) {
   const [turma, setTurma] = useState<string>()
   const [busca, setBusca] = useState('')
   const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  const visiveis = useMemo(() => turmasGrupo.filter((t) => (!turma || t.id === turma) && (!busca.trim() || normalizar(t.nome).includes(normalizar(busca.trim())))), [turma, busca])
+  // Só as turmas que batem com os filtros da etapa 1 (Entidade, Unidade, Modalidade e Modalidade DN)
+  const doFiltro = useMemo(() => turmasDoFiltro(filtros), [filtros])
+  const visiveis = useMemo(() => doFiltro.filter((t) => (!turma || t.id === turma) && (!busca.trim() || normalizar(t.nome).includes(normalizar(busca.trim())))), [doFiltro, turma, busca])
   const todas = visiveis.length > 0 && visiveis.every((t) => turmas.includes(t.id))
   const alternar = (id: string) => onTurmas(turmas.includes(id) ? turmas.filter((x) => x !== id) : [...turmas, id])
   return <div className="flex flex-col gap-4">
     <h2 className="text-[28px] leading-9 !font-medium !text-[#15161F]">{titulo}</h2>
     <div className="flex flex-col gap-3"><h3 className="text-lg leading-6 !font-medium !text-[#15161F]">Turma</h3>
-      <CampoSuspenso rotulo="Turma" valor={turmasGrupo.find((t) => t.id === turma)?.nome} placeholder="Selecione">
-        {(fechar) => [{ id: '', nome: 'Todas as turmas' }, ...turmasGrupo].map((t) => <OpcaoSuspensa key={t.id} rotulo={t.nome} selecionada={(turma ?? '') === t.id} onClick={() => { setTurma(t.id || undefined); fechar() }} />)}
+      <CampoSuspenso rotulo="Turma" valor={doFiltro.find((t) => t.id === turma)?.nome} placeholder="Selecione">
+        {(fechar) => [{ id: '', nome: 'Todas as turmas' }, ...doFiltro].map((t) => <OpcaoSuspensa key={t.id} rotulo={t.nome} selecionada={(turma ?? '') === t.id} onClick={() => { setTurma(t.id || undefined); fechar() }} />)}
       </CampoSuspenso></div>
     <BarraBusca valor={busca} onChange={setBusca} placeholder="Buscar" className="h-12" />
     <div className="flex items-center justify-between gap-3 px-1">

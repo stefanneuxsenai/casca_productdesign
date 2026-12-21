@@ -22,6 +22,8 @@ import { rotasCentral } from '../rotas'
 // os indicadores (Em fila = tickets gerais aguardando; um cartão por setor com os tickets ativos) e as abas "Todos atendimentos (n)" e
 // "Operadores". Atendimentos: busca por ticket, ID, nome ou assunto, Filtrar, "TICKETS n" e a tabela com 10 por página. Operadores: busca,
 // Filtrar, "OPERADORES n", "Gerenciar operadores" e um cartão por operador.
+// Escopo do Gestor ("Gerenciar Setores"): indicadores, tickets, operadores e o Setor dos filtros mostram só os setores habilitados e, em cada um,
+// a entidade escolhida (SENAI, SESI ou Ambos). Um setor desabilitado some do painel até ser habilitado de novo.
 // O olho abre o ticket e o cartão do operador abre as mensagens dele (?aba=operadores volta direto para a aba Operadores); "Gerenciar Setores"
 // e "Gerenciar operadores" abrem as gavetas de gestão e "Grupos de Transmissão" abre a gaveta dos grupos.
 
@@ -32,7 +34,12 @@ const chaveData = (d: string) => d.split('/').reverse().join('')
 export default function AcompanhamentoGestor() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const { tickets: ticketsGestor, operadores: operadoresGestor } = useEstadoGestor()
+  const { tickets: todosTickets, operadores: todosOperadores, setores: setoresCentral } = useEstadoGestor()
+  const habilitados = useMemo(() => setoresCentral.filter((s) => s.habilitado), [setoresCentral])
+  const ticketsGestor = useMemo(() => todosTickets.filter((t) => habilitados.some((h) => h.setor === t.setor && (h.entidade === 'Ambos' || h.entidade === t.entidade))), [todosTickets, habilitados])
+  // Operador sem setor continua visível (o Gestor precisa vincular um setor a ele)
+  const operadoresGestor = useMemo(() => todosOperadores.filter((o) => o.setores.length === 0 || o.setores.some((s) => habilitados.some((h) => h.setor === s.setor && (h.entidade === 'Ambos' || s.entidade === 'Ambos' || h.entidade === s.entidade)))), [todosOperadores, habilitados])
+  const setoresVisiveis = setoresAtendimento.filter((s) => habilitados.some((h) => h.setor === s))
   const [gaveta, setGaveta] = useState<'setores' | 'operadores' | 'grupos' | null>(null)
   const [aba, setAba] = useState<'tickets' | 'operadores'>(params.get('aba') === 'operadores' ? 'operadores' : 'tickets')
   const [buscaTicket, setBuscaTicket] = useState('')
@@ -42,18 +49,21 @@ export default function AcompanhamentoGestor() {
   const [modal, setModal] = useState<'tickets' | 'operadores' | null>(null)
   const [pagina, setPagina] = useState(1)
 
+  // Um setor escolhido no Filtrar que foi desabilitado depois deixa de filtrar
+  const setorT = setoresVisiveis.includes(filtroT.setor as never) ? filtroT.setor : 'todos'
+  const setorO = setoresVisiveis.includes(filtroO.setor as never) ? filtroO.setor : 'todos'
   const tickets = useMemo(() => {
     const termo = normalizar(buscaTicket.trim().replace(/^#/, ''))
     const l = ticketsGestor.filter((t) => (!termo || [String(t.id), t.requisitante, t.operador ?? '', t.assunto].some((c) => normalizar(c).includes(termo)))
-      && (filtroT.setor === 'todos' || t.setor === filtroT.setor)
+      && (setorT === 'todos' || t.setor === setorT)
       && (filtroT.entidade === 'todas' || t.entidade === filtroT.entidade)
       && (filtroT.exibir === 'todos' || t.status === filtroT.exibir))
     return [...l].sort((a, b) => (filtroT.ordenar === 'recentes' ? -1 : 1) * (chaveData(a.data).localeCompare(chaveData(b.data)) || a.id - b.id))
-  }, [ticketsGestor, buscaTicket, filtroT])
+  }, [ticketsGestor, buscaTicket, filtroT, setorT])
   const operadores = useMemo(() => operadoresGestor.filter((o) => (!buscaOperador.trim() || normalizar(o.nome).includes(normalizar(buscaOperador.trim())))
-    && (filtroO.setor === 'todos' || o.setores.some((s) => s.setor === filtroO.setor))
+    && (setorO === 'todos' || o.setores.some((s) => s.setor === setorO))
     && (filtroO.entidade === 'todas' || o.setores.some((s) => s.entidade === filtroO.entidade || s.entidade === 'Ambos'))
-    && (filtroO.exibir === 'todos' || o.status === filtroO.exibir)), [operadoresGestor, buscaOperador, filtroO])
+    && (filtroO.exibir === 'todos' || o.status === filtroO.exibir)), [operadoresGestor, buscaOperador, filtroO, setorO])
   const paginas = Math.max(1, Math.ceil(tickets.length / porPagina))
   const paginaAtual = Math.min(pagina, paginas)
   const emFila = ticketsGestor.filter((t) => t.status === 'aberto').length
@@ -65,9 +75,9 @@ export default function AcompanhamentoGestor() {
         {aba === 'tickets' && <BotaoContorno icone={<IconSetores aria-hidden />} onClick={() => setGaveta('setores')}>Gerenciar Setores</BotaoContorno>}
         <BotaoCheio onClick={() => setGaveta('grupos')} className="gap-1 [&_svg]:size-[18px]"><IconGrupos aria-hidden />Grupos de Transmissão</BotaoCheio>
       </>}>
-        <div className="grid grid-cols-5 gap-6">
+        <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(${setoresVisiveis.length + 1}, minmax(0, 1fr))` }}>
           <CartaoIndicador icone={IconeFila} titulo="Em fila" apoio="Tickets gerais" valor={emFila} />
-          {setoresAtendimento.map((s) => <CartaoIndicador key={s} icone={iconeSetor[s]} titulo={s} apoio="Tickets ativos" valor={ticketsGestor.filter((t) => t.setor === s && ticketAtivo(t)).length} />)}
+          {setoresVisiveis.map((s) => <CartaoIndicador key={s} icone={iconeSetor[s]} titulo={s} apoio="Tickets ativos" valor={ticketsGestor.filter((t) => t.setor === s && ticketAtivo(t)).length} />)}
         </div>
         <AbasM3 abas={abas} valor={aba} onChange={(v) => setAba(v as typeof aba)} rolavel rotulo="Acompanhamento" className="border-b-0 bg-white" />
       </CabecalhoPainel>
@@ -95,10 +105,10 @@ export default function AcompanhamentoGestor() {
             : operadores.map((o) => <CartaoOperador key={o.id} operador={o} onClick={() => navigate(`${rotasCentral.gestorMensagensOperador}?id=${o.id}`)} />)}
         </section>}
     </div>
-    <ModalFiltroTickets aberto={modal === 'tickets'} valor={filtroT} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroT(f); setPagina(1); setModal(null) }} />
+    <ModalFiltroTickets aberto={modal === 'tickets'} setores={setoresVisiveis} valor={filtroT} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroT(f); setPagina(1); setModal(null) }} />
     <GavetaGerenciarSetores aberto={gaveta === 'setores'} onFechar={() => setGaveta(null)} />
     <GavetaGerenciarOperadores aberto={gaveta === 'operadores'} onFechar={() => setGaveta(null)} />
     <GavetaGruposTransmissao aberto={gaveta === 'grupos'} onFechar={() => setGaveta(null)} />
-    <ModalFiltroOperadores aberto={modal === 'operadores'} valor={filtroO} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroO(f); setModal(null) }} />
+    <ModalFiltroOperadores aberto={modal === 'operadores'} setores={setoresVisiveis} valor={filtroO} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroO(f); setModal(null) }} />
   </TelaCentral>
 }

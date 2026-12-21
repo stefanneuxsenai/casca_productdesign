@@ -1,6 +1,5 @@
-// Dashboard do Gestor (Figma "Central de Relacionamento" > Dashboard, nó 104002:31606; app real: coordenador/dashboard). Aqui ficam o filtro
-// (Unidade, Período, Setor e Entidade) e os indicadores mockados. Os números são gerados a partir do filtro de forma determinística, para o
-// dashboard mudar ao filtrar sem depender de um backend.
+// Dashboard do Gestor (Figma "Central de Relacionamento" > Dashboard, nó 104002:31606; app real: coordenador/dashboard). Aqui fica o filtro
+// (Unidade, Período, Setor e Entidade) e os tipos dos indicadores; os números vêm da base de tickets (dashboard-base.ts e dashboard-graficos.ts).
 import type { SetorAtendimento } from './conversas'
 
 export type PeriodoId = 'hoje' | 'ontem' | '24h' | '7d' | '14d' | '30d' | '90d' | '180d' | 'semana-passada' | 'customizado'
@@ -40,34 +39,5 @@ export function chipsDoFiltro(f: FiltroDashboard): ChipFiltro[] {
   return c
 }
 
-/** Número de dias do período (para escalar os totais) e fator determinístico a partir do filtro. */
-export const diasDoFiltro = (f: FiltroDashboard) => {
-  if (f.periodo === 'customizado' && f.de && f.ate) return Math.max(1, Math.round((Date.parse(f.ate) - Date.parse(f.de)) / 86400000) + 1)
-  return periodos.find((p) => p.id === f.periodo)!.dias
-}
-export const fatorFiltro = (f: FiltroDashboard) => {
-  const setores = f.setores.length === 0 ? 1 : f.setores.length / setoresDashboard.length
-  const entidade = f.entidade === 'todas' ? 1 : 0.55
-  const unidade = f.unidade === 'todos' ? 1 : 0.4
-  return (Math.sqrt(diasDoFiltro(f) / 7)) * setores * entidade * unidade
-}
-
 export type Tendencia = 'alta' | 'estavel' | 'baixa'
 export type Indicador = { id: string; titulo: string; apoio: string; valor: string; unidade?: string; tendencia: Tendencia; variacao?: string; /** Tendência boa (verde) ou ruim (vermelha) para a cor. */ boa: boolean }
-
-/** Os 4 cartões do topo: Tickets Resolvidos, Tempo Médio, Atendimentos Em fila e Satisfação Média. */
-export function indicadores(f: FiltroDashboard): Indicador[] {
-  const k = fatorFiltro(f)
-  const resolvidos = Math.round(250 * k)
-  const min = Math.max(1, Math.round(132 * (1 + 0.15 * (1 - Math.min(1, k)))))
-  const mm = String(Math.floor(min / 60)).padStart(2, '0')
-  const ss = String(min % 60).padStart(2, '0')
-  const fila = Math.round(13 * Math.max(0.3, Math.min(k, 1.5)))
-  const csat = Math.round(85 + (k > 1 ? -2 : 2) * (f.entidade === 'todas' ? 0 : 1))
-  return [
-    { id: 'resolvidos', titulo: 'Tickets Resolvidos', apoio: 'Semanal', valor: String(resolvidos), tendencia: 'estavel', boa: true },
-    { id: 'tempo', titulo: 'Tempo Médio', apoio: 'Respostas semanal', valor: `${mm}:${ss}`, unidade: 'min', tendencia: 'alta', variacao: '12%', boa: true },
-    { id: 'fila', titulo: 'Atendimentos Em fila', apoio: 'Tickets aguardando atendimento hoje', valor: String(fila), tendencia: 'alta', variacao: '8%', boa: false },
-    { id: 'csat', titulo: 'Satisfação Média', apoio: 'CSAT dos tickets do mês', valor: `${csat}%`, tendencia: 'alta', variacao: '3%', boa: true },
-  ]
-}

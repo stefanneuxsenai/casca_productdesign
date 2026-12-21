@@ -20,7 +20,7 @@ export function FiltrosAtivos({ filtro, onChange, onAbrir }: { filtro: FiltroDas
 }
 
 export function ModalFiltroDashboard({ aberto, valor, onFechar, onAplicar }: { aberto: boolean; valor: FiltroDashboard; onFechar: () => void; onAplicar: (f: FiltroDashboard) => void }) {
-  return <ModalDesktop aberto={aberto} onFechar={onFechar} titulo="Filtrar" tamanho="medio" className="flex flex-col gap-3">
+  return <ModalDesktop aberto={aberto} onFechar={onFechar} titulo="Filtrar" tamanho="medio" menusParaFora className="flex flex-col gap-3">
     {aberto && <Conteudo key={JSON.stringify(valor)} valor={valor} onAplicar={onAplicar} />}
   </ModalDesktop>
 }

@@ -54,7 +54,7 @@ function RotuloDonut({ cx, cy, midAngle, outerRadius, linhas }: { cx: number; cy
   const topo = y - ((linhas.length - 1) * 13) / 2 + 4
   return <g>{linhas.map((l, n) => <text key={n} x={x} y={topo + n * 13} textAnchor={direita ? 'start' : 'end'} fontSize={11.5} fontWeight={l.cor ? 500 : 400} fill={l.cor ?? '#4A4B57'}>{l.texto}</text>)}</g>
 }
-type Anel = { itens: ItemDonut[]; interno: number; externo: number; hachurado?: boolean }
+type Anel = { itens: ItemDonut[]; interno: number; externo: number; hachurado?: boolean; /** Valor que define as fatias do anel (total, SENAI ou SESI). */ chave?: 'valor' | 'senai' | 'sesi' }
 /** Donut com um ou dois anéis; os rótulos externos saem do último anel. */
 function Donut({ total, aneis, rotulos, altura, rotulo }: { total: number; aneis: Anel[]; rotulos: (i: ItemDonut) => LinhaRotulo[]; altura: number; rotulo: string }) {
   const id = useId()
@@ -64,11 +64,13 @@ function Donut({ total, aneis, rotulos, altura, rotulo }: { total: number; aneis
       <PieChart>
         <Hachuras id={id} cores={cores} />
         {aneis.map((a, n) => {
+          const chave = a.chave ?? 'valor'
+          const dados = a.itens.filter((i) => (i[chave] ?? 0) > 0) // fatia vazia não ganha rótulo
           const ultimo = n === aneis.length - 1
-          return <Pie key={n} data={a.itens} dataKey="valor" nameKey="nome" innerRadius={a.interno} outerRadius={a.externo} startAngle={90} endAngle={-270} stroke="#fff" strokeWidth={2} isAnimationActive={false}
+          return <Pie key={n} data={dados} dataKey={chave} nameKey="nome" innerRadius={a.interno} outerRadius={a.externo} startAngle={90} endAngle={-270} stroke="#fff" strokeWidth={2} isAnimationActive={false}
             labelLine={ultimo ? { stroke: '#C5C7D0' } : false}
-            label={ultimo ? (p) => <RotuloDonut cx={p.cx} cy={p.cy} midAngle={p.midAngle ?? 0} outerRadius={p.outerRadius} linhas={rotulos(a.itens[p.index])} /> : false}>
-            {a.itens.map((i) => <Cell key={i.nome} fill={a.hachurado ? urlHachura(id, i.cor) : i.cor} />)}
+            label={ultimo ? (p) => <RotuloDonut cx={p.cx} cy={p.cy} midAngle={p.midAngle ?? 0} outerRadius={p.outerRadius} linhas={rotulos(dados[p.index])} /> : false}>
+            {dados.map((i) => <Cell key={i.nome} fill={a.hachurado ? urlHachura(id, i.cor) : i.cor} />)}
           </Pie>
         })}
         {aneis.length === 1 && <Tooltip />}
@@ -82,7 +84,7 @@ function Donut({ total, aneis, rotulos, altura, rotulo }: { total: number; aneis
 export function GraficoTicketsPorSetor({ filtro, className }: { filtro: FiltroDashboard; className?: string }) {
   const { total, itens } = ticketsPorSetor(filtro)
   const cmp = comparando(filtro)
-  const aneis: Anel[] = cmp ? [{ itens, interno: 44, externo: 72 }, { itens, interno: 80, externo: 104, hachurado: true }] : [{ itens, interno: 68, externo: 98 }]
+  const aneis: Anel[] = cmp ? [{ itens, interno: 44, externo: 72, chave: 'senai' }, { itens, interno: 80, externo: 104, hachurado: true, chave: 'sesi' }] : [{ itens, interno: 68, externo: 98 }]
   const rotulos = (i: ItemDonut): LinhaRotulo[] => cmp
     ? [{ texto: i.nome }, { texto: `SENAI ${i.senai}` }, { texto: `SESI ${i.sesi}` }, { texto: `${i.percentual.toFixed(2)}%`, cor: i.cor }]
     : [{ texto: i.nome }, { texto: `${i.valor}  ${i.percentual.toFixed(2)}%`, cor: i.cor }]
@@ -97,7 +99,7 @@ export function GraficoTicketsPorSetor({ filtro, className }: { filtro: FiltroDa
 export function GraficoResolucao({ filtro, className }: { filtro: FiltroDashboard; className?: string }) {
   const { total, itens } = resolucaoEducaia(filtro)
   const cmp = comparando(filtro)
-  const aneis: Anel[] = cmp ? [{ itens, interno: 28, externo: 50 }, { itens, interno: 56, externo: 78, hachurado: true }] : [{ itens, interno: 58, externo: 88 }]
+  const aneis: Anel[] = cmp ? [{ itens, interno: 28, externo: 50, chave: 'senai' }, { itens, interno: 56, externo: 78, hachurado: true, chave: 'sesi' }] : [{ itens, interno: 58, externo: 88 }]
   const rotulos = (i: ItemDonut): LinhaRotulo[] => cmp
     ? [{ texto: `${i.percentual.toFixed(2)}%`, cor: i.cor }, { texto: `SENAI ${i.senai}` }, { texto: `SESI ${i.sesi}` }]
     : [{ texto: `${i.percentual.toFixed(2)}%`, cor: i.cor }]
@@ -120,7 +122,7 @@ export function GraficoTempoMedio({ filtro, className }: { filtro: FiltroDashboa
           <Hachuras id={id} cores={seriesTempo.map((s) => s.cor)} />
           {grade}
           <XAxis dataKey="setor" tick={textoEixo} axisLine={{ stroke: '#C5C7D0' }} tickLine={false} />
-          <YAxis tick={textoEixo} axisLine={false} tickLine={false} domain={[0, 40]} ticks={[0, 8, 16, 24, 32, 40]} />
+          <YAxis tick={textoEixo} axisLine={false} tickLine={false} domain={[0, (max: number) => Math.max(40, Math.ceil(max / 8) * 8)]} />
           <Tooltip cursor={{ fill: '#F4F5F8' }} />
           {seriesTempo.flatMap((s) => [
             <Bar key={s.chave} name={cmp ? `${s.rotulo} (SENAI)` : s.rotulo} dataKey={s.chave} fill={s.cor} isAnimationActive={false} background={s.chave === 'primeira' ? { fill: '#F4F5F8' } : undefined} />,

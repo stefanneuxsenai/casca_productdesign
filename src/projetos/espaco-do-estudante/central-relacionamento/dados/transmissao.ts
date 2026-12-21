@@ -24,23 +24,30 @@ export type GrupoTransmissao = {
   turmas?: string[]
 }
 
-/** Filtros da etapa 1 do "Criar novo grupo de transmissão" (liberados em sequência, como o app). */
-export const opcoesFiltroGrupo = {
-  entidade: ['SENAI', 'SESI'],
-  unidade: ['Florianópolis - Centro', 'Joinville', 'Blumenau'],
-  modalidade: ['Técnico', 'Aprendizagem Industrial', 'Ensino Médio'],
-  modalidadeDN: ['Presencial', 'Semipresencial', 'EAD'],
-}
-
-/** Turmas da etapa 2 (destinatários), com os estudantes de cada uma. */
-export const turmasGrupo: { id: string; nome: string; estudantes: string[] }[] = [
-  { id: 't1', nome: 'Técnico em Eletromecânica 2026/1 INT1', estudantes: ['Bruna Carvalho Lima', 'Igor Fontes Barbosa', 'Rafael Nunes Almeida', 'Thiago Rocha Lima'] },
-  { id: 't2', nome: 'Técnico em Desenvolvimento de Sistemas 2026/1', estudantes: ['Sofía Martínez García', 'Mateus Ferreira Gomes', 'Larissa Campos Silveira'] },
-  { id: 't3', nome: 'Ensino Médio 2026 - 2ª série A', estudantes: ['Eduardo Silva Ramos', 'Amanda Ribeiro Costa', 'Beatriz Lopes Fagundes', 'Juliana Prado Moreira', 'Gabriel Henrique Pereira'] },
-  { id: 't4', nome: 'Aprendizagem Industrial - Mecânica 2026', estudantes: ['Diego Martins Valente', 'Vanessa Duarte de Souza'] },
+/** Turmas da etapa 2 (destinatários), com os estudantes e os dados que a etapa 1 filtra (Entidade, Unidade, Modalidade e Modalidade DN). */
+export type TurmaGrupo = { id: string; nome: string; estudantes: string[]; entidade: string; unidade: string; modalidade: string; modalidadeDN: string }
+export const turmasGrupo: TurmaGrupo[] = [
+  { id: 't1', nome: 'Técnico em Eletromecânica 2026/1 INT1', estudantes: ['Bruna Carvalho Lima', 'Igor Fontes Barbosa', 'Rafael Nunes Almeida', 'Thiago Rocha Lima'], entidade: 'SENAI', unidade: 'Florianópolis - Centro', modalidade: 'Técnico', modalidadeDN: 'Presencial' },
+  { id: 't2', nome: 'Técnico em Desenvolvimento de Sistemas 2026/1', estudantes: ['Sofía Martínez García', 'Mateus Ferreira Gomes', 'Larissa Campos Silveira'], entidade: 'SENAI', unidade: 'Florianópolis - Centro', modalidade: 'Técnico', modalidadeDN: 'Presencial' },
+  { id: 't3', nome: 'Ensino Médio 2026 - 2ª série A', estudantes: ['Eduardo Silva Ramos', 'Amanda Ribeiro Costa', 'Beatriz Lopes Fagundes', 'Juliana Prado Moreira', 'Gabriel Henrique Pereira'], entidade: 'SESI', unidade: 'Joinville', modalidade: 'Ensino Médio', modalidadeDN: 'Presencial' },
+  { id: 't4', nome: 'Aprendizagem Industrial - Mecânica 2026', estudantes: ['Diego Martins Valente', 'Vanessa Duarte de Souza'], entidade: 'SENAI', unidade: 'Joinville', modalidade: 'Aprendizagem Industrial', modalidadeDN: 'Presencial' },
+  { id: 't5', nome: 'Técnico em Automação Industrial 2026/1 EAD', estudantes: ['Caio Henrique Teles', 'Patrícia Moura Leal', 'Renan Souza Brito'], entidade: 'SENAI', unidade: 'Blumenau', modalidade: 'Técnico', modalidadeDN: 'EAD' },
+  { id: 't6', nome: 'Técnico em Logística 2026/2', estudantes: ['Aline Becker Schmitt', 'Lucas Prado Neves'], entidade: 'SENAI', unidade: 'Joinville', modalidade: 'Técnico', modalidadeDN: 'Semipresencial' },
+  { id: 't7', nome: 'Ensino Médio 2026 - 1ª série B', estudantes: ['Marina Costa Vieira', 'Otávio Lins Pacheco', 'Helena Duarte Reis', 'Pedro Antunes Lopes'], entidade: 'SESI', unidade: 'Florianópolis - Centro', modalidade: 'Ensino Médio', modalidadeDN: 'Presencial' },
+  { id: 't8', nome: 'EJA Ensino Médio 2026', estudantes: ['Rosana Freitas Mello', 'Jorge Amaral Kuhn'], entidade: 'SESI', unidade: 'Blumenau', modalidade: 'Ensino Médio', modalidadeDN: 'EAD' },
+  { id: 't9', nome: 'Aprendizagem Industrial - Eletricista 2026', estudantes: ['Vitor Hugo Ramos', 'Camila Rocha Dias', 'Felipe Andrade Silva'], entidade: 'SENAI', unidade: 'Florianópolis - Centro', modalidade: 'Aprendizagem Industrial', modalidadeDN: 'Presencial' },
+  { id: 't10', nome: 'Ensino Médio 2026 - 3ª série A', estudantes: ['Bianca Torres Lima', 'Arthur Melo Cunha', 'Luana Ferraz Dias'], entidade: 'SESI', unidade: 'Joinville', modalidade: 'Ensino Médio', modalidadeDN: 'Semipresencial' },
 ]
-
-const daTurma = (id: string) => { const t = turmasGrupo.find((x) => x.id === id); return t ? t.estudantes.map((nome) => ({ nome, turma: t.nome })) : [] }
+/** Filtros da etapa 1 do "Criar novo grupo de transmissão", liberados em sequência como no app: cada campo só oferece os valores das turmas
+ *  que batem com os campos anteriores, e a etapa 2 lista só as turmas que batem com todos os campos escolhidos. */
+export type FiltrosGrupo = { entidade?: string; unidade?: string; modalidade?: string; modalidadeDN?: string }
+export const camposFiltroGrupo = ['entidade', 'unidade', 'modalidade', 'modalidadeDN'] as const
+export const turmasDoFiltro = (f: FiltrosGrupo) => turmasGrupo.filter((t) => camposFiltroGrupo.every((c) => !f[c] || t[c] === f[c]))
+export function opcoesFiltroGrupo(campo: (typeof camposFiltroGrupo)[number], f: FiltrosGrupo) {
+  const anteriores = camposFiltroGrupo.slice(0, camposFiltroGrupo.indexOf(campo))
+  const base = turmasGrupo.filter((t) => anteriores.every((c) => !f[c] || t[c] === f[c]))
+  return [...new Set(base.map((t) => t[campo]))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+}const daTurma = (id: string) => { const t = turmasGrupo.find((x) => x.id === id); return t ? t.estudantes.map((nome) => ({ nome, turma: t.nome })) : [] }
 
 const gruposIniciais: GrupoTransmissao[] = [
   { id: 'g1', nome: 'Representantes de turma', categoria: 'personalizado', participantes: [{ nome: 'Bruna Carvalho Lima', turma: turmasGrupo[0].nome }], entidade: 'SENAI', unidade: 'Florianópolis - Centro', modalidade: 'Técnico', modalidadeDN: 'Presencial', enviarResponsaveis: false, turmas: ['t1'] },
