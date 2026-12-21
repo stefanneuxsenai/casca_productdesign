@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import IconSelecionado from '~icons/material-symbols/check-circle-rounded'
 import IconRemover from '~icons/material-symbols/close-rounded'
 import { cn } from '@/lib/utils'
+import { AvatarEdu } from '../../design-system/componentes/avatar'
 import { CaixaSelecao } from '../../design-system/componentes/caixa-selecao'
 import { CampoTextoLongo, EnvioArquivo } from '../../design-system/componentes/campos'
 import { BarraEtapas } from '../../design-system/componentes/etapas'
@@ -9,7 +10,7 @@ import { TituloListaConversas } from '../../design-system/componentes/mensagens-
 import { CampoSuspenso, OpcaoSuspensa } from '../../design-system/componentes/requerimentos-novo'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import type { SetorAtendimento } from '../dados/conversas'
-import { assuntosPorSetor, buscarDestinatarios, limiteDestinatarios, mascaraCpf, rotuloVinculo, setoresAtendimento, type Destinatario } from '../dados/destinatarios'
+import { assuntosPorSetor, buscarDestinatarios, fotoDoEstudante, limiteDestinatarios, mascaraCpf, rotuloVinculo, setoresAtendimento, type Destinatario } from '../dados/destinatarios'
 import { BotaoRodape, CampoRotulado, GavetaCentral } from './gavetas'
 import { formatosAnexoCentral } from './transferir-conversa'
 
@@ -69,13 +70,22 @@ function Fluxo({ aberto, onFechar, onEnviar }: { aberto: boolean; onFechar: () =
   </GavetaCentral>
 }
 
+/** Avatar do destinatário (Generic_Avatar md 40px): a foto ou o avatar padrão. */
+function AvatarDestinatario({ d }: { d: Destinatario }) {
+  return <AvatarEdu tamanho="md" tipo={d.foto ? 'imagem' : 'usuario'} src={d.foto} className="shrink-0" />
+}
+/** Chip do estudante vinculado (Tag_Types Neutral avatar sm): foto de 18px e o nome 14 #444655 sobre #F2F4F6. */
 function ChipEstudante({ nome }: { nome: string }) {
-  return <span className="rounded-full bg-[#E1E3E5] px-1.5 py-0.5 text-xs leading-4 text-[#444655]">{nome}</span>
+  const foto = fotoDoEstudante(nome)
+  return <span className="inline-flex items-center gap-1 rounded-full bg-[#F2F4F6] py-0.5 pr-1 pl-0.5 text-sm leading-5 text-[#444655]">
+    {foto ? <img src={foto} alt="" className="size-[18px] rounded-full object-cover" /> : <AvatarEdu tamanho="xs" tipo="usuario" className="!size-[18px]" />}{nome}
+  </span>
 }
 
 /** "Estudante" ou "Responsável Legal por:" com os estudantes vinculados. */
 function Vinculo({ d }: { d: Destinatario }) {
-  return <span className="flex flex-wrap items-center gap-1 text-xs leading-4 text-[#444655]">{rotuloVinculo[d.tipo]}{d.estudantes?.map((e) => <ChipEstudante key={e} nome={e} />)}</span>
+  // Figma: o rótulo numa linha e os chips na linha de baixo
+  return <span className="flex flex-col gap-1"><span className="text-xs leading-4 tracking-[0.4px] text-[#444655]">{rotuloVinculo[d.tipo]}</span>{d.estudantes && <span className="flex flex-wrap gap-1">{d.estudantes.map((e) => <ChipEstudante key={e} nome={e} />)}</span>}</span>
 }
 
 function Destinatarios({ selecionados, onChange }: { selecionados: Selecionado[]; onChange: (s: Selecionado[]) => void }) {
@@ -100,8 +110,9 @@ function Destinatarios({ selecionados, onChange }: { selecionados: Selecionado[]
           const sel = selecionados.some((s) => s.destinatario.id === d.id)
           const habilitado = !cheio || sel
           return <button key={d.id} type="button" disabled={sel || !habilitado} onClick={() => selecionar(d)}
-            className={cn('flex w-full items-center gap-2 py-3 text-left outline-none focus-visible:bg-[#F8FAFC]', i > 0 && 'border-t border-[#E1E7F8]', !habilitado && 'opacity-40', !sel && habilitado && 'hover:bg-[#F8FAFC]')}>
-            <span className="flex min-w-0 flex-1 flex-col gap-1"><span className="text-base leading-6 text-[#15161F]">{d.nome}</span><Vinculo d={d} /></span>
+            className={cn('flex w-full items-start gap-4 px-4 py-2 text-left outline-none focus-visible:bg-[#F8FAFC]', i > 0 && 'border-t border-[#E1E7F8]', !habilitado && 'opacity-40', !sel && habilitado && 'hover:bg-[#F8FAFC]')}>
+            <AvatarDestinatario d={d} />
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5"><span className="text-base leading-6 font-bold text-[#15161F]">{d.nome}</span><Vinculo d={d} /></span>
             {sel && <IconSelecionado className="size-5 shrink-0 text-[var(--edu-p-600)]" aria-label="Selecionado" />}
           </button>
         })}

@@ -1,5 +1,7 @@
 // Destinatários da busca do "Iniciar conversa" (nomes fictícios; app real: CentralAtendimentoAlunoDestinatarioDto e TipoResponsabilidadeEnum).
 // Busca por CPF (ou RNM, com "Estrangeiro") e por matrícula; cada vínculo tem as matrículas para escolher a do atendimento.
+import fotoMaria from '../../design-system/ilustracoes/img/central/avatar-maria.png'
+import fotoPedro from '../../design-system/ilustracoes/img/central/avatar-pedro.png'
 import type { SetorAtendimento } from './conversas'
 
 export type TipoVinculo = 'estudante' | 'responsavel-financeiro' | 'responsavel-legal'
@@ -11,6 +13,8 @@ export type Destinatario = {
   /** Estrangeiro: documento RNM no lugar do CPF. */
   rnm?: string
   tipo: TipoVinculo
+  /** Foto do perfil (sem foto, o avatar padrão). */
+  foto?: string
   /** Responsável: estudantes vinculados (chips "Responsável Legal por:"). */
   estudantes?: string[]
   matriculas: MatriculaDestinatario[]
@@ -27,7 +31,13 @@ export const destinatarios: Destinatario[] = [
   { id: 'd4', nome: 'Marcos Antunes Lopes', cpf: '321.654.987-00', tipo: 'responsavel-financeiro', estudantes: ['Lívia Antunes Lopes', 'Pedro Antunes Lopes'], matriculas: [{ id: '2701233', curso: 'Ensino Fundamental - 8º ano' }, { id: '2701240', curso: 'Ensino Fundamental - 6º ano' }] },
   { id: 'd5', nome: 'Sofía Martínez García', cpf: '', rnm: 'V1234567', tipo: 'estudante', matriculas: [{ id: '2833001', curso: 'Técnico em Desenvolvimento de Sistemas' }] },
   { id: 'd6', nome: 'Igor Fontes Barbosa', cpf: '456.123.789-55', tipo: 'estudante', matriculas: [{ id: '2799510', curso: 'Aprendizagem Industrial - Mecânica' }] },
+  // Os 3 do Figma (Template lista de conversa, 100795:193507): CPF começando com 789 traz os três juntos
+  { id: 'd7', nome: 'Pedro dos Santos', cpf: '789.123.456-01', tipo: 'estudante', foto: fotoPedro, matriculas: [{ id: '2900101', curso: 'Técnico em Mecatrônica' }] },
+  { id: 'd8', nome: 'Maria Vicentina', cpf: '789.654.321-02', tipo: 'responsavel-financeiro', foto: fotoMaria, estudantes: ['Pedro dos Santos'], matriculas: [{ id: '2900101', curso: 'Técnico em Mecatrônica' }] },
+  { id: 'd9', nome: 'José Carlos', cpf: '789.111.222-03', tipo: 'responsavel-financeiro', estudantes: ['Pedro dos Santos'], matriculas: [{ id: '2900101', curso: 'Técnico em Mecatrônica' }] },
 ]
+/** Foto de um estudante pelo nome (chips "Responsável … por:"); sem foto, o avatar padrão. */
+export const fotoDoEstudante = (nome: string) => destinatarios.find((d) => d.nome === nome)?.foto
 
 const digitos = (s: string) => s.replace(/\D/g, '')
 
