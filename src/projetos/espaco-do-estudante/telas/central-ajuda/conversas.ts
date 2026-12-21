@@ -4,7 +4,7 @@ import reuniaoDePais from '../../design-system/ilustracoes/img/central-ajuda/reu
 // está aberto: contador de não lidas (botão de suporte da Home e ponto da aba), mensagens enviadas pelo estudante com
 // resposta automática e as conversas criadas no "Entrar em contato".
 export type TipoConversa = 'atendimento' | 'ia' | 'instituicao' | 'transmissao'
-export type AvatarConversa = 'atendimento' | 'doc' | 'capelo' | 'alerta' | 'carteira'
+export type AvatarConversa = 'atendimento' | 'ia' | 'doc' | 'lupa' | 'capelo' | 'alerta' | 'carteira'
 export type ItemChat =
   | { tipo: 'mensagem'; id: string; de: 'eu' | 'outro'; nome?: string; setor?: string; avatar?: 'pessoa' | 'ia' | 'sistema'; texto?: string; imagem?: string; hora: string }
   | { tipo: 'marca'; id: string; texto: string; cor: 'dia' | 'azul' | 'laranja' }
@@ -71,7 +71,7 @@ const iniciais: Conversa[] = [
   },
   {
     id: 'requerimentos', tipo: 'ia', assunto: 'Requerimentos', numero: 964, setor: 'Secretaria', status: 'aberta', naoLidas: 0, quando: '13:13',
-    avatarLista: 'doc', avatarCabecalho: 'atendimento', titulo: 'Requerimentos', atendente: { nome: 'Jorge Carvalho', avatar: 'pessoa' },
+    avatarLista: 'doc', avatarCabecalho: 'ia', titulo: 'Requerimentos', atendente: { nome: 'Jorge Carvalho', avatar: 'pessoa' },
     mensagemInicial: 'Quero abrir um requerimento de declaração de matrícula.',
     etapas: [{ titulo: 'Resposta por Jorge Carvalho', data: '20/02/2026 às 15:00' }, { titulo: 'Transferência - Secretaria', data: '20/02/2026 às 14:20' }, { titulo: 'Atendimento por IA', data: '20/02/2026 às 14:00' }],
     itens: [
@@ -135,11 +135,13 @@ export function marcarNaoResolvido(id: string) {
 export function enviarFeedback(id: string, nota: number, comentario: string) {
   atualizar((l) => l.map((c) => (c.id === id ? { ...c, resposta: 'sim' as const, feedback: { nota, comentario: comentario.trim() } } : c)))
 }
+/** Avatar da lista pelo setor (Figma Icons 104025:169612): Financeiro carteira, Pedagógico capelo, Supervisão lupa e os demais documento. */
+export const avatarDoSetor = (setor: string): AvatarConversa => setor === 'Financeiro' ? 'carteira' : setor.startsWith('Pedag') ? 'capelo' : setor.startsWith('Supervis') ? 'lupa' : 'doc'
 /** Conversa criada em "Entrar em contato": entra no topo da lista com a mensagem do estudante. */
 export function adicionarConversaNova(n: { id: string; numero: number; assunto: string; setor: string; mensagem: string }) {
   const c: Conversa = {
     id: n.id, tipo: 'atendimento', assunto: n.assunto, numero: n.numero, setor: n.setor, status: 'aberta', naoLidas: 0, quando: horaAgora(),
-    avatarLista: 'doc', avatarCabecalho: 'atendimento', titulo: n.assunto, atendente: laura, mensagemInicial: n.mensagem,
+    avatarLista: avatarDoSetor(n.setor), avatarCabecalho: 'atendimento', titulo: n.assunto, atendente: laura, mensagemInicial: n.mensagem,
     etapas: [{ titulo: 'Contato iniciado', data: dataAgora() }],
     itens: [marca(`${n.id}-m`, 'Atendimento iniciado', 'azul'), msg(`${n.id}-1`, 'eu', horaAgora(), n.mensagem)],
   }

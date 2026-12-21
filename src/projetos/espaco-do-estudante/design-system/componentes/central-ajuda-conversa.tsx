@@ -3,11 +3,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Popover } from '@base-ui/react/popover'
 import IconSeta from '~icons/material-symbols/arrow-drop-down-rounded'
 import IconVoltar from '~icons/material-symbols/arrow-back-ios-new-rounded'
-import IconAtendimento from '~icons/material-symbols/support-agent-rounded'
 import IconDoc from '~icons/material-symbols/description-rounded'
 import IconCapelo from '~icons/material-symbols/school-rounded'
-import IconAlerta from '~icons/material-symbols/release-alert-rounded'
-import IconCarteira from '~icons/material-symbols/account-balance-wallet'
 import IconLidas from '~icons/material-symbols/done-all-rounded'
 import IconMais from '~icons/material-symbols/add-rounded'
 import IconCerto from '~icons/material-symbols/check-rounded'
@@ -18,6 +15,9 @@ import IconGostei2 from '~icons/material-symbols/thumb-up-rounded'
 import IconNaoGostei2 from '~icons/material-symbols/thumb-down-rounded'
 import IconAviso from '~icons/material-symbols/error-outline-rounded'
 import { cn } from '@/lib/utils'
+import avatarEducaia from '../ilustracoes/img/central/avatar-educaia.png'
+import avatarAlerta from '../ilustracoes/img/central/avatar-alerta.png'
+import { IconeEduca } from '../icones/icone-educa'
 import { FolhaModal } from './folha-modal'
 import { CampoTextoPesquisa } from './pesquisas'
 // Componentes do Atendimento e das conversas da Central de ajuda (Figma ↳ Estudante › Central de Ajuda - Novo, nós
@@ -35,12 +35,19 @@ import { CampoTextoPesquisa } from './pesquisas'
 //   CartaoResolvido       = "O seu problema foi resolvido?" (16/24 Medium) com 👍 "Sim, resolvido" e 👎 "Ainda não".
 //   LinhaTempoAtendimento = cartão "Status da conversa" (borda #E1E7F8, raio 8) com etapas rosa #F86EAB (a última é um anel).
 //   CampoLeitura          = campo cinza #F2F4F6 só de leitura (Assunto, Setor*, Mensagem).
-const iconesAvatar = { atendimento: IconAtendimento, doc: IconDoc, capelo: IconCapelo, alerta: IconAlerta, carteira: IconCarteira }
-export type AvatarConv = keyof typeof iconesAvatar
+// Avatares da conversa (Figma Central de Relacionamento > Icons, 104025:169612): círculo #E1E7F8 com borda #E1E7F8 e o ícone na cor principal:
+//   carteira = Money-filled (Financeiro), capelo = school (Pedagógico), doc = description (Secretaria), lupa = documento com lupa (Supervisão), atendimento = Suporte (operador com
+//   headset), ia = EducaIA (headset com balão) e alerta = transmissão (selo rosa). EducaIA e alerta são imagens no Figma.
+export type AvatarConv = 'atendimento' | 'ia' | 'doc' | 'lupa' | 'capelo' | 'alerta' | 'carteira'
+const imagensAvatar: Partial<Record<AvatarConv, string>> = { ia: avatarEducaia, alerta: avatarAlerta }
 export function AvatarConversa({ tipo, className }: { tipo: AvatarConv; className?: string }) {
-  const Icone = iconesAvatar[tipo]
-  const rosa = tipo === 'alerta'
-  return <span aria-hidden className={cn('grid size-10 shrink-0 place-items-center rounded-full', rosa ? 'bg-[#FBDCEA] text-[#F86EAB]' : 'bg-[#E1E7F8] text-[var(--edu-p-600)]', className)}><Icone className="size-6" /></span>
+  const imagem = imagensAvatar[tipo]
+  if (imagem) return <img src={imagem} alt="" aria-hidden className={cn('size-10 shrink-0 rounded-full', className)} />
+  const icone = tipo === 'carteira' ? <IconeEduca nome="menu-dinheiro" tamanho={20} />
+    : tipo === 'atendimento' ? <IconeEduca nome="menu-suporte" tamanho={24} />
+    : tipo === 'lupa' ? <IconeEduca nome="menu-supervisao" tamanho={24} />
+    : tipo === 'capelo' ? <IconCapelo className="size-6" /> : <IconDoc className="size-6" />
+  return <span aria-hidden className={cn('grid size-10 shrink-0 place-items-center rounded-full border border-[#E1E7F8] bg-[#E1E7F8] text-[var(--edu-p-600)]', className)}>{icone}</span>
 }
 export function FiltroConversas({ rotulo, opcoes, valor, onValor, naoLidas, onNaoLidas }: { rotulo: string; opcoes: { id: string; rotulo: string }[]; valor: string; onValor: (v: string) => void; naoLidas: boolean; onNaoLidas: (v: boolean) => void }) {
   const [aberto, setAberto] = useState(false)
@@ -87,7 +94,7 @@ export function CabecalhoConversa({ avatar, titulo, apoio, onVoltar, onDetalhes 
   </header>
 }
 function AvatarRemetente({ tipo, nome }: { tipo: 'pessoa' | 'ia' | 'sistema'; nome: string }) {
-  if (tipo === 'ia') return <AvatarConversa tipo="atendimento" className="size-8 [&_svg]:size-5" />
+  if (tipo === 'ia') return <AvatarConversa tipo="ia" className="size-8" />
   if (tipo === 'sistema') return <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--edu-p-600)] text-base leading-6 font-bold text-white">e</span>
   return <AvatarEdu tamanho="sm" letra={nome} />
 }

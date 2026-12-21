@@ -2,7 +2,6 @@ import type { ComponentType, ReactNode, SVGProps } from 'react'
 import IconFila from '~icons/material-symbols/chat-bubble-rounded'
 import IconPedagogico from '~icons/material-symbols/school-rounded'
 import IconSecretaria from '~icons/material-symbols/description-rounded'
-import IconSupervisao from '~icons/material-symbols/plagiarism-rounded'
 import IconVer from '~icons/material-symbols/visibility-outline-rounded'
 import IconAtendimento from '~icons/material-symbols/chat-outline-rounded'
 import IconResolvidos from '~icons/material-symbols/check-circle-outline-rounded'
@@ -28,6 +27,10 @@ type Icone = ComponentType<SVGProps<SVGSVGElement>>
 /** Financeiro = Money-filled do Figma (ícone próprio do EducaUI "menu-dinheiro"), no tamanho da classe recebida. */
 export function IconFinanceiro({ className }: SVGProps<SVGSVGElement>) {
   return <IconeEduca nome="menu-dinheiro" className={className} style={{ width: '', height: '' }} />
+}
+/** Supervisão = documento com lupa do Figma (ícone próprio do EducaUI "menu-supervisao"). */
+export function IconSupervisao({ className }: SVGProps<SVGSVGElement>) {
+  return <IconeEduca nome="menu-supervisao" className={className} style={{ width: '', height: '' }} />
 }
 export const iconeSetor: Record<SetorAtendimento, Icone> = { Financeiro: IconFinanceiro, Pedagógico: IconPedagogico, Secretaria: IconSecretaria, Supervisão: IconSupervisao }
 export const IconeFila = IconFila

@@ -57,6 +57,8 @@ export const iconesEduca = [
   { nome: 'menu-chat-filled', grupo: 'menu', figma: "Chat-filled", largura: 16, altura: 16, monocromatico: true },
   { nome: 'menu-chat', grupo: 'menu', figma: "Chat", largura: 16, altura: 16, monocromatico: true },
   { nome: 'menu-dinheiro', grupo: 'menu', figma: "Money-filled", largura: 18, altura: 18, monocromatico: true },
+  { nome: 'menu-suporte', grupo: 'menu', figma: "Generic_Avatar Type=Suport", largura: 21, altura: 25, monocromatico: true },
+  { nome: 'menu-supervisao', grupo: 'menu', figma: "Supervisão (documento com lupa)", largura: 24, altura: 24, monocromatico: true },
   { nome: 'arquivos-pdf-alt', grupo: 'arquivos', figma: "PDF alt", largura: 32, altura: 39, monocromatico: false },
   { nome: 'agenda-avisos', grupo: 'agenda', figma: "Avisos", largura: 24, altura: 24, monocromatico: true },
   { nome: 'agenda-alimentacao', grupo: 'agenda', figma: "Alimentação", largura: 24, altura: 24, monocromatico: true },

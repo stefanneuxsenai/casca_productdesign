@@ -57,7 +57,7 @@ const esquemaEvento: Record<TipoEvento, EsquemaEtiqueta> = {
 
 function Remetente({ nome, setor, ia, direita }: { nome: string; setor?: string; ia?: boolean; direita?: boolean }) {
   return <div className={cn('flex items-center gap-3', direita && 'flex-row-reverse text-right')}>
-    {ia ? <AvatarConversa tipo="atendimento" /> : <AvatarEdu tamanho="md" tipo="usuario" />}
+    {ia ? <AvatarConversa tipo="ia" /> : <AvatarEdu tamanho="md" tipo="usuario" />}
     <span className="flex flex-col"><span className="text-sm leading-5 font-medium text-[#15161F]">{nome}</span>{setor && <span className="text-xs leading-4 text-[#444655]">{setor}</span>}</span>
   </div>
 }
