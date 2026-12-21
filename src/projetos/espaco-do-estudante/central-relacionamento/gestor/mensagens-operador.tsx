@@ -1,3 +1,4 @@
+import { Alerta } from '@/components/ui/alert'
 import { useMemo, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import IconVoltar from '~icons/material-symbols/arrow-back-rounded'
@@ -54,7 +55,7 @@ export default function MensagensOperadorGestor() {
         </div>
       </div>
       {operador.setores.length === 0
-        ? <div className="m-4 rounded-xl border border-[#E1E7F8] p-4"><p className="text-base leading-6 font-medium text-[#15161F]">Operador sem setor</p><p className="text-sm leading-5 text-[#444655]">Este operador ainda não está vinculado a nenhum setor. Use o ícone de editar ao lado do nome para vincular um setor.</p></div>
+        ? <div className="m-4"><Alerta tipo="warning" titulo="Operador sem setor">Este operador ainda não está vinculado a nenhum setor. Use o ícone de editar ao lado do nome para vincular um setor.</Alerta></div>
         : <>
           <div className="px-4 pt-6 pb-2"><BarraBusca valor={busca} onChange={setBusca} placeholder="Buscar conversa" className="h-10" /></div>
           <AbasM3 abas={[{ id: 'abertas', rotulo: 'Em atendimento' }, { id: 'resolvidas', rotulo: 'Resolvidas' }]} valor={aba} onChange={(v) => setAba(v as typeof aba)} rolavel rotulo="Conversas do operador" className="bg-white" />
