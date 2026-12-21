@@ -18,7 +18,7 @@ export const availabilityLabel: Record<StepAvailability, string> = {
 export type Step = { title: string; path: string; note?: string; profile?: Profile; focus?: string; action?: string; result?: string; availability?: StepAvailability; gap?: string }
 // description: objetivo da jornada (aparece no painel de Jornadas). dispositivo: a casca troca para Desktop ou Mobile
 // (ou Tablet) ao abrir a jornada (sem isso, mantém o modo atual).
-export type Journey = { id: string; title: string; description?: string; profile: Profile; steps: Step[]; dispositivo?: 'desktop' | 'tablet' | 'mobile' }
+export type Journey = { id: string; title: string; description?: string; profile: Profile; steps: Step[]; dispositivo?: 'desktop' | 'tablet' | 'mobile'; /** Só tem versão Desktop: a casca desativa Tablet e Mobile. */ somenteDesktop?: boolean }
 
 // Mapa de jornadas: cada jornada vira uma linha do fluxograma na casca; cada etapa diz o perfil que está na tela.
 // A ordem do array é a numeração dos fluxos na casca (1, 2, 3…): a ordem em que acontecem no sistema.

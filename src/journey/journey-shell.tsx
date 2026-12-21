@@ -223,6 +223,10 @@ export function JourneyShell() {
   const [src, setSrc] = useState(() => `./?frame=1${device !== 'desktop' ? '&mobile=1' : ''}#${restaurada.current ?? current.path}`)
   // Trocar Desktop/Mobile recarrega o iframe na mesma tela, com ou sem ?mobile=1.
   const setDevice = (d: Dispositivo, path: string) => { setDeviceState(d); setSrc(`./?frame=1${d !== 'desktop' ? '&mobile=1' : ''}#${path}`); try { localStorage.setItem(storageKey('dispositivo-prototipo'), d) } catch { /* sem armazenamento */ } }
+  // Jornada só Desktop (ex.: Central de Relacionamento): Tablet e Mobile ficam desativados e, se o protótipo estiver neles, volta para Desktop.
+  const somenteDesktop = journey.somenteDesktop === true
+  useEffect(() => { if (somenteDesktop && device !== 'desktop') setDevice('desktop', shownPath) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [somenteDesktop, device])
   const navegacaoAplicada = useRef<string | null>(null)
 
   // Tela cheia: esconde topo e mapa da jornada (fica só perfil, Anterior/Próxima e o protótipo) e pede tela cheia ao navegador.
@@ -517,7 +521,7 @@ export function JourneyShell() {
     } else if (restaurada.current) {
       saveFramePath(restaurada.current)
       restaurada.current = null // recarregou: o protótipo já abre na tela salva
-    } else if (journey.dispositivo && journey.dispositivo !== device && !manterDisp) {
+    } else if (journey.dispositivo && journey.dispositivo !== device && (!manterDisp || journey.somenteDesktop)) {
       // A jornada pede outro dispositivo: recarrega o protótipo nele, já na tela da etapa.
       saveFramePath(current.path)
       setDevice(journey.dispositivo, current.path)
@@ -1016,9 +1020,10 @@ export function JourneyShell() {
                     type="button"
                     role="radio"
                     aria-checked={device === id}
-                    title={device === id ? `Versão ${rotulo.toLowerCase()} (atual): clique para trocar a resolução` : `Ver versão ${rotulo.toLowerCase()}`}
+                    disabled={somenteDesktop && id !== 'desktop'}
+                    title={somenteDesktop && id !== 'desktop' ? `${rotulo} indisponível: esta área só tem versão Desktop` : device === id ? `Versão ${rotulo.toLowerCase()} (atual): clique para trocar a resolução` : `Ver versão ${rotulo.toLowerCase()}`}
                     onClick={() => (device === id ? setResolucaoAberta(true) : setDevice(id, shownPath))}
-                    className={cn('flex h-full items-center gap-1.5 rounded-[5px] px-2 text-xs font-medium whitespace-nowrap transition-colors', device === id ? 'bg-white text-black' : 'text-foreground/70 hover:bg-white/10 hover:text-foreground')}
+                    className={cn('flex h-full items-center gap-1.5 rounded-[5px] px-2 text-xs font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent', device === id ? 'bg-white text-black' : 'text-foreground/70 hover:bg-white/10 hover:text-foreground')}
                   >
                     <Icone className="size-3.5" />{rotulo}
                   </button>
