@@ -1,4 +1,7 @@
 import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import IconTransmissao from '~icons/material-symbols/campaign-outline-rounded'
+import { rotasCentral } from '../rotas'
 import { toast } from 'sonner'
 import IconNova from '~icons/material-symbols/add-rounded'
 import { AbasM3 } from '../../design-system/componentes/abas-m3'
@@ -43,6 +46,7 @@ function CampoBusca({ valor, onChange }: { valor: string; onChange: (v: string) 
 }
 
 export default function AtendimentosOperador() {
+  const navigate = useNavigate()
   const [conversas, setConversas] = useState<ConversaOperador[]>(conversasOperador)
   const [mensagens, setMensagens] = useState<Record<number, MensagemAtendimento[]>>(() => Object.fromEntries(conversasOperador.map((c) => [c.id, mensagensIniciais(c)])))
   const [secao, setSecao] = useState<SecaoConversa>('em-atendimento')
@@ -121,7 +125,8 @@ export default function AtendimentosOperador() {
           : lista.map((c) => <ItemMensagemCentral key={c.id} desktop nome={c.solicitante} protocolo={identificacaoDe(c)} assunto={c.mensagem} situacao={situacaoDe(c)} hora={c.quando} naoLidas={c.naoLidas} selecionada={aberta === c.id}
             onClick={() => { abrir(c.id); if (c.naoLidas) atualizar(c.id, { naoLidas: undefined }) }} />)}
       </div>
-      <div className="border-t border-[#E1E7F8] px-4 pt-6 pb-5">
+      <div className="flex flex-col gap-3 border-t border-[#E1E7F8] px-4 pt-6 pb-5">
+        <BotaoContorno icone={<IconTransmissao aria-hidden />} onClick={() => navigate(rotasCentral.operadorTransmissoes)} className="w-full">Lista de transmissão</BotaoContorno>
         <BotaoCheio onClick={() => setGaveta('iniciar')} className="w-full gap-1 [&_svg]:size-[18px]"><IconNova aria-hidden />Iniciar conversa</BotaoCheio>
       </div>
     </aside>

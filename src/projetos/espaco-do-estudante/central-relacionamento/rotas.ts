@@ -8,6 +8,9 @@ export const perfisCentral = {
 
 export const rotasCentral = {
   operadorAtendimentos: '/central/operador/atendimentos',
+  operadorTransmissoes: '/central/operador/transmissoes',
+  /** ?operador=<id do operador> (lista de transmissão de um operador, vista pelo Gestor) */
+  gestorTransmissoes: '/central/gestor/transmissoes',
   gestorAcompanhamento: '/central/gestor/acompanhamento',
   /** ?id=<ticket>&operador=<id do operador, quando aberto pelas mensagens dele> */
   gestorTicket: '/central/gestor/ticket',

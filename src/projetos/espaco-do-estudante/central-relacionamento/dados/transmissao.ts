@@ -65,3 +65,33 @@ export function salvarGrupo(g: GrupoTransmissao) {
 }
 export function excluirGrupo(id: string) { mudar(grupos.filter((g) => g.id !== id)) }
 export const novoIdGrupo = () => `g${Date.now()}`
+
+// Transmissões (avisos enviados a um grupo; app real: CentralAtendimentoAvisoListagemDto e StatusTransmissaoEnum). `autor` = operador que criou;
+// o Gestor vê a lista de um operador. Programado pode ser editado ou deletado; enviado e deletado só visualizados.
+export type StatusTransmissao = 'programado' | 'enviado' | 'deletado'
+export const rotuloStatusTransmissao: Record<StatusTransmissao, string> = { programado: 'Programado', enviado: 'Enviado', deletado: 'Deletado' }
+export type Transmissao = { id: number; grupoId: string; grupoNome: string; participantes: number; mensagem: string; /** aaaa-mm-dd */ data: string; hora: string; status: StatusTransmissao; autor: string; anexo?: string }
+
+const gr = (id: string) => gruposIniciais.find((g) => g.id === id)!
+const tr = (id: number, grupoId: string, mensagem: string, data: string, hora: string, status: StatusTransmissao, autor = 'Paulo Henrique Souza'): Transmissao =>
+  ({ id, grupoId, grupoNome: gr(grupoId).nome, participantes: gr(grupoId).participantes.length, mensagem, data, hora, status, autor })
+const transmissoesIniciais: Transmissao[] = [
+  tr(214, 'g2', 'As aulas práticas de sexta-feira acontecerão no laboratório 3.', '2026-12-20', '08:00', 'programado'),
+  tr(209, 'g3', 'Reunião de pais no dia 18/12, às 19h, no auditório.', '2026-12-18', '09:30', 'programado'),
+  tr(201, 'turma-t1', 'Lembrete: entrega do projeto integrador até 12/12.', '2026-12-10', '14:00', 'enviado'),
+  tr(198, 'd1', 'A avaliação de Matemática foi remarcada para quinta-feira.', '2026-12-05', '10:15', 'enviado'),
+  tr(190, 'a1', 'Inscrições abertas para o hackathon dos cursos técnicos.', '2026-11-28', '16:40', 'deletado'),
+  tr(186, 'g1', 'Representantes: enviem a lista de presença da semana.', '2026-11-25', '11:00', 'enviado', 'Karina Rossi Bastos'),
+  tr(180, 'turma-t3', 'Feira de ciências na próxima segunda-feira.', '2026-11-20', '07:30', 'enviado', 'Karina Rossi Bastos'),
+]
+let transmissoes = transmissoesIniciais
+const ouvintesT = new Set<() => void>()
+const assinarT = (f: () => void) => { ouvintesT.add(f); return () => { ouvintesT.delete(f) } }
+const mudarT = (t: Transmissao[]) => { transmissoes = t; ouvintesT.forEach((f) => f()) }
+export const useTransmissoes = () => useSyncExternalStore(assinarT, () => transmissoes)
+export function salvarTransmissao(t: Omit<Transmissao, 'id'> & { id?: number }) {
+  const id = t.id ?? Math.max(...transmissoes.map((x) => x.id)) + 1
+  mudarT(transmissoes.some((x) => x.id === id) ? transmissoes.map((x) => x.id === id ? { ...t, id } : x) : [{ ...t, id }, ...transmissoes])
+}
+export function deletarTransmissao(id: number) { mudarT(transmissoes.map((t) => t.id === id ? { ...t, status: 'deletado' } : t)) }
+export const dataBr = (iso: string) => iso.split('-').reverse().join('/')

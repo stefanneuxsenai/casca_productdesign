@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import IconVoltar from '~icons/material-symbols/arrow-back-rounded'
 import IconEditar from '~icons/material-symbols/edit-rounded'
+import IconTransmissao from '~icons/material-symbols/campaign-outline-rounded'
+import { BotaoContorno } from '../../design-system/componentes/desempenho-conteudo'
 import { AbasM3 } from '../../design-system/componentes/abas-m3'
 import { BotaoIcone } from '../../design-system/componentes/acoes'
 import { AvatarEdu } from '../../design-system/componentes/avatar'
@@ -64,6 +66,7 @@ export default function MensagensOperadorGestor() {
                 situacao={resolvido(t) ? 'resolvido' : undefined} onClick={() => navigate(`${rotasCentral.gestorTicket}?id=${t.id}&operador=${operador.id}`)} />)}
           </div>
         </>}
+      <div className="mt-auto shrink-0 border-t border-[#E1E7F8] p-4"><BotaoContorno icone={<IconTransmissao aria-hidden />} onClick={() => navigate(`${rotasCentral.gestorTransmissoes}?operador=${operador.id}`)} className="w-full">Lista de transmissão</BotaoContorno></div>
     </aside>
     <main className="flex min-w-0 flex-1 flex-col px-8 py-6"><AreaMensagensVazia ilustracao="vazio-conversa" /></main>
     <GavetaGerenciarOperadores aberto={editar} onFechar={() => setEditar(false)} operadorInicial={operador.id} />
