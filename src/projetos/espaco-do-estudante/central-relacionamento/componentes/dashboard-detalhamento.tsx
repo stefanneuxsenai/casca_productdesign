@@ -1,5 +1,4 @@
 import { useState, type ComponentType, type SVGProps } from 'react'
-import IconFinanceiro from '~icons/material-symbols/wallet-rounded'
 import IconPedagogico from '~icons/material-symbols/school-rounded'
 import IconSecretaria from '~icons/material-symbols/description-rounded'
 import IconAberto from '~icons/material-symbols/expand-more-rounded'
@@ -10,6 +9,7 @@ import { cn } from '@/lib/utils'
 import type { FiltroDashboard, Tendencia } from '../dados/dashboard'
 import { comparando, detalhamentoPorSetor, type LinhaDetalhe, type SetorAtendimento } from '../dados/dashboard-graficos'
 import { CartaoGrafico } from './dashboard-geral'
+import { IconFinanceiro } from './painel-gestor'
 import { AmostraEntidade } from './dashboard-hachura'
 // "Detalhamento por Setor" (Figma Dashboard - Geral): accordion de um setor por vez, com cabeçalho cinza (ícone azul, nome e seta) e, aberto,
 // a tabela Assunto / Volume / Tendência. Tendência: alta verde, estável cinza, baixa vermelha.

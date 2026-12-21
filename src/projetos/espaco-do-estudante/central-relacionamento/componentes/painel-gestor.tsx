@@ -1,6 +1,5 @@
 import type { ComponentType, ReactNode, SVGProps } from 'react'
-import IconFila from '~icons/material-symbols/forum-rounded'
-import IconFinanceiro from '~icons/material-symbols/wallet-rounded'
+import IconFila from '~icons/material-symbols/chat-bubble-rounded'
 import IconPedagogico from '~icons/material-symbols/school-rounded'
 import IconSecretaria from '~icons/material-symbols/description-rounded'
 import IconSupervisao from '~icons/material-symbols/plagiarism-rounded'
@@ -11,11 +10,14 @@ import { cn } from '@/lib/utils'
 import { BotaoIcone } from '../../design-system/componentes/acoes'
 import { AvatarEdu } from '../../design-system/componentes/avatar'
 import { Etiqueta, type EsquemaEtiqueta } from '../../design-system/componentes/desempenho-conteudo'
+import { IconeEduca } from '../../design-system/icones/icone-educa'
 import type { SetorAtendimento, StatusAtendimento } from '../dados/conversas'
 import { rotuloStatusOperador, rotuloStatusTicket, type OperadorGestor, type TicketGestor } from '../dados/gestor'
 
 // Peças do painel de Acompanhamento do Gestor (app real: coordenador/components; homolog /coordenador/painel).
-//   CartaoIndicador = cartão com borda (raio 12): ícone num quadrado #E1E7F8, título 14 Medium e apoio 11, número 32 à direita.
+//   CartaoIndicador = Card_Links_Interactive Line data (103977:19397): borda #E1E7F8, raio 12, padding 12; Icon_Highlight Neutral sm (#F2F4F6,
+//                     raio 4, padding 6, ícone azul de 18: chat_bubble, Money (carteira), school e description), título 12 SemiBold #444655,
+//                     apoio 10 #8B8B97 e o número 28 Bold à direita.
 //   TabelaTickets   = tabela "TICKETS": cabeçalho #E1E7F8, linhas #F8FAFC com divisória; Ação (olho), ID (etiqueta), Setor (ícone, nome
 //                     na cor principal e a entidade), Assunto, Status (etiqueta pela situação), Data, Operador (avatar e nome, ou "Sem
 //                     operador") e Requisitante.
@@ -23,14 +25,18 @@ import { rotuloStatusOperador, rotuloStatusTicket, type OperadorGestor, type Tic
 //                     online …"; à direita, os cartões Em atendimento (Tickets ativos) e Resolvidos (Tickets desativados) com 2 dígitos.
 
 type Icone = ComponentType<SVGProps<SVGSVGElement>>
+/** Financeiro = Money-filled do Figma (ícone próprio do EducaUI "menu-dinheiro"), no tamanho da classe recebida. */
+export function IconFinanceiro({ className }: SVGProps<SVGSVGElement>) {
+  return <IconeEduca nome="menu-dinheiro" className={className} style={{ width: '', height: '' }} />
+}
 export const iconeSetor: Record<SetorAtendimento, Icone> = { Financeiro: IconFinanceiro, Pedagógico: IconPedagogico, Secretaria: IconSecretaria, Supervisão: IconSupervisao }
 export const IconeFila = IconFila
 
 export function CartaoIndicador({ icone: Icone, titulo, apoio, valor }: { icone: Icone; titulo: string; apoio: string; valor: number }) {
-  return <div className="flex items-center gap-3 rounded-xl border border-[#E1E7F8] bg-white px-4 py-3">
-    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#E1E7F8] text-[var(--edu-p-600)]"><Icone className="size-5" aria-hidden /></span>
-    <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-sm leading-5 font-medium text-[#15161F]">{titulo}</span><span className="truncate text-[11px] leading-4 text-[#444655]">{apoio}</span></span>
-    <span className="text-[32px] leading-10 text-[#15161F] tabular-nums">{valor}</span>
+  return <div className="flex items-center gap-2 rounded-xl border border-[#E1E7F8] bg-white p-3">
+    <span className="grid shrink-0 place-items-center rounded p-1.5 bg-[#F2F4F6] text-[var(--edu-p-600)]"><Icone className="size-[18px]" aria-hidden /></span>
+    <span className="flex min-w-0 flex-1 flex-col pr-1"><span className="truncate text-xs leading-4 font-semibold tracking-[0.5px] text-[#444655]">{titulo}</span><span className="truncate text-[10px] leading-3 tracking-[0.4px] text-[#8B8B97]">{apoio}</span></span>
+    <span className="text-[28px] leading-9 font-bold text-[#15161F] tabular-nums">{valor}</span>
   </div>
 }
 
