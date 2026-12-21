@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import IconTransmissao from '~icons/material-symbols/campaign-outline-rounded'
+import IconTransmissao from '~icons/material-symbols/info-outline-rounded'
 import { rotasCentral } from '../rotas'
 import { avisarCentral } from '../componentes/feedback-central'
 import IconNova from '~icons/material-symbols/add-rounded'
@@ -126,8 +126,8 @@ export default function AtendimentosOperador() {
             onClick={() => { abrir(c.id); if (c.naoLidas) atualizar(c.id, { naoLidas: undefined }) }} />)}
       </div>
       <div className="flex gap-3 border-t border-[#E1E7F8] px-4 pt-6 pb-5">
-        <BotaoContorno icone={<IconTransmissao aria-hidden />} onClick={() => navigate(rotasCentral.operadorTransmissoes)} className="min-w-0 flex-1 whitespace-nowrap">Lista de transmissão</BotaoContorno>
         <BotaoCheio onClick={() => setGaveta('iniciar')} className="min-w-0 flex-1 gap-1 whitespace-nowrap [&_svg]:size-[18px]"><IconNova aria-hidden />Iniciar conversa</BotaoCheio>
+        <BotaoContorno icone={<IconTransmissao aria-hidden />} onClick={() => navigate(rotasCentral.operadorTransmissoes)} className="min-w-0 flex-1 whitespace-nowrap">Lista de transmissão</BotaoContorno>
       </div>
     </aside>
     <main className="flex min-w-0 flex-1 flex-col px-8 py-6">
