@@ -1,6 +1,6 @@
 import { BotaoIcone } from './acoes'
 import { Alerta } from '@/components/ui/alert'
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import IconSeta from '~icons/material-symbols/arrow-right-rounded'
 import IconSetaBaixo from '~icons/material-symbols/arrow-drop-down-rounded'
 import IconInfoContorno from '~icons/material-symbols/info-outline-rounded'
@@ -39,14 +39,22 @@ export function LinhaSelecaoRequerimento({ rotulo, etiqueta, valor, apoio, pergu
 }
 export function CampoSuspenso({ rotulo, valor, placeholder, desabilitado, rotuloFlutuante, children }: { rotulo: string; valor?: string; placeholder: string; desabilitado?: boolean; /** Com valor, mostra o texto do campo pequeno em cima (Justificativa de Falta, 52316). */ rotuloFlutuante?: boolean; children: (fechar: () => void) => ReactNode }) {
   const [aberto, setAberto] = useState(false)
-  return <div className="relative">
+  const caixa = useRef<HTMLDivElement>(null)
+  // A roda do mouse sobre o fundo que fecha a lista rola a área do campo (gaveta, folha), como se a lista não estivesse aberta
+  const rolarFundo = (dy: number) => {
+    let el = caixa.current?.parentElement ?? null
+    while (el && !(el.scrollHeight > el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY))) el = el.parentElement
+    el?.scrollBy({ top: dy })
+  }
+  return <div ref={caixa} className="relative">
     <button type="button" disabled={desabilitado} aria-haspopup="listbox" aria-expanded={aberto} aria-label={`${rotulo}: ${valor ?? placeholder}`} onClick={() => setAberto((a) => !a)}
       className={cn('flex h-12 w-full items-center justify-between rounded-lg bg-[#F2F4F6] px-3 text-left text-base leading-6 tracking-[0.5px]', desabilitado ? 'text-[#8B8B97]' : 'text-[#15161F]')}>
       <span className="flex flex-col">{valor && (desabilitado || rotuloFlutuante) ? <><span className="text-[11px] leading-3 tracking-[0.4px]">{placeholder}</span>{valor}</> : valor ?? <span className="text-[#444655]">{placeholder}</span>}</span><IconSetaBaixo className="size-6 shrink-0 text-[#8B8B97]" aria-hidden />
     </button>
     {aberto && <>
-      <button type="button" aria-label="Fechar lista" tabIndex={-1} onClick={() => setAberto(false)} className="fixed inset-0 z-30 cursor-default" />
-      <div role="listbox" aria-label={rotulo} className="absolute inset-x-0 top-full z-40 mt-1 flex flex-col gap-1 rounded-lg bg-[#F2F4F6] p-2 shadow-[0_2px_8px_rgba(0,0,0,0.25)]">{children(() => setAberto(false))}</div>
+      <button type="button" aria-label="Fechar lista" tabIndex={-1} onClick={() => setAberto(false)} onWheel={(e) => rolarFundo(e.deltaY)} className="fixed inset-0 z-30 cursor-default" />
+      {/* Ao abrir, a lista rola até ficar visível (campo perto do fim de uma gaveta) */}
+      <div role="listbox" aria-label={rotulo} ref={(el) => el?.scrollIntoView({ block: 'nearest' })} className="absolute inset-x-0 top-full z-40 mt-1 flex flex-col gap-1 rounded-lg bg-[#F2F4F6] p-2 shadow-[0_2px_8px_rgba(0,0,0,0.25)]">{children(() => setAberto(false))}</div>
     </>}
   </div>
 }
