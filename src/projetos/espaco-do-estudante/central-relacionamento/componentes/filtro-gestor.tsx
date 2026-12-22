@@ -41,7 +41,7 @@ function ConteudoTickets({ valor, onAplicar, setores }: { valor: FiltroTickets; 
   const [f, setF] = useState(valor)
   return <>
     <CampoFiltroSelecao rotulo="Exibir status" valor={f.exibir} opcoes={[{ id: 'todos', rotulo: 'Todos atendimentos' }, ...situacoesFiltro.map((s) => ({ id: s as string, rotulo: rotuloStatusTicket[s] }))]} onChange={(v) => setF({ ...f, exibir: v as FiltroTickets['exibir'] })} />
-    <CampoFiltroSelecao rotulo="Ordenar" valor={f.ordenar} opcoes={[{ id: 'recentes', rotulo: 'Padrão' }, { id: 'antigas', rotulo: 'Mais antigas' }]} onChange={(v) => setF({ ...f, ordenar: v as FiltroTickets['ordenar'] })} />
+    <CampoFiltroSelecao rotulo="Ordenar" valor={f.ordenar} opcoes={[{ id: 'recentes', rotulo: 'Padrão' }, { id: 'antigas', rotulo: 'Mais antigos' }]} onChange={(v) => setF({ ...f, ordenar: v as FiltroTickets['ordenar'] })} />
     <CampoFiltroSelecao rotulo="Entidade" valor={f.entidade} opcoes={entidades} onChange={(v) => setF({ ...f, entidade: v })} />
     <CampoFiltroSelecao rotulo="Setor" valor={f.setor} opcoes={opcoesSetor(setores)} onChange={(v) => setF({ ...f, setor: v })} />
     <Rodape f={f} padrao={filtroTicketsPadrao} setF={setF} onAplicar={onAplicar} />

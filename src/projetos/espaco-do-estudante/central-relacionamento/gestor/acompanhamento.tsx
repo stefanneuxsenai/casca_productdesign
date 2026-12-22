@@ -7,7 +7,7 @@ import IconAbaAtendimentos from '~icons/material-symbols/forum-rounded'
 import IconAbaOperadores from '~icons/material-symbols/badge-rounded'
 import { AbasM3 } from '../../design-system/componentes/abas-m3'
 import { BarraBusca } from '../../design-system/componentes/busca-educaui'
-import { BotaoCheio, BotaoContorno, IconFiltro, Paginacao } from '../../design-system/componentes/desempenho-conteudo'
+import { BotaoCheio, BotaoContorno, Etiqueta, IconFiltro, Paginacao } from '../../design-system/componentes/desempenho-conteudo'
 import { TituloListaConversas } from '../../design-system/componentes/mensagens-desktop'
 import { algumFiltro, filtroOperadoresPadrao, filtroTicketsPadrao, ModalFiltroOperadores, ModalFiltroTickets, type FiltroOperadores, type FiltroTickets } from '../componentes/filtro-gestor'
 import { GavetaGerenciarOperadores, GavetaGerenciarSetores } from '../componentes/gerenciar-gestor'
@@ -16,7 +16,7 @@ import { CabecalhoPainel, CartaoIndicador, CartaoOperador, iconeSetor, IconeFila
 import { TelaCentral } from '../componentes/tela-central'
 import { setoresAtendimento } from '../dados/destinatarios'
 import { useEstadoGestor } from '../dados/estado-gestor'
-import { ticketAtivo } from '../dados/gestor'
+import { rotuloStatusTicket, ticketAtivo } from '../dados/gestor'
 import { rotasCentral } from '../rotas'
 
 // Acompanhamento do Gestor (app real: coordenador/coordenador_acompanhamento_geral_screen.dart e components/; homolog /coordenador/painel).
@@ -66,6 +66,13 @@ export default function AcompanhamentoGestor() {
     && (setorO === 'todos' || o.setores.some((s) => s.setor === setorO))
     && (filtroO.entidade === 'todas' || o.setores.some((s) => s.entidade === filtroO.entidade || s.entidade === 'Ambos'))
     && (filtroO.exibir === 'todos' || o.status === filtroO.exibir)), [operadoresGestor, buscaOperador, filtroO, setorO])
+  // Tags dos filtros salvos (Figma: Tag_Basic com X ao lado do título); o X volta só aquele filtro ao padrão
+  const chipsTickets: { id: string; rotulo: string; limpar: Partial<FiltroTickets> }[] = [
+    ...(filtroT.exibir !== 'todos' ? [{ id: 'exibir', rotulo: rotuloStatusTicket[filtroT.exibir], limpar: { exibir: filtroTicketsPadrao.exibir } }] : []),
+    ...(filtroT.ordenar !== filtroTicketsPadrao.ordenar ? [{ id: 'ordenar', rotulo: 'Mais antigos', limpar: { ordenar: filtroTicketsPadrao.ordenar } }] : []),
+    ...(filtroT.entidade !== filtroTicketsPadrao.entidade ? [{ id: 'entidade', rotulo: filtroT.entidade, limpar: { entidade: filtroTicketsPadrao.entidade } }] : []),
+    ...(setorT !== filtroTicketsPadrao.setor ? [{ id: 'setor', rotulo: setorT, limpar: { setor: filtroTicketsPadrao.setor } }] : []),
+  ]
   const paginas = Math.max(1, Math.ceil(tickets.length / porPagina))
   const paginaAtual = Math.min(pagina, paginas)
   const emFila = ticketsGestor.filter((t) => t.status === 'aberto').length
@@ -89,7 +96,12 @@ export default function AcompanhamentoGestor() {
           <BarraBusca valor={buscaTicket} onChange={(v) => { setBuscaTicket(v); setPagina(1) }} placeholder="Buscar atendimento, ID, nome, assunto" grande className="h-12 max-w-[590px] border border-[#757687]" />
           <BotaoContorno icone={<IconFiltro aria-hidden />} onClick={() => setModal('tickets')} className={algumFiltro(filtroT, filtroTicketsPadrao) ? 'w-[196px] border-[var(--edu-p-600)] bg-white' : 'w-[196px] bg-white'}>Filtrar</BotaoContorno>
         </div>
-        <TituloListaConversas titulo="Atendimentos" numero={tickets.length} semRecuo />
+        <div className="flex items-center justify-between gap-4">
+          <TituloListaConversas titulo="Atendimentos" numero={tickets.length} semRecuo />
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {chipsTickets.map((c) => <Etiqueta key={c.id} esquema="marca" tamanho="md" className="!font-normal" onRemover={() => { setFiltroT({ ...filtroT, ...c.limpar }); setPagina(1) }}>{c.rotulo}</Etiqueta>)}
+          </div>
+        </div>
         <TabelaTickets tickets={tickets.slice((paginaAtual - 1) * porPagina, paginaAtual * porPagina)} onVisualizar={(id) => navigate(`${rotasCentral.gestorTicket}?id=${id}`)} />
         {paginas > 1 && <Paginacao total={paginas} atual={paginaAtual} onChange={setPagina} />}
       </section>
