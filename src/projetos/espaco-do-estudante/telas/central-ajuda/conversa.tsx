@@ -16,12 +16,6 @@ function useConversaDaRota() {
   return lista.find((c) => c.id === params.get('id')) ?? lista[0]
 }
 const apoioCabecalho = (c: ConversaTipo) => (c.tipo === 'transmissao' ? c.setor : c.tipo === 'instituicao' ? `Atendimento #${c.numero}` : `#${c.numero} Atendimento`)
-/** Iniciais do nome (primeira e ultima palavra): "Jorge Carvalho" vira "JC". */
-const iniciaisDe = (nome: string) => { const p = nome.trim().split(/\s+/); return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase() }
-/** Atendente humano (Figma Top_Chat_Mobile): titulo "Atendente JC", setor logo abaixo e o avatar de atendente; transmissao mantem o cabecalho proprio. */
-const cabecalhoDe = (c: ConversaTipo) => c.tipo !== 'transmissao' && c.atendente.avatar === 'pessoa'
-  ? { avatar: 'atendimento' as const, titulo: `Atendente ${iniciaisDe(c.atendente.nome)}`, apoio: c.setor, atendente: true }
-  : { avatar: c.avatarCabecalho, titulo: c.titulo, apoio: apoioCabecalho(c) }
 export default function ConversaAjuda() {
   const navegar = useNavegarComTransicao()
   const c = useConversaDaRota()
@@ -39,7 +33,7 @@ export default function ConversaAjuda() {
   return <>
     <EtapaAjuda conteudoClassName="bg-[#F2F4F6]"
       rodape={transmissao ? <BarraDuvidasTransmissao onClick={() => navegar(rotasEstudante.ajudaContato, 'entrar')} /> : <CampoMensagem onEnviar={(t) => enviarMensagem(c.id, t)} />}>
-      <CabecalhoConversa {...cabecalhoDe(c)} onVoltar={voltar} onDetalhes={transmissao ? undefined : () => navegar(`${rotasEstudante.atendimentoDetalhes}?id=${c.id}`, 'entrar')} />
+      <CabecalhoConversa avatar={c.avatarCabecalho} titulo={c.titulo} apoio={apoioCabecalho(c)} onVoltar={voltar} onDetalhes={transmissao ? undefined : () => navegar(`${rotasEstudante.atendimentoDetalhes}?id=${c.id}`, 'entrar')} />
       <div className="relative -mt-4 flex flex-col gap-4 rounded-t-2xl bg-[#F2F4F6] p-4">
         {c.itens.map((i) => i.tipo === 'marca'
           ? <MarcaConversa key={i.id} cor={i.cor}>{i.texto}</MarcaConversa>

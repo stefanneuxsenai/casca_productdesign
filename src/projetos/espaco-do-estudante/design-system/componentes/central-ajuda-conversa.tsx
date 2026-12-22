@@ -1,4 +1,3 @@
-import { AvatarEdu } from './avatar'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Popover } from '@base-ui/react/popover'
 import IconSeta from '~icons/material-symbols/arrow-drop-down-rounded'
@@ -86,27 +85,31 @@ export function ItemConversa({ avatar, titulo, detalhe, naoLidas, quando, resolv
     </span>
   </button>
 }
-export function CabecalhoConversa({ avatar, titulo, apoio, onVoltar, onDetalhes, atendente }: { avatar: AvatarConv; titulo: string; apoio: string; onVoltar: () => void; onDetalhes?: () => void; /** Atendente humano: titulo 14 Bold e setor 12 (Figma Top_Chat_Mobile com "Atendente JC"); senao titulo 16 Regular e apoio 10/12. */ atendente?: boolean }) {
+export function CabecalhoConversa({ avatar, titulo, apoio, onVoltar, onDetalhes }: { avatar: AvatarConv; titulo: string; apoio: string; onVoltar: () => void; onDetalhes?: () => void }) {
   return <header data-barra-topo className="sticky top-0 z-20 flex items-center gap-2 bg-white px-4 pt-1 pb-4 shadow-[0_1px_0_#FFFFFF]">
     <div className="flex h-10 min-w-0 flex-1 items-center gap-1.5">
       <button type="button" onClick={onVoltar} aria-label="Voltar" className="-mx-2 grid size-10 shrink-0 place-items-center rounded-full text-[#444655] active:bg-[#15161F]/10"><IconVoltar className="size-[18px]" aria-hidden /></button>
       <AvatarConversa tipo={avatar} pequeno />
       <span className="ml-1.5 flex min-w-0 flex-1 flex-col">
-        <span className={cn('truncate text-[#15161F]', atendente ? 'text-sm leading-5 font-bold' : 'text-base leading-6')}>{titulo}</span>
-        <span className={cn('truncate text-[#444655]', atendente ? 'text-xs leading-4' : 'text-[10px] leading-3')}>{apoio}</span>
+        <span className="truncate text-base leading-6 text-[#15161F]">{titulo}</span>
+        <span className="truncate text-[10px] leading-3 text-[#444655]">{apoio}</span>
       </span>
     </div>
     {onDetalhes && <button type="button" onClick={onDetalhes} className="flex h-10 shrink-0 items-center text-sm leading-5 font-medium text-[var(--edu-p-600)] active:opacity-60">Ver detalhes</button>}
   </header>
-}function AvatarRemetente({ tipo, nome }: { tipo: 'pessoa' | 'ia' | 'sistema'; nome: string }) {
+}
+/** Iniciais do nome (primeira e ultima palavra): "Jorge Carvalho" vira "JC". */
+const iniciaisDe = (nome: string) => { const p = nome.trim().split(/\s+/); return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase() }
+/** Atendente humano (Figma Top_Chat_Mobile na lista de mensagens): titulo "Atendente JC", setor abaixo e o avatar de atendente com headset (32). */
+function AvatarRemetente({ tipo }: { tipo: 'pessoa' | 'ia' | 'sistema' }) {
   if (tipo === 'ia') return <AvatarConversa tipo="ia" className="size-8" />
   if (tipo === 'sistema') return <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--edu-p-600)] text-base leading-6 font-bold text-white">e</span>
-  return <AvatarEdu tamanho="sm" letra={nome} />
+  return <AvatarConversa tipo="atendimento" pequeno />
 }
 export function BolhaMensagem({ de, nome, setor, avatar = 'pessoa', hora, children }: { de: 'eu' | 'outro'; nome?: string; setor?: string; avatar?: 'pessoa' | 'ia' | 'sistema'; hora: string; children: ReactNode }) {
   const minha = de === 'eu'
   return <div className={cn('flex flex-col gap-2', minha && 'items-end')}>
-    {!minha && nome && <div className="flex items-center gap-3"><AvatarRemetente tipo={avatar} nome={nome} /><span className="flex flex-col"><span className="text-sm leading-5 font-bold tracking-[0.25px] text-[#15161F]">{nome}</span>{setor && <span className="text-xs leading-4 tracking-[0.4px] text-[#444655]">{setor}</span>}</span></div>}
+    {!minha && nome && <div className="flex items-center gap-3"><AvatarRemetente tipo={avatar} /><span className="flex flex-col"><span className="text-sm leading-5 font-bold tracking-[0.25px] text-[#15161F]">{avatar === 'pessoa' ? `Atendente ${iniciaisDe(nome)}` : nome}</span>{setor && <span className="text-xs leading-4 tracking-[0.4px] text-[#444655]">{setor}</span>}</span></div>}
     <div className={cn('flex max-w-[264px] flex-col gap-1 rounded-lg px-4 py-3 text-base leading-6 tracking-[0.5px]', minha ? 'bg-[var(--edu-p-600)] text-white' : 'bg-white text-[#15161F]')}>
       <div className="break-words">{children}</div>
       <div className="flex items-center justify-between gap-2 text-xs leading-4 tracking-[0.4px]"><span className={minha ? 'text-white/70' : 'text-[#8B8B97]'}>{hora}</span><IconLidas className={cn('size-4', minha ? 'text-white/60' : 'text-[#1E88E5]')} aria-label="Entregue" /></div>
