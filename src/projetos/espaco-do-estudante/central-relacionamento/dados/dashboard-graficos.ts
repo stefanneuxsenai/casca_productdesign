@@ -57,9 +57,9 @@ export function indicadores(f: FiltroDashboard): Indicador[] {
   const csatAnt = avaliadosAnt.length ? Math.round((contar(avaliadosAnt, (t) => !!t.satisfeito) / avaliadosAnt.length) * 100) : 0
   const tRes = tendencia(res, resAnt), tTempo = tendencia(tempo, tempoAnt), tFila = tendencia(fila, filaOntem), tCsat = tendencia(csat, csatAnt)
   return [
-    { id: 'resolvidos', titulo: 'Tickets Resolvidos', apoio: periodo, valor: String(res), ...tRes, boa: tRes.tendencia !== 'baixa' },
+    { id: 'resolvidos', titulo: 'Atendimentos Resolvidos', apoio: periodo, valor: String(res), ...tRes, boa: tRes.tendencia !== 'baixa' },
     { id: 'tempo', titulo: 'Tempo Médio', apoio: `1ª resposta · ${periodo}`, valor: `${String(Math.floor(seg / 60)).padStart(2, '0')}:${String(seg % 60).padStart(2, '0')}`, unidade: 'min', ...tTempo, boa: tTempo.tendencia !== 'alta' },
-    { id: 'fila', titulo: 'Atendimentos Em fila', apoio: 'Tickets aguardando atendimento hoje', valor: String(fila), ...tFila, boa: tFila.tendencia !== 'alta' },
+    { id: 'fila', titulo: 'Atendimentos Em fila', apoio: 'Atendimentos aguardando atendimento hoje', valor: String(fila), ...tFila, boa: tFila.tendencia !== 'alta' },
     { id: 'csat', titulo: 'Satisfação Média', apoio: `CSAT · ${periodo}`, valor: `${csat}%`, ...tCsat, boa: tCsat.tendencia !== 'baixa' },
   ]
 }

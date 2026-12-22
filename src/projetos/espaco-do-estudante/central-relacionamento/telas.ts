@@ -15,7 +15,7 @@ export const telasCentralRelacionamento: Screen[] = [
   { path: rotasCentral.operadorTransmissoes, title: 'Central: lista de transmissão (Operador)', group: 'Telas', icon: Headset, component: TransmissoesOperador, profiles: [perfisCentral.operador], hidden: true },
   { path: rotasCentral.gestorAcompanhamento, title: 'Central: acompanhamento (Gestor)', group: 'Telas', icon: LayoutGrid, component: AcompanhamentoGestor, profiles: [perfisCentral.gestor] },
   { path: rotasCentral.gestorDashboard, title: 'Central: dashboard (Gestor)', group: 'Telas', icon: LayoutGrid, component: DashboardGestor, profiles: [perfisCentral.gestor] },
-  { path: rotasCentral.gestorTicket, title: 'Central: ticket (Gestor)', group: 'Telas', icon: LayoutGrid, component: TicketGestor, profiles: [perfisCentral.gestor], hidden: true },
+  { path: rotasCentral.gestorTicket, title: 'Central: atendimento (Gestor)', group: 'Telas', icon: LayoutGrid, component: TicketGestor, profiles: [perfisCentral.gestor], hidden: true },
   { path: rotasCentral.gestorMensagensOperador, title: 'Central: mensagens do operador (Gestor)', group: 'Telas', icon: LayoutGrid, component: MensagensOperadorGestor, profiles: [perfisCentral.gestor], hidden: true },
   { path: rotasCentral.gestorTransmissoes, title: 'Central: lista de transmissão do operador (Gestor)', group: 'Telas', icon: LayoutGrid, component: TransmissoesGestor, profiles: [perfisCentral.gestor], hidden: true },
 ]

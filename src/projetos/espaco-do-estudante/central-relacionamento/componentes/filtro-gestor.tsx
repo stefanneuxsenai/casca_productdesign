@@ -43,7 +43,7 @@ function ConteudoTickets({ valor, onAplicar, setores }: { valor: FiltroTickets; 
     <CampoFiltroSelecao rotulo="Ordenar" valor={f.ordenar} opcoes={[{ id: 'recentes', rotulo: 'Mais recentes' }, { id: 'antigas', rotulo: 'Mais antigas' }]} onChange={(v) => setF({ ...f, ordenar: v as FiltroTickets['ordenar'] })} />
     <CampoFiltroSelecao rotulo="Setor" valor={f.setor} opcoes={opcoesSetor(setores)} onChange={(v) => setF({ ...f, setor: v })} />
     <CampoFiltroSelecao rotulo="Entidade" valor={f.entidade} opcoes={entidades} onChange={(v) => setF({ ...f, entidade: v })} />
-    <Exibir opcoes={[{ id: 'todos' as const, rotulo: 'Todos tickets' }, ...situacoesFiltro.map((s) => ({ id: s, rotulo: rotuloStatusTicket[s] }))]} valor={f.exibir} onChange={(v) => setF({ ...f, exibir: v })} />
+    <Exibir opcoes={[{ id: 'todos' as const, rotulo: 'Todos atendimentos' }, ...situacoesFiltro.map((s) => ({ id: s, rotulo: rotuloStatusTicket[s] }))]} valor={f.exibir} onChange={(v) => setF({ ...f, exibir: v })} />
     <Rodape f={f} padrao={filtroTicketsPadrao} setF={setF} onAplicar={onAplicar} />
   </>
 }

@@ -75,19 +75,19 @@ export default function AcompanhamentoGestor() {
         {aba === 'tickets' && <BotaoContorno icone={<IconSetores aria-hidden />} onClick={() => setGaveta('setores')}>Gerenciar Setores</BotaoContorno>}
         <BotaoCheio onClick={() => setGaveta('grupos')} className="gap-1 [&_svg]:size-[18px]"><IconGrupos aria-hidden />Grupos de Transmissão</BotaoCheio>
       </>}>
-        <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(${setoresVisiveis.length + 1}, minmax(0, 1fr))` }}>
-          <CartaoIndicador icone={IconeFila} titulo="Em fila" apoio="Tickets gerais" valor={emFila} />
-          {setoresVisiveis.map((s) => <CartaoIndicador key={s} icone={iconeSetor[s]} titulo={s} apoio="Tickets ativos" valor={ticketsGestor.filter((t) => t.setor === s && ticketAtivo(t)).length} />)}
+        <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${setoresVisiveis.length + 1}, minmax(0, 1fr))` }}>
+          <CartaoIndicador icone={IconeFila} titulo="Geral" emAtendimento={ticketsGestor.filter(ticketAtivo).length} emFila={emFila} />
+          {setoresVisiveis.map((s) => <CartaoIndicador key={s} icone={iconeSetor[s]} titulo={s} emAtendimento={ticketsGestor.filter((t) => t.setor === s && ticketAtivo(t)).length} emFila={ticketsGestor.filter((t) => t.setor === s && t.status === 'aberto').length} />)}
         </div>
         <AbasM3 abas={abas} valor={aba} onChange={(v) => setAba(v as typeof aba)} rolavel rotulo="Acompanhamento" className="border-b-0 bg-white" />
       </CabecalhoPainel>
 
       {aba === 'tickets' ? <section aria-label="Todos atendimentos" className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-4">
-          <BarraBusca valor={buscaTicket} onChange={(v) => { setBuscaTicket(v); setPagina(1) }} placeholder="Buscar ticket, ID, nome, assunto" grande className="h-12 max-w-[590px] border border-[#757687]" />
+          <BarraBusca valor={buscaTicket} onChange={(v) => { setBuscaTicket(v); setPagina(1) }} placeholder="Buscar atendimento, ID, nome, assunto" grande className="h-12 max-w-[590px] border border-[#757687]" />
           <BotaoContorno icone={<IconFiltro aria-hidden />} onClick={() => setModal('tickets')} className={algumFiltro(filtroT, filtroTicketsPadrao) ? 'w-[196px] border-[var(--edu-p-600)] bg-white' : 'w-[196px] bg-white'}>Filtrar</BotaoContorno>
         </div>
-        <TituloListaConversas titulo="Tickets" numero={tickets.length} semRecuo />
+        <TituloListaConversas titulo="Atendimentos" numero={tickets.length} semRecuo />
         <TabelaTickets tickets={tickets.slice((paginaAtual - 1) * porPagina, paginaAtual * porPagina)} onVisualizar={(id) => navigate(`${rotasCentral.gestorTicket}?id=${id}`)} />
         {paginas > 1 && <Paginacao total={paginas} atual={paginaAtual} onChange={setPagina} />}
       </section>

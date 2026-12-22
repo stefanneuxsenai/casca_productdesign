@@ -25,8 +25,8 @@ export function GraficoEvolucao({ filtro, className }: { filtro: FiltroDashboard
   const id = useId()
   const dados = evolucaoTickets(filtro)
   const cmp = comparando(filtro)
-  return <CartaoGrafico titulo="Evolução dos Tickets" className={className}>
-    <div role="img" aria-label="Evolução dos tickets de segunda a domingo: abertos, fechados e resolvidos pela IA" className="h-[260px]">
+  return <CartaoGrafico titulo="Evolução dos Atendimentos" className={className}>
+    <div role="img" aria-label="Evolução dos atendimentos de segunda a domingo: abertos, fechados e resolvidos pela IA" className="h-[260px]">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={dados} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
           <defs>{seriesEvolucao.map((s) => <linearGradient key={s.chave} id={`${id}-${s.chave}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={s.cor} stopOpacity={0.22} /><stop offset="100%" stopColor={s.cor} stopOpacity={0.04} /></linearGradient>)}</defs>
@@ -88,8 +88,8 @@ export function GraficoTicketsPorSetor({ filtro, className }: { filtro: FiltroDa
   const rotulos = (i: ItemDonut): LinhaRotulo[] => cmp
     ? [{ texto: i.nome }, { texto: `SENAI ${i.senai}` }, { texto: `SESI ${i.sesi}` }, { texto: `${i.percentual.toFixed(2)}%`, cor: i.cor }]
     : [{ texto: i.nome }, { texto: `${i.valor}  ${i.percentual.toFixed(2)}%`, cor: i.cor }]
-  return <CartaoGrafico titulo="Tickets por Setor" className={className}>
-    <Donut total={total} aneis={aneis} rotulos={rotulos} altura={cmp ? 310 : 290} rotulo={`Tickets por setor, total ${total}`} />
+  return <CartaoGrafico titulo="Atendimentos por Setor" className={className}>
+    <Donut total={total} aneis={aneis} rotulos={rotulos} altura={cmp ? 310 : 290} rotulo={`Atendimentos por setor, total ${total}`} />
     <Legenda itens={itens.map((i) => ({ rotulo: i.nome, cor: i.cor }))} forma="bolinha" />
     {cmp && <LegendaEntidade />}
   </CartaoGrafico>

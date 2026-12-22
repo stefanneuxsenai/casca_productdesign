@@ -21,7 +21,7 @@ export default function DashboardGestor() {
     <div className="mx-auto flex w-full max-w-[1164px] flex-col gap-10 px-8 pt-10 pb-16">
       <h1 className="text-[28px] leading-9 !font-medium !text-[#15161F]">Dashboard</h1>
       <div className="grid grid-cols-4 gap-6 [&>*]:min-w-0">{cartoes.map((c) => <CartaoMetrica key={c.id} indicador={c} />)}</div>
-      <SecaoDashboard titulo="Dados Gerais de Tickets" acoes={<FiltrosAtivos filtro={filtro} onChange={setFiltro} onAbrir={() => setModal(true)} />}>
+      <SecaoDashboard titulo="Dados Gerais de Atendimentos" acoes={<FiltrosAtivos filtro={filtro} onChange={setFiltro} onAbrir={() => setModal(true)} />}>
         <div className="grid grid-cols-3 gap-6 [&>*]:min-w-0">
           <GraficoEvolucao filtro={filtro} className="col-span-2" />
           <GraficoTicketsPorSetor filtro={filtro} />

@@ -21,7 +21,7 @@ import { rotuloStatusOperador, rotuloStatusTicket, type OperadorGestor, type Tic
 //                     na cor principal e a entidade), Assunto, Status (etiqueta pela situação), Data, Operador (avatar e nome, ou "Sem
 //                     operador") e Requisitante.
 //   CartaoOperador  = linha branca (raio 12): avatar, nome 20, setores separados por "•", etiqueta Online/Offline/Ausente e "Última vez
-//                     online …"; à direita, os cartões Em atendimento (Tickets ativos) e Resolvidos (Tickets desativados) com 2 dígitos.
+//                     online …"; à direita, os cartões Em atendimento (Atendimentos ativos) e Resolvidos (Atendimentos desativados) com 2 dígitos.
 
 type Icone = ComponentType<SVGProps<SVGSVGElement>>
 /** Financeiro = Money-filled do Figma (ícone próprio do EducaUI "menu-dinheiro"), no tamanho da classe recebida. */
@@ -35,11 +35,25 @@ export function IconSupervisao({ className }: SVGProps<SVGSVGElement>) {
 export const iconeSetor: Record<SetorAtendimento, Icone> = { Financeiro: IconFinanceiro, Pedagógico: IconPedagogico, Secretaria: IconSecretaria, Supervisão: IconSupervisao }
 export const IconeFila = IconFila
 
-export function CartaoIndicador({ icone: Icone, titulo, apoio, valor }: { icone: Icone; titulo: string; apoio: string; valor: number }) {
-  return <div className="flex items-center gap-2 rounded-xl border border-[#E1E7F8] bg-white p-3">
-    <span className="grid shrink-0 place-items-center rounded p-1.5 bg-[#F2F4F6] text-[var(--edu-p-600)]"><Icone className="size-[18px]" aria-hidden /></span>
-    <span className="flex min-w-0 flex-1 flex-col pr-1"><span className="truncate text-xs leading-4 font-semibold tracking-[0.5px] text-[#444655]">{titulo}</span><span className="truncate text-[10px] leading-3 tracking-[0.4px] text-[#8B8B97]">{apoio}</span></span>
-    <span className="text-[28px] leading-9 font-bold text-[#15161F] tabular-nums">{valor}</span>
+/** Cartao de setor do topo (Figma "Resumo por setor"): icone, nome e "N atendimentos"; abaixo, as colunas Em atendimento (ponto azul) e Em fila (ponto ambar). */
+export function CartaoIndicador({ icone: Icone, titulo, emAtendimento, emFila }: { icone: Icone; titulo: string; emAtendimento: number; emFila: number }) {
+  const total = emAtendimento + emFila
+  return <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-[#E1E7F8] bg-white p-3">
+    <div className="flex items-center gap-2">
+      <span className="grid shrink-0 place-items-center rounded p-1.5 bg-[#F2F4F6] text-[var(--edu-p-600)]"><Icone className="size-[18px]" aria-hidden /></span>
+      <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-xs leading-4 font-semibold tracking-[0.5px] text-[#444655]">{titulo}</span><span className="truncate text-[10px] leading-3 tracking-[0.4px] text-[#8B8B97]">{total} atendimentos</span></span>
+    </div>
+    <div className="grid grid-cols-[1fr_1px_1fr] items-center gap-2">
+      <ColunaNumero cor="#0B7BD4" rotulo="Em atendimento" valor={emAtendimento} />
+      <span aria-hidden className="h-full min-h-10 bg-[#E1E7F8]" />
+      <ColunaNumero cor="#F59E0B" rotulo="Em fila" valor={emFila} />
+    </div>
+  </div>
+}
+function ColunaNumero({ cor, rotulo, valor }: { cor: string; rotulo: string; valor: number }) {
+  return <div className="flex min-w-0 flex-col items-center">
+    <span className="flex items-center gap-1 text-[10px] leading-3 tracking-[0.4px] whitespace-nowrap text-[#444655]"><span aria-hidden className="size-1.5 rounded-full" style={{ background: cor }} />{rotulo}</span>
+    <span className="text-2xl leading-8 font-bold text-[#15161F] tabular-nums">{valor}</span>
   </div>
 }
 
@@ -54,7 +68,7 @@ export function TabelaTickets({ tickets, onVisualizar }: { tickets: TicketGestor
       <colgroup><col className="w-[6%]" /><col className="w-[7%]" /><col className="w-[12%]" /><col className="w-[17%]" /><col className="w-[17%]" /><col className="w-[10%]" /><col className="w-[17%]" /><col className="w-[14%]" /></colgroup>
       <thead className="bg-[#E1E7F8]"><tr>{['Ação', 'ID', 'Setor', 'Assunto', 'Status', 'Data', 'Operador', 'Requisitante'].map((c) => <th key={c} scope="col" className={th}>{c}</th>)}</tr></thead>
       <tbody>
-        {tickets.length === 0 && <tr><td colSpan={8} className="bg-[#F8FAFC] px-4 py-10 text-center text-sm leading-5 text-[#444655]">Nenhum ticket disponível</td></tr>}
+        {tickets.length === 0 && <tr><td colSpan={8} className="bg-[#F8FAFC] px-4 py-10 text-center text-sm leading-5 text-[#444655]">Nenhum atendimento disponível</td></tr>}
         {tickets.map((t) => {
           const Icone = iconeSetor[t.setor]
           return <tr key={t.id} className="border-b border-[#E1E7F8] bg-[#F8FAFC] text-base leading-6 text-[#15161F]">
@@ -98,8 +112,8 @@ export function CartaoOperador({ operador, onClick }: { operador: OperadorGestor
       <Etiqueta esquema={esquemaStatusOperador[o.status]} tamanho="md">{rotuloStatusOperador[o.status]}</Etiqueta>
     </button>
     <div className="flex w-[48%] shrink-0 gap-3 border-l border-[#E1E7F8] p-4">
-      <NumeroOperador icone={IconAtendimento} titulo="Em atendimento" apoio="Tickets ativos" valor={o.emAtendimento} />
-      <NumeroOperador icone={IconResolvidos} titulo="Resolvidos" apoio="Tickets desativados" valor={o.resolvidos} />
+      <NumeroOperador icone={IconAtendimento} titulo="Em atendimento" apoio="Atendimentos ativos" valor={o.emAtendimento} />
+      <NumeroOperador icone={IconResolvidos} titulo="Resolvidos" apoio="Atendimentos desativados" valor={o.resolvidos} />
     </div>
   </div>
 }

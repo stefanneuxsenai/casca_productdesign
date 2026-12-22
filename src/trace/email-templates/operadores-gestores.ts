@@ -62,7 +62,7 @@ export function buildOperadoresGestoresHtml(assetsRoot: string = EMAIL_ASSETS_RO
       <tr><td class="px" bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:48px 32px;">
         <div style="font-family:${FONT};font-size:16px;line-height:22px;color:${TINTA};text-align:center;">Operadores e gestores passam a contar com um único lugar para organizar a rotina de atendimento. Veja o que cada perfil encontra no módulo:</div>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:24px;"><tr>
-          ${cardPerfil('OPERADOR', 'Atendimentos e Notificações', ['Conversas em atendimento, em fila e resolvidas', 'Responder, finalizar e transferir conversas', 'Lista de transmissão'], '#F2F4F6')}<td class="card-gap" width="12" style="width:12px;font-size:0;line-height:0;">&nbsp;</td>${cardPerfil('GESTOR', 'Acompanhamento, Dashboard e Notificações', ['Tickets de todos os setores em um só lugar', 'Operadores online e carga de atendimento', 'Métricas e gestão de setores'], '#E8ECFB')}
+          ${cardPerfil('OPERADOR', 'Atendimentos e Notificações', ['Conversas em atendimento, em fila e resolvidas', 'Responder, finalizar e transferir conversas', 'Lista de transmissão'], '#F2F4F6')}<td class="card-gap" width="12" style="width:12px;font-size:0;line-height:0;">&nbsp;</td>${cardPerfil('GESTOR', 'Acompanhamento, Dashboard e Notificações', ['Atendimentos de todos os setores em um só lugar', 'Operadores online e carga de atendimento', 'Métricas e gestão de setores'], '#E8ECFB')}
         </tr></table>
       </td></tr>
 
@@ -90,8 +90,8 @@ export function buildOperadoresGestoresHtml(assetsRoot: string = EMAIL_ASSETS_RO
         ${selo('PARA GESTORES', '#E8ECFB', AZUL)}
         <div class="h2" style="margin:22px 0 36px 0;font-family:${FONT};font-size:26px;line-height:36px;font-weight:700;color:${TINTA};text-align:center;">Visão completa da operação</div>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-          ${funcionalidade('Acompanhe todos os tickets', 'Veja tickets por setor (Financeiro, Pedagógico, Secretaria), status, tempo e operador responsável, com busca e filtros.', 'gif-gestao-atendimentos.gif', 'Tela de acompanhamento com os tickets de todos os setores, busca e filtros', true, b)}
-          ${funcionalidade('Gerencie sua equipe', 'Consulte operadores online ou offline, tickets ativos e resolvidos, e habilite setores e operadores.', 'gif-gestao-operadores.gif', 'Gestão de operadores: habilitar setores e entidades de cada operador', false, b, true)}
+          ${funcionalidade('Acompanhe todos os atendimentos', 'Veja atendimentos por setor (Financeiro, Pedagógico, Secretaria), status, tempo e operador responsável, com busca e filtros.', 'gif-gestao-atendimentos.gif', 'Tela de acompanhamento com os tickets de todos os setores, busca e filtros', true, b)}
+          ${funcionalidade('Gerencie sua equipe', 'Consulte operadores online ou offline, atendimentos ativos e resolvidos, e habilite setores e operadores.', 'gif-gestao-operadores.gif', 'Gestão de operadores: habilitar setores e entidades de cada operador', false, b, true)}
         </table>
       </td></tr>
 
@@ -99,7 +99,7 @@ export function buildOperadoresGestoresHtml(assetsRoot: string = EMAIL_ASSETS_RO
       <tr><td class="px" bgcolor="${AZUL_ESCURO}" style="background-color:${AZUL_ESCURO};padding:56px 32px;">
         <div class="h2" style="font-family:${FONT};font-size:30px;line-height:42px;color:#FFFFFF;">Como acessar o módulo</div>
         ${linhaPassos(passo('01', 'Entre no Espaço do Estudante', 'Acesse com o seu login institucional.', 'passo-1.png', b), passo('02', 'Confira seu perfil', 'No canto superior direito aparece Perfil', 'passo-2.png', b))}
-        ${linhaPassos(passo('03', 'Abra o módulo no menu', 'Atendimentos (operador) ou Acompanhamento (gestor).', 'passo-3.png', b), passo('04', 'Comece a usar', 'Assuma conversas ou acompanhe os tickets.', 'passo-4.png', b))}
+        ${linhaPassos(passo('03', 'Abra o módulo no menu', 'Atendimentos (operador) ou Acompanhamento (gestor).', 'passo-3.png', b), passo('04', 'Comece a usar', 'Assuma conversas ou acompanhe os atendimentos.', 'passo-4.png', b))}
       </td></tr>
 
       <!-- Atenção: permissões (faixa branca) -->
