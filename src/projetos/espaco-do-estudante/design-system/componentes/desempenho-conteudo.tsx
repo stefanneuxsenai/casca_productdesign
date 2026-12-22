@@ -185,11 +185,11 @@ export function Paginacao({ total, atual, onChange }: { total: number; atual: nu
 export function BarraAcoes({ children }: { children: ReactNode }) {
   return <div className="flex gap-2 border-t border-[#E1E7F8] bg-white/70 px-2.5 py-2 backdrop-blur-[50px] [&>*]:flex-1">{children}</div>
 }
-export function BotaoContorno({ children, icone, onClick, disabled, className }: { children: ReactNode; icone?: ReactNode; onClick?: () => void; disabled?: boolean; className?: string }) {
-  return <Button variant="outline" onClick={onClick} disabled={disabled} semTooltip className={cn('gap-1 [&_svg]:size-[18px]', className)}>{icone}{children}</Button>
+export function BotaoContorno({ children, icone, onClick, disabled, className, pequeno }: { children: ReactNode; icone?: ReactNode; onClick?: () => void; disabled?: boolean; className?: string; /** Tamanho sm do Figma Buttons (32px), usado nos cabecalhos de painel; o padrao e o md de 40px. */ pequeno?: boolean }) {
+  return <Button variant="outline" size={pequeno ? 'sm' : 'default'} onClick={onClick} disabled={disabled} semTooltip className={cn('gap-1 [&_svg]:size-[18px]', className)}>{icone}{children}</Button>
 }
-export function BotaoCheio({ children, onClick, className }: { children: ReactNode; onClick?: () => void; className?: string }) {
-  return <Button onClick={onClick} className={className}>{children}</Button>
+export function BotaoCheio({ children, onClick, className, pequeno }: { children: ReactNode; onClick?: () => void; className?: string; /** Tamanho sm do Figma Buttons (32px). */ pequeno?: boolean }) {
+  return <Button size={pequeno ? 'sm' : 'default'} onClick={onClick} className={className}>{children}</Button>
 }
 export { IconFiltro }
 

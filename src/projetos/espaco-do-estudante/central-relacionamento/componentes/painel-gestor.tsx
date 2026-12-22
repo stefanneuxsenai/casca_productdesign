@@ -35,29 +35,26 @@ export function IconSupervisao({ className }: SVGProps<SVGSVGElement>) {
 export const iconeSetor: Record<SetorAtendimento, Icone> = { Financeiro: IconFinanceiro, Pedagógico: IconPedagogico, Secretaria: IconSecretaria, Supervisão: IconSupervisao }
 export const IconeFila = IconFila
 
-/** Cartao de setor do topo (Figma "Resumo por setor"): icone, nome e "N atendimentos"; abaixo, as colunas Em atendimento (ponto azul) e Em fila (ponto ambar). */
+/** Cartao de setor do topo (Figma Card_Links_Interactive, 210x94, padding 8/12): icone + nome + "N atendimentos"; abaixo o Resumo de status, com Em atendimento (ponto #107CD1), divisor de 1x40 e Em fila (ponto #FF961F). */
 export function CartaoIndicador({ icone: Icone, titulo, emAtendimento, emFila }: { icone: Icone; titulo: string; emAtendimento: number; emFila: number }) {
-  const total = emAtendimento + emFila
-  return <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-[#E1E7F8] bg-white p-3">
-    <div className="flex items-center gap-2">
-      <span className="grid shrink-0 place-items-center rounded p-1.5 bg-[#F2F4F6] text-[var(--edu-p-600)]"><Icone className="size-[18px]" aria-hidden /></span>
-      <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-xs leading-4 font-semibold tracking-[0.5px] text-[#444655]">{titulo}</span><span className="truncate text-[10px] leading-3 tracking-[0.4px] text-[#8B8B97]">{total} atendimentos</span></span>
+  return <div className="flex min-w-0 flex-col gap-2 rounded-[12px] border border-[#E1E7F8] bg-white px-[11px] py-[7px]">
+    <div className="flex items-center gap-2 pr-1">
+      <span className="grid size-[30px] shrink-0 place-items-center rounded bg-[#F2F4F6] text-[var(--edu-p-600)]"><Icone className="size-[18px]" aria-hidden /></span>
+      <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-xs leading-4 font-semibold text-[#444655]">{titulo}</span><span className="truncate text-[10px] leading-3 text-[#8B8B97]">{emAtendimento + emFila} atendimentos</span></span>
     </div>
-    <div className="grid grid-cols-[1fr_1px_1fr] items-center gap-2">
-      <ColunaNumero cor="#0B7BD4" rotulo="Em atendimento" valor={emAtendimento} />
-      <span aria-hidden className="h-full min-h-10 bg-[#E1E7F8]" />
-      <ColunaNumero cor="#F59E0B" rotulo="Em fila" valor={emFila} />
+    <div className="flex items-center gap-2.5">
+      <ColunaStatus cor="#107CD1" rotulo="Em atendimento" valor={emAtendimento} />
+      <span aria-hidden className="h-10 w-px shrink-0 bg-[#E1E7F8]" />
+      <ColunaStatus cor="#FF961F" rotulo="Em fila" valor={emFila} className="flex-1" />
     </div>
   </div>
 }
-function ColunaNumero({ cor, rotulo, valor }: { cor: string; rotulo: string; valor: number }) {
-  return <div className="flex min-w-0 flex-col items-center">
-    <span className="flex items-center gap-1 text-[10px] leading-3 tracking-[0.4px] whitespace-nowrap text-[#444655]"><span aria-hidden className="size-1.5 rounded-full" style={{ background: cor }} />{rotulo}</span>
-    <span className="text-2xl leading-8 font-bold text-[#15161F] tabular-nums">{valor}</span>
+function ColunaStatus({ cor, rotulo, valor, className }: { cor: string; rotulo: string; valor: number; className?: string }) {
+  return <div className={cn('flex min-w-0 flex-col items-center gap-0.5', className)}>
+    <span className="flex items-center gap-1 text-[10px] leading-3 whitespace-nowrap text-[#15161F]"><span aria-hidden className="size-1.5 shrink-0 rounded-full" style={{ background: cor }} />{rotulo}</span>
+    <span className="text-base leading-6 font-bold text-[#15161F] tabular-nums">{valor}</span>
   </div>
-}
-
-export const esquemaStatusTicket: Record<StatusAtendimento, EsquemaEtiqueta> = {
+}export const esquemaStatusTicket: Record<StatusAtendimento, EsquemaEtiqueta> = {
   aberto: 'aviso', em_atendimento: 'info', aguardando_retorno: 'info', encerramento_solicitado: 'neutro', resolvido: 'positivo', fechado: 'neutro',
 }
 
@@ -120,8 +117,8 @@ export function CartaoOperador({ operador, onClick }: { operador: OperadorGestor
 
 /** Cartão branco do topo do painel (raio 16) com o título e as ações. */
 export function CabecalhoPainel({ titulo, acoes, children }: { titulo: string; acoes?: ReactNode; children?: ReactNode }) {
-  return <section className={cn('flex flex-col gap-6 rounded-2xl bg-white px-8 pt-6')}>
-    <div className="flex items-center justify-between gap-4"><h1 className="text-[28px] leading-9 !font-normal !text-[#15161F]">{titulo}</h1><div className="flex items-center gap-4">{acoes}</div></div>
+  return <section className={cn('flex flex-col gap-2 rounded-[16px] bg-white px-6 pt-4')}>
+    <div className="flex min-h-[44px] items-center justify-between gap-3 pb-2"><h1 className="text-[22px] leading-7 !font-bold !text-[#15161F]">{titulo}</h1><div className="flex items-center gap-3">{acoes}</div></div>
     {children}
   </section>
 }

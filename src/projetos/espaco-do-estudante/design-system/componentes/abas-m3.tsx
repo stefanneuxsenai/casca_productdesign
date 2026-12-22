@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 //   AbasNeutras   = tab-item-container: abas de texto sem fundo (14 Medium), ativa e indicador na cor principal, centralizadas.
 //   AbasAgenda    = Tab_Neutral_Base (Agenda Digital): rótulos 14 Bold; a selecionada vira uma pílula branca com sombra; `aviso` põe o ponto vermelho.
 export type AbaM3 = { id: string; rotulo: string; icone?: ReactNode; aviso?: boolean; /** Contagem ao lado do rótulo (bolinha azul, ex.: "Em fila 5" da Central de Relacionamento). */ contador?: number }
-export function AbasM3({ abas, valor, onChange, tipo = 'primaria', rolavel, rotulo = 'Abas', className }: { abas: AbaM3[]; valor: string; onChange: (id: string) => void; tipo?: 'primaria' | 'secundaria'; rolavel?: boolean; rotulo?: string; className?: string }) {
+export function AbasM3({ abas, valor, onChange, tipo = 'primaria', rolavel, rotulo = 'Abas', className, iconeAoLado }: { abas: AbaM3[]; valor: string; onChange: (id: string) => void; tipo?: 'primaria' | 'secundaria'; rolavel?: boolean; rotulo?: string; className?: string; /** Primaria com icone: icone de 24 ao lado do rotulo (gap 2) e indicador de 3px na largura do conteudo (Figma Primary tabs, Icon and label no desktop). */ iconeAoLado?: boolean }) {
   const comIcone = abas.some((a) => a.icone)
   const primaria = tipo === 'primaria'
   return <div role="tablist" aria-label={rotulo} className={cn('flex border-b border-[#E1E7F8] bg-[#F8FAFC]', rolavel && 'overflow-x-auto [scrollbar-width:none]', className)}>
@@ -15,12 +15,12 @@ export function AbasM3({ abas, valor, onChange, tipo = 'primaria', rolavel, rotu
       const ativa = a.id === valor
       return <button key={a.id} type="button" role="tab" aria-selected={ativa} onClick={() => onChange(a.id)}
         className={cn('relative flex items-center justify-center text-sm leading-5 font-medium transition-colors outline-none hover:bg-[var(--edu-p-600)]/[0.08] focus-visible:bg-[var(--edu-p-600)]/[0.12] [&_svg]:size-6',
-          rolavel ? 'shrink-0 px-4' : 'flex-1', primaria && comIcone && a.icone ? 'h-16 flex-col gap-0.5' : 'h-12 gap-2',
+          rolavel ? (iconeAoLado ? 'shrink-0 px-3' : 'shrink-0 px-4') : 'flex-1', primaria && comIcone && a.icone ? (iconeAoLado ? 'h-16 gap-0.5' : 'h-16 flex-col gap-0.5') : 'h-12 gap-2',
           ativa ? (primaria ? 'text-[var(--edu-p-600)]' : 'text-[#15161F]') : 'text-[#444655]')}>
         {a.icone}
         <span className="relative">{a.rotulo}{a.aviso && <span aria-label="Novidades" className="absolute -top-0.5 -right-2 size-1.5 rounded-full bg-[#D41F1F]" />}</span>
         {!!a.contador && <span aria-label={`${a.contador} itens`} className="grid h-4 min-w-4 place-items-center rounded-full bg-[var(--edu-p-600)] px-1 text-[11px] leading-4 font-medium text-white">{a.contador}</span>}
-        {ativa && (primaria ? <span className="absolute bottom-0 h-[3px] w-10 rounded-t-full bg-[var(--edu-p-600)]" style={{ width: 'max(2rem, 60%)', maxWidth: 'calc(100% - 16px)' }} /> : <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--edu-p-600)]" />)}
+        {ativa && (primaria ? (iconeAoLado ? <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-[var(--edu-p-600)]" /> : <span className="absolute bottom-0 h-[3px] w-10 rounded-t-full bg-[var(--edu-p-600)]" style={{ width: 'max(2rem, 60%)', maxWidth: 'calc(100% - 16px)' }} />) : <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--edu-p-600)]" />)}
       </button>
     })}
   </div>

@@ -29,6 +29,7 @@ export function VitrineAbasBarrasProgresso() {
         <AbasM3 tipo="secundaria" abas={comIcone.slice(0, 3)} valor={a} onChange={setA} />
         <AbasM3 rolavel abas={[...comIcone, { id: 'x', rotulo: 'Mais abas', icone: <IconMais /> }]} valor={a} onChange={setA} />
         <AbasM3 rolavel tipo="secundaria" abas={semIcone} valor={a} onChange={setA} />
+        <AbasM3 rolavel iconeAoLado abas={comIcone.slice(0, 2)} valor={a} onChange={setA} />
       </div>
     </Bloco>
     <Bloco titulo="AbasNeutras e AbasAgenda" nota="tab-item-container (texto com indicador) e Tab_Neutral_Base (pílula branca com aviso)">

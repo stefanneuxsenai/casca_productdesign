@@ -3,6 +3,8 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import IconSetores from '~icons/material-symbols/list-alt-add-outline-rounded'
 import IconGrupos from '~icons/material-symbols/info-outline-rounded'
 import IconGerenciar from '~icons/material-symbols/settings-outline-rounded'
+import IconAbaAtendimentos from '~icons/material-symbols/forum-rounded'
+import IconAbaOperadores from '~icons/material-symbols/badge-rounded'
 import { AbasM3 } from '../../design-system/componentes/abas-m3'
 import { BarraBusca } from '../../design-system/componentes/busca-educaui'
 import { BotaoCheio, BotaoContorno, IconFiltro, Paginacao } from '../../design-system/componentes/desempenho-conteudo'
@@ -67,19 +69,19 @@ export default function AcompanhamentoGestor() {
   const paginas = Math.max(1, Math.ceil(tickets.length / porPagina))
   const paginaAtual = Math.min(pagina, paginas)
   const emFila = ticketsGestor.filter((t) => t.status === 'aberto').length
-  const abas = [{ id: 'tickets', rotulo: `Todos atendimentos (${ticketsGestor.length})` }, { id: 'operadores', rotulo: 'Operadores' }]
+  const abas = [{ id: 'tickets', rotulo: `Todos atendimentos (${ticketsGestor.length})`, icone: <IconAbaAtendimentos aria-hidden /> }, { id: 'operadores', rotulo: 'Operadores', icone: <IconAbaOperadores aria-hidden /> }]
 
   return <TelaCentral ativo="acompanhamento" subperfil="gestor" className="overflow-y-auto [scrollbar-width:none]">
     <div className="mx-auto flex w-full max-w-[1164px] flex-col gap-8 p-8">
       <CabecalhoPainel titulo="Acompanhamento" acoes={<>
-        {aba === 'tickets' && <BotaoContorno icone={<IconSetores aria-hidden />} onClick={() => setGaveta('setores')}>Gerenciar Setores</BotaoContorno>}
-        <BotaoCheio onClick={() => setGaveta('grupos')} className="gap-1 [&_svg]:size-[18px]"><IconGrupos aria-hidden />Grupos de Transmissão</BotaoCheio>
+        {aba === 'tickets' && <BotaoContorno icone={<IconSetores aria-hidden />} onClick={() => setGaveta('setores')} pequeno>Gerenciar Setores</BotaoContorno>}
+        <BotaoCheio onClick={() => setGaveta('grupos')} pequeno className="gap-1 [&_svg]:size-[18px]"><IconGrupos aria-hidden />Grupos de Transmissão</BotaoCheio>
       </>}>
-        <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${setoresVisiveis.length + 1}, minmax(0, 1fr))` }}>
+        <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${setoresVisiveis.length + 1}, minmax(0, 1fr))` }}>
           <CartaoIndicador icone={IconeFila} titulo="Geral" emAtendimento={ticketsGestor.filter(ticketAtivo).length} emFila={emFila} />
           {setoresVisiveis.map((s) => <CartaoIndicador key={s} icone={iconeSetor[s]} titulo={s} emAtendimento={ticketsGestor.filter((t) => t.setor === s && ticketAtivo(t)).length} emFila={ticketsGestor.filter((t) => t.setor === s && t.status === 'aberto').length} />)}
         </div>
-        <AbasM3 abas={abas} valor={aba} onChange={(v) => setAba(v as typeof aba)} rolavel rotulo="Acompanhamento" className="border-b-0 bg-white" />
+        <AbasM3 abas={abas} valor={aba} onChange={(v) => setAba(v as typeof aba)} rolavel iconeAoLado rotulo="Acompanhamento" className="border-b-0 bg-white" />
       </CabecalhoPainel>
 
       {aba === 'tickets' ? <section aria-label="Todos atendimentos" className="flex flex-col gap-4">
