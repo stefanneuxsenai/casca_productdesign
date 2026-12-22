@@ -79,7 +79,7 @@ const iniciais: Conversa[] = [
       msg('r2', 'outro', '15:00', 'Olá! Sou a EducaIA. Como posso ajudar com o seu requerimento?', { nome: 'EducaIA', setor: 'Atendimento IA', avatar: 'ia' }),
       msg('r3', 'eu', '14:00', 'Preciso de uma declaração de matrícula.'),
       msg('r4', 'outro', '15:00', 'Vou encaminhar o seu pedido para um operador da Secretaria.', { nome: 'EducaIA', setor: 'Atendimento IA', avatar: 'ia' }),
-      marca('r5', 'Transferência para operador', 'laranja'),
+      marca('r5', 'Transferência de setor - Secretaria', 'laranja'),
       msg('r6', 'outro', '15:00', 'Oi! Já recebi o seu pedido e vou emitir a declaração.', { nome: 'Jorge Carvalho', setor: 'Secretaria', avatar: 'pessoa' }),
       msg('r7', 'eu', '15:00', 'Obrigada!'),
     ],
@@ -92,7 +92,7 @@ const iniciais: Conversa[] = [
     itens: [
       msg('b1', 'outro', '15:00', 'Oi! Encontrei o boleto de fevereiro. Posso enviar por aqui?', { nome: 'Jorge Carvalho', setor: 'Financeiro', avatar: 'pessoa' }),
       msg('b2', 'eu', '14:00', 'Entendi, quais?'),
-      marca('b3', 'Transferência de setor', 'laranja'),
+      marca('b3', 'Transferência de setor - Financeiro', 'laranja'),
       msg('b4', 'outro', '15:00', 'Encaminhei para o Financeiro, que gera a segunda via.', { nome: 'Jorge Carvalho', setor: 'Financeiro', avatar: 'pessoa' }),
       marca('b5', 'Ontem', 'dia'),
       msg('b6', 'eu', '15:00', 'Aqui estão as informações: matrícula 1809590, vencimento em 10/02.'),

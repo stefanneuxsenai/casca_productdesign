@@ -109,7 +109,7 @@ export function BolhaMensagem({ de, nome, setor, avatar = 'pessoa', hora, childr
   </div>
 }
 export function MarcaConversa({ cor, children }: { cor: 'dia' | 'azul' | 'laranja'; children: ReactNode }) {
-  return <div className="flex justify-center"><span className={cn('rounded-full px-3 py-0.5 text-xs leading-4 tracking-[0.4px]', cor === 'dia' && 'border border-[#E1E7F8] bg-white text-[#444655]', cor === 'azul' && 'bg-[#D6EDFF] text-[#003C6B]', cor === 'laranja' && 'bg-[#FFE0C2] text-[#7A3B00]')}>{children}</span></div>
+  return <div className="flex justify-center"><span className={cn('text-xs leading-4 tracking-[0.4px]', cor === 'laranja' ? 'rounded-[8px] px-2 py-1' : 'rounded-full px-3 py-0.5', cor === 'dia' && 'border border-[#E1E7F8] bg-white text-[#444655]', cor === 'azul' && 'bg-[#D6EDFF] text-[#003C6B]', cor === 'laranja' && 'bg-[#FFE8CD] text-[#773F00]')}>{children}</span></div>
 }
 export function CampoMensagem({ onEnviar, onAnexar }: { onEnviar: (texto: string) => void; /** Com o "+" ligado (Requerimentos), abre a folha "Tipo do arquivo". */ onAnexar?: () => void }) {
   const [texto, setTexto] = useState('')
