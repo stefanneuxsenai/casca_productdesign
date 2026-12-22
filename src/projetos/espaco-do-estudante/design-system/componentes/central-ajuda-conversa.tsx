@@ -40,14 +40,15 @@ import { CampoTextoPesquisa } from './pesquisas'
 //   headset), ia = EducaIA (headset com balão) e alerta = transmissão (selo rosa). EducaIA e alerta são imagens no Figma.
 export type AvatarConv = 'atendimento' | 'ia' | 'doc' | 'lupa' | 'capelo' | 'alerta' | 'carteira'
 const imagensAvatar: Partial<Record<AvatarConv, string>> = { ia: avatarEducaia, alerta: avatarAlerta }
-export function AvatarConversa({ tipo, className }: { tipo: AvatarConv; className?: string }) {
+export function AvatarConversa({ tipo, className, pequeno }: { tipo: AvatarConv; className?: string; /** Avatar de 32 com o icone de 18 (cabecalho da conversa, Top_Chat_Mobile); o padrao e 40 com icone de 24. */ pequeno?: boolean }) {
   const imagem = imagensAvatar[tipo]
   if (imagem) return <img src={imagem} alt="" aria-hidden className={cn('size-10 shrink-0 rounded-full', className)} />
-  const icone = tipo === 'carteira' ? <IconeEduca nome="menu-dinheiro" tamanho={20} />
-    : tipo === 'atendimento' ? <IconeEduca nome="menu-suporte" tamanho={24} />
-    : tipo === 'lupa' ? <IconeEduca nome="menu-supervisao" tamanho={24} />
-    : tipo === 'capelo' ? <IconCapelo className="size-6" /> : <IconDoc className="size-6" />
-  return <span aria-hidden className={cn('grid size-10 shrink-0 place-items-center rounded-full border border-[#E1E7F8] bg-[#E1E7F8] text-[var(--edu-p-600)]', className)}>{icone}</span>
+  const ico = pequeno ? 18 : 24
+  const icone = tipo === 'carteira' ? <IconeEduca nome="menu-dinheiro" tamanho={pequeno ? 16 : 20} />
+    : tipo === 'atendimento' ? <IconeEduca nome="menu-suporte" tamanho={ico} />
+    : tipo === 'lupa' ? <IconeEduca nome="menu-supervisao" tamanho={ico} />
+    : tipo === 'capelo' ? <IconCapelo style={{ width: ico, height: ico }} /> : <IconDoc style={{ width: ico, height: ico }} />
+  return <span aria-hidden className={cn('grid shrink-0 place-items-center rounded-full border border-[#E1E7F8] bg-[#E1E7F8] text-[var(--edu-p-600)]', pequeno ? 'size-8' : 'size-10', className)}>{icone}</span>
 }
 export function FiltroConversas({ rotulo, opcoes, valor, onValor, naoLidas, onNaoLidas }: { rotulo: string; opcoes: { id: string; rotulo: string }[]; valor: string; onValor: (v: string) => void; naoLidas: boolean; onNaoLidas: (v: boolean) => void }) {
   const [aberto, setAberto] = useState(false)
@@ -85,15 +86,19 @@ export function ItemConversa({ avatar, titulo, detalhe, naoLidas, quando, resolv
     </span>
   </button>
 }
-export function CabecalhoConversa({ avatar, titulo, apoio, onVoltar, onDetalhes }: { avatar: AvatarConv; titulo: string; apoio: string; onVoltar: () => void; onDetalhes?: () => void }) {
-  return <header data-barra-topo className="sticky top-0 z-20 flex items-center gap-2 bg-white px-2 pt-1 pb-4 shadow-[0_1px_0_#FFFFFF]">
-    <button type="button" onClick={onVoltar} aria-label="Voltar" className="grid size-10 shrink-0 place-items-center rounded-full text-[#15161F] active:bg-[#15161F]/10"><IconVoltar className="size-5" aria-hidden /></button>
-    <AvatarConversa tipo={avatar} />
-    <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-base leading-6 font-medium tracking-[0.15px] text-[#15161F]">{titulo}</span><span className="text-xsmall tracking-[0.5px] text-[#444655]">{apoio}</span></span>
-    {onDetalhes && <button type="button" onClick={onDetalhes} className="h-10 shrink-0 rounded-full px-2 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]">Ver detalhes</button>}
+export function CabecalhoConversa({ avatar, titulo, apoio, onVoltar, onDetalhes, atendente }: { avatar: AvatarConv; titulo: string; apoio: string; onVoltar: () => void; onDetalhes?: () => void; /** Atendente humano: titulo 14 Bold e setor 12 (Figma Top_Chat_Mobile com "Atendente JC"); senao titulo 16 Regular e apoio 10/12. */ atendente?: boolean }) {
+  return <header data-barra-topo className="sticky top-0 z-20 flex items-center gap-2 bg-white px-4 pt-1 pb-4 shadow-[0_1px_0_#FFFFFF]">
+    <div className="flex h-10 min-w-0 flex-1 items-center gap-1.5">
+      <button type="button" onClick={onVoltar} aria-label="Voltar" className="-mx-2 grid size-10 shrink-0 place-items-center rounded-full text-[#444655] active:bg-[#15161F]/10"><IconVoltar className="size-[18px]" aria-hidden /></button>
+      <AvatarConversa tipo={avatar} pequeno />
+      <span className="ml-1.5 flex min-w-0 flex-1 flex-col">
+        <span className={cn('truncate text-[#15161F]', atendente ? 'text-sm leading-5 font-bold' : 'text-base leading-6')}>{titulo}</span>
+        <span className={cn('truncate text-[#444655]', atendente ? 'text-xs leading-4' : 'text-[10px] leading-3')}>{apoio}</span>
+      </span>
+    </div>
+    {onDetalhes && <button type="button" onClick={onDetalhes} className="flex h-10 shrink-0 items-center text-sm leading-5 font-medium text-[var(--edu-p-600)] active:opacity-60">Ver detalhes</button>}
   </header>
-}
-function AvatarRemetente({ tipo, nome }: { tipo: 'pessoa' | 'ia' | 'sistema'; nome: string }) {
+}function AvatarRemetente({ tipo, nome }: { tipo: 'pessoa' | 'ia' | 'sistema'; nome: string }) {
   if (tipo === 'ia') return <AvatarConversa tipo="ia" className="size-8" />
   if (tipo === 'sistema') return <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--edu-p-600)] text-base leading-6 font-bold text-white">e</span>
   return <AvatarEdu tamanho="sm" letra={nome} />

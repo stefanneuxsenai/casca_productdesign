@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from 'react'
 import type { SetorAtendimento } from './conversas'
 import { operadoresGestor, ticketsGestor, type EntidadeOperacao, type OperadorGestor, type TicketGestor } from './gestor'
-import { assumiu, novoId, type MensagemAtendimento } from './mensagens'
+import { assumiu, novoId, transferenciaDeSetor, type MensagemAtendimento } from './mensagens'
 
 /** Mensagens mockadas de um ticket (app real: chat do coordenador_ticket_screen): solicitante, EducaIA, transferência e o operador. */
 function mensagensDoTicket(t: TicketGestor): MensagemAtendimento[] {
@@ -13,7 +13,7 @@ function mensagensDoTicket(t: TicketGestor): MensagemAtendimento[] {
     { id: novoId(), dia, tipo: 'texto', de: 'solicitante', nome: t.requisitante, texto: t.mensagem, hora: '11:11' },
     { id: novoId(), dia, tipo: 'texto', de: 'operador', nome: 'EducaIA', setor: 'Atendimento IA', texto: `Vou encaminhar seu atendimento para o setor ${t.setor}. Em breve um atendente continua a conversa.`, hora: '11:15' },
     { id: novoId(), dia, tipo: 'educaia', texto: 'O solicitante quer conversar com um atendente.' },
-    { id: novoId(), dia, tipo: 'evento', evento: 'transferenciaHumano' },
+    { id: novoId(), dia, tipo: 'evento', evento: 'transferenciaHumano', texto: transferenciaDeSetor(t.setor) },
   ]
   if (t.operador) m.push(
     { id: novoId(), dia, tipo: 'evento', evento: 'atendimentoAssumido', texto: assumiu(t.operador, t.setor) },

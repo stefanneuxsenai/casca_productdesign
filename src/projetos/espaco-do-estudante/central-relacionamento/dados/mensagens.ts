@@ -20,6 +20,8 @@ export const textoEvento: Record<TipoEvento, string> = {
   atendimentoEncerradoInatividade: 'Chamado encerrado por inatividade. Caso precise, abra um novo chamado.',
 }
 
+/** Texto da tag de transferência (Figma Tag_Basic): "Transferência de setor - {setor}", igual no estudante, no Operador e no Gestor. */
+export const transferenciaDeSetor = (setor: string) => `Transferência de setor - ${setor}`
 type Base = { id: string; dia: string }
 export type MensagemAtendimento = Base & (
   | { tipo: 'texto'; de: 'solicitante' | 'operador'; nome: string; setor?: string; texto: string; hora: string; /** Mensagem do operador logado (lado direito no chat). */ eu?: boolean }
@@ -44,7 +46,7 @@ const porConversa: Record<number, MensagemAtendimento[]> = {
   71: [
     { id: id(), dia: 'Hoje', tipo: 'texto', de: 'solicitante', nome: 'Amanda Ribeiro Costa', texto: 'Oi! Fiquei de recuperação em Matemática. Como funciona?', hora: '13:48' },
     { id: id(), dia: 'Hoje', tipo: 'educaia', texto: 'A solicitante quer conversar com um atendente sobre a recuperação de Matemática.' },
-    { id: id(), dia: 'Hoje', tipo: 'evento', evento: 'transferenciaHumano' },
+    { id: id(), dia: 'Hoje', tipo: 'evento', evento: 'transferenciaHumano', texto: transferenciaDeSetor('Pedagógico') },
     { id: id(), dia: 'Hoje', tipo: 'texto', de: 'solicitante', nome: 'Amanda Ribeiro Costa', texto: 'Olá, operador', hora: '13:52' },
     { id: id(), dia: 'Hoje', tipo: 'evento', evento: 'atendimentoAssumido', texto: assumiu(operadorAtual.nome, 'Pedagógico') },
     { id: id(), dia: 'Hoje', tipo: 'texto', de: 'operador', nome: operadorAtual.nome, setor: 'Pedagógico', eu: true, texto: 'Olá, Amanda! Vou verificar o calendário de recuperação da sua turma.', hora: '13:53' },
@@ -52,13 +54,13 @@ const porConversa: Record<number, MensagemAtendimento[]> = {
   ],
   40: [
     { id: id(), dia: '11/12/2026', tipo: 'nota', nome: 'Ricardo Alves Moura', setor: 'Financeiro', texto: 'O assunto é de troca de turma, encaminhando para o Pedagógico.' },
-    { id: id(), dia: '11/12/2026', tipo: 'evento', evento: 'transferencia' },
+    { id: id(), dia: '11/12/2026', tipo: 'evento', evento: 'transferencia', texto: transferenciaDeSetor('Pedagógico') },
     { id: id(), dia: '11/12/2026', tipo: 'evento', evento: 'atendimentoAssumido', texto: assumiu(operadorAtual.nome, 'Pedagógico') },
   ],
   88: [
     { id: id(), dia: 'Hoje', tipo: 'texto', de: 'solicitante', nome: 'Rafael Nunes Almeida', texto: 'Como emitir o histórico escolar?', hora: '14:03' },
     { id: id(), dia: 'Hoje', tipo: 'educaia', texto: 'O solicitante quer conversar com um atendente.' },
-    { id: id(), dia: 'Hoje', tipo: 'evento', evento: 'transferenciaHumano' },
+    { id: id(), dia: 'Hoje', tipo: 'evento', evento: 'transferenciaHumano', texto: transferenciaDeSetor('Secretaria') },
   ],
   86: [
     { id: id(), dia: 'Ontem', tipo: 'evento', evento: 'atendimentoAssumido', texto: assumiu('Joana Martins Freitas', 'Financeiro') },
@@ -83,7 +85,7 @@ export function mensagensIniciais(c: ConversaOperador): MensagemAtendimento[] {
   const dia = diaDe(c.quando)
   const hora = c.quando.split(' ').pop() ?? ''
   const base: MensagemAtendimento[] = [{ id: id(), dia, tipo: 'texto', de: 'solicitante', nome: c.solicitante, texto: c.mensagem, hora }]
-  if (c.status === 'aberto') return [...base, { id: id(), dia, tipo: 'evento', evento: 'transferenciaHumano' }]
+  if (c.status === 'aberto') return [...base, { id: id(), dia, tipo: 'evento', evento: 'transferenciaHumano', texto: transferenciaDeSetor(c.setor) }]
   base.push({ id: id(), dia, tipo: 'evento', evento: 'atendimentoAssumido', texto: assumiu(operadorAtual.nome, c.setor) })
   if (c.status === 'encerramento_solicitado') base.push({ id: id(), dia, tipo: 'evento', evento: 'atendimentoFinalizado' })
   if (c.status === 'resolvido') base.push({ id: id(), dia, tipo: 'evento', evento: 'atendimentoFinalizado' }, { id: id(), dia, tipo: 'avaliacao', resposta: 'sim' }, { id: id(), dia, tipo: 'evento', evento: 'atendimentoResolvido' })

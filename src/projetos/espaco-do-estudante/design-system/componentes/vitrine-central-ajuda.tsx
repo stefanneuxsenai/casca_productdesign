@@ -46,6 +46,7 @@ export function VitrineCentralAjuda() {
         <ItemConversa avatar="carteira" titulo="Segunda via de boleto" detalhe="#789 • Financeiro" quando="Ontem" resolvida />
         <div className="flex flex-col gap-3 bg-[#F2F4F6] p-4">
           <MarcaConversa cor="azul">Atendimento iniciado</MarcaConversa>
+          <MarcaConversa cor="laranja">Transferência de setor - Secretaria</MarcaConversa>
           <BolhaMensagem de="outro" nome="Laura Moura" setor="Secretaria" hora="15:00">Olá! Como posso ajudar?</BolhaMensagem>
           <BolhaMensagem de="eu" hora="15:01">Preciso de ajuda com o boleto.</BolhaMensagem>
           <CartaoResolvido />

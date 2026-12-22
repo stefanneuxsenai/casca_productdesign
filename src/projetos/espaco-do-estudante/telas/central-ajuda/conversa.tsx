@@ -20,7 +20,7 @@ const apoioCabecalho = (c: ConversaTipo) => (c.tipo === 'transmissao' ? c.setor 
 const iniciaisDe = (nome: string) => { const p = nome.trim().split(/\s+/); return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase() }
 /** Atendente humano (Figma Top_Chat_Mobile): titulo "Atendente JC", setor logo abaixo e o avatar de atendente; transmissao mantem o cabecalho proprio. */
 const cabecalhoDe = (c: ConversaTipo) => c.tipo !== 'transmissao' && c.atendente.avatar === 'pessoa'
-  ? { avatar: 'atendimento' as const, titulo: `Atendente ${iniciaisDe(c.atendente.nome)}`, apoio: c.setor }
+  ? { avatar: 'atendimento' as const, titulo: `Atendente ${iniciaisDe(c.atendente.nome)}`, apoio: c.setor, atendente: true }
   : { avatar: c.avatarCabecalho, titulo: c.titulo, apoio: apoioCabecalho(c) }
 export default function ConversaAjuda() {
   const navegar = useNavegarComTransicao()

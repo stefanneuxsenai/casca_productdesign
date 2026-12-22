@@ -78,7 +78,8 @@ export function ListaMensagens({ mensagens, visao = 'chat', className }: { mensa
     <div className="mt-auto flex flex-col gap-4">
       {mensagens.map((m, i) => <Fragment key={m.id}>
         {m.dia !== mensagens[i - 1]?.dia && <MarcaConversa cor="dia">{m.dia}</MarcaConversa>}
-        {m.tipo === 'evento' && <div className="flex justify-center"><Etiqueta esquema={esquemaEvento[m.evento]} variante={m.evento === 'atendimentoEncerradoInatividade' ? 'primario' : 'secundario'} className="h-auto max-w-[80%] py-1 text-center whitespace-normal">{m.texto ?? textoEvento[m.evento]}</Etiqueta></div>}
+        {m.tipo === 'evento' && (m.evento === 'transferencia' || m.evento === 'transferenciaHumano') && <MarcaConversa cor="laranja">{m.texto ?? textoEvento[m.evento]}</MarcaConversa>}
+        {m.tipo === 'evento' && m.evento !== 'transferencia' && m.evento !== 'transferenciaHumano' && <div className="flex justify-center"><Etiqueta esquema={esquemaEvento[m.evento]} variante={m.evento === 'atendimentoEncerradoInatividade' ? 'primario' : 'secundario'} className="h-auto max-w-[80%] py-1 text-center whitespace-normal">{m.texto ?? textoEvento[m.evento]}</Etiqueta></div>}
         {m.tipo === 'educaia' && <CartaoMensagem nome="EducaIA" setor="Atendimento IA" ia texto={m.texto} />}
         {m.tipo === 'nota' && <CartaoMensagem nome={m.nome} setor={m.setor} texto={m.texto} />}
         {m.tipo === 'avaliacao' && <div className="mx-auto w-full max-w-[420px]"><CartaoResolvido resposta={m.resposta} /></div>}
