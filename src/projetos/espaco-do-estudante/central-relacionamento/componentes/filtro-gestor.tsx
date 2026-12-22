@@ -40,10 +40,10 @@ export function ModalFiltroTickets({ aberto, valor, onFechar, onAplicar, setores
 function ConteudoTickets({ valor, onAplicar, setores }: { valor: FiltroTickets; onAplicar: (f: FiltroTickets) => void; setores?: string[] }) {
   const [f, setF] = useState(valor)
   return <>
-    <CampoFiltroSelecao rotulo="Ordenar" valor={f.ordenar} opcoes={[{ id: 'recentes', rotulo: 'Mais recentes' }, { id: 'antigas', rotulo: 'Mais antigas' }]} onChange={(v) => setF({ ...f, ordenar: v as FiltroTickets['ordenar'] })} />
-    <CampoFiltroSelecao rotulo="Setor" valor={f.setor} opcoes={opcoesSetor(setores)} onChange={(v) => setF({ ...f, setor: v })} />
+    <CampoFiltroSelecao rotulo="Exibir status" valor={f.exibir} opcoes={[{ id: 'todos', rotulo: 'Todos atendimentos' }, ...situacoesFiltro.map((s) => ({ id: s as string, rotulo: rotuloStatusTicket[s] }))]} onChange={(v) => setF({ ...f, exibir: v as FiltroTickets['exibir'] })} />
+    <CampoFiltroSelecao rotulo="Ordenar" valor={f.ordenar} opcoes={[{ id: 'recentes', rotulo: 'Padrão' }, { id: 'antigas', rotulo: 'Mais antigas' }]} onChange={(v) => setF({ ...f, ordenar: v as FiltroTickets['ordenar'] })} />
     <CampoFiltroSelecao rotulo="Entidade" valor={f.entidade} opcoes={entidades} onChange={(v) => setF({ ...f, entidade: v })} />
-    <Exibir opcoes={[{ id: 'todos' as const, rotulo: 'Todos atendimentos' }, ...situacoesFiltro.map((s) => ({ id: s, rotulo: rotuloStatusTicket[s] }))]} valor={f.exibir} onChange={(v) => setF({ ...f, exibir: v })} />
+    <CampoFiltroSelecao rotulo="Setor" valor={f.setor} opcoes={opcoesSetor(setores)} onChange={(v) => setF({ ...f, setor: v })} />
     <Rodape f={f} padrao={filtroTicketsPadrao} setF={setF} onAplicar={onAplicar} />
   </>
 }
