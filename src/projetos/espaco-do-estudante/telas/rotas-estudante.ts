@@ -91,6 +91,8 @@ export const rotasEstudante = {
   entrarRecuperar: '/entrar/recuperar',
   entrarIdentidade: '/entrar/identidade',
   entrarRedefinir: '/entrar/redefinir',
+  entrarSplash: '/entrar/splash',
+  entrarOnboarding: '/entrar/onboarding',
   pagamentoQrcode: '/pagamento/qrcode',
   erro404: '/404',
   erroGeral: '/erro',

@@ -7,7 +7,7 @@ import { BotaoAcesso, CampoCodigo, CartaoAcesso, FeedbackAcesso, MetodoRecuperac
 import { CampoLogin } from '../../design-system/componentes/campo-login'
 import { IconeWhatsapp } from '../../design-system/componentes/perfil'
 import { rotasEstudante } from '../rotas-estudante'
-import { SENHA_TEMPORARIA, contatosRecuperacao, gerarSenhaTemporaria, loginValido, soDesktop } from './comum'
+import { SENHA_TEMPORARIA, contatosRecuperacao, gerarSenhaTemporaria, loginValido } from './comum'
 // Recuperar conta no desktop (Figma ↳ Recuperar conta, 96799:3627, quadros 3633 a 6469): e-mail ou CPF → forma de recuperação (E-mail ou Whatsapp)
 //   Whatsapp: escolher o telefone → código de 6 dígitos (reenvio em 53 s) → senha temporária (Copiar senha / Fazer login)
 //   E-mail: "Um e-mail de redefinição de senha foi enviado…" → Voltar para o login
@@ -92,4 +92,4 @@ function Recuperar() {
     </CartaoAcesso>}
   </TelaAcessoDesktop>
 }
-export default soDesktop(Recuperar, 'Recuperar conta')
+export default Recuperar

@@ -1,7 +1,6 @@
 import { toast } from 'sonner'
 import { BotaoAcesso, CartaoAcesso, TelaAcessoDesktop } from '../../design-system/componentes/acesso-desktop'
 import qrCode from '../../design-system/ilustracoes/img/financeiro/qr-code.png'
-import { soDesktop } from './comum'
 // Pagamento por QR Code no desktop (Figma ↳ Recuperar conta, quadro "QRCODE" 96977:139602; app real: tela_qrcode.dart, aberta pelo link do boleto):
 // mesma página de duas colunas, "QR Code" azul, "Aproxime a câmera do seu celular", QR, "Valor: R$ 250,00", datas de criação e expiração, o código Pix
 // em texto pequeno e "Copiar Código PIX". Dados fictícios (o mesmo QR do diálogo de Financeiro).
@@ -23,4 +22,4 @@ function QrCodePagamento() {
     </CartaoAcesso>
   </TelaAcessoDesktop>
 }
-export default soDesktop(QrCodePagamento, 'QR Code')
+export default QrCodePagamento

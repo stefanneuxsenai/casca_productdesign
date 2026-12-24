@@ -19,8 +19,12 @@ export const mascararData = (v: string) => { const d = soDigitos(v).slice(0, 8);
 export const emailValido = (v: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())
 // "E-mail ou CPF" (Figma): aceita um CPF com 11 dígitos ou um e-mail
 export const loginValido = (v: string) => soDigitos(v).length === 11 || emailValido(v)
-// No modo mobile do protótipo estas telas continuam "em construção": só o desktop foi desenhado
+// Telas só desktop (as de erro ainda não têm mobile no Figma): no modo mobile do protótipo ficam "em construção"
 export function soDesktop(Desktop: ComponentType, titulo: string): ComponentType {
-  const Mobile = criarTelaEmConstrucao({ titulo, figma: 'Recuperar conta (apenas desktop)' })
-  return function TelaAcesso() { return modoMobile ? <Mobile /> : <Desktop /> }
+  const Mobile = criarTelaEmConstrucao({ titulo, figma: 'Estudante (apenas desktop)' })
+  return function TelaDesktop() { return modoMobile ? <Mobile /> : <Desktop /> }
 }
+// O onboarding (mobile) aparece uma vez por sessão do protótipo, depois do primeiro login
+let onboardingVisto = false
+export const onboardingJaVisto = () => onboardingVisto
+export const marcarOnboardingVisto = () => { onboardingVisto = true }

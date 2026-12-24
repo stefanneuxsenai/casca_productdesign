@@ -69,6 +69,8 @@ import RecuperarConta from './telas/acesso/recuperar'
 import VerificacaoIdentidade from './telas/acesso/identidade'
 import AlterarSenhaAcesso from './telas/acesso/redefinir'
 import QrCodePagamento from './telas/acesso/qrcode'
+import Splash from './telas/acesso/splash'
+import Onboarding from './telas/acesso/onboarding'
 import { TelaErro404, TelaErroGeral, TelaManutencao } from './telas/erros/erros'
 import ResponsaveisDependente from './telas/dependentes/responsaveis'
 import SaidaAntecipadaDependente from './telas/dependentes/saida-antecipada'
@@ -154,6 +156,8 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.entrarRecuperar, title: 'Recuperar conta', group: 'Telas', icon: Smartphone, component: RecuperarConta, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.entrarIdentidade, title: 'Verificação de identidade', group: 'Telas', icon: Smartphone, component: VerificacaoIdentidade, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.entrarRedefinir, title: 'Alterar senha (acesso)', group: 'Telas', icon: Smartphone, component: AlterarSenhaAcesso, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.entrarSplash, title: 'Splash', group: 'Telas', icon: Smartphone, component: Splash, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.entrarOnboarding, title: 'Onboarding', group: 'Telas', icon: Smartphone, component: Onboarding, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.erro404, title: 'Erro 404', group: 'Telas', icon: Smartphone, component: TelaErro404, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.erroGeral, title: 'Erro geral', group: 'Telas', icon: Smartphone, component: TelaErroGeral, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.manutencao, title: 'Sistema em manutenção', group: 'Telas', icon: Smartphone, component: TelaManutencao, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },

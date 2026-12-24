@@ -11,6 +11,9 @@ import painel from '../ilustracoes/img/acesso/painel-acesso.png'
 import lojaApple from '../ilustracoes/img/acesso/loja-apple.svg'
 import lojaPlay from '../ilustracoes/img/acesso/loja-play.svg'
 import { TelaCheiaDesktop } from '../../telas/tela-cheia-desktop'
+import { TelaMobile } from '@/components/wf'
+import { modoMobile } from '@/hooks/use-mobile'
+import { CabecalhoApp } from './cabecalhos'
 // Telas de acesso do Espaço do Estudante no desktop (Figma ↳ Recuperar conta, seção 96799:3627, quadros 1440x960 sem barra do sistema):
 //   TelaAcessoDesktop  = quadro 1440x880: à esquerda o painel azul (#1932D4, raio 24, arte do app a 90% com degradês no topo e na base,
 //                        "Conecte-se ao seu futuro" 45/52 Bold, "Seu espaço, agora ainda melhor!" 32/40 e "Baixe nosso app" com os selos de contorno branco);
@@ -29,6 +32,8 @@ function SeloLoja({ loja, cinza, ariaLabel }: { loja: 'apple' | 'play'; cinza?: 
   return <a href={href} target="_blank" rel="noreferrer" aria-label={ariaLabel} className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white"><img src={loja === 'apple' ? lojaApple : lojaPlay} alt="" className={cn('h-[51px] w-auto', cinza && '[filter:brightness(0)_invert(0.55)]')} /></a>
 }
 export function TelaAcessoDesktop({ children }: { children: ReactNode }) {
+  // Mobile (Figma ↳ Geral, 360x800): tela branca de app com a barra de status da casca e o cabeçalho do cartão (CartaoAcesso)
+  if (modoMobile) return <div style={cores} className="contents"><TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" classeTopo="bg-white text-foreground">{children}</TelaMobile></div>
   return <TelaCheiaDesktop className="flex items-stretch gap-24 py-4 pr-28 pl-4" >
     <div style={cores} className="contents">
       <section aria-label="Espaço do Estudante" className="relative hidden min-h-[640px] flex-1 overflow-hidden rounded-3xl bg-[#1932D4] lg:block">
@@ -44,7 +49,20 @@ export function TelaAcessoDesktop({ children }: { children: ReactNode }) {
     </div>
   </TelaCheiaDesktop>
 }
-export function CartaoAcesso({ titulo, onVoltar, icone, children, className }: { titulo?: string; onVoltar?: () => void; icone?: ReactNode; children: ReactNode; className?: string }) {
+export function CartaoAcesso({ titulo, tituloTopo, onVoltar, icone, children, className }: { titulo?: string; tituloTopo?: string; onVoltar?: () => void; icone?: ReactNode; children: ReactNode; className?: string }) {
+  if (modoMobile) {
+    // No mobile o cartão vira a própria tela: cabeçalho (Voltar + título centralizado) e o conteúdo com 16px de margem. Com ícone, o título
+    // do cartão vai para o corpo e o cabeçalho diz "Recuperar conta" (Figma: Verificação de identidade).
+    const topo = tituloTopo ?? (icone ? 'Recuperar conta' : titulo)
+    return <div className="flex flex-col text-[#15161F]">
+      {topo && <CabecalhoApp titulo={topo} inicio={onVoltar ? 'voltar' : undefined} onInicio={onVoltar} className="pt-2" />}
+      <div className={cn('flex flex-col gap-6 p-4', !topo && 'pt-8', className)}>
+        {icone && <div className="flex justify-center text-[#F86EAB] [&_svg]:size-12">{icone}</div>}
+        {icone && titulo && <h1 className="text-center text-base leading-6 !font-bold !text-[#15161F]">{titulo}</h1>}
+        {children}
+      </div>
+    </div>
+  }
   return <div className="flex w-full flex-col items-center rounded-2xl bg-white p-6 text-[#15161F]">
     <div className={cn('flex w-[360px] max-w-full flex-col gap-6 p-4', className)}>
       {onVoltar && <button type="button" onClick={onVoltar} className="-mb-2 flex w-fit items-center rounded text-xs leading-4 font-medium text-[var(--edu-p-600)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]"><IconVoltar className="size-4" aria-hidden />Voltar para Login</button>}
@@ -56,7 +74,7 @@ export function CartaoAcesso({ titulo, onVoltar, icone, children, className }: {
 }
 export function BotaoAcesso({ children, variante = 'cheio', carregando, desativado, onClick, type = 'button', className }: { children: ReactNode; variante?: 'cheio' | 'contorno'; carregando?: boolean; desativado?: boolean; onClick?: () => void; type?: 'button' | 'submit'; className?: string }) {
   return <button type={type} onClick={onClick} disabled={desativado || carregando} aria-busy={carregando || undefined}
-    className={cn('flex h-10 w-full items-center justify-center rounded-full px-4 text-sm leading-5 font-medium outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] focus-visible:ring-offset-2 disabled:cursor-not-allowed', variante === 'cheio' ? 'bg-[var(--edu-p-600)] text-white disabled:bg-[#E1E3E5] disabled:text-[#8B8B97]' : 'border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] disabled:text-[#8B8B97]', className)}>
+    className={cn('flex w-full items-center justify-center rounded-full px-4 text-sm leading-5 font-medium outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] focus-visible:ring-offset-2 disabled:cursor-not-allowed', variante === 'cheio' ? 'bg-[var(--edu-p-600)] text-white disabled:bg-[#E1E3E5] disabled:text-[#8B8B97]' : 'border border-[#E1E7F8] bg-white text-[var(--edu-p-600)] disabled:text-[#8B8B97]', modoMobile ? 'h-12' : 'h-10', className)}>
     {carregando ? <IconCarregando className="size-5 animate-spin" aria-label="Carregando" /> : children}
   </button>
 }
@@ -97,7 +115,7 @@ export function OpcaoTelefone({ numero, selecionado, onSelecionar }: { numero: s
 }
 export function FeedbackAcesso({ tipo, titulo, children, acao }: { tipo: 'enviado' | 'erro' | 'sucesso'; titulo?: string; children?: ReactNode; acao: ReactNode }) {
   const icone = tipo === 'enviado' ? <IconEnviado className="text-[#F86EAB]" /> : tipo === 'erro' ? <IconErro className="text-[#D41F1F]" /> : <IconOk className="text-[#27862C]" />
-  return <CartaoAcesso>
+  return <CartaoAcesso tituloTopo="Recuperar conta">
     <div role={tipo === 'erro' ? 'alert' : 'status'} className="flex flex-col items-center gap-4 text-center"><span className="[&_svg]:size-12" aria-hidden>{icone}</span>
       {titulo && <h1 className="text-base leading-6 !font-bold !text-[#15161F]">{titulo}</h1>}
       {children && <div className="text-xs leading-4 text-[#15161F]">{children}</div>}</div>

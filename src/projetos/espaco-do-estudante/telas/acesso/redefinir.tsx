@@ -4,7 +4,6 @@ import { useScreenStatus } from '@/hooks/use-screen-status'
 import { BotaoAcesso, CartaoAcesso, FeedbackAcesso, TelaAcessoDesktop } from '../../design-system/componentes/acesso-desktop'
 import { CampoSenha, RegrasSenha, regrasSenha } from '../../design-system/componentes/perfil'
 import { rotasEstudante } from '../rotas-estudante'
-import { soDesktop } from './comum'
 // Alterar senha de acesso no desktop (Figma ↳ Recuperar conta: "Alterar senha - Primeiro acesso" 8779, "[Error] …" 9034 e o "Alterar senha" do link
 // do e-mail 8526): senha atual, nova e repetir, "Sua senha deve conter" com as 4 regras (verdes ao cumprir, vermelhas após uma tentativa com erro) e
 // "Salvar". Com `?origem=email` (link do e-mail de redefinição) o texto "É necessário definir uma nova senha." some e o botão vira "Atualizar senha".
@@ -41,4 +40,4 @@ function Redefinir() {
     </CartaoAcesso>
   </TelaAcessoDesktop>
 }
-export default soDesktop(Redefinir, 'Alterar senha')
+export default Redefinir

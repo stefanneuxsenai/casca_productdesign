@@ -5,7 +5,7 @@ import { BotaoAcesso, CartaoAcesso, FeedbackAcesso, IconeVerificacao, PassosVeri
 import { CampoLogin } from '../../design-system/componentes/campo-login'
 import { CampoSenha, regrasSenha } from '../../design-system/componentes/perfil'
 import { rotasEstudante } from '../rotas-estudante'
-import { emailValido, mascararCpf, mascararData, soDesktop, soDigitos } from './comum'
+import { emailValido, mascararCpf, mascararData, soDigitos } from './comum'
 // Verificação de identidade (Figma ↳ Recuperar conta, "Caso você não tenha mais acesso ao seu e-mail", quadros 5421 a 6735 e 8779):
 // 5 passos: CPF → nome da mãe ou pai → data de nascimento → e-mail → "Para finalizar crie uma nova senha" (senha atual, nova e repetir).
 // Fim: "Senha atualizada com sucesso" ou "Impossível confirmar sua identidade" (contato: faleconosco@fiesc.com.br).
@@ -70,4 +70,4 @@ function Identidade() {
     </CartaoAcesso>
   </TelaAcessoDesktop>
 }
-export default soDesktop(Identidade, 'Verificação de identidade')
+export default Identidade
