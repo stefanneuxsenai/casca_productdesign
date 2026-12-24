@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { useProfile } from '@/journey/profile'
+import { useDadosAcessados } from '../administrador/dados'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import IconConta from '~icons/material-symbols/account-circle'
 import IconChat from '~icons/material-symbols/chat-rounded'
@@ -32,6 +33,7 @@ export const temaEscuroLigado = () => temaEscuro
 export default function Perfil() {
   const navegar = useNavegarComTransicao()
   const responsavel = useProfile() === 'Responsável'
+  const acessado = useDadosAcessados()
   const status = useScreenStatus()
   const [folha, setFolha] = useState<'termos' | 'politica' | 'aviso' | undefined>()
   const [ultima, setUltima] = useState<'termos' | 'politica' | 'aviso'>('termos')
@@ -56,7 +58,7 @@ export default function Perfil() {
   ]
   const textos = { termos: { titulo: 'Termos de uso', paragrafos: termosDeUso }, politica: { titulo: 'Política de privacidade', paragrafos: politicaDePrivacidade }, aviso: { titulo: 'Aviso Legal - Download de fotos', paragrafos: avisoLegal } }[ultima]
   const desktop = !modoMobile
-  const cabecalho = <CabecalhoPerfil desktop={desktop} nome="Talya Fernandes" email="talya.fernandes@sc.senai.br" avatar={avatar} estado={status === 'carregando' ? 'carregando' : status === 'erro' ? 'erro' : 'ok'} matriculas={[{ curso: 'Técnico em Desenvolvimento de Sistemas', numero: '1809590' }, { curso: 'Ensino médio', numero: '1744484' }]} />
+  const cabecalho = <CabecalhoPerfil desktop={desktop} nome={acessado?.nome ?? 'Talya Fernandes'} email={acessado?.email ?? 'talya.fernandes@sc.senai.br'} avatar={acessado?.foto ?? avatar} estado={status === 'carregando' ? 'carregando' : status === 'erro' ? 'erro' : 'ok'} matriculas={acessado ? acessado.matriculas.map((m) => ({ curso: m.curso, numero: m.id })) : [{ curso: 'Técnico em Desenvolvimento de Sistemas', numero: '1809590' }, { curso: 'Ensino médio', numero: '1744484' }]} />
   const grupos = <>
     <LinksPerfil links={conta} />
     <LinksPerfil links={documentos} />

@@ -18,6 +18,7 @@ import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
 import { contato, dadosPessoais, endereco, polo, responsaveis } from './dados'
+import { useDadosAcessados } from '../administrador/dados'
 // Telas de cadastro do Perfil, somente leitura (decisão: sem o botão Salvar; a alteração é com a secretaria):
 //   Dados pessoais (6993) e Endereço (7029): campos Fill e o aviso da secretaria (Alert_Action #FFE8CD).
 //   Polo EaD (7052): nome do polo e o endereço; estado de preview "vazio" mostra o texto do app "Nenhum Polo Ead localizado para esta matrícula." (Figma 7080: "Nenhum Polo Ead cadastrado").
@@ -50,8 +51,9 @@ export function TelaCadastro({ titulo, children, rodape, fundo, voltarPara = rot
 export const Campos = ({ lista }: { lista: { rotulo: string; valor: string }[] }) => <div className={modoMobile ? "flex flex-col gap-4" : "flex flex-col gap-5"}>{lista.map((c) => <CampoLeitura key={c.rotulo} rotulo={c.rotulo} valor={c.valor} />)}</div>
 
 export function PerfilDados() {
+  const acessado = useDadosAcessados()
   return <TelaCadastro titulo="Dados pessoais">
-    <Campos lista={dadosPessoais} />
+    <Campos lista={acessado ? dadosPessoais.map((c) => (c.rotulo === 'Nome' ? { ...c, valor: acessado.nome } : c)) : dadosPessoais} />
     <AvisoInfo esquema="aviso" tituloRegular titulo="Para alterar as informações, entre em contato com a secretaria da sua unidade." />
   </TelaCadastro>
 }

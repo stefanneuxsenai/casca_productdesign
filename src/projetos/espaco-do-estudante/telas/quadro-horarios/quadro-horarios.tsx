@@ -9,6 +9,7 @@ import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { useProfile } from '@/journey/profile'
 import { profileOf } from '@/journey/profiles'
+import { useDadosAcessados } from '../administrador/dados'
 import { DialogoSucesso } from '../../design-system/componentes/assinaturas'
 import { VisualizadorArquivo, type ArquivoVisualizado } from '../../design-system/componentes/documentos'
 import { instituicaoDoTema } from '../../design-system/componentes/instituicao'
@@ -35,6 +36,7 @@ export default function QuadroHorarios() {
   const semMatricula = useScreenStatus() === 'sem-matricula'
   const versao: VersaoQuadro = instituicaoDoTema(profileOf(useProfile()).tema) === 'unisenai' ? 'unisenai' : 'principal'
   const cursos = cursosQuadro[versao]
+  const acessado = useDadosAcessados()
   const [hoje] = useState(() => inicioDoDia(new Date()))
   const [data, setData] = useState(hoje)
   const [agora, setAgora] = useState(minutoAgora)
@@ -60,7 +62,7 @@ export default function QuadroHorarios() {
   const alternarCalendario = () => { if (!expandido) setMes(new Date(data.getFullYear(), data.getMonth(), 1)); setExpandido(!expandido) }
   const salvar = (cursoId: string, visualizacao: VisualizacaoQuadro) => {
     const curso = cursos.find((c) => c.id === cursoId)
-    const imagem = montarA4({ tipo: visualizacao === 'Mensal' ? 'mensal' : 'semanal', nome: 'Talya Fernandes', curso: curso?.titulo ?? '', unidade: 'Unidade Florianópolis', referencia: data, aulasDoDia: (i) => aulasDoDia(versao, i).filter((a) => a.curso === cursoId) })
+    const imagem = montarA4({ tipo: visualizacao === 'Mensal' ? 'mensal' : 'semanal', nome: acessado?.nome ?? 'Talya Fernandes', curso: curso?.titulo ?? '', unidade: 'Unidade Florianópolis', referencia: data, aulasDoDia: (i) => aulasDoDia(versao, i).filter((a) => a.curso === cursoId) })
     setFolhaBaixar(false)
     setArquivo({ titulo: 'Quadro de Horários', imagem, nomeDownload: `quadro-de-horarios-${visualizacao.toLowerCase()}.svg` })
   }

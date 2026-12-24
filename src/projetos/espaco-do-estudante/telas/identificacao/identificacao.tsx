@@ -3,6 +3,7 @@ import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { useProfile } from '@/journey/profile'
+import { useDadosAcessados } from '../administrador/dados'
 import { profileOf } from '@/journey/profiles'
 import { cn } from '@/lib/utils'
 import { CarteirinhaEstudante, FundoIdentificacao, TopoIdentificacao, type DadosCarteirinha } from '../../design-system/componentes/identificacao'
@@ -38,6 +39,9 @@ export default function IdentificacaoEstudantil() {
 export function ConteudoIdentificacao({ onVoltar, gaveta }: { onVoltar: () => void; gaveta?: boolean }) {
   const vazio = useScreenStatus() === 'vazio'
   const instituicao = instituicaoDoTema(profileOf(useProfile()).tema)
+  // Administrador acessando outro usuário: nome, matrícula e curso dele na carteirinha
+  const acessado = useDadosAcessados()
+  const dadosCarteira = acessado ? { ...dados[instituicao], nome: acessado.nome, matricula: acessado.matriculas[0].id, curso: acessado.matriculas[0].curso } : dados[instituicao]
   const escuro = temaEscuroLigado()
   const voltar = onVoltar
   // Animação de abertura (toda vez que a tela abre): abertura (vidro pequeno) → Variante 1 (vidro do tamanho da
@@ -61,9 +65,9 @@ export function ConteudoIdentificacao({ onVoltar, gaveta }: { onVoltar: () => vo
             <TopoIdentificacao escuro={escuro} onVoltar={voltar} />
             {/* 546px de altura com o cartão centrado: a abertura (220×356) fica no meio, como no quadro 8265 */}
             {gaveta && !modoMobile
-              ? <div className="relative mt-6 flex flex-1 justify-center px-9 pb-2"><CarteirinhaEstudante ampla instituicao={instituicao} dados={dados[instituicao]} escuro={escuro} /></div>
+              ? <div className="relative mt-6 flex flex-1 justify-center px-9 pb-2"><CarteirinhaEstudante ampla instituicao={instituicao} dados={dadosCarteira} escuro={escuro} /></div>
               : <div className="relative mt-[47px] flex h-[546px] items-center justify-center">
-              <CarteirinhaEstudante instituicao={instituicao} dados={dados[instituicao]} escuro={escuro} etapa={etapa} />
+              <CarteirinhaEstudante instituicao={instituicao} dados={dadosCarteira} escuro={escuro} etapa={etapa} />
             </div>}
             <p className={cn('relative mt-auto px-6 pt-4 pb-4 text-center text-xs leading-4 tracking-[0.4px]', escuro ? 'text-[#F8FAFC]' : 'text-[#15161F]')}>Essa carteirinha é digital e não precisa ser impressa</p>
           </div>}
