@@ -13,7 +13,7 @@ import { useProfile } from '@/journey/profile'
 import { profileOf } from '@/journey/profiles'
 import { cn } from '@/lib/utils'
 import { NavTopoEE, type ItemTopo } from '../../design-system/componentes/nav-desktop'
-import { perfisCentral, rotaInicialCentral, rotasCentral } from '../rotas'
+import { ehDR, ehGestor, rotaInicialCentral, rotasCentral } from '../rotas'
 import { avisarCentral, FeedbackCentral } from './feedback-central'
 
 // Base das telas da Central de Relacionamento (só Desktop), como o app real (operador_atendimento_screen.dart e o homolog):
@@ -36,12 +36,12 @@ const destinos: Record<string, string> = { atendimentos: rotasCentral.operadorAt
 export function BarraTopoCentral({ ativo }: { ativo: string }) {
   const navigate = useNavigate()
   const perfil = useProfile()
-  const gestor = perfil === perfisCentral.gestor
+  const gestor = ehGestor(perfil)
   const usuario = profileOf(perfil).user
   const emConstrucao = (o: string) => avisarCentral({ tipo: 'info', titulo: o, texto: 'Em construção no protótipo.' })
   const ir = (id: string) => destinos[id] ? navigate(destinos[id]) : emConstrucao('Notificações')
   return <NavTopoEE itens={gestor ? itensGestor : itensOperador} ativo={ativo} onSelect={ir} onLogo={() => navigate(rotaInicialCentral(perfil))}
-    usuario={{ nome: usuario?.nome, perfil: gestor ? 'Gestor(a)' : 'Operador(a)', onPerfil: () => emConstrucao('Troca de perfil') }}
+    usuario={{ nome: usuario?.nome, perfil: `${gestor ? 'Gestor(a)' : 'Operador(a)'}${ehDR(perfil) ? ' DR' : ''}`, onPerfil: () => emConstrucao('Troca de perfil') }}
     onSair={() => emConstrucao('Sair')} />
 }
 
@@ -54,8 +54,7 @@ export function TelaCentral({ ativo, subperfil, className, children }: {
   children: ReactNode
 }) {
   const perfil = useProfile()
-  const outro = subperfil === 'operador' ? perfisCentral.gestor : perfisCentral.operador
-  if (perfil === outro) return <Navigate to={rotaInicialCentral(perfil)} replace />
+  if (ehGestor(perfil) !== (subperfil === 'gestor')) return <Navigate to={rotaInicialCentral(perfil)} replace />
   return createPortal(<div className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-[#F2F4F6]">
     <BarraTopoCentral ativo={ativo} />
     <div className={cn('flex min-h-0 flex-1', className)}>{children}</div>

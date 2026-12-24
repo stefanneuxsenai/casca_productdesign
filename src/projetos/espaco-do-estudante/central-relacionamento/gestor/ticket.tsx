@@ -15,6 +15,7 @@ import { BlocoSolicitante, CaixaAtendimento } from '../componentes/ticket-gestor
 import { TelaCentral } from '../componentes/tela-central'
 import { ModalTransferirGestor } from '../componentes/transferir-gestor'
 import { transferirTicket, useEstadoGestor } from '../dados/estado-gestor'
+import { useDR } from '../dr'
 import { rotasCentral } from '../rotas'
 
 // Ticket do Gestor (app real: coordenador/ticket/coordenador_ticket_screen.dart; homolog /coordenador/painel/ticket/:id), aberto pelo olho da tabela
@@ -25,6 +26,7 @@ import { rotasCentral } from '../rotas'
 
 export default function TicketGestor() {
   const navigate = useNavigate()
+  const dr = useDR()
   const [params] = useSearchParams()
   const { tickets, mensagens } = useEstadoGestor()
   const [transferir, setTransferir] = useState(false)
@@ -68,7 +70,7 @@ export default function TicketGestor() {
         <ListaMensagens key={ticket.id} mensagens={msgs} visao="gestor" className="mx-2 mb-2" />
       </section>
     </main>
-    <ModalTransferirGestor ticket={transferir ? ticket : null} onFechar={() => setTransferir(false)} onTransferir={(setor, operador) => {
+    <ModalTransferirGestor dr={dr} ticket={transferir ? ticket : null} onFechar={() => setTransferir(false)} onTransferir={(setor, operador) => {
       transferirTicket(ticket.id, setor, operador)
       setTransferir(false)
       avisarCentral({ tipo: 'positivo', titulo: 'Conversa transferida!', texto: 'O chamado foi transferido com sucesso.' })

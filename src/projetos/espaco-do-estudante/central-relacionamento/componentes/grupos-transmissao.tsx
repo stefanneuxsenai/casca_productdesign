@@ -57,7 +57,9 @@ export function GavetaGruposTransmissao({ aberto, onFechar }: { aberto: boolean;
 }
 
 /** Abas em chips e a lista de cartões; também usada na escolha do grupo da Nova transmissão (`selecionado`/`onSelecionar`). */
-export function Lista({ grupos, categoria, onCategoria, onVer, onEditar, onExcluir, selecionado, onSelecionar }: {
+export function Lista({ grupos, categoria, onCategoria, onVer, onEditar, onExcluir, selecionado, onSelecionar, rotuloPersonalizado }: {
+  /** Troca o rótulo da aba "Seus grupos" (Operador DR: "Grupos personalizados"). */
+  rotuloPersonalizado?: string
   grupos: GrupoTransmissao[]; categoria: CategoriaGrupo; onCategoria: (c: CategoriaGrupo) => void; onVer?: (g: GrupoTransmissao) => void
   onEditar?: (g: GrupoTransmissao) => void; onExcluir?: (g: GrupoTransmissao) => void; selecionado?: string; onSelecionar?: (g: GrupoTransmissao) => void
 }) {
@@ -65,7 +67,7 @@ export function Lista({ grupos, categoria, onCategoria, onVer, onEditar, onExclu
   const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   const daAba = grupos.filter((g) => g.categoria === categoria && (!busca.trim() || normalizar(g.nome).includes(normalizar(busca.trim()))))
   return <div className="flex flex-col gap-6">
-    <div className="flex flex-wrap gap-2">{categoriasGrupo.map((c) => <ChipPilulaFiltro key={c.id} rotulo={c.rotulo} selecionado={categoria === c.id} onClick={() => onCategoria(c.id)} />)}</div>
+    <div className="flex flex-wrap gap-2">{categoriasGrupo.map((c) => <ChipPilulaFiltro key={c.id} rotulo={c.id === 'personalizado' && rotuloPersonalizado ? rotuloPersonalizado : c.rotulo} selecionado={categoria === c.id} onClick={() => onCategoria(c.id)} />)}</div>
     <BarraBusca valor={busca} onChange={setBusca} placeholder="Buscar grupo" className="h-12" />
     {daAba.length === 0
       ? <div className="flex flex-col items-center gap-4 py-8 text-center"><Ilustracao nome="vazio-pessoa" tamanho={150} /><p className="text-base leading-6 text-[#444655]">{busca.trim() ? 'Nenhum grupo encontrado' : categoria === 'personalizado' ? 'Nenhum grupo personalizado foi cadastrado' : 'Nenhum grupo encontrado'}</p></div>

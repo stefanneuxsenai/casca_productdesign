@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import IconTransmissao from '~icons/material-symbols/info-outline-rounded'
 import { rotasCentral } from '../rotas'
+import { useDR } from '../dr'
 import { avisarCentral } from '../componentes/feedback-central'
 import IconNova from '~icons/material-symbols/add-rounded'
 import { AbasM3 } from '../../design-system/componentes/abas-m3'
@@ -17,6 +18,7 @@ import { GavetaIniciarConversa, type EnvioConversa } from '../componentes/inicia
 import { GavetaTransferir } from '../componentes/transferir-conversa'
 import { TelaCentral } from '../componentes/tela-central'
 import { conversasOperador, identificacaoDe, secaoDe, secoesConversa, situacaoDe, type ConversaOperador, type SecaoConversa, type SetorAtendimento } from '../dados/conversas'
+import { unidadeDe } from '../dados/unidades'
 import { assumiu, mensagensIniciais, novoId, operadorAtual, type MensagemAtendimento, type NovaMensagem } from '../dados/mensagens'
 
 // Atendimentos do Operador (app real: operador/operador_atendimento_screen.dart, widgets/barra_lateral_widget.dart e chat/operador_chat_screen.dart;
@@ -47,6 +49,7 @@ function CampoBusca({ valor, onChange }: { valor: string; onChange: (v: string) 
 
 export default function AtendimentosOperador() {
   const navigate = useNavigate()
+  const dr = useDR()
   const [conversas, setConversas] = useState<ConversaOperador[]>(conversasOperador)
   const [mensagens, setMensagens] = useState<Record<number, MensagemAtendimento[]>>(() => Object.fromEntries(conversasOperador.map((c) => [c.id, mensagensIniciais(c)])))
   const [secao, setSecao] = useState<SecaoConversa>('em-atendimento')
@@ -63,7 +66,8 @@ export default function AtendimentosOperador() {
     const l = conversas.filter((c) => secaoDe(c.status) === secao
       && (!buscando || normalizar(c.solicitante).includes(normalizar(busca.trim())))
       && (filtro.setor === 'todos' || c.setor === filtro.setor)
-      && (filtro.entidade === 'todas' || c.entidade === filtro.entidade))
+      && (filtro.entidade === 'todas' || c.entidade === filtro.entidade)
+      && (filtro.unidade === 'todas' || unidadeDe(c.id) === filtro.unidade))
     if (filtro.ordenar === 'padrao') return l
     return [...l].sort((a, b) => filtro.ordenar === 'recentes' ? chaveQuando(b.quando).localeCompare(chaveQuando(a.quando)) : chaveQuando(a.quando).localeCompare(chaveQuando(b.quando)))
   }, [conversas, secao, busca, buscando, filtro])
@@ -122,7 +126,7 @@ export default function AtendimentosOperador() {
         </div>
         {lista.length === 0
           ? <p className="px-4 py-6 text-center text-sm leading-5 text-[#444655]">{buscando || filtroAtivo(filtro) ? 'Nenhuma conversa encontrada' : 'Nenhuma conversa nesta seção'}</p>
-          : lista.map((c) => <ItemMensagemCentral key={c.id} desktop nome={c.solicitante} protocolo={identificacaoDe(c)} assunto={c.mensagem} situacao={situacaoDe(c)} hora={c.quando} naoLidas={c.naoLidas} selecionada={aberta === c.id}
+          : lista.map((c) => <ItemMensagemCentral key={c.id} desktop nome={c.solicitante} protocolo={dr ? `${identificacaoDe(c)} • ${unidadeDe(c.id)}` : identificacaoDe(c)} assunto={c.mensagem} situacao={situacaoDe(c)} hora={c.quando} naoLidas={c.naoLidas} selecionada={aberta === c.id}
             onClick={() => { abrir(c.id); if (c.naoLidas) atualizar(c.id, { naoLidas: undefined }) }} />)}
       </div>
       <div className="flex gap-3 border-t border-[#E1E7F8] px-4 pt-6 pb-5">
@@ -140,12 +144,12 @@ export default function AtendimentosOperador() {
         </section>
         : <AreaMensagensVazia ilustracao="vazio-conversa" />}
     </main>
-    <ModalFiltroConversas aberto={modal === 'filtro'} valor={filtro} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltro(f); setModal(null) }} />
+    <ModalFiltroConversas dr={dr} aberto={modal === 'filtro'} valor={filtro} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltro(f); setModal(null) }} />
     <ModalConfirmarDesktop estreito aberto={modal === 'finalizar'} titulo="Deseja solicitar a finalização do atendimento?" texto="Você tem certeza que quer finalizar o atendimento?" rotuloConfirmar="Finalizar" onFechar={() => setModal(null)} onConfirmar={finalizar} />
     <DialogoSucesso aberto={modal === 'assumido'} onFechar={() => setModal(null)} titulo="Atendimento assumido!" botaoOk />
     <DialogoSucesso aberto={modal === 'enviadas'} onFechar={() => setModal(null)} titulo="Mensagens enviadas!" botaoOk />
     <GavetaIniciarConversa aberto={gaveta === 'iniciar'} onFechar={() => setGaveta(null)} onEnviar={iniciarConversa} />
-    <GavetaTransferir conversa={gaveta === 'transferir' ? conversa : null} onFechar={() => setGaveta(null)} onTransferir={transferir} />
+    <GavetaTransferir dr={dr} conversa={gaveta === 'transferir' ? conversa : null} onFechar={() => setGaveta(null)} onTransferir={transferir} />
     <GavetaDetalhes conversa={gaveta === 'detalhes' ? conversa : null} onFechar={() => setGaveta(null)} />
     <GavetaHistorico aberto={gaveta === 'historico'} mensagens={conversa ? mensagens[conversa.id] ?? [] : []} onFechar={() => setGaveta(null)} />
   </TelaCentral>

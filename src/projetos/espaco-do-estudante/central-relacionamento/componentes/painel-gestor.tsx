@@ -96,13 +96,15 @@ function NumeroOperador({ icone: Icone, titulo, apoio, valor }: { icone: Icone; 
   </div>
 }
 
-export function CartaoOperador({ operador, onClick }: { operador: OperadorGestor; onClick: () => void }) {
+/** `unidade` (só nos perfis DR, Figma "Geral - Operadores" 103977:17121): linha 12/16 entre o nome e os setores. */
+export function CartaoOperador({ operador, onClick, unidade }: { operador: OperadorGestor; onClick: () => void; unidade?: string }) {
   const o = operador
   return <div role="group" aria-label={o.nome} className="flex items-stretch overflow-hidden rounded-xl bg-white">
     <button type="button" onClick={onClick} className="flex min-w-0 flex-1 items-center gap-4 px-5 py-4 text-left outline-none hover:bg-[#F8FAFC] focus-visible:bg-[#F8FAFC]">
       <AvatarEdu tamanho="md" tipo="usuario" className="size-10" />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate text-xl leading-7 text-[#15161F]">{o.nome}</span>
+        {unidade && <span className="truncate text-xs leading-4 text-[#444655]">{unidade}</span>}
         <span className="truncate text-sm leading-5 text-[#444655]">{o.setores.map((s) => s.setor).join(' • ') || 'Sem setor'}</span>
         {o.status === 'offline' && o.ultimaVez && <span className="text-xs leading-4 text-[#8B8B97]">Última vez online {o.ultimaVez}</span>}
       </span>

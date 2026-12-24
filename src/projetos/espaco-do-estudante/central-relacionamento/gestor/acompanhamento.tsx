@@ -17,6 +17,8 @@ import { TelaCentral } from '../componentes/tela-central'
 import { setoresAtendimento } from '../dados/destinatarios'
 import { useEstadoGestor } from '../dados/estado-gestor'
 import { rotuloStatusTicket, ticketAtivo } from '../dados/gestor'
+import { unidadeDe } from '../dados/unidades'
+import { useDR } from '../dr'
 import { rotasCentral } from '../rotas'
 
 // Acompanhamento do Gestor (app real: coordenador/coordenador_acompanhamento_geral_screen.dart e components/; homolog /coordenador/painel).
@@ -35,6 +37,7 @@ const chaveData = (d: string) => d.split('/').reverse().join('')
 
 export default function AcompanhamentoGestor() {
   const navigate = useNavigate()
+  const dr = useDR()
   const [params] = useSearchParams()
   const { tickets: todosTickets, operadores: todosOperadores, setores: setoresCentral } = useEstadoGestor()
   const habilitados = useMemo(() => setoresCentral.filter((s) => s.habilitado), [setoresCentral])
@@ -59,18 +62,21 @@ export default function AcompanhamentoGestor() {
     const l = ticketsGestor.filter((t) => (!termo || [String(t.id), t.requisitante, t.operador ?? '', t.assunto].some((c) => normalizar(c).includes(termo)))
       && (setorT === 'todos' || t.setor === setorT)
       && (filtroT.entidade === 'todas' || t.entidade === filtroT.entidade)
+      && (filtroT.unidade === 'todas' || unidadeDe(t.id) === filtroT.unidade)
       && (filtroT.exibir === 'todos' || t.status === filtroT.exibir))
     return [...l].sort((a, b) => (filtroT.ordenar === 'recentes' ? -1 : 1) * (chaveData(a.data).localeCompare(chaveData(b.data)) || a.id - b.id))
   }, [ticketsGestor, buscaTicket, filtroT, setorT])
   const operadores = useMemo(() => operadoresGestor.filter((o) => (!buscaOperador.trim() || normalizar(o.nome).includes(normalizar(buscaOperador.trim())))
     && (setorO === 'todos' || o.setores.some((s) => s.setor === setorO))
     && (filtroO.entidade === 'todas' || o.setores.some((s) => s.entidade === filtroO.entidade || s.entidade === 'Ambos'))
+    && (filtroO.unidade === 'todas' || unidadeDe(o.id) === filtroO.unidade)
     && (filtroO.exibir === 'todos' || o.status === filtroO.exibir)), [operadoresGestor, buscaOperador, filtroO, setorO])
   // Tags dos filtros salvos (Figma: Tag_Basic com X ao lado do título); o X volta só aquele filtro ao padrão
   const chipsTickets: { id: string; rotulo: string; limpar: Partial<FiltroTickets> }[] = [
     ...(filtroT.exibir !== 'todos' ? [{ id: 'exibir', rotulo: rotuloStatusTicket[filtroT.exibir], limpar: { exibir: filtroTicketsPadrao.exibir } }] : []),
     ...(filtroT.ordenar !== filtroTicketsPadrao.ordenar ? [{ id: 'ordenar', rotulo: 'Mais antigos', limpar: { ordenar: filtroTicketsPadrao.ordenar } }] : []),
     ...(filtroT.entidade !== filtroTicketsPadrao.entidade ? [{ id: 'entidade', rotulo: filtroT.entidade, limpar: { entidade: filtroTicketsPadrao.entidade } }] : []),
+    ...(filtroT.unidade !== filtroTicketsPadrao.unidade ? [{ id: 'unidade', rotulo: filtroT.unidade, limpar: { unidade: filtroTicketsPadrao.unidade } }] : []),
     ...(setorT !== filtroTicketsPadrao.setor ? [{ id: 'setor', rotulo: setorT, limpar: { setor: filtroTicketsPadrao.setor } }] : []),
   ]
   const paginas = Math.max(1, Math.ceil(tickets.length / porPagina))
@@ -116,13 +122,13 @@ export default function AcompanhamentoGestor() {
           </div>
           {operadores.length === 0
             ? <p className="py-10 text-center text-sm leading-5 text-[#444655]">Nenhum operador disponível</p>
-            : operadores.map((o) => <CartaoOperador key={o.id} operador={o} onClick={() => navigate(`${rotasCentral.gestorMensagensOperador}?id=${o.id}`)} />)}
+            : operadores.map((o) => <CartaoOperador key={o.id} operador={o} unidade={dr ? unidadeDe(o.id) : undefined} onClick={() => navigate(`${rotasCentral.gestorMensagensOperador}?id=${o.id}`)} />)}
         </section>}
     </div>
-    <ModalFiltroTickets aberto={modal === 'tickets'} setores={setoresVisiveis} valor={filtroT} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroT(f); setPagina(1); setModal(null) }} />
+    <ModalFiltroTickets dr={dr} aberto={modal === 'tickets'} setores={setoresVisiveis} valor={filtroT} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroT(f); setPagina(1); setModal(null) }} />
     <GavetaGerenciarSetores aberto={gaveta === 'setores'} onFechar={() => setGaveta(null)} />
-    <GavetaGerenciarOperadores aberto={gaveta === 'operadores'} onFechar={() => setGaveta(null)} />
+    <GavetaGerenciarOperadores dr={dr} aberto={gaveta === 'operadores'} onFechar={() => setGaveta(null)} />
     <GavetaGruposTransmissao aberto={gaveta === 'grupos'} onFechar={() => setGaveta(null)} />
-    <ModalFiltroOperadores aberto={modal === 'operadores'} setores={setoresVisiveis} valor={filtroO} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroO(f); setModal(null) }} />
+    <ModalFiltroOperadores dr={dr} aberto={modal === 'operadores'} setores={setoresVisiveis} valor={filtroO} onFechar={() => setModal(null)} onAplicar={(f) => { setFiltroO(f); setModal(null) }} />
   </TelaCentral>
 }

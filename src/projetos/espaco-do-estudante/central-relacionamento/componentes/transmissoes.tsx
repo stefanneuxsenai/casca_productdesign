@@ -18,6 +18,7 @@ import { CampoData } from '../../design-system/componentes/requerimentos-servico
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { dataBr, deletarTransmissao, rotuloStatusTransmissao, salvarTransmissao, useGruposTransmissao, useTransmissoes, type CategoriaGrupo, type StatusTransmissao, type Transmissao } from '../dados/transmissao'
 import { BotaoRodape, GavetaCentral } from './gavetas'
+import { useDR } from '../dr'
 import { Lista as ListaGrupos, VerGrupo } from './grupos-transmissao'
 import { formatosAnexoCentral } from './transferir-conversa'
 
@@ -97,6 +98,7 @@ function CartaoGrupoEscolhido({ nome, participantes, onVer }: { nome: string; pa
 
 function GavetaTransmissao({ aberto, transmissao, autor, onFechar }: { aberto: boolean; transmissao?: Transmissao; autor: string; onFechar: () => void }) {
   const grupos = useGruposTransmissao()
+  const dr = useDR()
   const editar = !!transmissao
   const [tela, setTela] = useState<'form' | 'escolher' | 'ver-grupo'>('form')
   const [grupoId, setGrupoId] = useState(transmissao?.grupoId)
@@ -118,7 +120,7 @@ function GavetaTransmissao({ aberto, transmissao, autor, onFechar }: { aberto: b
     rodape={<div className="flex"><BotaoRodape cheio desativado={!rascunhoGrupo} onClick={() => { setGrupoId(rascunhoGrupo); setTela('form') }}>Salvar</BotaoRodape></div>}>
     <div className="flex flex-col gap-4">
       <div className="rounded-xl bg-[#D6EDFF] px-4 py-3 text-sm leading-5 text-[#003C6B]"><p className="font-medium">Seleção limitada a um grupo</p><p>Você pode selecionar somente um grupo, mesmo navegando entre diferentes abas.</p></div>
-      <ListaGrupos grupos={grupos} categoria={categoria} onCategoria={setCategoria} selecionado={rascunhoGrupo} onSelecionar={(g) => setRascunhoGrupo(g.id)} />
+      <ListaGrupos rotuloPersonalizado={dr ? 'Grupos personalizados' : undefined} grupos={grupos} categoria={categoria} onCategoria={setCategoria} selecionado={rascunhoGrupo} onSelecionar={(g) => setRascunhoGrupo(g.id)} />
     </div>
   </GavetaCentral>
   if (tela === 'ver-grupo' && grupo) return <GavetaCentral aberto={aberto} onFechar={() => setTela('form')} titulo="Visualizar Grupo"><VerGrupo grupo={grupo} /></GavetaCentral>

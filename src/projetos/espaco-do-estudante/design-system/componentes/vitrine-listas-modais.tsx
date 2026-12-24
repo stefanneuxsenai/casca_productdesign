@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Bloco } from '@/pages/vitrine-ui'
 import { AvatarEdu } from './avatar'
+import { CamposEntidadeUnidade } from './campos-entidade-unidade'
 import { BotaoContorno } from './desempenho-conteudo'
 import { ItemLista } from './lista'
 import { CaixaSelecao } from './caixa-selecao'
@@ -15,6 +16,8 @@ export function VitrineListasExtras() {
   const [periodo, setPeriodo] = useState(true)
   const [marcado, setMarcado] = useState(false)
   const [nota, setNota] = useState<number | undefined>(4)
+  const [entidade, setEntidade] = useState<string>()
+  const [unidade, setUnidade] = useState<string>()
   return <div className="space-y-6">
     <Bloco titulo="ItemLista: Monogram, Image, Video e Badge" nota="`inicio` e `fim` aceitam qualquer nó; MiniaturaLista (56px, vídeo 100x56)">
       <div className="max-w-[420px] rounded-xl bg-white py-2">
@@ -46,6 +49,9 @@ export function VitrineListasExtras() {
         <ItemUsuarioLista nome="{nome}" apoio="{email}" fim="remover" />
         <div className="px-4 pt-2"><ItemIconeLista texto="{item}" /><TituloBlocoLista texto="{TEXT}" contagem={8} /><TituloBlocoLista texto="{TEXT}" contagem={8} destaque /></div>
       </div>
+    </Bloco>
+    <Bloco titulo="CamposEntidadeUnidade" nota="Central DR: Entidade (158) e Unidade lado a lado, gap 16; rótulo pequeno em cima depois de escolher">
+      <div className="max-w-[522px] rounded-xl bg-white p-4"><CamposEntidadeUnidade entidades={['SENAI', 'SESI']} unidades={['Florianópolis - Centro', 'Joinville', 'Blumenau']} entidade={entidade} onEntidade={setEntidade} unidade={unidade} onUnidade={setUnidade} /></div>
     </Bloco>
     <Bloco titulo="Linhas de mensagem" nota="ItemMensagemPerfil e ItemMensagemCentral: não lida, lida, opções e Arquivar">
       <div className="grid max-w-[380px] gap-6 rounded-xl bg-white p-2">

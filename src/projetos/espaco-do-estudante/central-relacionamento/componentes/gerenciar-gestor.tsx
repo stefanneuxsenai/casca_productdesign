@@ -15,6 +15,7 @@ import type { SetorAtendimento } from '../dados/conversas'
 import { setoresAtendimento } from '../dados/destinatarios'
 import { alternarOperador, salvarSetoresCentral, salvarSetoresOperador, useEstadoGestor, type SetorCentral } from '../dados/estado-gestor'
 import type { EntidadeOperacao, OperadorGestor } from '../dados/gestor'
+import { unidadeDe } from '../dados/unidades'
 import { BotaoRodape, GavetaCentral } from './gavetas'
 import { iconeSetor } from './painel-gestor'
 
@@ -50,13 +51,13 @@ function CartaoSetor({ setor, habilitado, controle, entidade, onEntidade }: { se
   </div>
 }
 
-export function GavetaGerenciarOperadores({ aberto, onFechar, operadorInicial }: { aberto: boolean; onFechar: () => void; operadorInicial?: string }) {
+export function GavetaGerenciarOperadores({ aberto, onFechar, operadorInicial, dr }: { aberto: boolean; onFechar: () => void; operadorInicial?: string; dr?: boolean }) {
   const [rodada, setRodada] = useState(0)
   const fechar = () => { onFechar(); setRodada((r) => r + 1) }
-  return <FluxoOperadores key={`${rodada}-${operadorInicial ?? ''}`} aberto={aberto} onFechar={fechar} operadorInicial={operadorInicial} />
+  return <FluxoOperadores key={`${rodada}-${operadorInicial ?? ''}`} aberto={aberto} onFechar={fechar} operadorInicial={operadorInicial} dr={dr} />
 }
 
-function FluxoOperadores({ aberto, onFechar, operadorInicial }: { aberto: boolean; onFechar: () => void; operadorInicial?: string }) {
+function FluxoOperadores({ aberto, onFechar, operadorInicial, dr }: { aberto: boolean; onFechar: () => void; operadorInicial?: string; dr?: boolean }) {
   const { operadores } = useEstadoGestor()
   const [editando, setEditando] = useState<string | null>(operadorInicial ?? null)
   const operador = operadores.find((o) => o.id === editando)
@@ -71,11 +72,11 @@ function FluxoOperadores({ aberto, onFechar, operadorInicial }: { aberto: boolea
   }
   const rodape = operador && rascunho ? <div className="flex gap-2"><BotaoRodape onClick={voltar}>Cancelar</BotaoRodape><BotaoRodape cheio onClick={salvar}>Salvar</BotaoRodape></div> : undefined
   return <GavetaCentral aberto={aberto} onFechar={onFechar} titulo="Gerenciar operadores" rodape={rodape}>
-    {operador && rascunho ? <SetoresDoOperador operador={operador} setores={rascunho} onChange={setRascunho} /> : <ListaOperadores operadores={operadores} onAbrir={abrir} />}
+    {operador && rascunho ? <SetoresDoOperador operador={operador} setores={rascunho} onChange={setRascunho} /> : <ListaOperadores operadores={operadores} onAbrir={abrir} dr={dr} />}
   </GavetaCentral>
 }
 
-function ListaOperadores({ operadores, onAbrir }: { operadores: OperadorGestor[]; onAbrir: (o: OperadorGestor) => void }) {
+function ListaOperadores({ operadores, onAbrir, dr }: { operadores: OperadorGestor[]; onAbrir: (o: OperadorGestor) => void; dr?: boolean }) {
   const [busca, setBusca] = useState('')
   const [filtro, setFiltro] = useState('todos')
   const lista = useMemo(() => operadores.filter((o) => (!busca.trim() || normalizar(o.nome).includes(normalizar(busca.trim())))
@@ -92,7 +93,7 @@ function ListaOperadores({ operadores, onAbrir }: { operadores: OperadorGestor[]
       {lista.map((o) => <div key={o.id} className="flex flex-col gap-3 rounded-xl border border-[#E1E7F8] p-4">
         <div className="flex items-center gap-3">
           <AvatarEdu tamanho="sm" tipo="usuario" />
-          <span className="min-w-0 flex-1 truncate text-lg leading-6 text-[#15161F]">{o.nome}</span>
+          <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-lg leading-6 text-[#15161F]">{o.nome}</span>{dr && <span className="truncate text-xs leading-4 text-[#444655]">{unidadeDe(o.id)}</span>}</span>
           <InterruptorEduca ligado={o.ativo} onChange={(v) => alternarOperador(o.id, v)} rotulo={`${o.nome}: ${o.ativo ? 'recebe atendimentos' : 'não recebe atendimentos'}`} />
         </div>
         {o.ativo && <div className="flex items-center gap-2">

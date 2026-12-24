@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { CampoTextoLongo } from '../../design-system/componentes/campos'
 import { ModalDesktop } from '../../design-system/componentes/modais-extras'
+import { CamposEntidadeUnidade } from '../../design-system/componentes/campos-entidade-unidade'
 import { CampoSuspenso, OpcaoSuspensa } from '../../design-system/componentes/requerimentos-novo'
+import { entidadesDR, unidades } from '../dados/unidades'
 import type { SetorAtendimento } from '../dados/conversas'
 import { setoresAtendimento } from '../dados/destinatarios'
 import { useEstadoGestor } from '../dados/estado-gestor'
@@ -15,14 +17,16 @@ import { BlocoSolicitante } from './ticket-gestor'
 
 const semOperador = 'Sem operador'
 
-export function ModalTransferirGestor({ ticket, onFechar, onTransferir }: { ticket: TicketGestor | null; onFechar: () => void; onTransferir: (setor: SetorAtendimento, operador?: string) => void }) {
+export function ModalTransferirGestor({ ticket, onFechar, onTransferir, dr }: { ticket: TicketGestor | null; onFechar: () => void; onTransferir: (setor: SetorAtendimento, operador?: string) => void; dr?: boolean }) {
   return <ModalDesktop aberto={!!ticket} onFechar={onFechar} titulo="Transferir conversa" tamanho="grande" className="flex max-h-[calc(100vh-160px)] flex-col gap-6 overflow-y-auto">
-    {ticket && <Formulario key={ticket.id} ticket={ticket} onTransferir={onTransferir} />}
+    {ticket && <Formulario key={ticket.id} ticket={ticket} onTransferir={onTransferir} dr={dr} />}
   </ModalDesktop>
 }
 
-function Formulario({ ticket, onTransferir }: { ticket: TicketGestor; onTransferir: (setor: SetorAtendimento, operador?: string) => void }) {
+function Formulario({ ticket, onTransferir, dr }: { ticket: TicketGestor; onTransferir: (setor: SetorAtendimento, operador?: string) => void; dr?: boolean }) {
   const { operadores: operadoresGestor } = useEstadoGestor()
+  const [entidade, setEntidade] = useState<string>()
+  const [unidade, setUnidade] = useState<string>()
   const [setor, setSetor] = useState<SetorAtendimento>()
   const [operador, setOperador] = useState<string>()
   const [mensagem, setMensagem] = useState('')
@@ -32,6 +36,7 @@ function Formulario({ ticket, onTransferir }: { ticket: TicketGestor; onTransfer
   return <>
     <BlocoSolicitante ticket={ticket} />
     <div className="flex flex-col gap-3">
+      {dr && <CamposEntidadeUnidade entidades={entidadesDR} unidades={unidades} entidade={entidade} onEntidade={setEntidade} unidade={unidade} onUnidade={setUnidade} />}
       <h3 className="text-base leading-6 !font-medium !text-[#15161F]">Setor para transferência</h3>
       <CampoSuspenso rotulo="Setor para transferência" valor={setor} placeholder="Selecione">
         {(fechar) => setoresAtendimento.map((s) => <OpcaoSuspensa key={s} rotulo={s} selecionada={s === setor} onClick={() => { setSetor(s); setOperador(undefined); fechar() }} />)}

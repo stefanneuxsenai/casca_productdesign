@@ -15,9 +15,12 @@ const azulPadrao = '#1932D4'
 export const perfisCentralRelacionamento: ProfileDef[] = [
   { name: perfisCentral.operador, grupo: perfisCentral.grupo, caixa: 'Operador', color: azulPadrao, user: { nome: 'Paulo Henrique Souza', email: 'paulo.souza@example.com', cargo: 'Operador(a)' } },
   { name: perfisCentral.gestor, grupo: perfisCentral.grupo, caixa: 'Gestor', color: azulPadrao, user: { nome: 'Fernanda Lima Ramos', email: 'fernanda.ramos@example.com', cargo: 'Gestor(a)' } },
+  // DR (Departamento Regional): mesmas telas com Entidade e Unidade a mais (Figma "Gestor DR" e "Operador DR")
+  { name: perfisCentral.operadorDR, grupo: perfisCentral.grupo, caixa: 'Operador DR', color: azulPadrao, user: { nome: 'Paulo Henrique Souza', email: 'paulo.souza@example.com', cargo: 'Operador(a) DR' } },
+  { name: perfisCentral.gestorDR, grupo: perfisCentral.grupo, caixa: 'Gestor DR', color: azulPadrao, user: { nome: 'Fernanda Lima Ramos', email: 'fernanda.ramos@example.com', cargo: 'Gestor(a) DR' } },
 ]
 
-export const jornadasCentralRelacionamento: Journey[] = [
+const jornadasBase: Journey[] = [
   {
     id: 'central-operador-atendimentos',
     title: 'Operador: atendimentos',
@@ -43,3 +46,9 @@ export const jornadasCentralRelacionamento: Journey[] = [
     ],
   },
 ]
+
+// Jornadas dos perfis DR: as mesmas dos originais, com o perfil trocado (as telas leem o perfil e mostram Entidade e Unidade).
+const doDR = (perfil: string) => perfil === perfisCentral.gestor ? perfisCentral.gestorDR : perfisCentral.operadorDR
+const jornadasDR: Journey[] = jornadasBase.map((j) => ({ ...j, id: `${j.id}-dr`, title: `${j.title} (DR)`, profile: doDR(j.profile), steps: j.steps.map((s) => ({ ...s, profile: doDR(s.profile ?? j.profile) })) }))
+
+export const jornadasCentralRelacionamento: Journey[] = [...jornadasBase, ...jornadasDR]
