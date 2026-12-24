@@ -56,6 +56,12 @@ import { comRedirecionamento } from './telas/faixa-contexto'
 import MedicamentosDependente from './telas/dependentes/medicamentos'
 import { registrarResolverTelas } from './telas/origem-ajuda'
 import AgendaDigital from './telas/agenda-digital/agenda-digital'
+import KitMaterial from './telas/kit-material/kit-material'
+import CompraKit from './telas/kit-material/compra'
+import PagamentoKit from './telas/kit-material/pagamento'
+import PixKit from './telas/kit-material/pix'
+import ConcluidaKit from './telas/kit-material/concluida'
+import DetalheKit from './telas/kit-material/detalhe'
 import MemoriasAgenda from './telas/agenda-digital/memorias'
 import Mensagens from './telas/mensagens/mensagens'
 import Login from './telas/acesso/login'
@@ -153,6 +159,12 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.manutencao, title: 'Sistema em manutenção', group: 'Telas', icon: Smartphone, component: TelaManutencao, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.pagamentoQrcode, title: 'Pagamento por QR Code', group: 'Telas', icon: Smartphone, component: QrCodePagamento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.mensagens, title: 'Mensagens', group: 'Telas', icon: Smartphone, component: Mensagens, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.kitMaterial, title: 'Comprar Material', group: 'Telas', icon: Smartphone, component: KitMaterial, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.kitMaterialCompra, title: 'Comprar Material: selecione o material', group: 'Telas', icon: Smartphone, component: CompraKit, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.kitMaterialPagamento, title: 'Comprar Material: forma de pagamento', group: 'Telas', icon: Smartphone, component: PagamentoKit, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.kitMaterialPix, title: 'Comprar Material: pagamento com Pix', group: 'Telas', icon: Smartphone, component: PixKit, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.kitMaterialConcluida, title: 'Comprar Material: pedido concluído', group: 'Telas', icon: Smartphone, component: ConcluidaKit, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.kitMaterialDetalhe, title: 'Comprar Material: visualizar compra', group: 'Telas', icon: Smartphone, component: DetalheKit, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.dependentes, title: 'Meus dependentes', group: 'Telas', icon: Smartphone, component: MeusDependentes, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.dependentesPerfil, title: 'Meus dependentes: perfil do dependente', group: 'Telas', icon: Smartphone, component: PerfilDependente, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.dependentesDados, title: 'Meus dependentes: dados pessoais', group: 'Telas', icon: Smartphone, component: DadosDependente, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },

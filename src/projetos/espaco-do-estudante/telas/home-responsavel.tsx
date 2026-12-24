@@ -29,6 +29,9 @@ import { instituicaoDoTema } from '../design-system/componentes/instituicao'
 import { profileOf } from '@/journey/profiles'
 import { useProfile } from '@/journey/profile'
 import { rotasEstudante, type DestinoEstudante } from './rotas-estudante'
+import { SecaoComprarMaterial } from '../design-system/componentes/kit-material'
+import { moeda } from './kit-material/dados'
+import { useItensKit } from './kit-material/compra-estado'
 import { definirMatriculaResponsavel, definirViaDependente } from './dependentes/dados'
 import { IconeBusca, Secao, aulas, posts } from './home-estudante-mobile'
 import avatarThays from '../design-system/ilustracoes/img/responsavel/avatar-thays.png'
@@ -81,6 +84,7 @@ function HomeResponsavelTela({ inicial }: { inicial: Variacao }) {
   const indice = post ? posts.indexOf(post) : -1
   const [menu, setMenu] = useState<false | 'menu' | 'busca'>(false)
   const navigate = useNavigate()
+  const itensKit = useItensKit()
   const ir = (destino: DestinoEstudante) => navigate(rotasEstudante[destino])
   const instituicao = instituicaoDoTema(profileOf(useProfile()).tema)
   const atalhos = aluno ? atalhosEstudante : atalhosResponsavel
@@ -135,6 +139,8 @@ function HomeResponsavelTela({ inicial }: { inicial: Variacao }) {
         </header>
         <div className="space-y-6 py-4">
           {aluno && <GrupoQuadroHorario diaSemana="Qua" dia="23" aulas={aulas} totalEventos={4} instituicao={instituicao} onAbrirQuadro={() => ir('quadro')} onAbrirIdentificacao={() => ir('identificacao')} />}
+          {/* Comprar Material (Figma Kit Material, MOBILE - Home Responsável - KIT 98941:201977): pendências de material dos dependentes */}
+          <SecaoComprarMaterial mobile itens={itensKit.pendencias.map((i) => ({ ...i, valor: moeda(i.valor), ate: i.situacao === 'aguardando-outro' ? undefined : i.ate }))} onAbrir={() => ir('kitMaterial')} />
           {/* Group-Home_Dependent_Kids_Action: cartão branco em pílula com 3 fotos de 40px e botão de seta */}
           <section className="space-y-2">
             <div className="px-4">

@@ -15,6 +15,9 @@ import fotoAvatar from '../design-system/ilustracoes/img/avatar-talya.png'
 import avatarResponsavel from '../design-system/ilustracoes/img/responsavel/avatar-thays.png'
 import { CartaoMeusDependentes } from '../design-system/componentes/dependentes'
 import { definirMatriculaResponsavel, definirViaDependente, dependentes as dependentesApp, useDependenteAtual } from './dependentes/dados'
+import { SecaoComprarMaterial } from '../design-system/componentes/kit-material'
+import { moeda } from './kit-material/dados'
+import { useItensKit } from './kit-material/compra-estado'
 import fotoNoticia from '../design-system/ilustracoes/img/blog-clube-leitura.png'
 import { matriculas as matriculasApp, notas, posts } from './home-estudante-mobile'
 import { ConteudoNotificacoes } from './notificacoes'
@@ -54,6 +57,7 @@ const chaveNoticias = storageKey('home-desktop:noticias-vistas')
 const noticiasJaVistas = () => { try { return sessionStorage.getItem(chaveNoticias) === '1' } catch { return true } }
 export function HomeEstudanteDesktop({ semPopup, responsavel }: { semPopup?: boolean; /** Home do perfil Responsável: cartão Meus dependentes e sem banners (homolog). */ responsavel?: boolean } = {}) {
   const navigate = useNavigate()
+  const itensKit = useItensKit()
   const navegar = useNavegarComTransicao()
   const status = useScreenStatus()
   const semMatricula = status === 'desktop-sem-matricula'
@@ -91,6 +95,7 @@ export function HomeEstudanteDesktop({ semPopup, responsavel }: { semPopup?: boo
     <main className="mx-auto grid w-full max-w-[1296px] gap-12 px-6 py-8 lg:grid-cols-[minmax(0,1fr)_475px]">
       <div className="flex min-w-0 flex-col gap-8">
         {/* Quadro de horários e Notas só aparecem com matrícula (app real) */}
+        {responsavel && <SecaoComprarMaterial itens={itensKit.pendencias.map((i) => ({ ...i, valor: moeda(i.valor) }))} onAbrir={() => navigate(rotasEstudante.kitMaterial)} />}
         {responsavel && <CartaoMeusDependentes dependentes={dependentesApp} onAbrir={(id) => { escolherDependente(id); navigate(rotasEstudante.dependentes) }} />}
         {!semMatricula && !semEstudo && <>
           <WidgetCalendarioEventos dia={new Date(2026, 5, 22)} eventos={eventos} estado={estadoEventos} onAbrir={() => navigate(rotasEstudante.quadro)} />

@@ -34,6 +34,7 @@ import { VitrineAcesso } from './espaco-do-estudante/design-system/componentes/v
 import { VitrineErros } from './espaco-do-estudante/design-system/componentes/vitrine-erros'
 import { VitrineRequerimentos } from './espaco-do-estudante/design-system/componentes/vitrine-requerimentos'
 import { VitrineRematricula } from './espaco-do-estudante/design-system/componentes/vitrine-rematricula'
+import { VitrineKitMaterial } from './espaco-do-estudante/design-system/componentes/vitrine-kit-material'
 import { VitrineDependentes } from './espaco-do-estudante/design-system/componentes/vitrine-dependentes'
 import { VitrineMemorias } from './espaco-do-estudante/design-system/componentes/vitrine-memorias'
 
@@ -60,6 +61,7 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'financeiro-educaui', titulo: 'Financeiro', nota: 'Figma ↳ Estudante › Financeiro - NOVO: Card_Payment_Finance, Resumo, Alert_Action, Checkboxes, Tooltip', Componente: VitrineFinanceiro },
     { id: 'requerimentos-educaui', titulo: 'Requerimentos', nota: 'Figma ↳ Estudante › Requerimento - NOVO e app na web: busca, cartão, cabeçalho mobile e desktop, seções do detalhe, campos dos serviços, folhas e diálogos', Componente: VitrineRequerimentos },
     { id: 'rematricula-educaui', titulo: 'Rematrícula', nota: 'Figma ↳ Estudante › Rematrícula e app na web: edital mobile e desktop, seções do resumo (em colunas no desktop), etapas e diálogos', Componente: VitrineRematricula },
+    { id: 'kit-material-educaui', titulo: 'Kit Material (Comprar Material)', nota: 'Figma ↳ Responsável › Kit Material: situações, cartão do material mobile e desktop, bloco da Home, passos da compra, forma de pagamento, Pix, pedido e cancelamento', Componente: VitrineKitMaterial },
     { id: 'dependentes-educaui', titulo: 'Meus dependentes', nota: 'Figma ↳ Responsável › Meus dependentes e app na web: hub, Mais opções em grade, registros, responsáveis autorizados e DialogoExcluir mobile e desktop', Componente: VitrineDependentes },
     { id: 'memorias-educaui', titulo: 'Memórias da Agenda digital', nota: 'App na web (memories_screen e pre_memories_screen): foto com a etiqueta Nova, mês com as fotos em grade (2 colunas no mobile, 3 no desktop), filtro de mês, botões do título e a abertura animada', Componente: VitrineMemorias },
     { id: 'perfil-educaui', titulo: 'Perfil', nota: 'Figma ↳ Estudante › Perfil: cabeçalho, Container_Curso_Matricula, Button_Link_Profile, Switch, Modal sheet termos de uso', Componente: VitrinePerfil },
