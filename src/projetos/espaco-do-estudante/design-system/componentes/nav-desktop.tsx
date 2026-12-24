@@ -22,7 +22,7 @@ export function NavTopoEE({ itens, ativo, onSelect, usuario, onSair, onLogo, cla
   itens: ItemTopo[]
   ativo: string
   onSelect: (id: string) => void
-  usuario?: { nome?: string; src?: string; perfil?: string; onPerfil?: () => void; onClick?: () => void }
+  usuario?: { nome?: string; src?: string; perfil?: string; onPerfil?: () => void; /** Substitui o texto "Perfil: …" por um seletor próprio (Administrador). */ seletorPerfil?: ReactNode; onClick?: () => void }
   onSair?: () => void
   onLogo?: () => void
   className?: string
@@ -44,7 +44,7 @@ export function NavTopoEE({ itens, ativo, onSelect, usuario, onSair, onLogo, cla
     </nav>
     <div className="flex shrink-0 items-center gap-3">
       {usuario?.nome && <div className="text-right"><p className="text-base leading-6 font-bold">{usuario.nome}</p>
-        {usuario.perfil && <button type="button" onClick={usuario.onPerfil} className="flex items-center text-xs leading-4 text-white/90">Perfil: {usuario.perfil}<IconSeta className="size-4" /></button>}</div>}
+        {usuario.seletorPerfil}{!usuario.seletorPerfil && usuario.perfil && <button type="button" onClick={usuario.onPerfil} className="flex items-center text-xs leading-4 text-white/90">Perfil: {usuario.perfil}<IconSeta className="size-4" /></button>}</div>}
       {usuario?.onClick ? <button type="button" onClick={usuario.onClick} aria-label="Abrir perfil" className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white"><AvatarEdu tamanho="md" tipo={usuario.src ? 'imagem' : 'usuario'} src={usuario.src} borda /></button>
         : <AvatarEdu tamanho="md" tipo={usuario?.src ? 'imagem' : 'usuario'} src={usuario?.src} borda />}
       {onSair && <button type="button" aria-label="Sair" onClick={onSair} className="grid size-10 place-items-center rounded-full bg-white text-[var(--edu-p-600)]"><IconSair className="size-5" /></button>}

@@ -43,6 +43,9 @@ import ofertasCupons from '../design-system/ilustracoes/img/descubra/ofertas-cup
 import { CartaoCursoRecomendado, type CursoRecomendado } from '../design-system/componentes/curso'
 import { areasRecomendadas } from './cursos-recomendados'
 import { useNavegarComTransicao } from './transicao'
+import { useAcessosAdministrador } from './administrador/acesso'
+import { useDadosAcessados } from './administrador/dados'
+import { SeletorTipoPerfil } from '../design-system/componentes/administrador'
 // Home do Estudante (Figma Espaço do Estudante - EducaUI, ↳ Estudante, seção Home, quadro "Home" nó 96862:8748), montada
 // com os componentes do EducaUI e as medidas do Figma. A cor principal acompanha o tema do curso (subperfil do Estudante
 // na casca). Dados fictícios; fotos exportadas do Figma. O botão de suporte fixo vem do quadro "Home - Main" (nó 96898:55965):
@@ -92,7 +95,14 @@ export function Secao({ titulo, apoio, children, className }: { titulo: string; 
 // Ícone de busca do Figma (flowbite:search-outline, traço 2px)
 export const IconeBusca = () => <svg viewBox="0 0 16 16" fill="none" aria-hidden className="size-4 shrink-0"><circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="2" /><path d="M14 14l-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
 export function HomeEstudante() {
-  const [matricula, setMatricula] = useState(matriculas[0].id)
+  // Administrador acessando outro usuário (Login disfarce): nome, foto, matrículas, horário e notas dele; e o seletor "Perfil: …" do Administrador
+  const acessado = useDadosAcessados()
+  const admin = useAcessosAdministrador()
+  const listaMatriculas = acessado?.matriculas ?? matriculas
+  const [matriculaEscolhida, setMatricula] = useState(matriculas[0].id)
+  const matricula = listaMatriculas.some((m) => m.id === matriculaEscolhida) ? matriculaEscolhida : listaMatriculas[0].id
+  const aulasDoDia = acessado?.aulas ?? aulas
+  const notasDoEstudante = acessado?.notas ?? notas
   const [post, setPost] = useState<(typeof posts)[number] | null>(null)
   const indice = post ? posts.indexOf(post) : -1
   // Estados de preview (seção "Sugestão de curso" do Figma): "sem-notas" = estudante novo (quadro Home 96862:8806), sem Notas
@@ -101,7 +111,7 @@ export function HomeEstudante() {
   const posTeste = status === 'pos-teste'
   const semNotas = status === 'sem-notas' || posTeste
   // Pessoa de cada quadro do Figma: Talya (Home), Jorge F. (estudante novo, nome 24/32) e Thiago Day (depois do teste)
-  const pessoa = posTeste ? { nome: 'Thiago Day', foto: fotoThiago, classe: 'text-[22px] leading-7' } : semNotas ? { nome: 'Jorge F.', foto: fotoJorge, classe: 'text-2xl leading-8' } : { nome: 'Talya Fernandes', foto: fotoAvatar, classe: 'text-[22px] leading-7' }
+  const pessoa = acessado ? { nome: acessado.nome, foto: acessado.foto, classe: 'text-[22px] leading-7' } : posTeste ? { nome: 'Thiago Day', foto: fotoThiago, classe: 'text-[22px] leading-7' } : semNotas ? { nome: 'Jorge F.', foto: fotoJorge, classe: 'text-2xl leading-8' } : { nome: 'Talya Fernandes', foto: fotoAvatar, classe: 'text-[22px] leading-7' }
   const navegar = useNavegarComTransicao()
   const [cursoAberto, setCursoAberto] = useState(false)
   const [curso, setCurso] = useState<CursoRecomendado | null>(null)
@@ -135,7 +145,7 @@ export function HomeEstudante() {
                   </DropdownMenuTrigger>
                   {/* Dropdown matricula (Figma): 280px, raio 8, sombra M3 nível 1, itens de lista com radio */}
                   <DropdownMenuContent align="start" className="w-[280px] rounded-lg bg-white p-0 py-2 shadow-(--edu-elevacao-1) ring-0">
-                    {matriculas.map((m) => {
+                    {listaMatriculas.map((m) => {
                       const sel = m.id === matricula
                       return <DropdownMenuItem key={m.id} onClick={() => setMatricula(m.id)} className="items-center gap-4 rounded-none px-4 py-2">
                         <span className="min-w-0 flex-1">
@@ -149,7 +159,10 @@ export function HomeEstudante() {
                 </DropdownMenu>
               </div>
             </div>
-            <button type="button" onClick={() => ir('ajuda')} className="flex shrink-0 items-center text-sm leading-5 tracking-[0.3px]">Ajuda<span className="grid size-[30px] place-items-center rounded-full"><IconChat className="size-[18px]" aria-hidden /></span></button>
+            <div className="flex shrink-0 flex-col items-end">
+              <button type="button" onClick={() => ir('ajuda')} className="flex shrink-0 items-center text-sm leading-5 tracking-[0.3px]">Ajuda<span className="grid size-[30px] place-items-center rounded-full"><IconChat className="size-[18px]" aria-hidden /></span></button>
+              {admin.visivel && <SeletorTipoPerfil atual={admin.atual} onEscolher={admin.escolher} dica />}
+            </div>
           </div>
           <button type="button" onClick={() => setMenu('busca')} className="flex h-9 w-full items-center gap-3 rounded-[28px] bg-black/20 px-3 py-2 text-left">
             <IconeBusca />
@@ -163,7 +176,7 @@ export function HomeEstudante() {
           </nav>
         </header>
         <div className="space-y-6 py-4">
-          <GrupoQuadroHorario diaSemana="Qua" dia="23" aulas={aulas} totalEventos={4} instituicao={instituicao} onAbrirQuadro={() => ir('quadro')} onAbrirIdentificacao={() => ir('identificacao')} />
+          <GrupoQuadroHorario diaSemana="Qua" dia="23" aulas={aulasDoDia} totalEventos={acessado ? aulasDoDia.length : 4} instituicao={instituicao} onAbrirQuadro={() => ir('quadro')} onAbrirIdentificacao={() => ir('identificacao')} />
           {/* Group_Home_Links_Interactive_Mobile: destaque de 177px (Surface Primary Tint) e dois cartões de 143x80 */}
           <Secao titulo="Acessar">
             <div className="grid grid-cols-[177fr_143fr] gap-2 px-4">
@@ -207,7 +220,7 @@ export function HomeEstudante() {
           {!semNotas && <Secao titulo="Notas">
             <div className="mx-4 rounded-xl bg-white px-4 py-3">
               <div className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
-                {notas.map((n) => <article key={n.disciplina} className="flex w-[192px] shrink-0 snap-start flex-col gap-2 rounded-xl border border-[#E1E7F8] bg-white p-2">
+                {notasDoEstudante.map((n) => <article key={n.disciplina} className="flex w-[192px] shrink-0 snap-start flex-col gap-2 rounded-xl border border-[#E1E7F8] bg-white p-2">
                   <p className="flex h-6 items-center gap-2 rounded-lg px-2 py-1" style={{ background: `color-mix(in srgb, ${n.cor} 8%, transparent)` }}>
                     <IconChart className="size-4 shrink-0" style={{ color: n.cor }} aria-hidden />
                     <span className="truncate text-xs leading-4 font-bold tracking-[0.5px] text-[#15161F]">{n.disciplina}</span>

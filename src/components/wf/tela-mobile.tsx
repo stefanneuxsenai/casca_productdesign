@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { modoMobile } from '@/hooks/use-mobile'
 import { PreviewDeviceFrame } from './preview-device-frame'
+import { BarraAcessoComo } from './barra-acesso-como'
 import { useArrastarHorizontal } from '@/hooks/use-arrastar-horizontal'
 
 export type AbaMobile = { id: string; rotulo: string; icone: LucideIcon }
@@ -64,6 +65,7 @@ export function TelaMobile({
   const tela = (
     <div className={cn('relative flex flex-col bg-background pt-[var(--safe-top,0px)] text-foreground', modoMobile ? 'h-dvh' : alturaClassName)} data-component="tela-mobile" onPointerDown={arrastar}>
       {/* Área rolável, abaixo da barra de status (a única parte fixa); o cabeçalho do app rola junto com o conteúdo */}
+      <BarraAcessoComo />
       <div className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain', conteudoClassName)}>
         {barraSuperior && (
           <header data-mobile-app-header className={cn('relative flex h-14 shrink-0 items-center gap-1 pr-1', !esquerda && 'pl-4', esquerda && onVoltar && 'pl-1', classeTopo)}>

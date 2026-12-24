@@ -7,7 +7,9 @@ import { profileOf } from './profiles'
 let current = new URLSearchParams(location.search).get('perfil') ?? ''
 let inShell = false
 const subs = new Set<() => void>()
-export type ImpersonatedUser = { nome: string; email: string; perfil: string; returnProfile: string; ocultarAcoesAdmin: boolean }
+// `login` + `saida` (opcionais): com `login` as telas mostram a faixa "Login disfarce: {login}" com "Sair"; ao sair volta ao perfil de origem
+// e navega para a rota `saida`. Sem `login` o acesso é só uma troca de visão (sem faixa).
+export type ImpersonatedUser = { nome: string; email: string; perfil: string; returnProfile: string; ocultarAcoesAdmin: boolean; login?: string; saida?: string }
 let impersonated: ImpersonatedUser | null = null
 // Tema do Design System conforme o perfil/curso (ProfileDef.tema): data-tema no <html> do protótipo.
 const aplicarTema = () => {
@@ -22,6 +24,8 @@ addEventListener('message', (e: MessageEvent) => {
   if (e.origin === location.origin && e.data?.src === 'protoshell-shell' && e.data.profile) {
     const firstMessage = !inShell
     inShell = true
+    // Trocar o perfil na casca durante um acesso disfarçado encerra o disfarce (o perfil de origem continua igual a cada mensagem da casca)
+    if (impersonated && e.data.profile !== impersonated.returnProfile) impersonated = null
     const changed = e.data.profile !== current && !impersonated
     if (changed) current = e.data.profile
     if (firstMessage || changed) notify()
@@ -49,8 +53,8 @@ export function useImpersonatedUser() {
   )
 }
 
-export function accessAsUser(user: { nome: string; email: string; perfil: string }, ocultarAcoesAdmin: boolean) {
-  impersonated = { ...user, returnProfile: current, ocultarAcoesAdmin }
+export function accessAsUser(user: { nome: string; email: string; perfil: string; login?: string; saida?: string }, ocultarAcoesAdmin: boolean) {
+  impersonated = { ...user, returnProfile: impersonated?.returnProfile ?? current, ocultarAcoesAdmin }
   current = user.perfil
   notify()
 }

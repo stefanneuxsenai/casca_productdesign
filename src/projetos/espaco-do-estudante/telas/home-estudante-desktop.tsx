@@ -22,6 +22,7 @@ import fotoNoticia from '../design-system/ilustracoes/img/blog-clube-leitura.png
 import { matriculas as matriculasApp, notas, posts } from './home-estudante-mobile'
 import { ConteudoNotificacoes } from './notificacoes'
 import { rotasEstudante } from './rotas-estudante'
+import { useDadosAcessados } from './administrador/dados'
 import { TelaCheiaDesktop } from './tela-cheia-desktop'
 import { BotaoSuporte } from '../design-system/componentes/flutuantes'
 import { totalNaoLidas, useConversas } from './central-ajuda/conversas'
@@ -63,7 +64,11 @@ export function HomeEstudanteDesktop({ semPopup, responsavel }: { semPopup?: boo
   const semMatricula = status === 'desktop-sem-matricula'
   const semAvisos = status === 'desktop-sem-avisos'
   const cargaGeral: EstadoCarga = status === 'desktop-erro' ? 'erro' : status === 'desktop-carregando' ? 'carregando' : 'ok'
-  const [matricula, setMatricula] = useState(matriculas[0].id)
+  // Administrador acessando outro usuário (Login disfarce): nome, foto, matrículas e notas dele
+  const acessado = useDadosAcessados()
+  const listaMatriculas: MatriculaHome[] = acessado ? acessado.matriculas.map((m) => ({ ...m, basica: /ensino m[eé]dio/i.test(m.curso) })) : matriculas
+  const [matriculaEscolhida, setMatricula] = useState(matriculas[0].id)
+  const matricula = listaMatriculas.some((m) => m.id === matriculaEscolhida) ? matriculaEscolhida : listaMatriculas[0].id
   const [painel, setPainel] = useState(false)
   const semEstudo = !!responsavel && matricula === 'Responsável'
   const [, escolherDependente] = useDependenteAtual()
@@ -89,8 +94,8 @@ export function HomeEstudanteDesktop({ semPopup, responsavel }: { semPopup?: boo
   const estadoNotas: EstadoCarga = status === 'sem-notas' ? 'vazio' : cargaGeral
   return <TelaCheiaDesktop>
     <BarraTopoDesktop ativo="inicio" onNotificacoes={() => setPainel(true)} />
-    <CabecalhoHomeEE nome={responsavel ? 'Thays Medeiros' : 'Seu nome aqui'} foto={responsavel ? avatarResponsavel : fotoAvatar} onPerfil={() => navigate(rotasEstudante.perfil)} carregandoMatriculas={cargaGeral === 'carregando'}
-      matriculas={semMatricula ? [] : responsavel ? matriculasResponsavel : matriculas} matricula={semMatricula ? undefined : matricula} onMatricula={setMatricula}
+    <CabecalhoHomeEE nome={responsavel ? 'Thays Medeiros' : acessado?.nome ?? 'Seu nome aqui'} foto={responsavel ? avatarResponsavel : acessado?.foto ?? fotoAvatar} onPerfil={() => navigate(rotasEstudante.perfil)} carregandoMatriculas={cargaGeral === 'carregando'}
+      matriculas={semMatricula ? [] : responsavel ? matriculasResponsavel : listaMatriculas} matricula={semMatricula ? undefined : matricula} onMatricula={setMatricula}
       atalhos={semEstudo ? [] : atalhos} avisos={listaAvisos} onVerTudo={() => setPainel(true)} onAviso={abrirAviso} />
     <main className="mx-auto grid w-full max-w-[1296px] gap-12 px-6 py-8 lg:grid-cols-[minmax(0,1fr)_475px]">
       <div className="flex min-w-0 flex-col gap-8">
@@ -99,7 +104,7 @@ export function HomeEstudanteDesktop({ semPopup, responsavel }: { semPopup?: boo
         {responsavel && <CartaoMeusDependentes dependentes={dependentesApp} onAbrir={(id) => { escolherDependente(id); navigate(rotasEstudante.dependentes) }} />}
         {!semMatricula && !semEstudo && <>
           <WidgetCalendarioEventos dia={new Date(2026, 5, 22)} eventos={eventos} estado={estadoEventos} onAbrir={() => navigate(rotasEstudante.quadro)} />
-          <CartaoNotasDesktop disciplinas={notas} estado={estadoNotas} />
+          <CartaoNotasDesktop disciplinas={acessado?.notas ?? notas} estado={estadoNotas} />
         </>}
         {!responsavel && <BannerOfertasCursos onClick={() => navegar(rotasEstudante.descubra, 'entrar')} />}
         {!responsavel && <AreaBanners total={4} />}

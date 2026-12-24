@@ -82,7 +82,7 @@ import { telasCentralRelacionamento } from './central-relacionamento/telas'
 export const telasEspacoDoEstudante: Screen[] = [
   // '/' substitui o "Bem-vindo ao ProtoShell" da casca enquanto este projeto está ativo
   { path: '/', title: 'Início', group: 'Sistema', icon: Home, component: Inicio },
-  { path: '/home-estudante-mobile', title: 'Home do Estudante', group: 'Telas', icon: Smartphone, component: HomeEstudanteMobile, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
+  { path: '/home-estudante-mobile', title: 'Home do Estudante', group: 'Telas', icon: Smartphone, component: HomeEstudanteMobile, profiles: ['Estudante', 'Responsável', 'Administrador'], telaCheiaMobile: true },
   { path: '/notificacoes', title: 'Notificações', group: 'Telas', icon: Bell, component: Notificacoes, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
   { path: rotasEstudante.configNotificacoes, title: 'Notificações: configurações', group: 'Telas', icon: Bell, component: ConfigNotificacoes, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.configNotificacoesEmail, title: 'Notificações via e-mail', group: 'Telas', icon: Bell, component: ConfigNotificacoesEmail, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },

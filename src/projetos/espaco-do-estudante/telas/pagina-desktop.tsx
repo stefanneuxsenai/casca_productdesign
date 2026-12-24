@@ -1,6 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { definirOrigemAjuda } from './origem-ajuda'
+import { useAcessosAdministrador } from './administrador/acesso'
+import { useDadosAcessados } from './administrador/dados'
+import { SeletorTipoPerfil } from '../design-system/componentes/administrador'
 import { useProfile } from '@/journey/profile'
 import { cn } from '@/lib/utils'
 import { CabecalhoDesktop } from '../design-system/componentes/cabecalhos'
@@ -36,6 +39,8 @@ const gavetas: string[] = ['notificacoes', 'ajuda', 'identificacao'] satisfies G
 export function BarraTopoDesktop({ ativo, onNotificacoes, responsavel: forcarResponsavel }: { ativo: string; onNotificacoes?: () => void; responsavel?: boolean }) {
   const navigate = useNavigate()
   const perfil = useProfile()
+  const admin = useAcessosAdministrador()
+  const dadosAcessados = useDadosAcessados()
   const responsavel = forcarResponsavel || perfil === 'Responsável'
   const [menu, setMenu] = useState(false)
   const [gaveta, setGaveta] = useState<Gaveta | null>(null)
@@ -59,7 +64,9 @@ export function BarraTopoDesktop({ ativo, onNotificacoes, responsavel: forcarRes
   const fechar = () => setGaveta(null)
   return <>
     <NavTopoEE itens={responsavel ? itensTopoResponsavel : itensTopoEstudante} ativo={gaveta ?? ativo} onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)}
-      usuario={{ src: responsavel ? avatarResponsavel : avatarEstudante, onClick: () => navigate(rotasEstudante.perfil) }} />
+      usuario={{ src: responsavel ? avatarResponsavel : dadosAcessados?.foto ?? avatarEstudante, onClick: () => navigate(rotasEstudante.perfil),
+        // Administrador (visão de Estudante ou Login disfarce): mostra o nome e o seletor "Perfil: Estudante ▾" no topo
+        ...(admin.visivel ? { nome: dadosAcessados?.nome, seletorPerfil: <SeletorTipoPerfil atual={admin.atual} onEscolher={admin.escolher} dica /> } : {}) }} />
     <MenuMaisOpcoes key={menu ? 'aberto' : 'fechado'} desktop aberto={menu} onFechar={() => setMenu(false)} responsavel={responsavel} onDestino={abrirGaveta} />
     <PainelNotificacoesDesktop aberto={gaveta === 'notificacoes'} onFechar={fechar}>
       <ConteudoNotificacoes semCabecalho onConfigurar={() => navigate(rotasEstudante.configNotificacoes)}
