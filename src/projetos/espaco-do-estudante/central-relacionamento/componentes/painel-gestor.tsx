@@ -3,6 +3,9 @@ import IconFila from '~icons/material-symbols/chat-bubble-rounded'
 import IconPedagogico from '~icons/material-symbols/school-rounded'
 import IconSecretaria from '~icons/material-symbols/description-rounded'
 import IconVer from '~icons/material-symbols/visibility-outline-rounded'
+import IconOrdem from '~icons/material-symbols/expand-all-rounded'
+import IconOrdemAsc from '~icons/material-symbols/keyboard-arrow-up-rounded'
+import IconOrdemDesc from '~icons/material-symbols/keyboard-arrow-down-rounded'
 import IconAtendimento from '~icons/material-symbols/chat-outline-rounded'
 import IconResolvidos from '~icons/material-symbols/check-circle-outline-rounded'
 import { cn } from '@/lib/utils'
@@ -58,12 +61,28 @@ function ColunaStatus({ cor, rotulo, valor, className }: { cor: string; rotulo: 
   aberto: 'aviso', em_atendimento: 'info', aguardando_retorno: 'info', encerramento_solicitado: 'neutro', resolvido: 'positivo', fechado: 'neutro',
 }
 
-export function TabelaTickets({ tickets, onVisualizar }: { tickets: TicketGestor[]; onVisualizar: (id: number) => void }) {
+/** Colunas que ordenam (Figma "Table Tickets" 100795:177036: Setor, Status, Data e Operador têm o ícone expand_all ao lado do título). */
+export type ColunaOrdenavel = 'setor' | 'status' | 'data' | 'operador'
+export type OrdemTabela = { coluna: ColunaOrdenavel; direcao: 'asc' | 'desc' }
+const colunasOrdenaveis: Record<string, ColunaOrdenavel> = { Setor: 'setor', Status: 'status', Data: 'data', Operador: 'operador' }
+/** Ciclo do clique no título: crescente, decrescente e sem ordem (volta à ordem do filtro). */
+export const proximaOrdem = (atual: OrdemTabela | null, coluna: ColunaOrdenavel): OrdemTabela | null =>
+  atual?.coluna !== coluna ? { coluna, direcao: 'asc' } : atual.direcao === 'asc' ? { coluna, direcao: 'desc' } : null
+
+export function TabelaTickets({ tickets, onVisualizar, ordem, onOrdenar }: { tickets: TicketGestor[]; onVisualizar: (id: number) => void; ordem?: OrdemTabela | null; onOrdenar?: (coluna: ColunaOrdenavel) => void }) {
   const th = 'px-4 py-4 text-left text-base leading-6 font-medium text-[#15161F]'
   return <div className="overflow-hidden rounded-t-xl">
     <table className="w-full table-fixed border-collapse">
       <colgroup><col className="w-[6%]" /><col className="w-[7%]" /><col className="w-[12%]" /><col className="w-[17%]" /><col className="w-[17%]" /><col className="w-[10%]" /><col className="w-[17%]" /><col className="w-[14%]" /></colgroup>
-      <thead className="bg-[#E1E7F8]"><tr>{['Ação', 'ID', 'Setor', 'Assunto', 'Status', 'Data', 'Operador', 'Requisitante'].map((c) => <th key={c} scope="col" className={th}>{c}</th>)}</tr></thead>
+      <thead className="bg-[#E1E7F8]"><tr>{['Ação', 'ID', 'Setor', 'Assunto', 'Status', 'Data', 'Operador', 'Requisitante'].map((c) => {
+        const coluna = onOrdenar ? colunasOrdenaveis[c] : undefined
+        if (!coluna) return <th key={c} scope="col" className={th}>{c}</th>
+        const atual = ordem?.coluna === coluna ? ordem.direcao : null
+        const Seta = atual === 'asc' ? IconOrdemAsc : atual === 'desc' ? IconOrdemDesc : IconOrdem
+        return <th key={c} scope="col" className={th} aria-sort={atual === 'asc' ? 'ascending' : atual === 'desc' ? 'descending' : 'none'}>
+          <button type="button" onClick={() => onOrdenar?.(coluna)} aria-label={`Ordenar por ${c}`} className="-my-1 -ml-1 flex items-center gap-2 rounded-md py-1 pl-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]">{c}<Seta className={cn('size-6 shrink-0', atual ? 'text-[var(--edu-p-600)]' : 'text-[#444655]')} aria-hidden /></button>
+        </th>
+      })}</tr></thead>
       <tbody>
         {tickets.length === 0 && <tr><td colSpan={8} className="bg-[#F8FAFC] px-4 py-10 text-center text-sm leading-5 text-[#444655]">Nenhum atendimento disponível</td></tr>}
         {tickets.map((t) => {

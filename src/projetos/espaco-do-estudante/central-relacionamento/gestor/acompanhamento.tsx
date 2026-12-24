@@ -12,11 +12,11 @@ import { TituloListaConversas } from '../../design-system/componentes/mensagens-
 import { algumFiltro, filtroOperadoresPadrao, filtroTicketsPadrao, ModalFiltroOperadores, ModalFiltroTickets, type FiltroOperadores, type FiltroTickets } from '../componentes/filtro-gestor'
 import { GavetaGerenciarOperadores, GavetaGerenciarSetores } from '../componentes/gerenciar-gestor'
 import { GavetaGruposTransmissao } from '../componentes/grupos-transmissao'
-import { CabecalhoPainel, CartaoIndicador, CartaoOperador, iconeSetor, IconeFila, TabelaTickets } from '../componentes/painel-gestor'
+import { CabecalhoPainel, CartaoIndicador, CartaoOperador, iconeSetor, IconeFila, proximaOrdem, TabelaTickets, type OrdemTabela } from '../componentes/painel-gestor'
 import { TelaCentral } from '../componentes/tela-central'
 import { setoresAtendimento } from '../dados/destinatarios'
 import { useEstadoGestor } from '../dados/estado-gestor'
-import { rotuloStatusTicket, ticketAtivo } from '../dados/gestor'
+import { rotuloStatusTicket, ticketAtivo, type TicketGestor } from '../dados/gestor'
 import { unidadeDe } from '../dados/unidades'
 import { useDR } from '../dr'
 import { rotasCentral } from '../rotas'
@@ -53,6 +53,7 @@ export default function AcompanhamentoGestor() {
   const [filtroO, setFiltroO] = useState<FiltroOperadores>(filtroOperadoresPadrao)
   const [modal, setModal] = useState<'tickets' | 'operadores' | null>(null)
   const [pagina, setPagina] = useState(1)
+  const [ordem, setOrdem] = useState<OrdemTabela | null>(null)
 
   // Um setor escolhido no Filtrar que foi desabilitado depois deixa de filtrar
   const setorT = setoresVisiveis.includes(filtroT.setor as never) ? filtroT.setor : 'todos'
@@ -64,8 +65,14 @@ export default function AcompanhamentoGestor() {
       && (filtroT.entidade === 'todas' || t.entidade === filtroT.entidade)
       && (filtroT.unidade === 'todas' || unidadeDe(t.id) === filtroT.unidade)
       && (filtroT.exibir === 'todos' || t.status === filtroT.exibir))
+    // Título da coluna (Setor, Status, Data, Operador) manda na ordem; sem ele vale o "Ordenar" do filtro
+    if (ordem) {
+      const valor = (t: TicketGestor) => ordem.coluna === 'data' ? chaveData(t.data) : ordem.coluna === 'status' ? rotuloStatusTicket[t.status] : ordem.coluna === 'setor' ? t.setor : t.operador ?? ''
+      const sinal = ordem.direcao === 'asc' ? 1 : -1
+      return [...l].sort((a, b) => sinal * valor(a).localeCompare(valor(b), 'pt-BR') || a.id - b.id)
+    }
     return [...l].sort((a, b) => (filtroT.ordenar === 'recentes' ? -1 : 1) * (chaveData(a.data).localeCompare(chaveData(b.data)) || a.id - b.id))
-  }, [ticketsGestor, buscaTicket, filtroT, setorT])
+  }, [ticketsGestor, buscaTicket, filtroT, setorT, ordem])
   const operadores = useMemo(() => operadoresGestor.filter((o) => (!buscaOperador.trim() || normalizar(o.nome).includes(normalizar(buscaOperador.trim())))
     && (setorO === 'todos' || o.setores.some((s) => s.setor === setorO))
     && (filtroO.entidade === 'todas' || o.setores.some((s) => s.entidade === filtroO.entidade || s.entidade === 'Ambos'))
@@ -108,7 +115,7 @@ export default function AcompanhamentoGestor() {
             {chipsTickets.map((c) => <Etiqueta key={c.id} esquema="marca" tamanho="md" className="!font-normal" onRemover={() => { setFiltroT({ ...filtroT, ...c.limpar }); setPagina(1) }}>{c.rotulo}</Etiqueta>)}
           </div>
         </div>
-        <TabelaTickets tickets={tickets.slice((paginaAtual - 1) * porPagina, paginaAtual * porPagina)} onVisualizar={(id) => navigate(`${rotasCentral.gestorTicket}?id=${id}`)} />
+        <TabelaTickets ordem={ordem} onOrdenar={(c) => { setOrdem(proximaOrdem(ordem, c)); setPagina(1) }} tickets={tickets.slice((paginaAtual - 1) * porPagina, paginaAtual * porPagina)} onVisualizar={(id) => navigate(`${rotasCentral.gestorTicket}?id=${id}`)} />
         {paginas > 1 && <Paginacao total={paginas} atual={paginaAtual} onChange={setPagina} />}
       </section>
         : <section aria-label="Operadores" className="flex flex-col gap-4">
