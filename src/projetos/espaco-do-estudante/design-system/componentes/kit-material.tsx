@@ -17,6 +17,9 @@ import { IconeMetodo } from './rematricula'
 import { Marca } from '../marca/marca'
 import { Etiqueta, type EsquemaEtiqueta } from './desempenho-conteudo'
 import materialGenerico from '../ilustracoes/img/kit-material/material-generico.png'
+import bannerFundoDesktop from '../ilustracoes/img/kit-material/banner-fundo-desktop.svg'
+import bannerFundoMobile from '../ilustracoes/img/kit-material/banner-fundo-mobile.svg'
+import bannerLivro from '../ilustracoes/img/kit-material/banner-livro.svg'
 import fotoDependente1 from '../ilustracoes/img/responsavel/dependente-1.png'
 import fotoDependente2 from '../ilustracoes/img/responsavel/dependente-2.png'
 import fotoDependente3 from '../ilustracoes/img/responsavel/dependente-3.png'
@@ -147,20 +150,20 @@ export function FormasPagamentoKit({ cartoes, aberta, onAbrir, forma, cartaoId, 
     })}
   </ul>
 }
-/** Bloco "Comprar Material" da Home do Responsável (desktop 98911:128023, mobile 98941:201977): título com a etiqueta Novo, subtítulo e os
- *  cartões das pendências sem a caixa de descrição. Desktop dentro de um cartão branco (raio 12); mobile direto sobre o fundo cinza. */
-export function SecaoComprarMaterial({ itens, mobile, onAbrir }: { itens: { id: string; dependente: string; titulo: string; valor: string; ate?: string; situacao: SituacaoKit; responsavel?: string }[]; mobile?: boolean; onAbrir?: (id: string) => void }) {
-  const cabecalho = <div className={cn('flex items-start justify-between gap-2', mobile && 'px-4')}>
-    <div><h2 className="text-base leading-6 font-bold tracking-[0.2px] !text-[#15161F]">Comprar Material</h2>
-      <p className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">Material didático dos seus dependentes</p></div>
-    <Etiqueta esquema="marca" variante="primario" className="shrink-0 px-3">Novo</Etiqueta>
-  </div>
-  const lista = <ul className={cn('flex flex-col gap-2', mobile && 'px-4')}>{itens.map((i) => <li key={i.id}>
-    <CardMetadataKit mobile={mobile} dependente={i.dependente} titulo={i.titulo} valor={i.valor} ate={i.ate} situacao={i.situacao} responsavel={i.responsavel} onClick={() => onAbrir?.(i.id)} />
-  </li>)}</ul>
-  return <section aria-label="Comprar Material" className={cn('flex flex-col gap-3', !mobile && 'rounded-xl bg-white p-4')}>{cabecalho}{lista}</section>
-}
-type CardKitProps = { dependente: string; titulo: string; valor?: string; ate?: string; situacao: SituacaoKit; responsavel?: string; descricao?: string; compradoPorOutro?: boolean; mobile?: boolean; onClick?: () => void }
+/** Banner "Comprar Material" da Home do Responsável (Figma desktop 99048:120932, 604×90, e mobile 98968:70652, 328×90): fundo em degradê azul/verde-água, padrão de quadrados e livro à direita,
+ *  título com subtítulo e a etiqueta Novo. Todo o banner abre a lista de Comprar Material. */
+export function SecaoComprarMaterial({ mobile, onAbrir }: { mobile?: boolean; onAbrir?: () => void }) {
+  return <button type="button" aria-label="Comprar Material, novo" onClick={onAbrir}
+    style={{ background: mobile ? 'linear-gradient(270deg, #7CF2D8 11%, #107CD1 61%, #003C6B 100%)' : 'linear-gradient(270deg, #7CF2D8 12%, #107CD1 66%, #003C6B 100%)' }}
+    className={cn('relative block h-[90px] overflow-hidden rounded-xl text-left text-white outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-300)] active:opacity-95', mobile ? 'mx-4 w-[calc(100%-32px)]' : 'w-full')}>     <img src={mobile ? bannerFundoMobile : bannerFundoDesktop} alt="" aria-hidden className={cn('absolute top-0 right-0 h-[90px]', mobile ? 'w-[150px]' : 'w-[172px]')} />
+    <img src={bannerLivro} alt="" aria-hidden className={cn('absolute top-[-18px] size-[133px] opacity-90', mobile ? 'right-[6px]' : 'right-[10.5px]')} />
+    <span className={cn('absolute flex flex-col gap-0.5', mobile ? 'top-[18px] left-[15px] w-[153px]' : 'top-6 left-[15.5px] w-[279px]')}>
+      <span className={cn('font-bold !text-white', mobile ? 'text-sm leading-5 tracking-[0.25px]' : 'text-base leading-6 tracking-[0.15px]')}>Comprar Material</span>
+      <span className="text-xs leading-4 tracking-[0.4px] !text-white">Material didático dos seus dependentes</span>
+    </span>
+    <span className={cn('absolute top-[11px] flex w-[46px] justify-center rounded-full bg-[var(--edu-p-600)] px-1.5 py-0.5 text-xs leading-4 tracking-[0.4px] text-white', mobile ? 'right-2' : 'right-[12.5px]')}>Novo</span>
+  </button>
+}type CardKitProps = { dependente: string; titulo: string; valor?: string; ate?: string; situacao: SituacaoKit; responsavel?: string; descricao?: string; compradoPorOutro?: boolean; mobile?: boolean; onClick?: () => void }
 const fotosDependenteKit: Record<string, string> = { Luisa: fotoDependente1, Marco: fotoDependente2, Matheus: fotoDependente3 }
 export function CardMetadataKit({ dependente, titulo, valor, ate, situacao, responsavel, descricao, compradoPorOutro, mobile, onClick }: CardKitProps) {
   const preco: ReactNode = <>{valor && <b className="font-bold">{valor}</b>}{ate && <b className="font-bold"> até {ate}</b>}</>

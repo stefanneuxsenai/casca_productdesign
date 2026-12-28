@@ -9,10 +9,6 @@ import { BarraRematricula } from './rematricula'
 const situacoes: SituacaoKit[] = ['disponivel', 'aguardando', 'pago', 'pendencia', 'entregue', 'aguardando-outro']
 const descricao = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque at pulvinar justo. Nulla facilisi. Integer varius massa a tincidunt vehila. Duis tristique, nunc ut interdum suscipit.'
 const fundo = 'flex flex-col gap-3 rounded-xl bg-[#F2F4F6] p-4'
-const itensHome = [
-  { id: 'a', dependente: 'Marco A.', titulo: 'Kit Educação Infantil 2026', valor: 'R$ 1.000,00', ate: '31/02', situacao: 'disponivel' as const },
-  { id: 'b', dependente: 'Luisa M.', titulo: 'Material Ciências 2026/01 (individual)', valor: 'R$ 380,00', ate: '15/02', situacao: 'aguardando' as const },
-]
 const linhas = [{ id: 'm', texto: 'Marco A.: Kit Educação Infantil 2026 x1', valor: 'R$ 1.000,00' }]
 export function VitrineKitMaterial() {
   const cartoes = useCartoes()
@@ -38,10 +34,10 @@ export function VitrineKitMaterial() {
         </div>
       </div>
     </Bloco>
-    <Bloco titulo="Bloco da Home" nota="SecaoComprarMaterial: etiqueta Novo e as pendências sem descrição; desktop dentro de um cartão branco e mobile direto sobre o cinza">
+    <Bloco titulo="Bloco da Home" nota="SecaoComprarMaterial: banner em degradê com o livro, título, subtítulo e a etiqueta Novo (desktop 604×90 e mobile 328×90); abre Comprar Material">
       <div className="flex flex-wrap items-start gap-4">
-        <div className={`${fundo} w-[560px] max-w-full`}><SecaoComprarMaterial itens={itensHome} /></div>
-        <div className={`${fundo} w-[360px]`}><SecaoComprarMaterial mobile itens={itensHome} /></div>
+        <div className={`${fundo} w-[560px] max-w-full`}><SecaoComprarMaterial /></div>
+        <div className={`${fundo} w-[360px]`}><SecaoComprarMaterial mobile /></div>
       </div>
     </Bloco>
     <Bloco titulo="Passo 1: selecionar o material" nota="PassosKit (3 passos, o 4 marca todos concluídos), CartaoMaterialSelecionavel (verde marcado, cinza não marcado) e ResumoCompraKit na faixa cinza do rodapé">
