@@ -155,10 +155,10 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.agendaDigital, title: 'Agenda digital', group: 'Telas', icon: Smartphone, component: AgendaDigital, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.agendaMemorias, title: 'Agenda digital: Memórias', group: 'Telas', icon: Smartphone, component: MemoriasAgenda, profiles: ['Responsável'], telaCheiaMobile: true, hidden: true },
   // Acesso (desktop, Figma Recuperar conta): telas antes do login, fora do menu e sem barra do Estudante
-  { path: rotasEstudante.entrar, title: 'Entrar', group: 'Telas', icon: Smartphone, component: Login, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.entrarRecuperar, title: 'Recuperar conta', group: 'Telas', icon: Smartphone, component: RecuperarConta, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.entrarIdentidade, title: 'Verificação de identidade', group: 'Telas', icon: Smartphone, component: VerificacaoIdentidade, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.entrarRedefinir, title: 'Alterar senha (acesso)', group: 'Telas', icon: Smartphone, component: AlterarSenhaAcesso, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.entrar, title: 'Entrar', group: 'Telas', icon: Smartphone, component: Login, profiles: ['Estudante', 'Responsável', 'SCTEC'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.entrarRecuperar, title: 'Recuperar conta', group: 'Telas', icon: Smartphone, component: RecuperarConta, profiles: ['Estudante', 'Responsável', 'SCTEC'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.entrarIdentidade, title: 'Verificação de identidade', group: 'Telas', icon: Smartphone, component: VerificacaoIdentidade, profiles: ['Estudante', 'Responsável', 'SCTEC'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.entrarRedefinir, title: 'Alterar senha (acesso)', group: 'Telas', icon: Smartphone, component: AlterarSenhaAcesso, profiles: ['Estudante', 'Responsável', 'SCTEC'], telaCheiaMobile: true, hidden: true },
   // Acompanhamento de cotista (Monitor): cursos, alunos e detalhe do aluno
   { path: rotasEstudante.acompanhamento, title: 'Acompanhamento de cotista', group: 'Telas', icon: Smartphone, component: AcompanhamentoCursos, profiles: ['Monitor'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.acompanhamentoAlunos, title: 'Acompanhamento: alunos', group: 'Telas', icon: Smartphone, component: AcompanhamentoAlunos, profiles: ['Monitor'], telaCheiaMobile: true, hidden: true },

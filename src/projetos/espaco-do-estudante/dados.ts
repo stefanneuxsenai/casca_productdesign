@@ -30,6 +30,8 @@ export const espacoDoEstudante: DadosProjeto = {
     { name: 'Administrador', grupo: 'Administrador', color: '#1932D4', user: { nome: 'Thiago Day', email: 'thiago.day@sc.senai.br', cargo: 'Administrador' } },
     // Monitor: acompanha estudantes cotistas (Jovem Aprendiz): fichas avaliativas e ocorrências (Figma ↳ Monitor).
     { name: 'Monitor', grupo: 'Monitor', color: '#1932D4', user: { nome: 'Felipe Araujo', email: 'felipe.araujo@sc.senai.br', cargo: 'Monitor' } },
+    // SCTEC: versão da marca SCTEC do acesso (login e recuperar conta), só no desktop (Figma ↳ SCTEC); o painel da esquerda é verde com a marca.
+    { name: 'SCTEC', grupo: 'SCTEC', color: '#2CA942', user: { nome: 'Visitante SCTEC', email: 'visitante@sctec.example.com' } },
     // Responsável: acompanha os dependentes (tema Responsável).
     { name: 'Responsável', grupo: 'Responsável', tema: 'responsavel', color: '#1A9278', user: { nome: 'Marina Fernandes', email: 'marina.fernandes@example.com', cargo: 'Responsável' } },
     // Central de Relacionamento (subperfis Operador e Gestor): módulo isolado em ./central-relacionamento

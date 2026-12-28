@@ -8,6 +8,8 @@ import IconOk from '~icons/material-symbols/check-circle-outline-rounded'
 import IconIdentidade from '~icons/material-symbols/contact-page-outline-rounded'
 import IconCarregando from '~icons/material-symbols/progress-activity'
 import painel from '../ilustracoes/img/acesso/painel-acesso.png'
+import painelSctec from '../ilustracoes/img/acesso/painel-sctec.png'
+import { useProfile } from '@/journey/profile'
 import lojaApple from '../ilustracoes/img/acesso/loja-apple.svg'
 import lojaPlay from '../ilustracoes/img/acesso/loja-play.svg'
 import { TelaCheiaDesktop } from '../../telas/tela-cheia-desktop'
@@ -31,20 +33,22 @@ function SeloLoja({ loja, cinza, ariaLabel }: { loja: 'apple' | 'play'; cinza?: 
   const href = loja === 'apple' ? 'https://apps.apple.com/br/app/espa%C3%A7o-do-estudante-sesi-senai/id1474992119' : 'https://play.google.com/store/apps/details?id=br.senai.sc.appespacoestudante&hl=pt&pli=1'
   return <a href={href} target="_blank" rel="noreferrer" aria-label={ariaLabel} className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white"><img src={loja === 'apple' ? lojaApple : lojaPlay} alt="" className={cn('h-[51px] w-auto', cinza && '[filter:brightness(0)_invert(0.55)]')} /></a>
 }
+// Perfil SCTEC (Figma ↳ SCTEC, desktop): a mesma página, com o painel verde da marca SCTEC (foto e logo, sem texto nem selos das lojas)
 export function TelaAcessoDesktop({ children }: { children: ReactNode }) {
+  const sctec = useProfile() === 'SCTEC'
   // Mobile (Figma ↳ Geral, 360x800): tela branca de app com a barra de status da casca e o cabeçalho do cartão (CartaoAcesso)
   if (modoMobile) return <div style={cores} className="contents"><TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" classeTopo="bg-white text-foreground">{children}</TelaMobile></div>
   return <TelaCheiaDesktop className="flex items-stretch gap-24 py-4 pr-28 pl-4" >
     <div style={cores} className="contents">
-      <section aria-label="Espaço do Estudante" className="relative hidden min-h-[640px] flex-1 overflow-hidden rounded-3xl bg-[#1932D4] lg:block">
-        <img src={painel} alt="" aria-hidden className="absolute inset-0 size-full object-cover opacity-90" />
-        <div className="absolute inset-x-0 top-0 flex flex-col gap-2 bg-gradient-to-b from-[#1932D4] from-[57%] to-transparent px-[60px] pt-8 pb-16 text-white"><p className="text-[45px] leading-[52px] font-bold">Conecte-se ao seu futuro</p><p className="text-[32px] leading-10">Seu espaço, agora ainda melhor!</p></div>
-        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 bg-gradient-to-t from-[#1932D4] from-[67%] to-transparent px-[60px] pt-16 pb-8 text-white"><p className="text-base leading-6 font-bold">Baixe nosso app</p><div className="flex gap-4"><SeloLoja loja="apple" ariaLabel="Baixar na App Store" /><SeloLoja loja="play" ariaLabel="Baixar no Google Play" /></div></div>
+      <section aria-label={sctec ? 'SCTEC' : 'Espaço do Estudante'} className={cn('relative hidden min-h-[640px] flex-1 overflow-hidden rounded-3xl lg:block', sctec ? 'bg-[#2CA942]' : 'bg-[#1932D4]')}>
+        <img src={sctec ? painelSctec : painel} alt="" aria-hidden className={cn('absolute inset-0 size-full object-cover', !sctec && 'opacity-90')} />
+        {!sctec && <><div className="absolute inset-x-0 top-0 flex flex-col gap-2 bg-gradient-to-b from-[#1932D4] from-[57%] to-transparent px-[60px] pt-8 pb-16 text-white"><p className="text-[45px] leading-[52px] font-bold">Conecte-se ao seu futuro</p><p className="text-[32px] leading-10">Seu espaço, agora ainda melhor!</p></div>
+        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 bg-gradient-to-t from-[#1932D4] from-[67%] to-transparent px-[60px] pt-16 pb-8 text-white"><p className="text-base leading-6 font-bold">Baixe nosso app</p><div className="flex gap-4"><SeloLoja loja="apple" ariaLabel="Baixar na App Store" /><SeloLoja loja="play" ariaLabel="Baixar no Google Play" /></div></div></>}
       </section>
       <main className="flex min-w-0 flex-col items-center justify-center gap-4 self-center lg:w-[436px] lg:shrink-0">
         {children}
-        <div className="flex gap-8 opacity-80 lg:hidden"><SeloLoja loja="apple" cinza ariaLabel="Baixar na App Store" /><SeloLoja loja="play" cinza ariaLabel="Baixar no Google Play" /></div>
-        <div className="hidden w-[328px] justify-center gap-8 lg:flex"><SeloLoja loja="apple" cinza ariaLabel="Baixar na App Store" /><SeloLoja loja="play" cinza ariaLabel="Baixar no Google Play" /></div>
+        {!sctec && <><div className="flex gap-8 opacity-80 lg:hidden"><SeloLoja loja="apple" cinza ariaLabel="Baixar na App Store" /><SeloLoja loja="play" cinza ariaLabel="Baixar no Google Play" /></div>
+        <div className="hidden w-[328px] justify-center gap-8 lg:flex"><SeloLoja loja="apple" cinza ariaLabel="Baixar na App Store" /><SeloLoja loja="play" cinza ariaLabel="Baixar no Google Play" /></div></>}
       </main>
     </div>
   </TelaCheiaDesktop>
