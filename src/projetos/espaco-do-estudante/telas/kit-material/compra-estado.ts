@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import type { SituacaoKit } from '../../design-system/componentes/kit-material'
 import { comprasKit, pedidosFixosKit, pendenciasKit, type ItemKit } from './dados'
 // Andamento da compra de Kit Material (Figma ↳ Kit Material): materiais marcados no passo 1, forma de pagamento e parcelas do passo 2 e o
@@ -61,7 +61,25 @@ export function resumoCompraKit(c: CompraKit) {
 }
 /** Situação dos materiais depois de pagar: Pix aguarda o pagamento, cartão em 1 vez ou recorrente já fica pago e o parcelado fica com pendência. */
 export const situacaoAposCompra: Record<FormaKit, SituacaoKit> = { pix: 'aguardando', avista: 'pago', recorrente: 'pago', parcelado: 'pendencia' }
-/** Data de hoje no protótipo (a mesma da Home). */
+/** Tempo para pagar o Pix (Figma: "Expira em 3:59:25"): 4 horas, contando para trás. Cada pedido Pix guarda o instante em que o código expira. */
+export const duracaoPixKit = 4 * 3600
+const expiracoes: Record<number, number> = {}
+let versaoPix = 0
+/** Instante (ms) em que o código Pix do pedido expira; o primeiro uso (pedidos fixos do Figma) abre a contagem. */
+export function expiraEmPixKit(pedido: number) { return expiracoes[pedido] ??= Date.now() + duracaoPixKit * 1000 }
+/** Gerar novo código: reinicia a contagem de 4 horas do pedido. */
+export function gerarNovoCodigoKit(pedido: number) { expiracoes[pedido] = Date.now() + duracaoPixKit * 1000; versaoPix += 1; avisar() }
+/** Segundos que faltam para o código Pix do pedido expirar (atualiza a cada segundo). */
+export function useSegundosPixKit(pedido: number | undefined) {
+  useSyncExternalStore(assinar, () => versaoPix)
+  const [agora, setAgora] = useState(() => Date.now())
+  useEffect(() => { const t = setInterval(() => setAgora(Date.now()), 1000); return () => clearInterval(t) }, [])
+  return pedido === undefined ? 0 : Math.max(Math.ceil((expiraEmPixKit(pedido) - agora) / 1000), 0)
+}
+/** Código Pix de copia e cola (mock). */
+export const codigoPixKit = '00020126580014br.gov.bcb.pix0136kit-material-sesi-senai-sc5204000053039865802BR5920SESI SENAI SC6009FLORIANOP62070503***6304A1B2'
+/** Cronômetro h:mm:ss. */
+export const formatarTempoKit = (s: number) => `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`/** Data de hoje no protótipo (a mesma da Home). */
 const hojeKit = '22/06/2026'
 /** Confirma a compra (Pix gerado ou cartão escolhido): gera o pedido e muda a situação dos materiais na lista. */
 export function confirmarCompraKit(cartaoFinal?: string) {
@@ -71,6 +89,7 @@ export function confirmarCompraKit(cartaoFinal?: string) {
   ultimoPedido += 1
   const pedido: PedidoKit = { pedido: ultimoPedido, data: hojeKit, situacao: situacaoAposCompra[forma], forma, parcelas, cartaoFinal }
   compradas = { ...compradas, ...Object.fromEntries(compra.selecionados.map((id) => [id, pedido])) }
+  if (forma === 'pix') expiracoes[ultimoPedido] = Date.now() + duracaoPixKit * 1000
   compra = { ...compra, pedido: ultimoPedido, parcelas }
   avisar()
 }

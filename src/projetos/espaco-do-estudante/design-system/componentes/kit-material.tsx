@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import IconCopiar from '~icons/material-symbols/content-copy-rounded'
+import IconQrCode from '~icons/material-symbols/qr-code-rounded'
 import { cn } from '@/lib/utils'
 import IconSetaDireita from '~icons/material-symbols/arrow-forward-ios-rounded'
 import IconOlho from '~icons/material-symbols/visibility-rounded'
@@ -225,14 +226,29 @@ export function CartaoPedidoKit({ dependente, matricula, turma, titulo, subtotal
     </dl>
   </div>
 }
-export function FormaPagamentoPedidoKit({ valorParcelas, titular, final, pix, status, children }: { valorParcelas?: string; titular?: string; final?: string; /** Pagamento por Pix: ícone do Pix e o nome, sem cartão. */ pix?: boolean; /** Situação do pagamento embaixo (ex.: "Pagamento aprovado"). */ status?: { texto: string; tom: 'positivo' | 'aviso' }; children: ReactNode }) {
+/** Pix ainda por pagar dentro do pedido (Figma "Visualizar Compra Aguardando pagamento" 98968:14483 e "- Expirado" 98968:14632): com tempo, QR-Code, "Expira em" e Copiar código; expirado, só "Gerar novo código". */
+export type CobrancaPedidoKit = { imagem: string; tempo: string; onCopiar: () => void; copiado?: boolean } | { expirado: true; onNovoCodigo: () => void }
+export function FormaPagamentoPedidoKit({ valorParcelas, titular, final, pix, status, cobranca, empilhado, children }: { valorParcelas?: string; titular?: string; final?: string; /** Pagamento por Pix: ícone do Pix e o nome, sem cartão. */ pix?: boolean; /** Situação do pagamento embaixo (ex.: "Pagamento aprovado"). */ status?: { texto: string; tom: 'positivo' | 'aviso' }; /** Pix aguardando pagamento: QR-Code com o tempo ou o aviso de código expirado. */ cobranca?: CobrancaPedidoKit; /** Mobile: o QR-Code fica acima das informações. */ empilhado?: boolean; children: ReactNode }) {
+  const aguardando = cobranca && !('expirado' in cobranca) ? cobranca : undefined
+  const expirado = cobranca && 'expirado' in cobranca ? cobranca : undefined
   return <section aria-label="Forma de pagamento" className="flex flex-col gap-3 rounded-xl border border-[#E1E7F8] bg-white p-3">
     <h3 className="text-base leading-6 !font-bold !text-[#15161F]">Forma de pagamento</h3>
-    <div className="flex items-start gap-3">{pix ? <IconeMetodo metodo="pix" /> : <BandeiraMastercard />}
+    {aguardando && <div className={cn('flex gap-3', empilhado ? 'flex-col items-center' : 'items-center')}>
+      <div className="grid size-[172px] shrink-0 place-items-center rounded-xl border border-[#E1E7F8] bg-white p-4 shadow-[0px_12px_16px_6px_rgba(0,0,0,0.1)]"><img src={aguardando.imagem} alt="QR-Code para pagamento" className="size-full object-cover" /></div>
+      <div className="flex w-full min-w-0 flex-1 flex-col gap-2">
+        <div className="flex items-center gap-3 px-2 py-1"><IconeMetodo metodo="pix" /><p className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">Pix</p></div>
+        <p className="text-center text-base leading-6 tracking-[0.5px] text-[#444655]">Expira em</p>
+        <p role="timer" className="text-center text-[28px] leading-9 font-bold text-[#15161F]">{aguardando.tempo}</p>
+        <button type="button" onClick={aguardando.onCopiar} className="flex h-10 w-full items-center justify-center gap-1 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]">
+          {aguardando.copiado ? <IconCerto className="size-[18px]" aria-hidden /> : <IconCopiar className="size-[18px]" aria-hidden />}{aguardando.copiado ? 'Código copiado' : 'Copiar código'}</button>
+      </div></div>}
+    {expirado && <div className="flex items-center gap-3 px-2 py-1"><IconeMetodo metodo="pix" /><p className="w-[138px] shrink-0 text-sm leading-5 tracking-[0.25px] text-[#15161F]">Pix</p>
+      <button type="button" onClick={expirado.onNovoCodigo} className="flex h-8 min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]"><IconQrCode className="size-[18px]" aria-hidden />Gerar novo código</button></div>}
+    {!cobranca && <div className="flex items-start gap-3">{pix ? <IconeMetodo metodo="pix" /> : <BandeiraMastercard />}
       <div className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">
         {pix ? <p className="py-2.5">Pix</p> : <><p>{valorParcelas}</p><p>{titular} <span aria-hidden>•</span> **** **** {final}</p></>}
         {status && <p className={cn('text-xs leading-4 tracking-[0.4px]', status.tom === 'positivo' ? 'text-[#27862C]' : 'text-[#773F00]')}>{status.texto}</p>}
-      </div></div>
+      </div></div>}
     {children}
   </section>
 }

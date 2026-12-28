@@ -13,7 +13,7 @@ import { moeda } from './dados'
 // Pedido concluído da compra de Kit Material com cartão (Figma ↳ Kit Material, desktop "Kit Material - … - conclusão" 98911:128369 (recorrente),
 // 98911:128388 (1 vez) e 98911:128407 (parcelado); mobile 98941:198188, 98941:198865 e 98941:199786): aviso, "Pedido {nº}" com a situação, um cartão
 // por dependente, a forma de pagamento (parcelas, titular e final do cartão) e o resumo. Parcelado fica "Pendência de pagamento" (aviso laranja,
-// aguardando o cartão); recorrente e 1 vez ficam "Pago, aguarde contato" (aviso verde). Cancelar compra pergunta antes; Sair mantém o pedido.
+// aguardando o cartão); recorrente fica "Pago, aguarde contato" (aviso verde) e 1 vez fica "Pago, aguarde contato" com o aviso laranja de pendente (Figma 98911:128388). Cancelar compra pergunta antes; Sair mantém o pedido.
 export default function ConcluidaKit() {
   const navegar = useNavegarComTransicao()
   const compra = useCompraKit()
@@ -29,7 +29,7 @@ export default function ConcluidaKit() {
   const cancelar = () => { cancelarCompraKit(); setCancelando(false); navegar(rotasEstudante.kitMaterial, 'sair'); toast.success('Compra cancelada', { description: 'Os materiais voltaram para "Disponível para compra".' }) }
   return <EtapaKit passo={4}
     rodape={<BarraRematricula plana={!modoMobile} rotuloEsquerda="Cancelar compra" esquerdaPerigo onEsquerda={() => setCancelando(true)} progresso={1} proximoRotulo="Sair" onProximo={sair} rotuloProgresso="Progresso da compra" />}>
-    {aviso && (situacao === 'pendencia'
+    {aviso && (situacao === 'pendencia' || forma === 'avista'
       ? <Alerta tipo="warning" tamanho="md" titulo="Sua compra está pendente!" onFechar={() => setAviso(false)}>Aguarde a confirmação do cartão selecionado!</Alerta>
       : <Alerta tipo="success" tamanho="md" titulo="Sua compra foi confirmada!" onFechar={() => setAviso(false)}>Aguarde o contato. A entrega será feita por dependente, presencialmente na unidade dele.</Alerta>)}
     <CabecalhoPedidoKit pedido={compra.pedido ?? 1042} situacao={situacao} />
