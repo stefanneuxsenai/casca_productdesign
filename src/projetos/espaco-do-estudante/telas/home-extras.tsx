@@ -13,6 +13,7 @@ import IconContract from '~icons/material-symbols/contract-rounded'
 import IconFactCheck from '~icons/material-symbols/fact-check-rounded'
 import IconFamily from '~icons/material-symbols/family-restroom-rounded'
 import IconChatBubble from '~icons/material-symbols/chat-bubble-rounded'
+import IconCompra from '~icons/material-symbols/local-mall-rounded'
 import { FolhaModal } from '../design-system/componentes/folha-modal'
 import type { CursoRecomendado } from '../design-system/componentes/curso'
 import fotoCursoPadrao from '../design-system/ilustracoes/img/descubra/curso-energia-folha.jpg'
@@ -43,10 +44,11 @@ const emAlta: { id: string; rotulo: string; destino: DestinoEstudante }[] = [
   { id: 'docs-rematricula', rotulo: 'Documentos de rematricula', destino: 'rematricula' },
 ]
 /** Menu com todos os serviços (Nav-Mobile_Menu_Line). `focarBusca`: abre na Pesquisa ativa (busca da Home). */
-// Menu do Responsável (Figma 96910:71760): Meus dependentes e Mensagens primeiro, depois os serviços do estudante na ordem do
+// Menu do Responsável (Figma 96910:71760 e 99092:43786): Comprar Material no topo, depois Meus dependentes e Mensagens primeiro, depois os serviços do estudante na ordem do
 // Figma (Assinatura … Pesquisas e Feedback) e os demais.
 const ordemResponsavel = ['assinaturas', 'carteira', 'identificacao', 'certificados', 'desempenho', 'documentos', 'financeiro', 'pesquisas']
 const servicosResponsavel: (ServicoMenu & { id: DestinoEstudante })[] = [
+  { id: 'kitMaterial', rotulo: 'Comprar Material', apoio: 'Material didático dos seus dependentes', icone: IconCompra },
   { id: 'dependentes', rotulo: 'Meus dependentes', apoio: 'Editar dados, medicamentos, financeiro, acessar notas e mais', icone: IconFamily },
   { id: 'mensagens', rotulo: 'Mensagens', apoio: 'Converse com a escola', icone: IconChatBubble },
   ...ordemResponsavel.map((id) => servicos.find((s) => s.id === id)!).map((s) => (s.id === 'pesquisas' ? { ...s, rotulo: 'Pesquisas e Feedback' } : s)),
