@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import IconCopiar from '~icons/material-symbols/content-copy-rounded'
 import IconQrCode from '~icons/material-symbols/qr-code-rounded'
+import IconFechar from '~icons/material-symbols/close-rounded'
+import { Ilustracao } from '../ilustracoes/ilustracao'
 import { cn } from '@/lib/utils'
 import IconSetaDireita from '~icons/material-symbols/arrow-forward-ios-rounded'
 import IconOlho from '~icons/material-symbols/visibility-rounded'
@@ -293,6 +295,22 @@ export function DialogoCancelarCompraKit({ aberto, onFechar, onConfirmar, valor,
           <button type="button" onClick={onFechar} className={cn('h-10 shrink-0 flex-1 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]', empilhado && 'order-2')}>Voltar</button>
           <button type="button" onClick={onConfirmar} className="h-10 shrink-0 flex-1 rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Confirmar cancelamento</button>
         </div>
+      </DialogPrimitive.Popup>
+    </DialogPrimitive.Portal>
+  </DialogPrimitive.Root>
+}
+
+/** "Material disponível novamente!" (Figma "Modal - alerta de disponibilidade" desktop 99048:174240 e mobile 99048:120612): aviso ao entrar em Comprar Material; ilustração, título, texto com o dependente, X no canto e "Estou ciente". */
+export function AlertaDisponibilidadeKit({ aberto, dependente, onFechar, empilhado }: { aberto: boolean; dependente: string; onFechar: () => void; empilhado?: boolean }) {
+  return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Backdrop forceRender className="fixed inset-0 z-[60] bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Popup tabIndex={-1} className={cn('fixed top-1/2 left-1/2 z-[60] flex max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-6 rounded-[18px] bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95', empilhado ? 'w-[328px]' : 'w-[570px]')}>
+        <button type="button" aria-label="Fechar" onClick={onFechar} className="absolute top-2 right-2 grid size-[30px] place-items-center rounded-full bg-[#F2F4F6] text-[#444655] active:opacity-80"><IconFechar className="size-[18px]" aria-hidden /></button>
+        <Ilustracao nome="vazio-certificado" tamanho={106} />
+        <DialogPrimitive.Title className="w-full text-center text-[22px] leading-7 !font-bold !text-[#15161F]">Material disponível novamente!</DialogPrimitive.Title>
+        <DialogPrimitive.Description className="w-full text-center text-sm leading-5 tracking-[0.25px] text-[#15161F]">O material didático de {dependente} está liberado e pode ser adquirido novamente!</DialogPrimitive.Description>
+        <button type="button" onClick={onFechar} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Estou ciente</button>
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
   </DialogPrimitive.Root>

@@ -5,7 +5,7 @@ import IconCompra from '~icons/material-symbols/local-mall-rounded'
 import { AbasPilula } from '../../design-system/componentes/abas'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { BotaoCheio } from '../../design-system/componentes/desempenho-conteudo'
-import { CardMetadataKit } from '../../design-system/componentes/kit-material'
+import { AlertaDisponibilidadeKit, CardMetadataKit } from '../../design-system/componentes/kit-material'
 import { PaginaDesktop } from '../pagina-desktop'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
@@ -17,8 +17,13 @@ import { moeda, type ItemKit } from './dados'
 //   Mobile : "MOBILE - KIT MATERIAIS - Pendências" 98941:201389 e "Compras" 98941:201733 (Voltar + título, cabeçalho branco
 //            com subtítulo e abas, cartões sobre cinza e botão Comprar material fixo na base).
 // Cartão "Disponível para compra" abre o passo a passo da compra; os demais abrem o detalhe da compra.
+// O alerta de disponibilidade aparece na primeira vez que se entra em Comprar Material (Figma 99048:174240 / 99048:120612); o dependente é fictício.
+let alertaVisto = false
+const dependenteAlerta = 'Marco'
 export default function KitMaterial() {
   const navegar = useNavegarComTransicao()
+  const [alerta, setAlerta] = useState(!alertaVisto)
+  const fecharAlerta = () => { alertaVisto = true; setAlerta(false) }
   const [aba, setAba] = useState<'pendencias' | 'compras'>('pendencias')
   const { pendencias, compras } = useItensKit()
   const abas = [{ id: 'pendencias', rotulo: `Pendências (${pendencias.length})` }, { id: 'compras', rotulo: `Compras (${compras.length})` }]
@@ -30,6 +35,7 @@ export default function KitMaterial() {
     else navegar(`${rotasEstudante.kitMaterialDetalhe}?id=${item.id}`, 'entrar')
   }
   const comprar = () => { iniciarCompraKit(); navegar(rotasEstudante.kitMaterialCompra, 'entrar') }
+  const dialogo = <AlertaDisponibilidadeKit aberto={alerta} dependente={dependenteAlerta} onFechar={fecharAlerta} empilhado={modoMobile} />
   const cartoes = lista.map((item) => <CardMetadataKit key={item.id} mobile={modoMobile} dependente={item.dependente} titulo={item.titulo} situacao={item.situacao}
     valor={moeda(item.valor)} ate={item.situacao === 'aguardando-outro' ? undefined : item.ate} compradoPorOutro={item.situacao === 'aguardando-outro'}
     responsavel={item.responsavel} descricao={item.descricao} onClick={() => abrir(item)} />)
@@ -40,6 +46,7 @@ export default function KitMaterial() {
     </div>
     <AbasPilula tipo="basico" abas={abas} valor={aba} onChange={(id) => setAba(id as 'pendencias' | 'compras')} rotulo="Material" />
     <div className="flex flex-col gap-2">{cartoes}</div>
+    {dialogo}
   </PaginaDesktop>
   return <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]"
     rodape={<div className="bg-[#F2F4F6] px-4 pt-2 pb-4"><BotaoCheio onClick={comprar} className="h-12 w-full rounded-full text-base"><IconCompra className="size-5" aria-hidden />Comprar material</BotaoCheio></div>}>
@@ -49,5 +56,6 @@ export default function KitMaterial() {
       <AbasPilula abas={abas} valor={aba} onChange={(id) => setAba(id as 'pendencias' | 'compras')} rotulo="Material" className="px-4" />
     </div>
     <div className="flex flex-col gap-2 p-4">{cartoes}</div>
+    {dialogo}
   </TelaMobile>
 }
