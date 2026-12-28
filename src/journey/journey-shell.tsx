@@ -29,7 +29,7 @@ import { ProjectMarkdownPanel } from './project-markdown-panel'
 import { ActorPermissionsPanel } from './actor-permissions-panel'
 import { MvpPresentation } from './mvp-presentation'
 import { addressPath, appHost, appProduct, apresentacao, projetoAtivo } from '@/projeto'
-import { encerrarAcesso, linkApresentacao, modoApresentacao } from './presentation-mode'
+import { dispositivoDoLink, encerrarAcesso, linkApresentacao, modoApresentacao } from './presentation-mode'
 import { StepDetail } from './journey-step-detail'
 import IndicadoresTelas from '@/pages/indicadores-telas'
 import { PreviewAnnotations, PreviewAnnotateButton, AnnotatedPreviewFrame, PreviewAnnotationPanel } from '@/annotations/preview'
@@ -155,7 +155,7 @@ type PresetTablet = (typeof RESOLUCOES_TABLET)[number]
 const RESOLUCAO_TABLET_PADRAO: PresetTablet['id'] = 'ipad-mini'
 const devices = [{ id: 'desktop', width: '100%' }, { id: 'tablet', width: '100%' }, { id: 'mobile', width: '100%' }] as const
 type Dispositivo = (typeof devices)[number]['id']
-const lerDispositivo = (): Dispositivo => { try { const v = localStorage.getItem(storageKey('dispositivo-prototipo')); return v === 'mobile' || v === 'tablet' ? v : 'desktop' } catch { return 'desktop' } }
+const lerDispositivo = (): Dispositivo => { if (modoApresentacao && dispositivoDoLink) return dispositivoDoLink; try { const v = localStorage.getItem(storageKey('dispositivo-prototipo')); return v === 'mobile' || v === 'tablet' ? v : 'desktop' } catch { return 'desktop' } }
 
 export function JourneyShell() {
   const [{ pid, jid, step }, setState] = useState(readHash)
@@ -710,6 +710,23 @@ export function JourneyShell() {
             </DropdownMenuContent>
           </DropdownMenu>}
           <div className="ml-auto flex items-center gap-2">
+            {/* Dispositivo: o cliente escolhe como ver o protótipo (o link já abre no dispositivo definido na casca) */}
+            <div role="radiogroup" aria-label="Dispositivo" className="flex h-8 shrink-0 items-center rounded-md border border-white/15 bg-white/5 p-0.5">
+              {([{ id: 'desktop', rotulo: 'Desktop', Icone: Monitor }, { id: 'tablet', rotulo: 'Tablet', Icone: Tablet }, { id: 'mobile', rotulo: 'Mobile', Icone: Smartphone }] as const).map(({ id, rotulo, Icone }) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={device === id}
+                  disabled={somenteDesktop && id !== 'desktop'}
+                  title={somenteDesktop && id !== 'desktop' ? `${rotulo} indisponível: esta área só tem versão Desktop` : `Ver em ${rotulo.toLowerCase()}`}
+                  onClick={() => { if (device !== id) setDevice(id, shownPath) }}
+                  className={cn('flex h-full items-center gap-1.5 rounded-[5px] px-2 text-xs font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-40', device === id ? 'bg-white text-black' : 'text-white/70 hover:bg-white/10 hover:text-white')}
+                >
+                  <Icone className="size-3.5" /><span className="max-sm:sr-only">{rotulo}</span>
+                </button>
+              ))}
+            </div>
             <button type="button" className={pilula} aria-pressed={jornadaAberta} onClick={() => setJornadaAberta((v) => !v)}><ListChecks className="size-4" /> Jornadas<span className="rounded bg-white/15 px-1.5 text-[11px] tabular-nums">{jornadasDoGrupo.length}</span></button>
           </div>
         </header>
@@ -1006,9 +1023,19 @@ export function JourneyShell() {
                 </DropdownMenuContent>
               </DropdownMenu>
               <PrintButton getFrame={() => frame.current} iconOnly className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" />
-              <Button size="icon-sm" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" aria-label="Abrir link de apresentação para o cliente" tooltip="Abrir link de apresentação para o cliente" title="Abrir link de apresentação para o cliente" render={<a href={linkApresentacao(`#p=${encodeURIComponent(pid)}&j=${encodeURIComponent(jid)}&s=${step}`)} target="_blank" rel="noreferrer" />} nativeButton={false}>
-                <Presentation />
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger render={<Button size="icon-sm" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" aria-label="Link de apresentação para o cliente" tooltip="Link de apresentação para o cliente" title="Link de apresentação para o cliente" />}>
+                  <Presentation />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="dark w-60">
+                  <p className="px-2 py-1.5 text-xs text-muted-foreground">Abrir o link do cliente em:</p>
+                  {([{ id: 'desktop', rotulo: 'Desktop', Icone: Monitor }, { id: 'tablet', rotulo: 'Tablet', Icone: Tablet }, { id: 'mobile', rotulo: 'Mobile', Icone: Smartphone }] as const).map(({ id, rotulo, Icone }) => (
+                    <DropdownMenuItem key={id} disabled={somenteDesktop && id !== 'desktop'} className={cn(device === id && 'font-semibold')} onClick={() => window.open(linkApresentacao(`#p=${encodeURIComponent(pid)}&j=${encodeURIComponent(jid)}&s=${step}`, id), '_blank', 'noreferrer')}>
+                      <Icone />{rotulo}{device === id && <span className="ml-auto text-[10px] font-normal text-muted-foreground">atual</span>}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
               <Button size="icon-sm" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" aria-label="Abrir protótipo em nova aba, na resolução escolhida" tooltip="Abrir protótipo em nova aba, na resolução escolhida" title="Abrir protótipo em nova aba, na resolução escolhida" render={<a href={aparelho ? `./?projeto=${encodeURIComponent(projetoAtivo.id)}&largura=${aparelho.largura}&altura=${aparelho.altura}&mobile=1&perfil=${encodeURIComponent(profile)}#${shownPath}` : `./?projeto=${encodeURIComponent(projetoAtivo.id)}&largura=${largura}&perfil=${encodeURIComponent(profile)}#${shownPath}`} target="_blank" rel="noreferrer" />} nativeButton={false}>
                 <ExternalLink />
               </Button>

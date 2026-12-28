@@ -7,9 +7,12 @@ import { projetoAtivo } from '@/projetos/registro'
 const query = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams()
 export const modoApresentacao = query.get('modo') === 'apresentacao'
 
-// Link de apresentação para o estado atual da casca (perfil, jornada e etapa ficam no hash).
-export function linkApresentacao(hash: string) {
-  return `${location.pathname}?modo=apresentacao&projeto=${encodeURIComponent(projetoAtivo.id)}${hash.startsWith('#') ? hash : `#${hash}`}`
+// Dispositivo escolhido no link (?dispositivo=desktop|tablet|mobile); o cliente ainda pode trocar no topo da apresentação.
+export const dispositivoDoLink = ((v) => (v === 'tablet' || v === 'mobile' || v === 'desktop' ? v : null))(query.get('dispositivo'))
+
+// Link de apresentação para o estado atual da casca (perfil, jornada e etapa ficam no hash) e o dispositivo em que o cliente abre.
+export function linkApresentacao(hash: string, dispositivo: 'desktop' | 'tablet' | 'mobile' = 'desktop') {
+  return `${location.pathname}?modo=apresentacao&projeto=${encodeURIComponent(projetoAtivo.id)}&dispositivo=${dispositivo}${hash.startsWith('#') ? hash : `#${hash}`}`
 }
 
 // ---- Barreira de acesso de demonstração ----
