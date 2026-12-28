@@ -1023,18 +1023,9 @@ export function JourneyShell() {
                 </DropdownMenuContent>
               </DropdownMenu>
               <PrintButton getFrame={() => frame.current} iconOnly className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" />
-              <DropdownMenu>
-                <DropdownMenuTrigger render={<Button size="icon-sm" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" aria-label="Link de apresentação para o cliente" tooltip="Link de apresentação para o cliente" title="Link de apresentação para o cliente" />}>
-                  <Presentation />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="dark w-60">
-                  <p className="px-2 py-1.5 text-xs text-muted-foreground">Abrir o link do cliente em:</p>
-                  {([{ id: 'desktop', rotulo: 'Desktop', Icone: Monitor }, { id: 'tablet', rotulo: 'Tablet', Icone: Tablet }, { id: 'mobile', rotulo: 'Mobile', Icone: Smartphone }] as const).map(({ id, rotulo, Icone }) => (
-                    <DropdownMenuItem key={id} disabled={somenteDesktop && id !== 'desktop'} className={cn(device === id && 'font-semibold')} onClick={() => window.open(linkApresentacao(`#p=${encodeURIComponent(pid)}&j=${encodeURIComponent(jid)}&s=${step}`, id), '_blank', 'noreferrer')}>
-                      <Icone />{rotulo}{device === id && <span className="ml-auto text-[10px] font-normal text-muted-foreground">atual</span>}
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
+              <Button size="icon-sm" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" aria-label="Abrir link de apresentação para o cliente" tooltip="Abrir link de apresentação para o cliente" title="Abrir link de apresentação para o cliente" render={<a href={linkApresentacao(`#p=${encodeURIComponent(pid)}&j=${encodeURIComponent(jid)}&s=${step}`, device)} target="_blank" rel="noreferrer" />} nativeButton={false}>
+                <Presentation />
+              </Button>
               </DropdownMenu>
               <Button size="icon-sm" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" aria-label="Abrir protótipo em nova aba, na resolução escolhida" tooltip="Abrir protótipo em nova aba, na resolução escolhida" title="Abrir protótipo em nova aba, na resolução escolhida" render={<a href={aparelho ? `./?projeto=${encodeURIComponent(projetoAtivo.id)}&largura=${aparelho.largura}&altura=${aparelho.altura}&mobile=1&perfil=${encodeURIComponent(profile)}#${shownPath}` : `./?projeto=${encodeURIComponent(projetoAtivo.id)}&largura=${largura}&perfil=${encodeURIComponent(profile)}#${shownPath}`} target="_blank" rel="noreferrer" />} nativeButton={false}>
                 <ExternalLink />
