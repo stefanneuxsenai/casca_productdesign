@@ -9,6 +9,9 @@ import { cn } from '@/lib/utils'
 import IconReceipt from '~icons/material-symbols/receipt-long'
 import IconDocumento from '~icons/material-symbols/assignment-add'
 import IconContrato from '~icons/material-symbols/contract-rounded'
+import IconEscola from '~icons/material-symbols/school-rounded'
+import IconSino from '~icons/material-symbols/notifications-rounded'
+import { useProfile } from '@/journey/profile'
 import { Skeleton } from '@/components/ui/skeleton'
 import imagemAviso from '../design-system/ilustracoes/img/home/aviso-notificacao.png'
 import { AbasPilula } from '../design-system/componentes/abas'
@@ -48,6 +51,13 @@ const noticias: NoticiaNotificacao[] = [
   { id: 'n2', mes: 'Out', dia: '16', titulo: 'Participe do Estudo de Usuários da Rede de Bibliotecas SESI e SENAI SC!', quando: 'Há 3 horas' },
   { id: 'n3', mes: 'Out', dia: '13', titulo: 'Edital de Seleção de Estudantes do Programa Oportuniza Nº 001/2024', quando: 'Há 1 dia' },
 ]
+// Monitor: a ficha avaliativa pendente abre a lista de fichas do curso; o aviso é de novo aluno cotista
+const pendenciasMonitor = [
+  { id: 'm1', texto: 'Nova ficha avaliativa disponível para preenchimento', quando: 'Há 3 horas', destino: `${rotasEstudante.acompanhamentoAlunos}?curso=processos-gestao&filtro=fichas`, documento: false, escola: true as const },
+]
+const avisosMonitor: AvisoNotificacao[] = [
+  { id: 'ma1', titulo: 'Você tem um novo aluno cotista na turma T JOVE 2025/1', quando: 'Há 3 horas', texto: 'Um novo aluno Jovem Aprendiz foi vinculado à turma T JOVE 2025/1. Acesse o Acompanhamento para ver os dados dele.', lido: false },
+]
 const vazio: Record<Aba, { ilustracao: NomeIlustracao; texto: string }> = {
   pendencias: { ilustracao: 'vazio-arquivo', texto: 'Nenhuma pendência disponível' },
   avisos: { ilustracao: 'vazio-notificacao', texto: 'Nenhum aviso disponível' },
@@ -71,9 +81,11 @@ export function ConteudoNotificacoes({ onAbrirAviso, onAbrirNoticia, onConfigura
   const status = useScreenStatus()
   const semDados = status === 'vazio' || !!semVazio
   const emCarga = status === 'carregando' || !!carregando
+  // Monitor (Figma ↳ Monitor › Notificações): só Pendências (ficha avaliativa) e Avisos (novo aluno cotista), sem Notícias
+  const eMonitor = useProfile() === 'Monitor'
   const [aba, setAba] = useState<Aba>(abaInicial)
-  const [avisos, setAvisos] = useState(avisosIniciais)
-  const listaPendencias = semDados ? [] : pendencias
+  const [avisos, setAvisos] = useState(eMonitor ? avisosMonitor : avisosIniciais)
+  const listaPendencias = semDados ? [] : eMonitor ? pendenciasMonitor : pendencias
   const listaAvisos = semDados ? [] : avisos
   const listaNoticias = semDados ? [] : noticias
   const abrirAviso = (a: AvisoNotificacao) => {
@@ -90,13 +102,13 @@ export function ConteudoNotificacoes({ onAbrirAviso, onAbrirNoticia, onConfigura
     <AbasPilula className={semCabecalho ? 'px-4 py-[18px]' : 'px-4 py-3 [&>button]:flex-1 [&>button]:justify-center'} rotulo="Tipos de notificação" valor={aba} onChange={(id) => setAba(id as Aba)} abas={[
       { id: 'pendencias', rotulo: 'Pendências', aviso: listaPendencias.length > 0 },
       { id: 'avisos', rotulo: 'Avisos', aviso: listaAvisos.some((a) => !a.lido) },
-      { id: 'noticias', rotulo: 'Notícias' },
+      ...(eMonitor ? [] : [{ id: 'noticias', rotulo: 'Notícias' }]),
     ]} />
     {emCarga && <div className="space-y-2 px-4" aria-busy="true" aria-label="Carregando notificações">{[0, 1, 2].map((i) => <Skeleton key={i} className={cn('w-full rounded-xl', aba === 'pendencias' ? 'h-14' : aba === 'avisos' ? 'h-[72px]' : 'h-[74px]')} />)}</div>}
     {vazia && <EmptyState semBorda ilustracao={<Ilustracao nome={vazio[aba].ilustracao} tamanho={96} />} title={vazio[aba].texto} />}
 
     {!emCarga && aba === 'pendencias' && <ul className="space-y-2 px-4">{listaPendencias.map((p) => <li key={p.id}><button type="button" onClick={() => navegar(p.destino, 'entrar')} className="flex w-full gap-4 rounded-xl bg-[#F2F4F6] p-3 text-left transition-colors active:bg-[#E1E7F8]">
-      {'rematricula' in p ? <IconContrato className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : p.documento ? <IconDocumento className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : <IconReceipt className="mt-1 size-6 shrink-0 text-primary" aria-hidden />}
+      {'escola' in p ? <IconEscola className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : 'rematricula' in p ? <IconContrato className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : p.documento ? <IconDocumento className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : <IconReceipt className="mt-1 size-6 shrink-0 text-primary" aria-hidden />}
       <span><span className="block text-sm leading-5 text-[#15161F]">{formatarTitulo(p.texto)}</span><span className="mt-1 block text-xs leading-4 text-[#8B8B97]">{p.quando}</span></span>
     </button></li>)}</ul>}
 
@@ -104,7 +116,7 @@ export function ConteudoNotificacoes({ onAbrirAviso, onAbrirNoticia, onConfigura
       {listaAvisos.some((a) => !a.lido) && <button type="button" onClick={() => setAvisos((lista) => lista.map((a) => ({ ...a, lido: true })))} className="px-4 pb-3 text-sm leading-5 font-medium text-primary">Marcar como lidas</button>}
       <ul>{listaAvisos.map((a) => <li key={a.id}><button type="button" onClick={() => abrirAviso(a)} className={cn('relative flex w-full gap-4 px-4 py-4 text-left transition-colors active:bg-[#15161F]/[0.08]', !a.lido && 'bg-[#F2F4F6]')}>
         {!a.lido && <span className="absolute top-1/2 left-1.5 size-1.5 -translate-y-1/2 rounded-full bg-primary" aria-label="não lido" />}
-        <span className="size-10 shrink-0 overflow-hidden rounded-full border border-(--edu-m3-outline-variant)"><img src={imagemAviso} alt="" className="size-full object-cover" /></span>
+        {eMonitor ? <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#F86EAB] text-white"><IconSino className="size-6" aria-hidden /></span> : <span className="size-10 shrink-0 overflow-hidden rounded-full border border-(--edu-m3-outline-variant)"><img src={imagemAviso} alt="" className="size-full object-cover" /></span>}
         <span className="min-w-0 flex-1 text-body-lg !font-bold text-[#15161F]">{a.titulo}</span>
         <span className="shrink-0 text-xs leading-4 text-[#8B8B97]">{a.quando}</span>
       </button></li>)}</ul>

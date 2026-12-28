@@ -17,7 +17,8 @@ import fotoNoticia from '../design-system/ilustracoes/img/blog-clube-leitura.png
 import { ConteudoCentralAjuda } from './central-ajuda/central-ajuda'
 import { MenuMaisOpcoes } from './home-extras'
 import { ConteudoIdentificacao } from './identificacao/identificacao'
-import { itensTopoEstudante, itensTopoResponsavel } from './itens-topo-desktop'
+import { itensTopoEstudante, itensTopoMonitor, itensTopoResponsavel } from './itens-topo-desktop'
+import { monitor } from './monitor/dados'
 import { ConteudoNotificacoes } from './notificacoes'
 import { rotasEstudante } from './rotas-estudante'
 import { TelaCheiaDesktop } from './tela-cheia-desktop'
@@ -42,6 +43,7 @@ export function BarraTopoDesktop({ ativo, onNotificacoes, responsavel: forcarRes
   const admin = useAcessosAdministrador()
   const dadosAcessados = useDadosAcessados()
   const responsavel = forcarResponsavel || perfil === 'Responsável'
+  const eMonitor = perfil === 'Monitor'
   const [menu, setMenu] = useState(false)
   const [gaveta, setGaveta] = useState<Gaveta | null>(null)
   const [aviso, setAviso] = useState<{ titulo: string; quando: string; texto?: string } | null>(null)
@@ -63,8 +65,8 @@ export function BarraTopoDesktop({ ativo, onNotificacoes, responsavel: forcarRes
   }
   const fechar = () => setGaveta(null)
   return <>
-    <NavTopoEE itens={responsavel ? itensTopoResponsavel : itensTopoEstudante} ativo={gaveta ?? ativo} onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)}
-      usuario={{ src: responsavel ? avatarResponsavel : dadosAcessados?.foto ?? avatarEstudante, onClick: () => navigate(rotasEstudante.perfil),
+    <NavTopoEE itens={eMonitor ? itensTopoMonitor : responsavel ? itensTopoResponsavel : itensTopoEstudante} onSair={eMonitor ? () => navigate(rotasEstudante.entrar) : undefined} ativo={gaveta ?? ativo} onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)}
+      usuario={{ src: eMonitor ? monitor.foto : responsavel ? avatarResponsavel : dadosAcessados?.foto ?? avatarEstudante, ...(eMonitor ? { nome: monitor.nome } : {}), onClick: () => navigate(rotasEstudante.perfil),
         // Administrador (visão de Estudante ou Login disfarce): mostra o nome e o seletor "Perfil: Estudante ▾" no topo
         ...(admin.visivel ? { nome: dadosAcessados?.nome, seletorPerfil: <SeletorTipoPerfil atual={admin.atual} onEscolher={admin.escolher} dica /> } : {}) }} />
     <MenuMaisOpcoes key={menu ? 'aberto' : 'fechado'} desktop aberto={menu} onFechar={() => setMenu(false)} responsavel={responsavel} onDestino={abrirGaveta} />

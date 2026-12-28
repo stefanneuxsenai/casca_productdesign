@@ -9,12 +9,12 @@ import { AbasM3 } from '../../design-system/componentes/abas-m3'
 import { CabecalhoApp, CabecalhoDesktop } from '../../design-system/componentes/cabecalhos'
 import { CartaoFichaCotista, CartaoResumoCotista } from '../../design-system/componentes/cotistas'
 import { CampoBuscaCotista, CartaoCursoCotista, CartaoOcorrenciaCotista, FiltroCotista } from '../../design-system/componentes/monitor'
-import { NavTopoEE, RodapeInstitucional } from '../../design-system/componentes/nav-desktop'
-import { itensTopoMonitor } from '../itens-topo-desktop'
+import { RodapeInstitucional } from '../../design-system/componentes/nav-desktop'
+import { BarraTopoDesktop } from '../pagina-desktop'
 import { RodapeEstudante } from '../navegacao-estudante'
 import { rotasEstudante } from '../rotas-estudante'
 import { TelaCheiaDesktop } from '../tela-cheia-desktop'
-import { alunosCotista, cursosCotista, fichaPreenchida, fichasPendentes, monitor, ocorrenciasAtivas, ocorrenciasDe, tituloMotivo, useDadosMonitor, type AlunoCotista } from './dados'
+import { alunosCotista, cursosCotista, fichaPreenchida, fichasPendentes, ocorrenciasAtivas, ocorrenciasDe, tituloMotivo, useDadosMonitor, type AlunoCotista } from './dados'
 // Acompanhamento de cotista do Monitor (Figma ↳ Monitor, seção "Acompanhamento de cotista", mobile 96800:108078 e desktop 96799:19725). Três telas:
 //   Cursos   (/acompanhamento)         = "Acompanhamento do Jovem Aprendiz": um card por curso/turma.
 //   Alunos   (/acompanhamento/alunos)  = busca por nome ou matrícula, filtros Todos / Fichas avaliativas / Ocorrências (ponto vermelho com pendências) e um
@@ -27,17 +27,14 @@ const semAcento = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, 
 type Filtro = 'todos' | 'fichas' | 'ocorrencias'
 /** Moldura das telas do Monitor: mobile (TelaMobile 360x800 com Voltar) ou desktop (menu do topo e coluna de 720px). `fundo="branco"` e `rodapePlano` servem à ficha avaliativa. */
 export function TelaMonitor({ titulo, onVoltar, comAbas, rodape, rodapePlano, fundo = 'cinza', children }: { titulo: string; onVoltar?: () => void; comAbas?: boolean; rodape?: ReactNode; rodapePlano?: boolean; fundo?: 'cinza' | 'branco'; children: ReactNode }) {
-  const navigate = useNavigate()
   const branco = fundo === 'branco'
   if (modoMobile) return <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" classeTopo={branco ? 'bg-white text-foreground' : 'bg-[#F2F4F6] text-foreground'} conteudoClassName={branco ? 'bg-white' : 'bg-[#F2F4F6]'}
     rodape={comAbas ? <RodapeEstudante ativo="acompanhamento" /> : rodape ? (rodapePlano ? rodape : <div className="bg-[#F2F4F6] px-4 pt-2 pb-2">{rodape}</div>) : undefined}>
     <CabecalhoApp titulo={titulo} inicio={onVoltar ? 'voltar' : undefined} onInicio={onVoltar} alinhamento={onVoltar ? undefined : 'centro'} className="pt-2" />
     {children}
   </TelaMobile>
-  const ir = (id: string) => { const rota = (rotasEstudante as Record<string, string>)[id]; if (rota) navigate(rota) }
   return <TelaCheiaDesktop>
-    <NavTopoEE itens={itensTopoMonitor} ativo="acompanhamento" onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)} onSair={() => navigate(rotasEstudante.entrar)}
-      usuario={{ nome: monitor.nome, src: monitor.foto, onClick: () => navigate(rotasEstudante.perfil) }} />
+    <BarraTopoDesktop ativo="acompanhamento" />
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-6 py-8">
       <CabecalhoDesktop titulo={titulo} onVoltar={onVoltar} />
       <div className={cn('flex flex-col gap-4', branco && 'overflow-hidden rounded-2xl bg-white')}>{children}{branco && rodape}</div>

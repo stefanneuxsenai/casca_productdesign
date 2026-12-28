@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
+import { useProfile } from '@/journey/profile'
 import IconEmail from '~icons/material-symbols/mail-rounded'
 import IconChat from '~icons/material-symbols/chat-rounded'
 import { BotaoLinkPerfil } from '../design-system/componentes/acoes'
@@ -82,16 +83,21 @@ export default function ConfigNotificacoes() {
   const navegar = useNavegarComTransicao()
   const l = useLigadas()
   const carregando = useScreenStatus() === 'carregando'
-  const todas = pushIds.every((id) => l.estado.has(id))
-  const manter = (v: boolean) => { const s = new Set(l.estado); pushIds.forEach((id) => (v ? s.add(id) : s.delete(id))); l.atualizar(s) }
+  // Monitor (Figma ↳ Monitor › Configuração): só "Manter todas" e Pendências, Avisos e Notícias; sem as específicas nem e-mail/WhatsApp
+  const eMonitor = useProfile() === 'Monitor'
+  const ids = eMonitor ? push.gerais.map((i) => i.id) : pushIds
+  const todas = ids.every((id) => l.estado.has(id))
+  const manter = (v: boolean) => { const s = new Set(l.estado); ids.forEach((id) => (v ? s.add(id) : s.delete(id))); l.atualizar(s) }
   return <TelaConfig titulo="Notificações Push" voltarPara={rotasEstudante.notificacoes}>
     <GrupoLinks><ItemInterruptor item={{ id: 'todas', titulo: 'Manter todas as notificações ', descricao: 'Desative ou ative todas as notificações push. Ainda é possível encontrar as notificações dentro do app.' }} ligado={todas} onChange={manter} /></GrupoLinks>
     <Grupo itens={push.gerais} l={l} carregando={carregando} />
+    {!eMonitor && <>
     <Titulo>Notificações específicas </Titulo>
     <Grupo itens={push.especificas} l={l} carregando={carregando} />
     <Titulo>Outros tipos de notificações</Titulo>
     <GrupoLinks><BotaoLinkPerfil rotulo="Notificações via e-mail" icone={<IconEmail />} onClick={() => navegar(rotasEstudante.configNotificacoesEmail, 'entrar')} /></GrupoLinks>
     <GrupoLinks><BotaoLinkPerfil rotulo="Notificações via Whatsapp" icone={<IconChat />} onClick={() => navegar(rotasEstudante.configNotificacoesWhatsapp, 'entrar')} /></GrupoLinks>
+    </>}
   </TelaConfig>
 }
 

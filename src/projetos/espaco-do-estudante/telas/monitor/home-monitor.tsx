@@ -4,12 +4,12 @@ import { TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { AvisosMonitor, BlocoAcompanhamento } from '../../design-system/componentes/monitor'
 import { BannerOfertasCursos, ItemBlogDesktop, TituloSecaoDesktop } from '../../design-system/componentes/home-desktop'
-import { NavTopoEE, RodapeInstitucional } from '../../design-system/componentes/nav-desktop'
+import { RodapeInstitucional } from '../../design-system/componentes/nav-desktop'
 import ofertasQuadrados from '../../design-system/ilustracoes/img/descubra/ofertas-quadrados.svg'
 import ofertasCupons from '../../design-system/ilustracoes/img/descubra/ofertas-cupons.svg'
 import { FolhaNoticia } from '../folha-noticia'
 import { Secao, posts } from '../home-estudante-mobile'
-import { itensTopoMonitor } from '../itens-topo-desktop'
+import { BarraTopoDesktop } from '../pagina-desktop'
 import { RodapeEstudante } from '../navegacao-estudante'
 import { rotasEstudante } from '../rotas-estudante'
 import { TelaCheiaDesktop } from '../tela-cheia-desktop'
@@ -77,10 +77,8 @@ function HomeMonitorMobile() {
 function HomeMonitorDesktop() {
   const navigate = useNavigate()
   const abrirEstudante = useAbrirEstudante()
-  const ir = (id: string) => { const rota = (rotasEstudante as Record<string, string>)[id]; if (rota) navigate(rota) }
   return <TelaCheiaDesktop>
-    <NavTopoEE itens={itensTopoMonitor} ativo="inicio" onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)} onSair={() => navigate(rotasEstudante.entrar)}
-      usuario={{ nome: monitor.nome, src: monitor.foto, onClick: () => navigate(rotasEstudante.perfil) }} />
+    <BarraTopoDesktop ativo="inicio" />
     {/* Cabeçalho azul: boas-vindas à esquerda e as últimas notificações à direita */}
     <header className="bg-[var(--edu-p-600)] pb-12 text-white">
       <div className="mx-auto grid w-full max-w-[1296px] gap-12 px-6 pt-8 lg:grid-cols-[minmax(0,1fr)_475px]">
