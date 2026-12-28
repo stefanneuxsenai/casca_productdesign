@@ -28,6 +28,8 @@ export const espacoDoEstudante: DadosProjeto = {
     { name: 'Estudante: Educação Corporativa', grupo: 'Estudante', caixa: 'Educação Corporativa', tema: 'corporativa', color: '#107CD1', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
     // Administrador: início com o Login disfarce (acessa o app como outro usuário) e a visão "ADM/Aluno" (Figma ↳ Administrador).
     { name: 'Administrador', grupo: 'Administrador', color: '#1932D4', user: { nome: 'Thiago Day', email: 'thiago.day@sc.senai.br', cargo: 'Administrador' } },
+    // Monitor: acompanha estudantes cotistas (Jovem Aprendiz): fichas avaliativas e ocorrências (Figma ↳ Monitor).
+    { name: 'Monitor', grupo: 'Monitor', color: '#1932D4', user: { nome: 'Felipe Araujo', email: 'felipe.araujo@sc.senai.br', cargo: 'Monitor' } },
     // Responsável: acompanha os dependentes (tema Responsável).
     { name: 'Responsável', grupo: 'Responsável', tema: 'responsavel', color: '#1A9278', user: { nome: 'Marina Fernandes', email: 'marina.fernandes@example.com', cargo: 'Responsável' } },
     // Central de Relacionamento (subperfis Operador e Gestor): módulo isolado em ./central-relacionamento

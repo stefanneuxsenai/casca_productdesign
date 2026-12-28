@@ -82,8 +82,8 @@ import { telasCentralRelacionamento } from './central-relacionamento/telas'
 export const telasEspacoDoEstudante: Screen[] = [
   // '/' substitui o "Bem-vindo ao ProtoShell" da casca enquanto este projeto está ativo
   { path: '/', title: 'Início', group: 'Sistema', icon: Home, component: Inicio },
-  { path: '/home-estudante-mobile', title: 'Home do Estudante', group: 'Telas', icon: Smartphone, component: HomeEstudanteMobile, profiles: ['Estudante', 'Responsável', 'Administrador'], telaCheiaMobile: true },
-  { path: '/notificacoes', title: 'Notificações', group: 'Telas', icon: Bell, component: Notificacoes, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
+  { path: '/home-estudante-mobile', title: 'Home do Estudante', group: 'Telas', icon: Smartphone, component: HomeEstudanteMobile, profiles: ['Estudante', 'Responsável', 'Administrador', 'Monitor'], telaCheiaMobile: true },
+  { path: '/notificacoes', title: 'Notificações', group: 'Telas', icon: Bell, component: Notificacoes, profiles: ['Estudante', 'Responsável', 'Monitor'], telaCheiaMobile: true },
   { path: rotasEstudante.configNotificacoes, title: 'Notificações: configurações', group: 'Telas', icon: Bell, component: ConfigNotificacoes, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.configNotificacoesEmail, title: 'Notificações via e-mail', group: 'Telas', icon: Bell, component: ConfigNotificacoesEmail, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.configNotificacoesWhatsapp, title: 'Notificações via WhatsApp', group: 'Telas', icon: Bell, component: ConfigNotificacoesWhatsapp, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
@@ -98,7 +98,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.desempenhoInstrumento, title: 'Desempenho: níveis de desempenho do instrumento', group: 'Telas', icon: ChartColumn, component: DesempenhoInstrumento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.financeiro, title: 'Financeiro', group: 'Telas', icon: Wallet, component: Financeiro, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
   { path: rotasEstudante.financeiroContrato, title: 'Financeiro: detalhes do contrato', group: 'Telas', icon: Wallet, component: FinanceiroContrato, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.perfil, title: 'Perfil', group: 'Telas', icon: User, component: Perfil, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
+  { path: rotasEstudante.perfil, title: 'Perfil', group: 'Telas', icon: User, component: Perfil, profiles: ['Estudante', 'Responsável', 'Monitor'], telaCheiaMobile: true },
   { path: rotasEstudante.perfilDados, title: 'Perfil: dados pessoais', group: 'Telas', icon: User, component: PerfilDados, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.perfilEndereco, title: 'Perfil: endereço', group: 'Telas', icon: User, component: PerfilEndereco, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.perfilContato, title: 'Perfil: contato', group: 'Telas', icon: User, component: PerfilContato, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
@@ -182,7 +182,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   // Central de Relacionamento (Operador e Gestor, só Desktop): módulo isolado em ./central-relacionamento
   ...telasCentralRelacionamento,
   // Destinos das interações do Figma ainda não prototipados (fora do menu; abertos pela navegação do app)
-  ...telasEmConstrucao.map((t) => ({ path: rotasEstudante[t.id], title: t.titulo, group: 'Telas' as const, icon: Smartphone, component: criarTelaEmConstrucao(t), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true })),
+  ...telasEmConstrucao.map((t) => ({ path: rotasEstudante[t.id], title: t.titulo, group: 'Telas' as const, icon: Smartphone, component: criarTelaEmConstrucao(t), profiles: ['Estudante', 'Responsável', 'Monitor'], telaCheiaMobile: true, hidden: true })),
 ]
 // A gaveta da Central de ajuda mantém ao fundo a página de onde foi aberta (telas/origem-ajuda.ts)
 registrarResolverTelas((caminho) => telasEspacoDoEstudante.find((t) => t.path === caminho)?.component)

@@ -93,6 +93,7 @@ export const rotasEstudante = {
   entrarRedefinir: '/entrar/redefinir',
   entrarSplash: '/entrar/splash',
   entrarOnboarding: '/entrar/onboarding',
+  acompanhamento: '/acompanhamento',
   pagamentoQrcode: '/pagamento/qrcode',
   erro404: '/404',
   erroGeral: '/erro',
@@ -102,4 +103,5 @@ export type DestinoEstudante = keyof typeof rotasEstudante
 
 // Telas ainda não prototipadas (Mensagens já tem a versão desktop em ./mensagens): título, quadro correspondente no Figma (↳ Estudante) e aba ativa da barra inferior.
 export const telasEmConstrucao: { id: DestinoEstudante; titulo: string; figma: string; aba?: string }[] = [
+  { id: 'acompanhamento', titulo: 'Acompanhamento de cotista', figma: 'Monitor › Acompanhamento de cotista', aba: 'acompanhamento' },
 ]

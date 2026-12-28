@@ -18,6 +18,8 @@ import IconGrupo from '~icons/material-symbols/group-rounded'
 import IconGrupoContorno from '~icons/material-symbols/group-outline-rounded'
 import IconChat from '~icons/material-symbols/chat-rounded'
 import IconChatContorno from '~icons/material-symbols/chat-outline-rounded'
+import IconEscola from '~icons/material-symbols/school-rounded'
+import IconEscolaContorno from '~icons/material-symbols/school-outline-rounded'
 import type { ItemTopo } from '../design-system/componentes/nav-desktop'
 // Itens da barra do topo das telas desktop do Estudante (NavTopoEE). Como no app real (nav_menu_entry.dart): ícone preenchido no
 // item ativo e contorno nos demais; rótulo "Central de ajuda". Os ids batem com as chaves de rotasEstudante (e "mais" abre o menu).
@@ -42,4 +44,10 @@ export const itensTopoResponsavel: ItemTopo[] = [
   { id: 'mensagens', rotulo: 'Mensagens', icone: <IconChatContorno />, iconeAtivo: <IconChat /> },
   { id: 'ajuda', rotulo: 'Ajuda', icone: <IconAjudaContorno />, iconeAtivo: <IconAjuda /> },
   { id: 'mais', rotulo: 'Mais opções', icone: <IconMais /> },
+]
+// Itens do topo do Monitor (Figma ↳ Monitor, desktop): Início, Acompanhamento de cotista e Notificações. Ids = chaves de rotasEstudante.
+export const itensTopoMonitor: ItemTopo[] = [
+  { id: 'inicio', rotulo: 'Início', icone: <IconCasaContorno />, iconeAtivo: <IconCasa /> },
+  { id: 'acompanhamento', rotulo: 'Acompanhamento', icone: <IconEscolaContorno />, iconeAtivo: <IconEscola /> },
+  { id: 'notificacoes', rotulo: 'Notificações', icone: <IconSinoContorno />, iconeAtivo: <IconSino /> },
 ]
