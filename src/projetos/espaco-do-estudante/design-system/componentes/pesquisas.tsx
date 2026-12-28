@@ -184,7 +184,7 @@ export function BarraPesquisa({ progresso, onAnterior, onProximo, proximoDesativ
 
 /** Conclusão (7457): Ilustra_Ok 240px, título 22/28 e texto 16/24 centralizados, Card_Summary_Details (#F2F4F6, raio 8,
  *  padding 12 16: título 14/20 Medium, divisória e as linhas Data/Hora 12/16) e o botão Sair (contorno). */
-export function ConclusaoPesquisa({ titulo, texto, resumo, linhas, onSair, ilustracao = 'confirmacao', tamanhoIlustracao = 256 }: { titulo: string; texto: string; resumo: string; linhas: [string, string][]; onSair: () => void; ilustracao?: 'confirmacao' | 'email'; tamanhoIlustracao?: number }) {
+export function ConclusaoPesquisa({ titulo, texto, resumo, linhas, onSair, acaoPrimaria, ilustracao = 'confirmacao', tamanhoIlustracao = 256 }: { titulo: string; texto: string; resumo: string; linhas: [string, string][]; onSair: () => void; /** Botão cheio acima do Sair (ex.: "Continuar avaliações" da ficha avaliativa do Monitor). */ acaoPrimaria?: { rotulo: string; onClick: () => void }; ilustracao?: 'confirmacao' | 'email'; tamanhoIlustracao?: number }) {
   return <div className="flex min-h-full flex-col justify-center gap-6 p-4">
     <Ilustracao nome={ilustracao} tamanho={tamanhoIlustracao} className="mx-auto" />
     <div className="flex flex-col gap-3 text-center text-[#15161F]">
@@ -198,7 +198,10 @@ export function ConclusaoPesquisa({ titulo, texto, resumo, linhas, onSair, ilust
         {linhas.map(([r, v]) => <div key={r} className="flex justify-between"><dt className="text-[#8B8B97]">{r}</dt><dd className="font-medium text-[#15161F]">{v}</dd></div>)}
       </dl>
     </div>
-    <button type="button" onClick={onSair} className="h-10 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] active:bg-[#F2F4F6]">Sair</button>
+    <div className="flex flex-col gap-2">
+      {acaoPrimaria && <button type="button" onClick={acaoPrimaria.onClick} className="h-10 rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">{acaoPrimaria.rotulo}</button>}
+      <button type="button" onClick={onSair} className="h-10 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)] active:bg-[#F2F4F6]">Sair</button>
+    </div>
   </div>
 }
 

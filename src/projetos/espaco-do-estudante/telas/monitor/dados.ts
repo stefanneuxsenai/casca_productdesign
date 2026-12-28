@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import fotoMonitor from '../../design-system/ilustracoes/img/foto-estudante.png'
 import type { AvisoMonitor, EstudanteAcompanhado } from '../../design-system/componentes/monitor'
 // Dados fictícios do perfil Monitor (Figma ↳ Monitor): Felipe Araujo acompanha estudantes cotistas (Jovem Aprendiz) das turmas dele.
@@ -38,7 +39,21 @@ export const alunosCotista: AlunoCotista[] = [
   { id: 'carla-santana', curso: 'servicos-alimentacao', nome: 'Carla Santana', matricula: '3987120', fichas: [ficha('f-carla-3', 'AI3.0', '09/09/2024 - 10/09/2024', true)],
     ocorrencias: [{ id: 'o-698315', titulo: 'Frequência', data: '12/10/2024', codigo: '698315', situacao: 'acompanhamento' }] },
 ]
-export const fichasPendentes = (a: AlunoCotista) => a.fichas.filter((f) => !f.preenchida).length
+// Fichas preenchidas no protótipo (Responder Fichas Avaliativas): passam a "Preenchido" e saem das pendências até recarregar a página.
+const preenchidasAgora = new Set<string>()
+const ouvintes = new Set<() => void>()
+let versaoPreenchidas = 0
+export const fichaPreenchida = (f: FichaCotista) => f.preenchida || preenchidasAgora.has(f.id)
+export const fichasPendentes = (a: AlunoCotista) => a.fichas.filter((f) => !fichaPreenchida(f)).length
+export function marcarFichasPreenchidas(a: AlunoCotista) {
+  a.fichas.forEach((f) => preenchidasAgora.add(f.id))
+  versaoPreenchidas += 1
+  ouvintes.forEach((o) => o())
+}
+/** Assina as fichas preenchidas: as telas que mostram contadores e situações recarregam quando uma ficha é concluída. */
+export function useFichasPreenchidas() {
+  return useSyncExternalStore((f) => (ouvintes.add(f), () => void ouvintes.delete(f)), () => versaoPreenchidas)
+}
 const corFicha = '#BB6401'
 const corOcorrencia = '#D41F1F'
 // Três primeiros estudantes do bloco "Acompanhamento" da Home (Larissa e Rafael com ficha pendente, Carla com ocorrência)

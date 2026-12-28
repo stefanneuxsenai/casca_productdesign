@@ -2,6 +2,9 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import IconAviso from '~icons/material-symbols/school-rounded'
 import IconBusca from '~icons/material-symbols/search-rounded'
+import IconAluno from '~icons/material-symbols/school-rounded'
+import { Emoji } from '../icones/icone-educa'
+import type { NomeEmoji } from '../icones/catalogo'
 import { LinhaEstudanteCotista } from './cotistas'
 import { Etiqueta } from './desempenho-conteudo'
 // Peças da Home do Monitor (Figma ↳ Monitor, seção Home, mobile 96800:108729 e desktop 96799:20224):
@@ -66,4 +69,41 @@ export function CartaoOcorrenciaCotista({ titulo, data, codigo, situacao = 'Em A
     <span className="flex flex-col gap-1"><span className="text-sm leading-5 font-medium text-[#15161F]">{titulo}</span><span className="text-xs leading-4 text-[#8B8B97]">{data}</span></span>
     <span className="border-t border-[#E1E7F8] pt-2 text-xs leading-4 text-[#15161F]">Código: {codigo}</span>
   </button>
+}
+
+// Ficha avaliativa (Figma ↳ Monitor, "Acompanhamento de cotista › Fichas Avaliativas"):
+//   CartaoAlunoFicha   = card do aluno avaliado (contorno #E1E7F8, raio 12): nome 16, matrícula 12 cinza com círculo rosa e a posição "1/2" na fila.
+//   PerguntaEscalaFicha = pergunta com 4 emojis (confounded, slightly smiling, smiling e star-struck) a 30% de opacidade; o escolhido fica pleno e a faixa de baixo
+//                         troca "Selecione um valor" por "Valor selecionado" (verde).
+//   CampoFicha         = pergunta com resposta de texto: card com contorno, título e a caixa cinza (#F2F4F6, raio 8) de altura configurável.
+const escalaFicha: { valor: number; emoji: NomeEmoji; rotulo: string }[] = [
+  { valor: 1, emoji: 'confounded-face', rotulo: 'Valor 1 de 4' },
+  { valor: 2, emoji: 'slightly-smiling-face', rotulo: 'Valor 2 de 4' },
+  { valor: 3, emoji: 'smiling-face', rotulo: 'Valor 3 de 4' },
+  { valor: 4, emoji: 'star-struck', rotulo: 'Valor 4 de 4' },
+]
+export function CartaoAlunoFicha({ nome, matricula, posicao }: { nome: string; matricula: string; posicao?: string }) {
+  return <div className="flex items-center gap-3 rounded-xl border border-[#E1E7F8] bg-white px-3 py-2">
+    <span className="flex min-w-0 flex-1 flex-col gap-0.5"><span className="truncate text-base leading-6 text-[#15161F]">{nome}</span>
+      <span className="flex items-center gap-2 text-xs leading-4 text-[#8B8B97]"><span aria-hidden className="grid size-6 place-items-center rounded-full bg-[#F9E0F1] text-[#8F0041] [&>svg]:size-3.5"><IconAluno /></span>Matrícula {matricula}</span></span>
+    {posicao && <span className="rounded-full bg-[#F2F4F6] px-2.5 py-0.5 text-xs leading-4 text-[#444655]">{posicao}</span>}
+  </div>
+}
+export function PerguntaEscalaFicha({ pergunta, valor, onChange }: { pergunta: string; valor?: number; onChange: (v: number) => void }) {
+  return <div role="group" aria-label={pergunta} className="overflow-hidden rounded-xl border border-[#E1E7F8] bg-white">
+    <div className="flex flex-col gap-4 px-4 pt-3 pb-2">
+      <p aria-hidden className="text-base leading-6 tracking-[0.5px] text-[#15161F]">{pergunta}</p>
+      <div className="flex justify-between px-2" role="radiogroup" aria-label={pergunta}>
+        {escalaFicha.map((e) => <button key={e.valor} type="button" role="radio" aria-checked={valor === e.valor} aria-label={e.rotulo} onClick={() => onChange(e.valor)}
+          className={cn('rounded-full outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] active:scale-95', valor === e.valor ? 'opacity-100' : 'opacity-30')}><Emoji nome={e.emoji} tamanho={32} /></button>)}
+      </div>
+    </div>
+    <p className={cn('px-4 py-1.5 text-xs leading-4 tracking-[0.4px]', valor ? 'bg-[#27862C] text-white' : 'bg-[#E1E7F8] text-[#15161F]')}>{valor ? 'Valor selecionado' : 'Selecione um valor'}</p>
+  </div>
+}
+export function CampoFicha({ pergunta, valor, onChange, altura = 160, negrito }: { pergunta: string; valor: string; onChange: (v: string) => void; altura?: number; negrito?: boolean }) {
+  return <div className="flex flex-col gap-3 rounded-xl border border-[#E1E7F8] bg-white px-4 py-3">
+    <p className={cn('text-base leading-6 tracking-[0.5px] text-[#15161F]', negrito && 'font-bold')}>{pergunta}</p>
+    <textarea aria-label={pergunta} value={valor} onChange={(e) => onChange(e.target.value)} style={{ height: altura }} className="resize-none rounded-lg bg-[#F2F4F6] px-3 py-2 text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none focus:ring-2 focus:ring-[var(--edu-p-600)]" />
+  </div>
 }

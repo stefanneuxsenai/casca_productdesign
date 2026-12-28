@@ -14,7 +14,7 @@ import { itensTopoMonitor } from '../itens-topo-desktop'
 import { RodapeEstudante } from '../navegacao-estudante'
 import { rotasEstudante } from '../rotas-estudante'
 import { TelaCheiaDesktop } from '../tela-cheia-desktop'
-import { alunosCotista, cursosCotista, fichasPendentes, monitor, type AlunoCotista } from './dados'
+import { alunosCotista, cursosCotista, fichaPreenchida, fichasPendentes, monitor, useFichasPreenchidas, type AlunoCotista } from './dados'
 // Acompanhamento de cotista do Monitor (Figma ↳ Monitor, seção "Acompanhamento de cotista", mobile 96800:108078 e desktop 96799:19725). Três telas:
 //   Cursos   (/acompanhamento)         = "Acompanhamento do Jovem Aprendiz": um card por curso/turma.
 //   Alunos   (/acompanhamento/alunos)  = busca por nome ou matrícula, filtros Todos / Fichas avaliativas / Ocorrências (ponto vermelho com pendências) e um
@@ -25,11 +25,13 @@ import { alunosCotista, cursosCotista, fichasPendentes, monitor, type AlunoCotis
 const doisDigitos = (n: number) => String(n).padStart(2, '0')
 const semAcento = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 type Filtro = 'todos' | 'fichas' | 'ocorrencias'
-function TelaMonitor({ titulo, onVoltar, comAbas, rodape, children }: { titulo: string; onVoltar: () => void; comAbas?: boolean; rodape?: ReactNode; children: ReactNode }) {
+/** Moldura das telas do Monitor: mobile (TelaMobile 360x800 com Voltar) ou desktop (menu do topo e coluna de 720px). `fundo="branco"` e `rodapePlano` servem à ficha avaliativa. */
+export function TelaMonitor({ titulo, onVoltar, comAbas, rodape, rodapePlano, fundo = 'cinza', children }: { titulo: string; onVoltar?: () => void; comAbas?: boolean; rodape?: ReactNode; rodapePlano?: boolean; fundo?: 'cinza' | 'branco'; children: ReactNode }) {
   const navigate = useNavigate()
-  if (modoMobile) return <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" classeTopo="bg-[#F2F4F6] text-foreground" conteudoClassName="bg-[#F2F4F6]"
-    rodape={comAbas ? <RodapeEstudante ativo="acompanhamento" /> : rodape ? <div className="bg-[#F2F4F6] px-4 pt-2 pb-2">{rodape}</div> : undefined}>
-    <CabecalhoApp titulo={titulo} inicio="voltar" onInicio={onVoltar} className="pt-2" />
+  const branco = fundo === 'branco'
+  if (modoMobile) return <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" classeTopo={branco ? 'bg-white text-foreground' : 'bg-[#F2F4F6] text-foreground'} conteudoClassName={branco ? 'bg-white' : 'bg-[#F2F4F6]'}
+    rodape={comAbas ? <RodapeEstudante ativo="acompanhamento" /> : rodape ? (rodapePlano ? rodape : <div className="bg-[#F2F4F6] px-4 pt-2 pb-2">{rodape}</div>) : undefined}>
+    <CabecalhoApp titulo={titulo} inicio={onVoltar ? 'voltar' : undefined} onInicio={onVoltar} alinhamento={onVoltar ? undefined : 'centro'} className="pt-2" />
     {children}
   </TelaMobile>
   const ir = (id: string) => { const rota = (rotasEstudante as Record<string, string>)[id]; if (rota) navigate(rota) }
@@ -38,8 +40,8 @@ function TelaMonitor({ titulo, onVoltar, comAbas, rodape, children }: { titulo: 
       usuario={{ nome: monitor.nome, src: monitor.foto, onClick: () => navigate(rotasEstudante.perfil) }} />
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-6 py-8">
       <CabecalhoDesktop titulo={titulo} onVoltar={onVoltar} />
-      {children}
-      {rodape}
+      <div className={cn('flex flex-col gap-4', branco && 'overflow-hidden rounded-2xl bg-white')}>{children}{branco && rodape}</div>
+      {!branco && rodape}
     </main>
     <RodapeInstitucional variante="claro" />
   </TelaCheiaDesktop>
@@ -60,6 +62,7 @@ export function AcompanhamentoCursos() {
 }
 /** Alunos de um curso, com busca e filtros. */
 export function AcompanhamentoAlunos() {
+  useFichasPreenchidas()
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const curso = cursosCotista.find((c) => c.id === params.get('curso')) ?? cursosCotista[0]
@@ -71,7 +74,7 @@ export function AcompanhamentoAlunos() {
   const temFichas = doCurso.some((a) => fichasPendentes(a) > 0)
   const temOcorrencias = doCurso.some((a) => a.ocorrencias.length > 0)
   const abrir = (a: AlunoCotista) => navigate(`${rotasEstudante.acompanhamentoAluno}?curso=${curso.id}&aluno=${a.id}`)
-  const responder = filtro === 'fichas' && lista.length > 0 ? <Button size="lg" className="w-full rounded-full" onClick={() => navigate(rotasEstudante.fichaAvaliativa)}>Responder Fichas Avaliativas</Button> : undefined
+  const responder = filtro === 'fichas' && lista.length > 0 ? <Button size="lg" className="w-full rounded-full" onClick={() => navigate(`${rotasEstudante.fichaAvaliativa}?curso=${curso.id}`)}>Responder Fichas Avaliativas</Button> : undefined
   return <TelaMonitor titulo={curso.nome} onVoltar={() => navigate(rotasEstudante.acompanhamento)} rodape={responder}>
     <div className="flex flex-col gap-3 bg-white px-4 pt-2 pb-4">
       <CampoBuscaCotista valor={busca} onChange={setBusca} />
@@ -91,6 +94,7 @@ export function AcompanhamentoAlunos() {
 }
 /** Detalhe do aluno: fichas avaliativas e ocorrências. */
 export function AcompanhamentoAluno() {
+  useFichasPreenchidas()
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const curso = cursosCotista.find((c) => c.id === params.get('curso')) ?? cursosCotista[0]
@@ -108,7 +112,7 @@ export function AcompanhamentoAluno() {
     <div className="flex flex-col gap-3 p-4">
       {aba === 'fichas' && <ul className="flex flex-col gap-2">
         {aluno.fichas.length === 0 && <li className="rounded-xl bg-white p-6 text-center text-sm leading-5 text-[#8B8B97]">Nenhuma ficha avaliativa</li>}
-        {aluno.fichas.map((f) => <li key={f.id}><CartaoFichaCotista etiqueta={f.preenchida ? 'Preenchido' : 'Sem preenchimento'} esquema={f.preenchida ? 'positivo' : 'perigo'} titulo={f.titulo} periodo={f.periodo} acao={f.preenchida ? 'Ver arquivo' : undefined} /></li>)}
+        {aluno.fichas.map((f) => <li key={f.id}><CartaoFichaCotista etiqueta={fichaPreenchida(f) ? 'Preenchido' : 'Sem preenchimento'} esquema={fichaPreenchida(f) ? 'positivo' : 'perigo'} titulo={f.titulo} periodo={f.periodo} acao={fichaPreenchida(f) ? 'Ver arquivo' : undefined} /></li>)}
       </ul>}
       {aba === 'ocorrencias' && <>
         <div role="group" aria-label="Filtros" className="flex gap-2 overflow-x-auto">
