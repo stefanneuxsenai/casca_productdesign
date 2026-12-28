@@ -278,12 +278,12 @@ export function DialogoCancelarCompraKit({ aberto, onFechar, onConfirmar, valor,
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop forceRender className="fixed inset-0 z-[60] bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
-      <DialogPrimitive.Popup tabIndex={-1} className={cn('fixed top-1/2 left-1/2 z-[60] flex max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-6 rounded-xl bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95', empilhado ? 'w-[328px]' : 'w-[570px]')}>
+      <DialogPrimitive.Popup tabIndex={-1} className={cn('fixed top-1/2 left-1/2 z-[60] flex max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-6 bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95', empilhado ? 'w-[328px] rounded-[18px]' : 'w-[570px] rounded-xl')}>
         <DialogPrimitive.Title className="w-full text-[22px] leading-7 !font-bold !text-[#15161F]">Deseja cancelar esta compra?</DialogPrimitive.Title>
-        <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">A compra inteira (todos os dependentes) será cancelada e o valor total de {valor} será reembolsado via {forma}.</DialogPrimitive.Description>
-        <div className={cn('flex gap-2', empilhado ? 'flex-col-reverse' : 'flex-row')}>
-          <button type="button" onClick={onFechar} className="h-10 flex-1 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]">Voltar</button>
-          <button type="button" onClick={onConfirmar} className="h-10 flex-1 rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Confirmar cancelamento</button>
+        <DialogPrimitive.Description className={cn('text-[#15161F]', empilhado ? 'text-base leading-6 tracking-[0.5px]' : 'text-sm leading-5 tracking-[0.25px]')}>A compra inteira (todos os dependentes) será cancelada e o valor total de {valor} será reembolsado via {forma}.</DialogPrimitive.Description>
+        <div className={cn('flex gap-2', empilhado ? 'flex-col [&>button]:flex-none' : 'flex-row')}>
+          <button type="button" onClick={onFechar} className={cn('h-10 shrink-0 flex-1 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-700)] active:bg-[var(--edu-p-100)]', empilhado && 'order-2')}>Voltar</button>
+          <button type="button" onClick={onConfirmar} className="h-10 shrink-0 flex-1 rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Confirmar cancelamento</button>
         </div>
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
