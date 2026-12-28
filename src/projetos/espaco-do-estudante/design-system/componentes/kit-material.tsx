@@ -17,6 +17,9 @@ import { IconeMetodo } from './rematricula'
 import { Marca } from '../marca/marca'
 import { Etiqueta, type EsquemaEtiqueta } from './desempenho-conteudo'
 import materialGenerico from '../ilustracoes/img/kit-material/material-generico.png'
+import fotoDependente1 from '../ilustracoes/img/responsavel/dependente-1.png'
+import fotoDependente2 from '../ilustracoes/img/responsavel/dependente-2.png'
+import fotoDependente3 from '../ilustracoes/img/responsavel/dependente-3.png'
 // Kit Material / Comprar Material do Responsável (Figma ↳ Kit Material, 98911:126905).
 //   SituacaoKit        = situações do material: disponível para compra, aguardando pagamento, pago (aguarde contato), entregue e
 //                        aguardando pagamento de outro responsável.
@@ -28,8 +31,8 @@ export type SituacaoKit = 'disponivel' | 'aguardando' | 'pago' | 'pendencia' | '
 export const situacaoKit: Record<SituacaoKit, { rotulo: (responsavel?: string) => string; esquema: EsquemaEtiqueta; abre: 'compra' | 'detalhe' }> = {
   disponivel: { rotulo: () => 'Disponível para compra', esquema: 'aviso', abre: 'compra' },
   aguardando: { rotulo: () => 'Aguardando pagamento', esquema: 'secundaria', abre: 'detalhe' },
-  pago: { rotulo: () => 'Pago, aguarde contato', esquema: 'info', abre: 'detalhe' },
-  pendencia: { rotulo: () => 'Pendência de pagamento', esquema: 'aviso', abre: 'detalhe' },
+  pago: { rotulo: () => 'Pago, aguardando retirada', esquema: 'info', abre: 'detalhe' },
+  pendencia: { rotulo: () => 'Aguardando pagamento', esquema: 'secundaria', abre: 'detalhe' },
   entregue: { rotulo: () => 'Entregue', esquema: 'positivo', abre: 'detalhe' },
   'aguardando-outro': { rotulo: (responsavel) => `Aguardando pagamento de ${responsavel ?? '{Responsável}'}`, esquema: 'secundaria', abre: 'detalhe' },
 }
@@ -44,7 +47,7 @@ export function CaixaDescricaoKit({ texto }: { texto: string }) {
   const [aberta, setAberta] = useState(false)
   return <div onClick={(e) => e.stopPropagation()} className="relative flex flex-col gap-1 rounded-xl bg-[#F2F4F6] px-3 py-2">
     <span className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Descrição</span>
-    <p className={cn('text-sm leading-5 tracking-[0.25px] text-[#15161F]', !aberta && 'line-clamp-2 pr-[72px]')}>{texto}</p>
+    <p className={cn('text-sm leading-5 tracking-[0.25px] text-[#15161F]', !aberta && 'line-clamp-2 pr-[72px]')}>{texto}{aberta && <> <button type="button" onClick={() => setAberta(false)} className="text-xs leading-4 font-medium tracking-[0.5px] text-[var(--edu-p-600)]">Ver menos</button></>}</p>
     {!aberta && <button type="button" onClick={() => setAberta(true)} className="absolute right-3 bottom-2 bg-[#F2F4F6] pl-1 text-xs leading-4 font-medium tracking-[0.5px] text-[var(--edu-p-600)]">Ver mais</button>}
   </div>
 }
@@ -53,7 +56,7 @@ export function CaixaDescricaoKit({ texto }: { texto: string }) {
 //   CartaoMaterialSelecionavel = Card_UC_Details_Price_Selectable (Type=Payment select/unselect): dependente, matrícula • turma, caixa com o
 //                            material e o rodapé "Subtotal" (verde quando marcado, cinza quando não).
 //   ResumoCompraKit        = Card_Summary_Details: linhas do pedido, "Desconto à vista" em verde, divisória e Total.
-//   FormasPagamentoKit     = "Forma de pagamento": Pix, Cartão de Crédito Recorrente, Crédito em 1 vez e Crédito Parcelado; os de cartão
+//   FormasPagamentoKit     = "Forma de pagamento": Pix, Crédito em 1 vez e Crédito Parcelado; os de cartão
 //                            expandem "Meus cartões" (SESI) com radio por cartão e Novo cartão.
 export function PassosKit({ atual, total = 3 }: { atual: number; total?: number }) {
   return <ol aria-label={`Passo ${atual} de ${total}`} className="flex items-center gap-2 px-16 py-0.5">
@@ -85,7 +88,7 @@ export function CartaoMaterialSelecionavel({ dependente, matricula, turma, titul
 function CaixaDescricaoTextoKit({ texto }: { texto: string }) {
   const [aberta, setAberta] = useState(false)
   return <div className="relative" onClick={(e) => e.preventDefault()}>
-    <p className={cn('text-sm leading-5 tracking-[0.25px] text-[#15161F]', !aberta && 'line-clamp-2 pr-[72px]')}>{texto}</p>
+    <p className={cn('text-sm leading-5 tracking-[0.25px] text-[#15161F]', !aberta && 'line-clamp-2 pr-[72px]')}>{texto}{aberta && <> <button type="button" onClick={() => setAberta(false)} className="text-xs leading-4 font-medium tracking-[0.5px] text-[var(--edu-p-600)]">Ver menos</button></>}</p>
     {!aberta && <button type="button" onClick={() => setAberta(true)} className="absolute right-0 bottom-0 bg-[#F2F4F6] pl-1 text-xs leading-4 font-medium tracking-[0.5px] text-[var(--edu-p-600)]">Ver mais</button>}
   </div>
 }
@@ -102,7 +105,6 @@ export function ResumoCompraKit({ linhas, desconto, rotuloDesconto, total, conto
 export type FormaPagamentoKit = 'pix' | 'recorrente' | 'avista' | 'parcelado'
 const formasKit: { id: FormaPagamentoKit; rotulo: string; detalhe?: string; metodo: 'pix' | 'cartao' }[] = [
   { id: 'pix', rotulo: 'Pix', detalhe: '5% de desconto sobre o total', metodo: 'pix' },
-  { id: 'recorrente', rotulo: 'Cartão de Crédito Recorrente', metodo: 'cartao' },
   { id: 'avista', rotulo: 'Crédito em 1 vez', detalhe: '5% de desconto sobre o total', metodo: 'cartao' },
   { id: 'parcelado', rotulo: 'Crédito Parcelado', detalhe: 'até 6x sobre o total, sem desconto', metodo: 'cartao' },
 ]
@@ -159,9 +161,12 @@ export function SecaoComprarMaterial({ itens, mobile, onAbrir }: { itens: { id: 
   return <section aria-label="Comprar Material" className={cn('flex flex-col gap-3', !mobile && 'rounded-xl bg-white p-4')}>{cabecalho}{lista}</section>
 }
 type CardKitProps = { dependente: string; titulo: string; valor?: string; ate?: string; situacao: SituacaoKit; responsavel?: string; descricao?: string; compradoPorOutro?: boolean; mobile?: boolean; onClick?: () => void }
+const fotosDependenteKit: Record<string, string> = { Luisa: fotoDependente1, Marco: fotoDependente2, Matheus: fotoDependente3 }
 export function CardMetadataKit({ dependente, titulo, valor, ate, situacao, responsavel, descricao, compradoPorOutro, mobile, onClick }: CardKitProps) {
   const preco: ReactNode = <>{valor && <b className="font-bold">{valor}</b>}{ate && <b className="font-bold"> até {ate}</b>}</>
-  const imagem = <img src={materialGenerico} alt="" className="size-10 shrink-0 rounded-full border border-[#E1E7F8] object-cover" />
+  // No mobile o Figma mostra a foto do dependente (as mesmas da Home); no desktop, o avatar genérico do material
+  const foto = mobile ? fotosDependenteKit[dependente.split(' ')[0]] : undefined
+  const imagem = <img src={foto ?? materialGenerico} alt="" className="size-10 shrink-0 rounded-full border border-[#E1E7F8] object-cover" />
   return <div role="button" tabIndex={0} onClick={onClick} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.() } }}
     className="flex w-full cursor-pointer flex-col gap-2 rounded-lg border border-[#E1E7F8] bg-white p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-300)]">
     {mobile && <EtiquetaSituacaoKit situacao={situacao} responsavel={responsavel} className="self-start" />}
@@ -217,9 +222,9 @@ export function CabecalhoPedidoKit({ pedido, situacao, data, responsavel }: { pe
     <EtiquetaSituacaoKit situacao={situacao} responsavel={responsavel} semIcone className="mt-1 min-w-0 max-w-[60%]" />
   </div>
 }
-export function CartaoPedidoKit({ dependente, matricula, turma, titulo, subtotal }: { dependente: string; matricula: string; turma: string; titulo: string; subtotal: string }) {
+export function CartaoPedidoKit({ dependente, matricula, turma, titulo, subtotal, rotuloMatricula }: { dependente: string; matricula: string; turma: string; titulo: string; subtotal: string; /** Mobile do Visualizar compra: "Matrícula: 117025 • turma". */ rotuloMatricula?: boolean }) {
   return <div className="flex flex-col gap-2 rounded-xl border border-[#E1E7F8] bg-white p-3">
-    <div><p className="text-base leading-6 tracking-[0.5px] text-[#15161F]">{dependente}</p><p className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{matricula} • {turma}</p></div>
+    <div><p className="text-base leading-6 tracking-[0.5px] text-[#15161F]">{dependente}</p><p className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{rotuloMatricula && 'Matrícula: '}{matricula} • {turma}</p></div>
     <dl className="flex flex-col gap-1 rounded-lg bg-[#F2F4F6] px-3 py-2 text-xs leading-4 tracking-[0.4px] text-[#15161F]">
       <div className="flex justify-between gap-2"><dt className="min-w-0">{titulo}</dt><dd className="shrink-0 font-bold">x1</dd></div>
       <div className="flex justify-between gap-2"><dt>Subtotal</dt><dd className="shrink-0 font-bold">{subtotal}</dd></div>

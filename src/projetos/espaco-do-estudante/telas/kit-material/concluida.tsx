@@ -29,9 +29,9 @@ export default function ConcluidaKit() {
   const cancelar = () => { cancelarCompraKit(); setCancelando(false); navegar(rotasEstudante.kitMaterial, 'sair'); toast.success('Compra cancelada', { description: 'Os materiais voltaram para "Disponível para compra".' }) }
   return <EtapaKit passo={4}
     rodape={<BarraRematricula plana={!modoMobile} rotuloEsquerda="Cancelar compra" esquerdaPerigo onEsquerda={() => setCancelando(true)} progresso={1} proximoRotulo="Sair" onProximo={sair} rotuloProgresso="Progresso da compra" />}>
-    {aviso && (situacao === 'pendencia' || forma === 'avista'
+    {aviso && (situacao === 'pendencia'
       ? <Alerta tipo="warning" tamanho="md" titulo="Sua compra está pendente!" onFechar={() => setAviso(false)}>Aguarde a confirmação do cartão selecionado!</Alerta>
-      : <Alerta tipo="success" tamanho="md" titulo="Sua compra foi confirmada!" onFechar={() => setAviso(false)}>Aguarde o contato. A entrega será feita por dependente, presencialmente na unidade dele.</Alerta>)}
+      : <Alerta tipo="success" tamanho="md" titulo="Sua compra foi confirmada!" onFechar={() => setAviso(false)}>Aguardando retirada. A entrega será feita por dependente, presencialmente na unidade dele.</Alerta>)}
     <CabecalhoPedidoKit pedido={compra.pedido ?? 1042} situacao={situacao} />
     <div className="flex flex-col gap-2">
       {r.itens.map((i) => <CartaoPedidoKit key={i.id} dependente={i.dependente} matricula={turmaKit[i.id]?.matricula ?? ''} turma={turmaKit[i.id]?.turma ?? ''} titulo={i.titulo} subtotal={moeda(i.valor)} />)}

@@ -30,7 +30,7 @@ export default function PagamentoKit() {
       rodape={<>
         <ResumoCompraKit linhas={r.linhas.map((l) => ({ ...l, valor: moeda(l.valor) }))} desconto={r.desconto ? moeda(r.desconto) : undefined} rotuloDesconto="Desconto à vista (5% sobre o total)" total={moeda(r.total)} />
         <BarraRematricula plana={!modoMobile} rotuloEsquerda="Voltar" onEsquerda={voltar} progresso={0.66} desativado={!compra.forma}
-          onProximo={proximo} rotuloProgresso="Progresso da compra" />
+          proximoRotulo={compra.forma && compra.forma !== 'pix' ? 'Finalizar' : 'Próximo'} onProximo={proximo} rotuloProgresso="Progresso da compra" />
       </>}>
       <h2 className="text-[22px] leading-7 !font-bold !text-[#15161F]">Forma de pagamento</h2>
       <FormasPagamentoKit cartoes={cartoes.sesi} aberta={aberta} onAbrir={setAberta} forma={compra.forma} cartaoId={compra.cartaoId} parcelas={compra.parcelas} onParcelas={(n) => atualizarCompraKit({ parcelas: n })}
