@@ -1026,7 +1026,6 @@ export function JourneyShell() {
               <Button size="icon-sm" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" aria-label="Abrir link de apresentação para o cliente" tooltip="Abrir link de apresentação para o cliente" title="Abrir link de apresentação para o cliente" render={<a href={linkApresentacao(`#p=${encodeURIComponent(pid)}&j=${encodeURIComponent(jid)}&s=${step}`, device)} target="_blank" rel="noreferrer" />} nativeButton={false}>
                 <Presentation />
               </Button>
-              </DropdownMenu>
               <Button size="icon-sm" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" aria-label="Abrir protótipo em nova aba, na resolução escolhida" tooltip="Abrir protótipo em nova aba, na resolução escolhida" title="Abrir protótipo em nova aba, na resolução escolhida" render={<a href={aparelho ? `./?projeto=${encodeURIComponent(projetoAtivo.id)}&largura=${aparelho.largura}&altura=${aparelho.altura}&mobile=1&perfil=${encodeURIComponent(profile)}#${shownPath}` : `./?projeto=${encodeURIComponent(projetoAtivo.id)}&largura=${largura}&perfil=${encodeURIComponent(profile)}#${shownPath}`} target="_blank" rel="noreferrer" />} nativeButton={false}>
                 <ExternalLink />
               </Button>
