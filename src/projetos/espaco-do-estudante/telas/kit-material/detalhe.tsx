@@ -7,7 +7,7 @@ import imagemQr from '../../design-system/ilustracoes/img/financeiro/qr-code.png
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { EtapaKit } from './etapa'
-import { cancelarPedidoKit, codigoPixKit, formatarTempoKit, gerarNovoCodigoKit, useDetalheKit, useItensKit, useSegundosPixKit } from './compra-estado'
+import { cancelarPedidoKit, codigoPixKit, formatarTempoKit, useDetalheKit, useItensKit, useSegundosPixKit } from './compra-estado'
 import { moeda } from './dados'
 // Visualizar compra de Kit Material (Figma ↳ Kit Material, desktop "KIT MATERIAIS - Visualizar Compra" 98911:128426 e 98941:192429; mobile
 // "MOBILE - KIT MATERIAIS - Visualizar Compra" 98941:196931 e 98941:197034): "Pedido {nº}" com a data e a situação, o material do dependente e
@@ -46,7 +46,7 @@ export default function DetalheKit() {
     {pagador
       ? <PagamentoOutroKit nome={pagador.nome} cpf={pagador.cpf}>{resumo}</PagamentoOutroKit>
       : detalhe.forma === 'pix'
-        ? <FormaPagamentoPedidoKit pix empilhado={modoMobile} status={status} cobranca={situacao === 'aguardando' ? (restante > 0 ? { imagem: imagemQr, tempo: formatarTempoKit(restante), onCopiar: copiar, copiado } : { expirado: true, onNovoCodigo: () => gerarNovoCodigoKit(detalhe.pedido) }) : undefined}>{resumo}</FormaPagamentoPedidoKit>
+        ? <FormaPagamentoPedidoKit pix empilhado={modoMobile} status={status} cobranca={situacao === 'aguardando' ? { imagem: imagemQr, tempo: formatarTempoKit(restante), onCopiar: copiar, copiado } : undefined}>{resumo}</FormaPagamentoPedidoKit>
         : <FormaPagamentoPedidoKit valorParcelas={`${detalhe.parcelas}x ${moeda(detalhe.total / detalhe.parcelas)}`} titular="Thays Medeiros" final={detalhe.final ?? '1234'} status={status}>{resumo}</FormaPagamentoPedidoKit>}
     <DialogoCancelarCompraKit aberto={cancelando} onFechar={() => setCancelando(false)} onConfirmar={cancelar} valor={moeda(detalhe.totalPedido)} forma={rotuloForma} empilhado={modoMobile} />
   </EtapaKit>

@@ -64,14 +64,10 @@ export const situacaoAposCompra: Record<FormaKit, SituacaoKit> = { pix: 'aguarda
 /** Tempo para pagar o Pix (Figma: "Expira em 3:59:25"): 4 horas, contando para trás. Cada pedido Pix guarda o instante em que o código expira. */
 export const duracaoPixKit = 4 * 3600
 const expiracoes: Record<number, number> = {}
-let versaoPix = 0
 /** Instante (ms) em que o código Pix do pedido expira; o primeiro uso (pedidos fixos do Figma) abre a contagem. */
 export function expiraEmPixKit(pedido: number) { return expiracoes[pedido] ??= Date.now() + duracaoPixKit * 1000 }
-/** Gerar novo código: reinicia a contagem de 4 horas do pedido. */
-export function gerarNovoCodigoKit(pedido: number) { expiracoes[pedido] = Date.now() + duracaoPixKit * 1000; versaoPix += 1; avisar() }
 /** Segundos que faltam para o código Pix do pedido expirar (atualiza a cada segundo). */
 export function useSegundosPixKit(pedido: number | undefined) {
-  useSyncExternalStore(assinar, () => versaoPix)
   const [agora, setAgora] = useState(() => Date.now())
   useEffect(() => { const t = setInterval(() => setAgora(Date.now()), 1000); return () => clearInterval(t) }, [])
   return pedido === undefined ? 0 : Math.max(Math.ceil((expiraEmPixKit(pedido) - agora) / 1000), 0)
