@@ -1,5 +1,13 @@
-import type { ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
+import { toast } from 'sonner'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
+import IconSelecao from '~icons/material-symbols/arrow-drop-down-rounded'
+import IconRadioMarcado from '~icons/material-symbols/radio-button-checked'
+import IconRadioVazio from '~icons/material-symbols/radio-button-unchecked'
+import IconArquivo from '~icons/material-symbols/description-rounded'
+import IconFechar from '~icons/material-symbols/close-rounded'
+import IconBaixarArquivo from '~icons/material-symbols/download-rounded'
 import IconAviso from '~icons/material-symbols/school-rounded'
 import IconBusca from '~icons/material-symbols/search-rounded'
 import IconAluno from '~icons/material-symbols/school-rounded'
@@ -7,6 +15,9 @@ import { Emoji } from '../icones/icone-educa'
 import type { NomeEmoji } from '../icones/catalogo'
 import { LinhaEstudanteCotista } from './cotistas'
 import { Etiqueta } from './desempenho-conteudo'
+import { FolhaModal } from './folha-modal'
+import { useModoDesktop } from './modo-desktop'
+import { SideSheetModal } from './sheets'
 // Peças da Home do Monitor (Figma ↳ Monitor, seção Home, mobile 96800:108729 e desktop 96799:20224):
 //   AvisosMonitor        = Group_Slider_Alert: cartão de 12px de raio em preto a 20% com o ícone de destaque (Icon_Highlight), o texto 14 branco e
 //                          os pontos do slide (Dots_Slide, 6px, o ativo branco). Vai dentro do cabeçalho azul.
@@ -63,9 +74,9 @@ export function FiltroCotista({ rotulo, selecionado, aviso, onClick }: { rotulo:
     {rotulo}{aviso && <span aria-label="Pendências" className="size-1.5 rounded-full bg-[#D41F1F]" />}
   </button>
 }
-export function CartaoOcorrenciaCotista({ titulo, data, codigo, situacao = 'Em Acompanhamento', onClick }: { titulo: string; data: string; codigo: string; situacao?: string; onClick?: () => void }) {
+export function CartaoOcorrenciaCotista({ titulo, data, codigo, cancelada, onClick }: { titulo: string; data: string; codigo: string; cancelada?: boolean; onClick?: () => void }) {
   return <button type="button" onClick={onClick} className="flex w-full flex-col gap-2 rounded-xl bg-white p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] active:opacity-90">
-    <Etiqueta esquema="aviso">{situacao}</Etiqueta>
+    {cancelada ? <Etiqueta esquema="perigo">Cancelado</Etiqueta> : <Etiqueta esquema="aviso">Em Acompanhamento</Etiqueta>}
     <span className="flex flex-col gap-1"><span className="text-sm leading-5 font-medium text-[#15161F]">{titulo}</span><span className="text-xs leading-4 text-[#8B8B97]">{data}</span></span>
     <span className="border-t border-[#E1E7F8] pt-2 text-xs leading-4 text-[#15161F]">Código: {codigo}</span>
   </button>
@@ -106,4 +117,91 @@ export function CampoFicha({ pergunta, valor, onChange, altura = 160, negrito }:
     <p className={cn('text-base leading-6 tracking-[0.5px] text-[#15161F]', negrito && 'font-bold')}>{pergunta}</p>
     <textarea aria-label={pergunta} value={valor} onChange={(e) => onChange(e.target.value)} style={{ height: altura }} className="resize-none rounded-lg bg-[#F2F4F6] px-3 py-2 text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none focus:ring-2 focus:ring-[var(--edu-p-600)]" />
   </div>
+}
+
+// Ocorrência (Figma ↳ Monitor, "Acompanhamento de cotista › Ocorrências": Nova/Editar ocorrência, detalhe e Cancelamento de Ocorrência):
+//   SelecaoMotivo      = campo cinza (#F2F4F6, raio 8) "Selecione" com seta; o menu lista os motivos (Atitude, Aprendizagem, Frequência).
+//   CampoDescricao     = caixa cinza com o rótulo "Descrição" 12 e o texto 16; contador "0/1000" à direita embaixo; `leitura` mostra só o texto.
+//   PerguntaSimNao     = título 16 Bold e as opções Sim / Não com botão de rádio (24px); `ajuda` abre com o texto de apoio; os filhos entram embaixo.
+//   CampoAnexos        = "Anexo (opcional)": arquivos em linha cinza (ícone, nome/tamanho e X) e o cartão tracejado com "Escolher arquivo" e as regras
+//                        (doc, docx, rtf, txt, pdf, wps, jpg, jpeg, png, odt, ods, xls, xlsx · até 2 MB · no máximo 2 arquivos).
+//   FolhaCancelarOcorrencia = folha "Cancelamento de Ocorrência" (gaveta de 500 no desktop): o aluno, "Motivo do Cancelamento" até 1000 e o botão vermelho.
+const permitidos = ['doc', 'docx', 'rtf', 'txt', 'pdf', 'wps', 'jpg', 'jpeg', 'png', 'odt', 'ods', 'xls', 'xlsx']
+export type ArquivoAnexo = { nome: string; tamanho: string }
+const tamanhoLegivel = (bytes: number) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`)
+export function SelecaoMotivo({ valor, opcoes, onChange, rotulo = 'Motivo da ocorrência' }: { valor?: string; opcoes: string[]; onChange: (v: string) => void; rotulo?: string }) {
+  return <DropdownMenu>
+    <DropdownMenuTrigger render={<button type="button" aria-label={rotulo} className="flex h-12 w-full items-center justify-between rounded-lg bg-[#F2F4F6] px-3 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]" />}>
+      <span className={cn(!valor && 'text-[#444655]')}>{valor ?? 'Selecione'}</span><IconSelecao className="size-6 text-[#444655]" aria-hidden />
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="start" className="w-(--anchor-width) rounded bg-[#EDEFF1] p-0 py-2 shadow-(--edu-elevacao-2) ring-0">
+      {opcoes.map((o) => <DropdownMenuItem key={o} onClick={() => onChange(o)} className="rounded-none px-4 py-3 text-base leading-6 text-[#15161F]">{o}</DropdownMenuItem>)}
+    </DropdownMenuContent>
+  </DropdownMenu>
+}
+export function CampoDescricao({ valor, onChange, rotulo = 'Descrição', placeholder = 'Escreva uma descrição', limite = 1000, altura = 112, leitura }: { valor: string; onChange?: (v: string) => void; rotulo?: string; placeholder?: string; limite?: number; altura?: number; leitura?: boolean }) {
+  if (leitura) return <div className="flex flex-col gap-1"><p className="text-base leading-6 tracking-[0.5px] text-[#15161F]">{rotulo}</p><p className="text-sm leading-5 tracking-[0.25px] whitespace-pre-line text-[#15161F]">{valor}</p></div>
+  return <div className="flex flex-col">
+    <label className="flex flex-col gap-0.5 rounded-lg bg-[#F2F4F6] px-3 py-2 focus-within:ring-2 focus-within:ring-[var(--edu-p-600)]"><span className="text-xs leading-4 text-[#444655]">{rotulo}</span>
+      <textarea value={valor} maxLength={limite} placeholder={placeholder} onChange={(e) => onChange?.(e.target.value)} style={{ height: altura }} className="w-full resize-none bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#15161F]" /></label>
+    <p className="pt-1 pr-1 text-right text-xs leading-4 text-[#8B8B97]">{valor.length}/{limite}</p>
+  </div>
+}
+export function PerguntaSimNao({ titulo, valor, onChange, ajuda, leitura, children, className }: { titulo: string; valor?: boolean; onChange?: (v: boolean) => void; ajuda?: string; leitura?: boolean; children?: ReactNode; className?: string }) {
+  const opcao = (v: boolean, rotulo: string) => {
+    const sel = valor === v
+    return <button type="button" role="radio" aria-checked={sel} disabled={leitura} onClick={() => onChange?.(v)} className="flex items-center gap-2 text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] disabled:cursor-default">
+      {sel ? <IconRadioMarcado className={cn('size-6 shrink-0', leitura ? 'text-[#8B8B97]' : 'text-[var(--edu-p-600)]')} aria-hidden /> : <IconRadioVazio className="size-6 shrink-0 text-[#444655]" aria-hidden />}{rotulo}
+    </button>
+  }
+  return <div role="radiogroup" aria-label={titulo} className={cn('flex flex-col gap-2', className)}>
+    <p className="text-base leading-6 font-bold tracking-[0.15px] text-[#15161F]">{titulo}</p>
+    {ajuda && <p className="text-sm leading-5 text-[#8B8B97]">{ajuda}</p>}
+    <div className="flex items-center gap-6">{opcao(true, 'Sim')}{opcao(false, 'Não')}</div>
+    {children}
+  </div>
+}
+export function CampoAnexos({ arquivos, onChange, onAbrir, somenteLeitura }: { arquivos: ArquivoAnexo[]; onChange?: (a: ArquivoAnexo[]) => void; onAbrir?: (a: ArquivoAnexo) => void; somenteLeitura?: boolean }) {
+  const entrada = useRef<HTMLInputElement>(null)
+  const escolher = (lista: FileList | null) => {
+    if (!lista || !onChange) return
+    const novos: ArquivoAnexo[] = []
+    for (const f of Array.from(lista)) {
+      const ext = f.name.split('.').pop()?.toLowerCase() ?? ''
+      if (!permitidos.includes(ext)) { toast.error('Formato não permitido', { description: f.name }); continue }
+      if (f.size > 2 * 1024 * 1024) { toast.error('Arquivo maior que 2 MB', { description: f.name }); continue }
+      if (arquivos.length + novos.length >= 2) { toast.error('Máximo de 2 arquivos selecionados'); break }
+      novos.push({ nome: f.name, tamanho: tamanhoLegivel(f.size) })
+    }
+    if (novos.length) onChange([...arquivos, ...novos])
+    if (entrada.current) entrada.current.value = ''
+  }
+  return <div className="flex flex-col gap-2">
+    {arquivos.map((a) => <div key={a.nome} className="flex items-center gap-2 rounded-lg bg-[#EDEFF1] px-3 py-2">
+      <button type="button" onClick={() => onAbrir?.(a)} className="flex min-w-0 flex-1 items-center gap-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]">
+        <IconArquivo className="size-6 shrink-0 text-[var(--edu-p-600)]" aria-hidden />
+        <span className="flex min-w-0 flex-col"><span className="truncate text-sm leading-5 text-[#15161F]">{a.nome}</span><span className="text-[11px] leading-3 text-[#8B8B97]">{a.tamanho}</span></span>
+      </button>
+      {!somenteLeitura && <button type="button" aria-label={`Remover ${a.nome}`} onClick={() => onChange?.(arquivos.filter((x) => x !== a))} className="grid size-8 shrink-0 place-items-center rounded-full text-[#444655] outline-none hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]"><IconFechar className="size-5" aria-hidden /></button>}
+    </div>)}
+    {!somenteLeitura && <div className="flex flex-col items-center gap-3 rounded-xl border border-[#E1E7F8] p-4">
+      <input ref={entrada} type="file" multiple accept={permitidos.map((e) => `.${e}`).join(',')} className="hidden" onChange={(e) => escolher(e.target.files)} />
+      <button type="button" onClick={() => entrada.current?.click()} className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium text-[var(--edu-p-600)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] active:bg-[#F2F4F6]"><IconBaixarArquivo className="size-5" aria-hidden />Escolher arquivo</button>
+      <p className="text-center text-xs leading-4 text-[#8B8B97]">Devem ser enviados arquivos nos formatos: {permitidos.join(', ')}.<br />Tamanho máximo permitido é de 2 MB<br />Máximo de 2 arquivos selecionados</p>
+    </div>}
+  </div>
+}
+export function FolhaCancelarOcorrencia({ aberto, onFechar, aluno, onCancelar }: { aberto: boolean; onFechar: () => void; aluno: { nome: string; matricula: string }; onCancelar: (motivo: string) => void }) {
+  const [motivo, setMotivo] = useState('')
+  const desktop = useModoDesktop()
+  const fechar = () => { onFechar(); setMotivo('') }
+  const corpo = (classe: string) => <div className={cn('flex flex-col gap-3', classe)}>
+    <CartaoAlunoFicha nome={aluno.nome} matricula={aluno.matricula} />
+    <label className="flex flex-col gap-1 rounded-lg bg-[#F2F4F6] px-3 py-2"><span className="text-base leading-6 font-bold tracking-[0.15px] text-[#15161F]">Motivo do Cancelamento</span>
+      <textarea value={motivo} maxLength={1000} onChange={(e) => setMotivo(e.target.value)} placeholder="Escreva o motivo" className="h-[200px] w-full resize-none bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#15161F]" /></label>
+    <p className="-mt-1 text-right text-xs leading-4 text-[#8B8B97]">{motivo.length}/1000</p>
+    <button type="button" disabled={!motivo.trim()} onClick={() => { onCancelar(motivo.trim()); setMotivo('') }} className="h-10 w-full rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90 disabled:bg-[#E1E7F8] disabled:text-[#8B8B97]">Cancelar Ocorrência</button>
+  </div>
+  if (desktop) return <SideSheetModal aberto={aberto} onFechar={fechar} titulo="Cancelamento de Ocorrência" largura={500}>{corpo('py-2')}</SideSheetModal>
+  return <FolhaModal aberto={aberto} onFechar={fechar} titulo="Cancelamento de Ocorrência" rotulo="Cancelamento de Ocorrência" divisoria className="rounded-t-2xl">{corpo('px-4 pt-4 pb-4')}</FolhaModal>
 }

@@ -72,6 +72,7 @@ import QrCodePagamento from './telas/acesso/qrcode'
 import Splash from './telas/acesso/splash'
 import { AcompanhamentoAluno, AcompanhamentoAlunos, AcompanhamentoCursos } from './telas/monitor/acompanhamento'
 import FichaAvaliativa from './telas/monitor/ficha-avaliativa'
+import { OcorrenciaDetalhe, OcorrenciaFormulario } from './telas/monitor/ocorrencia'
 import Onboarding from './telas/acesso/onboarding'
 import { TelaErro404, TelaErroGeral, TelaManutencao } from './telas/erros/erros'
 import ResponsaveisDependente from './telas/dependentes/responsaveis'
@@ -162,6 +163,8 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.acompanhamento, title: 'Acompanhamento de cotista', group: 'Telas', icon: Smartphone, component: AcompanhamentoCursos, profiles: ['Monitor'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.acompanhamentoAlunos, title: 'Acompanhamento: alunos', group: 'Telas', icon: Smartphone, component: AcompanhamentoAlunos, profiles: ['Monitor'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.acompanhamentoAluno, title: 'Acompanhamento: aluno', group: 'Telas', icon: Smartphone, component: AcompanhamentoAluno, profiles: ['Monitor'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.novaOcorrencia, title: 'Nova ocorrência', group: 'Telas', icon: Smartphone, component: OcorrenciaFormulario, profiles: ['Monitor'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.ocorrencia, title: 'Ocorrência', group: 'Telas', icon: Smartphone, component: OcorrenciaDetalhe, profiles: ['Monitor'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.fichaAvaliativa, title: 'Ficha avaliativa', group: 'Telas', icon: Smartphone, component: FichaAvaliativa, profiles: ['Monitor'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.entrarSplash, title: 'Splash', group: 'Telas', icon: Smartphone, component: Splash, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.entrarOnboarding, title: 'Onboarding', group: 'Telas', icon: Smartphone, component: Onboarding, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
