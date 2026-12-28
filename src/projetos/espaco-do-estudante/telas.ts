@@ -70,6 +70,7 @@ import VerificacaoIdentidade from './telas/acesso/identidade'
 import AlterarSenhaAcesso from './telas/acesso/redefinir'
 import QrCodePagamento from './telas/acesso/qrcode'
 import Splash from './telas/acesso/splash'
+import { AcompanhamentoAluno, AcompanhamentoAlunos, AcompanhamentoCursos } from './telas/monitor/acompanhamento'
 import Onboarding from './telas/acesso/onboarding'
 import { TelaErro404, TelaErroGeral, TelaManutencao } from './telas/erros/erros'
 import ResponsaveisDependente from './telas/dependentes/responsaveis'
@@ -156,6 +157,10 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.entrarRecuperar, title: 'Recuperar conta', group: 'Telas', icon: Smartphone, component: RecuperarConta, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.entrarIdentidade, title: 'Verificação de identidade', group: 'Telas', icon: Smartphone, component: VerificacaoIdentidade, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.entrarRedefinir, title: 'Alterar senha (acesso)', group: 'Telas', icon: Smartphone, component: AlterarSenhaAcesso, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  // Acompanhamento de cotista (Monitor): cursos, alunos e detalhe do aluno
+  { path: rotasEstudante.acompanhamento, title: 'Acompanhamento de cotista', group: 'Telas', icon: Smartphone, component: AcompanhamentoCursos, profiles: ['Monitor'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.acompanhamentoAlunos, title: 'Acompanhamento: alunos', group: 'Telas', icon: Smartphone, component: AcompanhamentoAlunos, profiles: ['Monitor'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.acompanhamentoAluno, title: 'Acompanhamento: aluno', group: 'Telas', icon: Smartphone, component: AcompanhamentoAluno, profiles: ['Monitor'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.entrarSplash, title: 'Splash', group: 'Telas', icon: Smartphone, component: Splash, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.entrarOnboarding, title: 'Onboarding', group: 'Telas', icon: Smartphone, component: Onboarding, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.erro404, title: 'Erro 404', group: 'Telas', icon: Smartphone, component: TelaErro404, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },

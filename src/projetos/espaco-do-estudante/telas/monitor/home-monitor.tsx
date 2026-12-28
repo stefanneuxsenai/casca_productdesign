@@ -13,7 +13,7 @@ import { itensTopoMonitor } from '../itens-topo-desktop'
 import { RodapeEstudante } from '../navegacao-estudante'
 import { rotasEstudante } from '../rotas-estudante'
 import { TelaCheiaDesktop } from '../tela-cheia-desktop'
-import { avisosMonitor, estudantesAcompanhamentoHome, monitor } from './dados'
+import { alunosCotista, avisosMonitor, estudantesAcompanhamentoHome, fichasPendentes, monitor } from './dados'
 // Home do Monitor (Figma ↳ Monitor, seção Home: mobile "Home Monitor" 96800:108731 e desktop 96799:20224). O Monitor acompanha estudantes cotistas
 // (Jovem Aprendiz): avisos no cabeçalho, bloco Acompanhamento com os estudantes que têm ficha avaliativa ou ocorrência pendente ("Ver mais" abre o
 // Acompanhamento de cotista), banner de ofertas e Blog SESI SENAI. Mobile: barra inferior Início, Jovem Aprendiz, Notificações e Perfil.
@@ -26,8 +26,19 @@ function BannerOfertas({ onClick }: { onClick?: () => void }) {
     <img src={ofertasCupons} alt="" aria-hidden draggable={false} className="pointer-events-none absolute top-[-18px] left-[191px] h-[108px] w-[131px] max-w-none" />
   </button>
 }
+// Abre o aluno do bloco Acompanhamento direto no detalhe (na aba com a pendência: ocorrência ou ficha)
+function useAbrirEstudante() {
+  const navigate = useNavigate()
+  return (id: string) => {
+    const aluno = alunosCotista.find((a) => a.id === id)
+    if (!aluno) return navigate(rotasEstudante.acompanhamento)
+    const pendeFicha = fichasPendentes(aluno) > 0
+    navigate(`${rotasEstudante.acompanhamentoAluno}?curso=${aluno.curso}&aluno=${aluno.id}&aba=${pendeFicha ? 'fichas' : 'ocorrencias'}`)
+  }
+}
 function HomeMonitorMobile() {
   const navigate = useNavigate()
+  const abrirEstudante = useAbrirEstudante()
   const [aviso, setAviso] = useState(0)
   const [post, setPost] = useState<(typeof posts)[number] | null>(null)
   const indice = post ? posts.indexOf(post) : -1
@@ -45,7 +56,7 @@ function HomeMonitorMobile() {
         <AvisosMonitor avisos={avisosMonitor} atual={aviso} onSelecionar={setAviso} />
       </header>
       <div className="flex flex-col gap-6 p-4">
-        <BlocoAcompanhamento estudantes={estudantesAcompanhamentoHome} onVerMais={() => navigate(rotasEstudante.acompanhamento)} onAbrir={() => navigate(rotasEstudante.acompanhamento)} />
+        <BlocoAcompanhamento estudantes={estudantesAcompanhamentoHome} onVerMais={() => navigate(rotasEstudante.acompanhamento)} onAbrir={abrirEstudante} />
         <BannerOfertas />
       </div>
       <Secao titulo="Blog SESI SENAI" className="pb-6">
@@ -65,6 +76,7 @@ function HomeMonitorMobile() {
 }
 function HomeMonitorDesktop() {
   const navigate = useNavigate()
+  const abrirEstudante = useAbrirEstudante()
   const ir = (id: string) => { const rota = (rotasEstudante as Record<string, string>)[id]; if (rota) navigate(rota) }
   return <TelaCheiaDesktop>
     <NavTopoEE itens={itensTopoMonitor} ativo="inicio" onSelect={ir} onLogo={() => navigate(rotasEstudante.inicio)} onSair={() => navigate(rotasEstudante.entrar)}
@@ -81,7 +93,7 @@ function HomeMonitorDesktop() {
     </header>
     <main className="mx-auto grid w-full max-w-[1296px] gap-12 px-6 py-8 lg:grid-cols-[minmax(0,1fr)_475px]">
       <div className="flex min-w-0 flex-col gap-8">
-        <BlocoAcompanhamento titulo="Acompanhamento de Cotista" estudantes={estudantesAcompanhamentoHome} onVerMais={() => navigate(rotasEstudante.acompanhamento)} onAbrir={() => navigate(rotasEstudante.acompanhamento)} />
+        <BlocoAcompanhamento titulo="Acompanhamento de Cotista" estudantes={estudantesAcompanhamentoHome} onVerMais={() => navigate(rotasEstudante.acompanhamento)} onAbrir={abrirEstudante} />
         <BannerOfertasCursos />
       </div>
       <TituloSecaoDesktop titulo="Blog SESI SENAI" hrefVerMais={blog}>

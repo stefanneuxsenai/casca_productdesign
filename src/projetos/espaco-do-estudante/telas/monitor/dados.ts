@@ -8,11 +8,42 @@ export const avisosMonitor: AvisoMonitor[] = [
   { id: 'a3', texto: 'Há uma ocorrência aguardando o seu registro de Carla Santana' },
   { id: 'a4', texto: 'O prazo da ficha avaliativa de Rafael Augusto Mendes termina em 3 dias' },
 ]
+// Acompanhamento de cotista (Figma ↳ Monitor, seção "Acompanhamento de cotista"): cursos/turmas do Monitor, alunos de cada um, fichas e ocorrências.
+export type CursoCotista = { id: string; nome: string; modalidade: string; empresa: string; turma: string }
+export type FichaCotista = { id: string; titulo: string; periodo: string; preenchida: boolean }
+export type OcorrenciaCotista = { id: string; titulo: string; data: string; codigo: string; situacao: 'acompanhamento' | 'encerrada' }
+export type AlunoCotista = { id: string; curso: string; nome: string; matricula: string; fichas: FichaCotista[]; ocorrencias: OcorrenciaCotista[] }
+export const cursosCotista: CursoCotista[] = [
+  { id: 'processos-gestao', nome: 'Assistente em Processos de Gestão e Controle de Materiais', modalidade: 'Aprendizagem Industrial', empresa: 'Indústria Catarinense S.A.', turma: 'AI AIAC 2024/2 V1' },
+  { id: 'servicos-alimentacao', nome: 'Assistente de Serviços de Alimentação', modalidade: 'Aprendizagem Industrial', empresa: 'Cozinha Industrial Sul Ltda.', turma: 'AI AIAC 2024/2 V1' },
+]
+const ficha = (id: string, versao: string, periodo: string, preenchida = false): FichaCotista => ({ id, titulo: `Ficha de Acompanhamento na Empresa - Jovem Aprendiz - ${versao}`, periodo, preenchida })
+export const alunosCotista: AlunoCotista[] = [
+  { id: 'anahi-taina', curso: 'processos-gestao', nome: 'Anahí Taina de Morais Lima', matricula: '2016590',
+    fichas: [ficha('f-anahi-4', 'AI4.0', '21/10/2024 - 22/10/2024'), ficha('f-anahi-3', 'AI3.0', '09/09/2024 - 10/09/2024', true)],
+    ocorrencias: [
+      { id: 'o-692283', titulo: 'Atitude / Capacidade social, organizativa e metodológica', data: '09/10/2024', codigo: '692283', situacao: 'acompanhamento' },
+      { id: 'o-432679', titulo: 'Frequência', data: '15/10/2024', codigo: '432679', situacao: 'acompanhamento' },
+      { id: 'o-701145', titulo: 'Aprendizagem', data: '22/10/2024', codigo: '701145', situacao: 'acompanhamento' },
+    ] },
+  { id: 'camila-nogueira', curso: 'processos-gestao', nome: 'Camila Nogueira Santos', matricula: '1028654', fichas: [ficha('f-camila-4', 'AI4.0', '21/10/2024 - 22/10/2024')], ocorrencias: [] },
+  { id: 'rafael-augusto', curso: 'processos-gestao', nome: 'Rafael Augusto Mendes', matricula: '3456728',
+    fichas: [ficha('f-rafael-4', 'AI4.0', '21/10/2024 - 22/10/2024')],
+    ocorrencias: [
+      { id: 'o-512208', titulo: 'Frequência', data: '03/10/2024', codigo: '512208', situacao: 'acompanhamento' },
+      { id: 'o-512844', titulo: 'Atitude / Capacidade social, organizativa e metodológica', data: '10/10/2024', codigo: '512844', situacao: 'acompanhamento' },
+      { id: 'o-513090', titulo: 'Aprendizagem', data: '17/10/2024', codigo: '513090', situacao: 'acompanhamento' },
+    ] },
+  { id: 'larissa-enrico', curso: 'servicos-alimentacao', nome: 'Larissa Enrico', matricula: '4021187', fichas: [ficha('f-larissa-4', 'AI4.0', '21/10/2024 - 22/10/2024')], ocorrencias: [] },
+  { id: 'carla-santana', curso: 'servicos-alimentacao', nome: 'Carla Santana', matricula: '3987120', fichas: [ficha('f-carla-3', 'AI3.0', '09/09/2024 - 10/09/2024', true)],
+    ocorrencias: [{ id: 'o-698315', titulo: 'Frequência', data: '12/10/2024', codigo: '698315', situacao: 'acompanhamento' }] },
+]
+export const fichasPendentes = (a: AlunoCotista) => a.fichas.filter((f) => !f.preenchida).length
 const corFicha = '#BB6401'
 const corOcorrencia = '#D41F1F'
 // Três primeiros estudantes do bloco "Acompanhamento" da Home (Larissa e Rafael com ficha pendente, Carla com ocorrência)
 export const estudantesAcompanhamentoHome: EstudanteAcompanhado[] = [
   { id: 'larissa-enrico', nome: 'Larissa Enrico', situacao: '1 Ficha avaliativa pendente', cor: corFicha },
-  { id: 'rafael-augusto-mendes', nome: 'Rafael Augusto Mendes', situacao: '1 Ficha avaliativa pendente', cor: corFicha },
+  { id: 'rafael-augusto', nome: 'Rafael Augusto Mendes', situacao: '1 Ficha avaliativa pendente', cor: corFicha },
   { id: 'carla-santana', nome: 'Carla Santana', situacao: '1 Ocorrência pendente', cor: corOcorrencia },
 ]

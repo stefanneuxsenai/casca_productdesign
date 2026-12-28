@@ -46,7 +46,7 @@ export function CartaoEstudanteCotista({ nome, matricula, contagem, onClick }: {
 }
 
 /** Card_StatusNumber_Interative_Types_Cotista: estudante com matrícula no topo e, embaixo, os contadores de Ficha Avaliativa e Ocorrências. */
-export function CartaoResumoCotista({ nome, matricula, contadores }: { nome: string; matricula: string; contadores: { rotulo: string; valor: number }[] }) {
+export function CartaoResumoCotista({ nome, matricula, contadores }: { nome: string; matricula: string; contadores: { rotulo: string; valor: number | string }[] }) {
   return <article className="flex w-full flex-col overflow-hidden rounded-xl bg-white">
     <header className="flex flex-col gap-1 border-b border-[#E1E7F8] px-4 py-2"><span className="truncate text-base leading-6 text-[#15161F]">{nome}</span><span className="flex items-center gap-2 text-xs leading-4 text-[#8B8B97]"><CirculoIcone rosa><IconPessoa /></CirculoIcone>Matrícula {matricula}</span></header>
     <div className="flex items-center gap-4 px-4 py-2">{contadores.map((c) => <span key={c.rotulo} className="flex items-center gap-1 text-xs leading-4 text-[#15161F]"><MarcadorBadge valor={c.valor} tamanho="sm" />{c.rotulo}</span>)}</div>

@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import IconAviso from '~icons/material-symbols/school-rounded'
+import IconBusca from '~icons/material-symbols/search-rounded'
 import { LinhaEstudanteCotista } from './cotistas'
+import { Etiqueta } from './desempenho-conteudo'
 // Peças da Home do Monitor (Figma ↳ Monitor, seção Home, mobile 96800:108729 e desktop 96799:20224):
 //   AvisosMonitor        = Group_Slider_Alert: cartão de 12px de raio em preto a 20% com o ícone de destaque (Icon_Highlight), o texto 14 branco e
 //                          os pontos do slide (Dots_Slide, 6px, o ativo branco). Vai dentro do cabeçalho azul.
@@ -32,4 +34,36 @@ export function BlocoAcompanhamento({ titulo = 'Acompanhamento', estudantes, onV
       {estudantes.map((e) => <li key={e.id}><button type="button" onClick={() => onAbrir?.(e.id)} className="block w-full rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]"><LinhaEstudanteCotista nome={e.nome} situacao={e.situacao} corSituacao={e.cor} /></button></li>)}
     </ul>
   </section>
+}
+
+// Acompanhamento de cotista (Figma ↳ Monitor, seção "Acompanhamento de cotista"):
+//   CartaoCursoCotista = card de curso: nome 14 Bold, modalidade (azul), empresa (cinza) e a caixa "Turma:" com contorno #E1E7F8.
+//   CampoBuscaCotista  = busca em pílula de 48px (#E9EDF3) com lupa azul: "Nome do aluno ou matrícula".
+//   FiltroCotista      = Tab_Nav em pílula de 36px: selecionado #E1E7F8 com texto Bold #001EB8; os demais brancos com contorno; `aviso` põe o ponto vermelho.
+//   CartaoOcorrenciaCotista = Card_Interative_Types_Cotista (Incident): etiqueta "Em Acompanhamento", título 14 Medium, data 12 cinza e "Código:".
+export function CartaoCursoCotista({ nome, modalidade, empresa, turma, onClick }: { nome: string; modalidade: string; empresa: string; turma: string; onClick?: () => void }) {
+  return <button type="button" onClick={onClick} className="flex w-full flex-col gap-2 rounded-xl bg-white p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] active:opacity-90">
+    <span className="text-sm leading-5 font-bold text-[#15161F]">{nome}</span>
+    <span className="text-sm leading-5 text-[var(--edu-p-600)]">{modalidade}</span>
+    <span className="text-sm leading-5 text-[#8B8B97]">{empresa}</span>
+    <span className="mt-1 flex items-center justify-between gap-2 rounded-lg border border-[#E1E7F8] px-3 py-2 text-xs leading-4"><span className="text-[#8B8B97]">Turma:</span><span className="font-medium text-[#15161F]">{turma}</span></span>
+  </button>
+}
+export function CampoBuscaCotista({ valor, onChange, placeholder = 'Nome do aluno ou matrícula' }: { valor: string; onChange: (v: string) => void; placeholder?: string }) {
+  return <label className="flex h-12 items-center gap-3 rounded-full bg-[#E9EDF3] px-4 text-base leading-6 focus-within:ring-2 focus-within:ring-[var(--edu-p-600)]">
+    <IconBusca className="size-5 shrink-0 text-[var(--edu-p-600)]" aria-hidden />
+    <input value={valor} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} autoComplete="off" className="min-w-0 flex-1 bg-transparent text-[#15161F] outline-none placeholder:text-[#444655]" />
+  </label>
+}
+export function FiltroCotista({ rotulo, selecionado, aviso, onClick }: { rotulo: string; selecionado: boolean; aviso?: boolean; onClick: () => void }) {
+  return <button type="button" aria-pressed={selecionado} onClick={onClick} className={cn('inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-full border px-4 text-sm leading-5 font-bold text-[#001EB8] outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)]', selecionado ? 'border-[#E1E7F8] bg-[#E1E7F8]' : 'border-[#E1E7F8] bg-white')}>
+    {rotulo}{aviso && <span aria-label="Pendências" className="size-1.5 rounded-full bg-[#D41F1F]" />}
+  </button>
+}
+export function CartaoOcorrenciaCotista({ titulo, data, codigo, situacao = 'Em Acompanhamento', onClick }: { titulo: string; data: string; codigo: string; situacao?: string; onClick?: () => void }) {
+  return <button type="button" onClick={onClick} className="flex w-full flex-col gap-2 rounded-xl bg-white p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-600)] active:opacity-90">
+    <Etiqueta esquema="aviso">{situacao}</Etiqueta>
+    <span className="flex flex-col gap-1"><span className="text-sm leading-5 font-medium text-[#15161F]">{titulo}</span><span className="text-xs leading-4 text-[#8B8B97]">{data}</span></span>
+    <span className="border-t border-[#E1E7F8] pt-2 text-xs leading-4 text-[#15161F]">Código: {codigo}</span>
+  </button>
 }
