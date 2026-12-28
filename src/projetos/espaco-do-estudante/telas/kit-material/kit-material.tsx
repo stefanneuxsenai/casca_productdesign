@@ -37,7 +37,7 @@ export default function KitMaterial() {
   const comprar = () => { iniciarCompraKit(); navegar(rotasEstudante.kitMaterialCompra, 'entrar') }
   const dialogo = <AlertaDisponibilidadeKit aberto={alerta} dependente={dependenteAlerta} onFechar={fecharAlerta} empilhado={modoMobile} />
   const cartoes = lista.map((item) => <CardMetadataKit key={item.id} mobile={modoMobile} dependente={item.dependente} titulo={item.titulo} situacao={item.situacao}
-    valor={moeda(item.valor)} ate={item.situacao === 'aguardando-outro' ? undefined : item.ate} compradoPorOutro={item.situacao === 'aguardando-outro'}
+    valor={item.situacao === 'aguardando-outro' ? undefined : moeda(item.valor)} ate={item.situacao === 'aguardando-outro' ? undefined : item.ate}
     responsavel={item.responsavel} descricao={item.descricao} onClick={() => abrir(item)} />)
   if (!modoMobile) return <PaginaDesktop semDescricao ativo="kit-material" titulo="Comprar Material" onVoltar={voltar}>
     <div className="flex items-center justify-between gap-4">

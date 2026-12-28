@@ -39,7 +39,7 @@ export const situacaoKit: Record<SituacaoKit, { rotulo: (responsavel?: string) =
   pago: { rotulo: () => 'Pago, aguardando retirada', esquema: 'info', abre: 'detalhe' },
   pendencia: { rotulo: () => 'Aguardando pagamento', esquema: 'secundaria', abre: 'detalhe' },
   entregue: { rotulo: () => 'Entregue', esquema: 'positivo', abre: 'detalhe' },
-  'aguardando-outro': { rotulo: (responsavel) => `Aguardando pagamento de ${responsavel ?? '{Responsável}'}`, esquema: 'secundaria', abre: 'detalhe' },
+  'aguardando-outro': { rotulo: (responsavel) => `Compra feita por ${responsavel ?? '{Responsável}'}`, esquema: 'positivo', abre: 'detalhe' },
 }
 export function EtiquetaSituacaoKit({ situacao, responsavel, className, semIcone }: { situacao: SituacaoKit; responsavel?: string; className?: string; /** No pedido concluído a etiqueta é só informativa, sem seta nem olho. */ semIcone?: boolean }) {
   const s = situacaoKit[situacao]
@@ -170,8 +170,8 @@ const fotosDependenteKit: Record<string, string> = { Luisa: fotoDependente1, Mar
 export function CardMetadataKit({ dependente, titulo, valor, ate, situacao, responsavel, descricao, compradoPorOutro, mobile, onClick }: CardKitProps) {
   const preco: ReactNode = <>{valor && <b className="font-bold">{valor}</b>}{ate && <b className="font-bold"> até {ate}</b>}</>
   // No mobile o Figma mostra a foto do dependente (as mesmas da Home); no desktop, o avatar genérico do material
-  const foto = mobile ? fotosDependenteKit[dependente.split(' ')[0]] : undefined
-  const imagem = <img src={foto ?? materialGenerico} alt="" className="size-10 shrink-0 rounded-full border border-[#E1E7F8] object-cover" />
+  const foto = mobile && situacao !== 'aguardando-outro' ? fotosDependenteKit[dependente.split(' ')[0]] : undefined
+  const imagem = <img src={foto ?? materialGenerico} alt="" className={cn('shrink-0 rounded-full border border-[#E1E7F8] object-cover', mobile ? 'size-8' : 'size-10')} />
   return <div role="button" tabIndex={0} onClick={onClick} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.() } }}
     className="flex w-full cursor-pointer flex-col gap-2 rounded-lg border border-[#E1E7F8] bg-white p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--edu-p-300)]">
     {mobile && <EtiquetaSituacaoKit situacao={situacao} responsavel={responsavel} className="self-start" />}
@@ -179,10 +179,10 @@ export function CardMetadataKit({ dependente, titulo, valor, ate, situacao, resp
       {imagem}
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
         <div className="flex items-center gap-3">
-          <b className="min-w-0 flex-1 truncate text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">{dependente}</b>
+          <b className={cn('min-w-0 flex-1 truncate font-bold text-[#15161F]', mobile ? 'text-sm leading-5 tracking-[0.25px]' : 'text-base leading-6 tracking-[0.5px]')}>{dependente}</b>
           {!mobile && <EtiquetaSituacaoKit situacao={situacao} responsavel={responsavel} className="max-w-[60%]" />}
         </div>
-        <p className={cn('flex min-w-0 text-sm leading-5 tracking-[0.25px] text-[#444655]', mobile ? 'flex-col' : 'items-center gap-1')}>
+        <p className={cn('flex min-w-0 text-[#444655]', mobile ? 'flex-col text-xs leading-4 tracking-[0.4px]' : 'items-center gap-1 text-sm leading-5 tracking-[0.25px]')}>
           <span className="truncate">{titulo}</span>
           {!mobile && (valor || compradoPorOutro) && <span aria-hidden>•</span>}
           <span className={cn('flex items-center gap-1', !mobile && 'shrink-0')}>
