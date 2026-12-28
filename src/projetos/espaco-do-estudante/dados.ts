@@ -310,7 +310,48 @@ export const espacoDoEstudante: DadosProjeto = {
         { title: 'Home no celular', path: '/home-estudante-mobile', profile: 'Estudante', note: 'Tela de teste reproduzida do Figma (Espaço do Estudante - EducaUI, Home - Main): cabeçalho azul com busca e atalhos, quadro de horário, acessos, notas e blog, com barra de navegação inferior de 5 itens.' },
       ],
     },
-    ...jornadasCentralRelacionamento,
+    // Perfis novos: ao trocar para eles a casca abre direto na primeira tela da jornada deles
+    {
+      id: 'administrador-login-disfarce',
+      title: 'Administrador: Login disfarce',
+      description: 'O Administrador busca um usuário e acessa o app como ele (faixa "Login disfarce" com Sair) ou alterna para a visão de Estudante (Figma ↳ Administrador, Home).',
+      profile: 'Administrador',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Início do Administrador', path: '/home-estudante-mobile', profile: 'Administrador', note: 'Cartão do administrador, "Login disfarce" com busca de usuários, Sair e a versão do app. "Perfil: Administrador" troca para a visão de Estudante.', action: 'Busque "caio" e escolha um login.', result: 'Abre a Home do aluno, no curso e no tema dele, com a faixa "Login disfarce: login" e Sair no topo.', availability: 'simulado' },
+        { title: 'Perfil do aluno acessado', path: '/perfil', profile: 'Administrador', note: 'Com o disfarce ativo, as telas do Estudante mostram os dados do usuário escolhido (nome, matrículas, horário e notas). Sair da faixa volta ao início do Administrador.', availability: 'simulado' },
+      ],
+    },
+    {
+      id: 'monitor-acompanhamento',
+      title: 'Monitor: acompanhamento de cotistas',
+      description: 'O Monitor acompanha alunos Jovem Aprendiz: responde fichas avaliativas e registra ocorrências (Figma ↳ Monitor).',
+      profile: 'Monitor',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Home do Monitor', path: '/home-estudante-mobile', profile: 'Monitor', note: 'Avisos no cabeçalho e o bloco Acompanhamento com os alunos que têm ficha ou ocorrência pendente.', action: 'Toque em "Ver mais".', result: 'Abre o Acompanhamento de cotista.', availability: 'simulado' },
+        { title: 'Cursos e turmas', path: '/acompanhamento', profile: 'Monitor', note: 'Um card por curso, com a turma.', action: 'Toque num curso.', result: 'Abre os alunos do curso.', availability: 'simulado' },
+        { title: 'Alunos', path: '/acompanhamento/alunos?curso=processos-gestao', profile: 'Monitor', note: 'Busca por nome ou matrícula e filtros Todos, Fichas avaliativas e Ocorrências.', action: 'Filtre por "Fichas avaliativas".', result: 'Aparece o botão "Responder Fichas Avaliativas".', availability: 'simulado' },
+        { title: 'Detalhe do aluno', path: '/acompanhamento/aluno?curso=processos-gestao&aluno=anahi-taina', profile: 'Monitor', note: 'Abas Fichas Avaliativas (Sem preenchimento / Preenchido) e Ocorrências.', availability: 'simulado' },
+        { title: 'Responder ficha avaliativa', path: '/acompanhamento/ficha?curso=processos-gestao', profile: 'Monitor', note: 'Setor e 5 perguntas com a escala de emojis, depois as perguntas complementares.', action: 'Responda e avance até o fim.', result: '"Ficha avaliativa concluída!" com "Continuar avaliações".', availability: 'simulado' },
+        { title: 'Nova ocorrência', path: '/acompanhamento/ocorrencia/nova?curso=processos-gestao&aluno=anahi-taina', profile: 'Monitor', note: 'Motivo, descrição, acompanhamento pedagógico, publicação e anexos.', action: 'Preencha e toque em "Salvar ocorrência".', result: 'A ocorrência entra na lista do aluno.', availability: 'simulado' },
+        { title: 'Notificações', path: '/notificacoes', profile: 'Monitor', note: 'Abas Pendências e Avisos.', availability: 'simulado' },
+        { title: 'Perfil', path: '/perfil', profile: 'Monitor', note: 'Sem matrículas; Sair volta ao login.', availability: 'simulado' },
+      ],
+    },
+    {
+      id: 'sctec-acesso',
+      title: 'SCTEC: login e recuperar conta',
+      description: 'Acesso da marca SCTEC, só no desktop: o mesmo login e recuperação de conta, com o painel verde (Figma ↳ SCTEC).',
+      profile: 'SCTEC',
+      dispositivo: 'desktop',
+      somenteDesktop: true,
+      steps: [
+        { title: 'Login', path: '/entrar', profile: 'SCTEC', note: 'Painel verde da marca SCTEC e o cartão de login.', action: 'Toque em "Esqueci minha senha".', result: 'Abre a recuperação de conta.', availability: 'simulado' },
+        { title: 'Recuperar conta', path: '/entrar/recuperar', profile: 'SCTEC', note: 'E-mail ou CPF, forma de recuperação (E-mail ou Whatsapp) e senha temporária.', availability: 'simulado' },
+        { title: 'Verificação de identidade', path: '/entrar/identidade', profile: 'SCTEC', note: 'Para quem não tem mais acesso ao e-mail: CPF, nome da mãe ou pai, nascimento, e-mail e nova senha.', availability: 'simulado' },
+      ],
+    },    ...jornadasCentralRelacionamento,
   ],
   // Estados de preview das telas do projeto (seletor de estado da casca; ver src/screens.ts)
   estados: {
