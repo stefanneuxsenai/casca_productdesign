@@ -199,7 +199,7 @@ export function CardMetadataKit({ dependente, titulo, valor, ate, situacao, resp
   </div>
 }
 
-/** "Parcelas" (Figma Dropdown Parcelas 98911:128226): campo cinza com o rótulo (que sobe pequeno depois da escolha) e menu branco com 01 até o máximo (até 12, com parcela mínima de R$ 50,00). */
+/** "Parcelas" (Figma Dropdown Parcelas 98911:128226): campo cinza com o rótulo (que sobe pequeno depois da escolha) e menu branco com 01 até o máximo (até 12, com parcela mínima de R$ 50,00), baixo (168px) e com rolagem para ver todas as opções. */
 export function CampoParcelasKit({ valor, onChange, maximo = 12 }: { valor?: number; onChange: (n: number) => void; maximo?: number }) {
   const [aberto, setAberto] = useState(false)
   const caixa = useRef<HTMLDivElement>(null)
@@ -221,7 +221,7 @@ export function CampoParcelasKit({ valor, onChange, maximo = 12 }: { valor?: num
       </span>
       <IconBaixo className={cn('size-6 shrink-0 text-[#444655] transition-transform', aberto && 'rotate-180')} aria-hidden />
     </button>
-    {aberto && <ul ref={menu} role="listbox" aria-label="Parcelas" className="mt-1 flex scroll-mb-4 flex-col rounded-lg bg-white px-4 py-2 shadow-(--edu-elevacao-1)">
+    {aberto && <ul ref={menu} role="listbox" aria-label="Parcelas" className="mt-1 flex max-h-[168px] scroll-mb-4 flex-col overflow-y-auto overscroll-contain rounded-lg bg-white px-4 py-2 shadow-(--edu-elevacao-1)">
       {Array.from({ length: maximo }, (_, i) => i + 1).map((n) => <li key={n}><button type="button" role="option" aria-selected={n === valor} onClick={() => { onChange(n); setAberto(false) }} className="flex h-10 w-full items-center text-left text-sm leading-5 tracking-[0.25px] text-[#15161F]">{dois(n)}</button></li>)}
     </ul>}
   </div>
