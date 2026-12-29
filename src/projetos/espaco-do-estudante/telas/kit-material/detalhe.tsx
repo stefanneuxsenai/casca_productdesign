@@ -6,7 +6,6 @@ import { Alerta } from '@/components/ui/alert'
 import { modoMobile } from '@/hooks/use-mobile'
 import { CabecalhoPedidoKit, CartaoPedidoKit, DialogoCancelarCompraKit, FormaPagamentoPedidoKit, PagamentoOutroKit, ResumoCompraKit } from '../../design-system/componentes/kit-material'
 import imagemQr from '../../design-system/ilustracoes/img/financeiro/qr-code.png'
-import { BarraRematricula } from '../../design-system/componentes/rematricula'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { EtapaKit } from './etapa'
@@ -50,12 +49,10 @@ export default function DetalheKit() {
   const status = recusado ? { texto: 'Cartão recusado pela operadora', tom: 'negativo' as const } : situacao === 'pendencia' ? { texto: 'Aguardando confirmação do cartão', tom: 'aviso' as const } : situacao === 'aguardando' ? { texto: 'Aguardando pagamento', tom: 'aviso' as const } : { texto: 'Pagamento aprovado', tom: 'positivo' as const }
   const trocar = <button type="button" onClick={tentarOutra} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Trocar forma de pagamento</button>
   const rotuloForma = detalhe.forma === 'pix' ? 'Pix' : `cartão de crédito final ${detalhe.final ?? '1234'}`
-  return <EtapaKit rotuloEsquerda="Voltar" onEsquerda={voltar}
-    rodape={recusado
-      ? <BarraRematricula plana={!modoMobile} rotuloEsquerda="Cancelar compra" esquerdaPerigo onEsquerda={() => setCancelando(true)} progresso={1} proximoRotulo="Sair" onProximo={voltar} rotuloProgresso="Progresso da compra" />
-      : podeCancelar ? <div className="bg-white px-4 py-3"><button type="button" onClick={() => setCancelando(true)} className="h-10 w-full rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Cancelar compra</button></div> : undefined}>
+  return <EtapaKit comPassos={recusado} rotuloEsquerda="Voltar" onEsquerda={voltar}
+    rodape={podeCancelar ? <div className="bg-white px-4 py-3"><button type="button" onClick={() => setCancelando(true)} className="h-10 w-full rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Cancelar compra</button></div> : undefined}>
     {recusado && <Alerta tipo="destructive" tamanho="md" titulo="Pagamento não aprovado">{`O cartão final ${detalhe.final ?? '1234'} foi recusado pela operadora. Use outro cartão ou escolha outra forma de pagamento.`}</Alerta>}
-    <CabecalhoPedidoKit pedido={detalhe.pedido} data={detalhe.data} situacao={situacao} responsavel={pagador ? 'André L.' : undefined} />
+    <CabecalhoPedidoKit etiquetaPequena={recusado} pedido={detalhe.pedido} data={detalhe.data} situacao={situacao} responsavel={pagador ? 'André L.' : undefined} />
     <CartaoPedidoKit dependente={item.dependente} matricula={detalhe.matricula} turma={detalhe.turma} rotuloMatricula={modoMobile} titulo={item.titulo} subtotal={moeda(detalhe.subtotal)} />
     {pagador
       ? <PagamentoOutroKit nome={pagador.nome} cpf={pagador.cpf}>{resumo}</PagamentoOutroKit>

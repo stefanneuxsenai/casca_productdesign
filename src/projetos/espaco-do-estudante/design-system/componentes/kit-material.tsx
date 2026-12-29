@@ -222,10 +222,10 @@ export function CampoParcelasKit({ valor, onChange, maximo = 6 }: { valor?: numb
   </div>
 }
 /** Pedido concluído (Figma "Kit Material - … - conclusão" 98911:128369, 128388, 128407): título "Pedido {nº}" com a situação, um cartão por dependente e a forma de pagamento. */
-export function CabecalhoPedidoKit({ pedido, situacao, data, responsavel }: { pedido: number; situacao: SituacaoKit; /** Data do pedido, embaixo do título (Visualizar compra). */ data?: string; responsavel?: string }) {
+export function CabecalhoPedidoKit({ pedido, situacao, data, responsavel, etiquetaPequena }: { pedido: number; situacao: SituacaoKit; /** Etiqueta de 20px (pedido com o pagamento não aprovado). */ etiquetaPequena?: boolean; /** Data do pedido, embaixo do título (Visualizar compra). */ data?: string; responsavel?: string }) {
   return <div className="flex items-start justify-between gap-3">
     <div><h2 className="text-[22px] leading-7 !font-bold !text-[#15161F]">Pedido {pedido}</h2>{data && <p className="text-base leading-6 tracking-[0.5px] text-[#15161F]">{data}</p>}</div>
-    <EtiquetaSituacaoKit situacao={situacao} responsavel={responsavel} semIcone className="mt-1 min-w-0 max-w-[60%]" />
+    <EtiquetaSituacaoKit situacao={situacao} responsavel={responsavel} semIcone className={cn('mt-1 min-w-0 max-w-[60%]', etiquetaPequena && 'h-5 px-2 py-0.5')} />
   </div>
 }
 export function CartaoPedidoKit({ dependente, matricula, turma, titulo, subtotal, rotuloMatricula }: { dependente: string; matricula: string; turma: string; titulo: string; subtotal: string; /** Mobile do Visualizar compra: "Matrícula: 117025 • turma". */ rotuloMatricula?: boolean }) {
