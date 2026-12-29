@@ -12,14 +12,19 @@ import { PreviewDeviceFrame } from '@/components/wf/preview-device-frame'
 import { cn } from '@/lib/utils'
 import { buildCentralV4Html, CENTRAL_V4_SUBJECT } from './email-templates/central-relacionamento-v4'
 import { buildOperadoresGestoresHtml, OPERADORES_SUBJECT } from './email-templates/operadores-gestores'
+import { buildCompraEstudanteConfirmadaHtml, buildCompraEstudanteDisponivelHtml, buildCompraResponsavelConfirmadaHtml, buildCompraResponsavelDisponivelHtml, COMPRA_MATERIAL_SUBJECT } from './email-templates/compra-material'
 import { linkEmailIsolado } from './email-templates/isolado'
 
 // Templates de e-mail de exemplo (conteúdo placeholder). Troque pelos e-mails reais do seu processo;
 // o mecanismo (prévia no estilo Gmail, desktop/mobile) continua funcionando sem alterações.
-export type ModeloEmailId = 'central-relacionamento-v4' | 'central-relacionamento-operadores-gestores' | 'aprovacao-pendente' | 'tarefa-concluida' | 'processo-finalizado'
+export type ModeloEmailId = 'central-relacionamento-v4' | 'central-relacionamento-operadores-gestores' | 'compra-material-estudante-disponivel' | 'compra-material-estudante-confirmada' | 'compra-material-responsavel-disponivel' | 'compra-material-responsavel-confirmada' | 'aprovacao-pendente' | 'tarefa-concluida' | 'processo-finalizado'
 export const modelosEmail: { id: ModeloEmailId; nome: string; destinatario: string; momento: string; assunto: string; html?: (assetsBase?: string) => string; projeto?: string }[] = [
   { id: 'central-relacionamento-v4', nome: 'Central de Relacionamento - Estudante', destinatario: 'Alunos(as) do SESI SENAI/SC', momento: 'Lançamento da nova Central de Relacionamento no Espaço do Estudante.', assunto: CENTRAL_V4_SUBJECT, html: buildCentralV4Html, projeto: 'espaco-do-estudante' },
   { id: 'central-relacionamento-operadores-gestores', nome: 'Central de Relacionamento - Operadores e Gestores', destinatario: 'Operadores(as) e gestores(as)', momento: 'Lançamento do novo módulo de atendimento e gestão da Central de Relacionamento.', assunto: OPERADORES_SUBJECT, html: buildOperadoresGestoresHtml, projeto: 'espaco-do-estudante' },
+  { id: 'compra-material-estudante-disponivel', nome: 'Comprar Material - Estudante: disponível para compra', destinatario: 'Alunos(as)', momento: 'Quando o material didático é liberado para compra.', assunto: COMPRA_MATERIAL_SUBJECT['estudante-disponivel'], html: buildCompraEstudanteDisponivelHtml, projeto: 'espaco-do-estudante' },
+  { id: 'compra-material-estudante-confirmada', nome: 'Comprar Material - Estudante: compra confirmada', destinatario: 'Alunos(as)', momento: 'Quando a compra do material didático é confirmada.', assunto: COMPRA_MATERIAL_SUBJECT['estudante-confirmada'], html: buildCompraEstudanteConfirmadaHtml, projeto: 'espaco-do-estudante' },
+  { id: 'compra-material-responsavel-disponivel', nome: 'Comprar Material - Responsável: disponível para compra', destinatario: 'Responsáveis', momento: 'Quando o material didático do dependente é liberado para compra.', assunto: COMPRA_MATERIAL_SUBJECT['responsavel-disponivel'], html: buildCompraResponsavelDisponivelHtml, projeto: 'espaco-do-estudante' },
+  { id: 'compra-material-responsavel-confirmada', nome: 'Comprar Material - Responsável: compra confirmada', destinatario: 'Responsáveis', momento: 'Quando a compra do material didático do dependente é confirmada.', assunto: COMPRA_MATERIAL_SUBJECT['responsavel-confirmada'], html: buildCompraResponsavelConfirmadaHtml, projeto: 'espaco-do-estudante' },
   { id: 'aprovacao-pendente', nome: 'Aprovação pendente', destinatario: 'Perfil Exemplo B: Caixa 1', momento: 'Quando um item de exemplo aguarda revisão.', assunto: 'Um item de exemplo aguarda sua aprovação' },
   { id: 'tarefa-concluida', nome: 'Tarefa concluída', destinatario: 'Perfil Exemplo A', momento: 'Quando a execução de um item de exemplo termina.', assunto: 'Sua tarefa de exemplo foi concluída' },
   { id: 'processo-finalizado', nome: 'Processo finalizado', destinatario: 'Administrador', momento: 'Quando o processo de exemplo chega ao fim.', assunto: 'Processo de exemplo finalizado' },

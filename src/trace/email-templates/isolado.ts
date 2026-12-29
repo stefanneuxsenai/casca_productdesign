@@ -1,10 +1,15 @@
 // Visualização isolada do e-mail (sem a casca): abre em `?email=<id>`, para compartilhar o link com quem não usa a casca.
 import { buildCentralV4Html } from './central-relacionamento-v4'
 import { buildOperadoresGestoresHtml } from './operadores-gestores'
+import { buildCompraEstudanteConfirmadaHtml, buildCompraEstudanteDisponivelHtml, buildCompraResponsavelConfirmadaHtml, buildCompraResponsavelDisponivelHtml } from './compra-material'
 
 const emails: Record<string, (assetsBase: string) => string> = {
   'central-relacionamento-v4': buildCentralV4Html,
   'central-relacionamento-operadores-gestores': buildOperadoresGestoresHtml,
+  'compra-material-estudante-disponivel': buildCompraEstudanteDisponivelHtml,
+  'compra-material-estudante-confirmada': buildCompraEstudanteConfirmadaHtml,
+  'compra-material-responsavel-disponivel': buildCompraResponsavelDisponivelHtml,
+  'compra-material-responsavel-confirmada': buildCompraResponsavelConfirmadaHtml,
 }
 
 // A casca usa base './' (hospedagem em subpasta): resolve a pasta de imagens a partir da URL real da página.
