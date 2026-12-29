@@ -8,7 +8,8 @@ import { BarraRematricula } from '../../design-system/componentes/rematricula'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { EtapaKit } from './etapa'
-import { cancelarCompraKit, encerrarCompraKit, resumoCompraKit, situacaoAposCompra, turmaKit, useCompraKit } from './compra-estado'
+import { useEstadoPreviewKit } from './estado-preview'
+import { cancelarCompraKit, definirCompraKit, encerrarCompraKit, resumoCompraKit, situacaoAposCompra, turmaKit, useCompraKit } from './compra-estado'
 import { moeda } from './dados'
 // Pedido concluído da compra de Kit Material com cartão (Figma ↳ Kit Material, desktop "Kit Material - … - conclusão" 98911:128369 (recorrente),
 // 98911:128388 (1 vez) e 98911:128407 (parcelado); mobile 98941:198188, 98941:198865 e 98941:199786): aviso, "Pedido {nº}" com a situação, um cartão
@@ -21,6 +22,12 @@ export default function ConcluidaKit() {
   const r = resumoCompraKit(compra)
   const [aviso, setAviso] = useState(true)
   const [cancelando, setCancelando] = useState(false)
+  // Variações no seletor de estado: crédito em 1 vez (aviso verde), crédito parcelado (aviso laranja) e o aviso Cancelar compra aberto
+  useEstadoPreviewKit((s) => {
+    const parcelado = s === 'credito-parcelado'
+    definirCompraKit({ selecionados: ['marco'], forma: parcelado ? 'parcelado' : 'avista', cartaoId: cartoes.sesi[0]?.id, parcelas: parcelado ? 3 : undefined, pedido: 1042 })
+    setAviso(true); setCancelando(s === 'cancelar-aberto')
+  })
   const forma = compra.forma ?? 'avista'
   const situacao = situacaoAposCompra[forma]
   const cartao = cartoes.sesi.find((c) => c.id === compra.cartaoId)

@@ -140,6 +140,20 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'comprar-material',
+      title: 'Responsável: Comprar Material',
+      description: 'Compra de material didático do Responsável: lista (Pendências e Suas compras), passo a passo com Pix ou cartão, pedido concluído, Visualizar compra e o pagamento não aprovado. As variações de cada tela estão no seletor de estado.',
+      profile: 'Responsável',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Comprar Material: lista', path: '/kit-material', profile: 'Responsável', note: 'Abas Pendências e Suas compras; o alerta "Material disponível novamente" aparece na primeira entrada.', availability: 'simulado' },
+        { title: 'Selecionar o material', path: '/kit-material/compra', profile: 'Responsável', note: 'Passo 1: um ou mais materiais, com o total no rodapé.', availability: 'simulado' },
+        { title: 'Forma de pagamento', path: '/kit-material/compra/pagamento', profile: 'Responsável', note: 'Passo 2: Pix, crédito em 1 vez ou crédito parcelado, com os cartões do SESI e as parcelas.', availability: 'simulado' },
+        { title: 'Pagamento com Pix', path: '/kit-material/compra/pix', profile: 'Responsável', note: 'QR-Code, tempo para pagar (4h) e Copiar código.', availability: 'simulado' },
+        { title: 'Pedido concluído', path: '/kit-material/compra/concluida', profile: 'Responsável', note: 'Aviso verde (crédito em 1 vez) ou laranja (crédito parcelado).', availability: 'simulado' },
+        { title: 'Visualizar compra', path: '/kit-material/compra/detalhe', profile: 'Responsável', note: 'Pix aguardando, pago, entregue, compra de outro responsável e pagamento não aprovado.', availability: 'simulado' },
+      ],
+    },    {
       id: 'cursos-profissionais',
       title: 'Cursos Profissionais: app do estudante',
       description: 'O perfil Cursos Profissionais usa o mesmo app do Estudante (Padrão), no tema roxo. Serve para ver as cores do tema (#6F3FCF).',
@@ -394,6 +408,12 @@ export const espacoDoEstudante: DadosProjeto = {
       { entity: 'assinatura da rematrícula', path: '/rematricula/assinatura', options: [{ value: 'padrao', label: 'Padrão' }, { value: 'responsavel-pj', label: 'Responsável financeiro PJ (imprimir o contrato)' }, { value: 'erro-assinatura', label: 'Erro ao assinar o contrato' }] },
       { entity: 'detalhe da rematrícula', path: '/rematricula/edital', options: [{ value: 'padrao', label: 'Padrão' }, { value: 'responsavel-pj', label: 'Aguardando assinatura com responsável PJ' }] },
       { entity: 'lista de desempenho', path: '/desempenho', options: [{ value: 'com-cursos', label: 'Com cursos' }, { value: 'carregando', label: 'Carregando' }, { value: 'erro', label: 'Erro ao carregar' }] },
+      { entity: 'comprar material (lista)', path: '/kit-material', options: [{ value: 'pendencias', label: 'Pendências' }, { value: 'compras', label: 'Suas compras' }, { value: 'alerta', label: 'Alerta: material disponível novamente' }] },
+      { entity: 'comprar material (selecionar material)', path: '/kit-material/compra', options: [{ value: 'um-material', label: 'Um material marcado' }, { value: 'dois-materiais', label: 'Dois materiais marcados' }, { value: 'sem-selecao', label: 'Nenhum material marcado' }] },
+      { entity: 'comprar material (forma de pagamento)', path: '/kit-material/compra/pagamento', options: [{ value: 'sem-selecao', label: 'Nenhuma forma escolhida' }, { value: 'pix', label: 'Pix escolhido' }, { value: 'credito-1-vez', label: 'Crédito em 1 vez: lista de cartões' }, { value: 'credito-1-vez-cartao', label: 'Crédito em 1 vez: cartão escolhido' }, { value: 'parcelado', label: 'Crédito parcelado: lista de cartões' }, { value: 'parcelado-parcelas', label: 'Crédito parcelado: cartão e parcelas' }] },
+      { entity: 'comprar material (Pix)', path: '/kit-material/compra/pix', options: [{ value: 'qr-code', label: 'QR-Code e tempo para pagar' }, { value: 'cancelar-aberto', label: 'Aviso Cancelar compra aberto' }] },
+      { entity: 'comprar material (pedido concluído)', path: '/kit-material/compra/concluida', options: [{ value: 'credito-1-vez', label: 'Crédito em 1 vez (aviso verde)' }, { value: 'credito-parcelado', label: 'Crédito parcelado (aviso laranja)' }, { value: 'cancelar-aberto', label: 'Aviso Cancelar compra aberto' }] },
+      { entity: 'comprar material (visualizar compra)', path: '/kit-material/compra/detalhe', options: [{ value: 'pix-aguardando', label: 'Pix aguardando pagamento' }, { value: 'pago', label: 'Pago, aguardando retirada' }, { value: 'entregue', label: 'Entregue' }, { value: 'outro-responsavel', label: 'Compra feita por outro responsável' }, { value: 'pagamento-recusado', label: 'Pagamento não aprovado' }, { value: 'cartao-recusado', label: 'Pagamento não aprovado: cartão recusado' }, { value: 'cancelar-aberto', label: 'Aviso Cancelar compra aberto' }] },
     ],
   },
   // rastreabilidade: { stories: [], ... },      HUs, telas, elementos, fluxos e lacunas (ver src/traceability.ts)

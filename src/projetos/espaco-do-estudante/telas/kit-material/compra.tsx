@@ -4,7 +4,8 @@ import { CartaoMaterialSelecionavel, ResumoCompraKit } from '../../design-system
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { EtapaKit } from './etapa'
-import { marcarMaterialKit, resumoCompraKit, turmaKit, useCompraKit, useDisponiveisKit } from './compra-estado'
+import { useEstadoPreviewKit } from './estado-preview'
+import { definirCompraKit, marcarMaterialKit, resumoCompraKit, turmaKit, useCompraKit, useDisponiveisKit } from './compra-estado'
 import { moeda } from './dados'
 // Passo 1 da compra de Kit Material: "Selecione o material" (Figma ↳ Kit Material, desktop "KIT MATERIAIS - Compra 1" 98911:128116 e
 // mobile "MOBILE - KIT MATERIAIS - Compra 1" 98941:197122). Um cartão por material disponível (o tocado na lista já vem marcado), resumo com o
@@ -14,6 +15,8 @@ export default function CompraKit() {
   const compra = useCompraKit()
   const disponiveis = useDisponiveisKit()
   const r = resumoCompraKit(compra)
+  // Variações no seletor de estado: um material marcado, dois ou nenhum
+  useEstadoPreviewKit((s) => definirCompraKit({ selecionados: s === 'sem-selecao' ? [] : s === 'dois-materiais' ? ['marco', 'matheus-artes'] : ['marco'] }))
   return <EtapaKit passo={1} rotuloEsquerda="Cancelar" onEsquerda={() => navegar(rotasEstudante.kitMaterial, 'sair')}
     rodape={<>
       <ResumoCompraKit linhas={r.linhas.map((l) => ({ ...l, valor: moeda(l.valor) }))} total={moeda(r.total)} />

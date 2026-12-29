@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useScreenStatus } from '@/hooks/use-screen-status'
 import { useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Alerta } from '@/components/ui/alert'
@@ -15,14 +16,18 @@ import { moeda, ocultosKit } from './dados'
 // o pagamento. Comprado por você: "Forma de pagamento" (cartão com parcelas, titular e "Pagamento aprovado", ou Pix aguardando) e o resumo
 // com o desconto à vista; "Cancelar compra" (vermelho, na base) vale para o pedido inteiro. Comprado por outro responsável: "Pagamento" com o
 // nome e o CPF dele, sem cancelar. Material entregue também não cancela.
+// Variações no seletor de estado (sem ?id=): cada uma abre um pedido do Figma; Cancelar compra aberto usa o pedido pago
+const idPorEstado: Record<string, string> = { 'pix-aguardando': 'luisa', pago: 'matheus-pago', entregue: 'alexandra', 'outro-responsavel': 'luisa-outro', 'pagamento-recusado': 'matheus-recusado', 'cartao-recusado': 'matheus-recusado', 'cancelar-aberto': 'matheus-pago' }
 export default function DetalheKit() {
   const navegar = useNavegarComTransicao()
   const [params] = useSearchParams()
-  const id = params.get('id')
+  const estado = useScreenStatus()
+  const id = params.get('id') ?? idPorEstado[estado] ?? 'luisa'
   const detalhe = useDetalheKit(id)
   const { pendencias, compras } = useItensKit()
   const item = [...pendencias, ...compras, ...ocultosKit].find((i) => i.id === id)
-  const [cancelando, setCancelando] = useState(false)
+  const [cancelando, setCancelando] = useState(estado === 'cancelar-aberto')
+  useEffect(() => { setCancelando(estado === 'cancelar-aberto') }, [estado])
   const [copiado, setCopiado] = useState(false)
   const restante = useSegundosPixKit(detalhe?.forma === 'pix' && !detalhe.pagador ? detalhe.pedido : undefined)
   const voltar = () => navegar(rotasEstudante.kitMaterial, 'sair')
@@ -41,7 +46,7 @@ export default function DetalheKit() {
   }
   const linhas = [{ id: 'subtotal', texto: 'Subtotal', valor: moeda(detalhe.subtotal) }]
   const resumo = <ResumoCompraKit contorno linhas={linhas} desconto={detalhe.desconto ? moeda(detalhe.desconto) : undefined} rotuloDesconto="Desconto à vista (5% sobre o total)" total={moeda(detalhe.total)} />
-  const status = recusado ? { texto: 'Pagamento recusado', tom: 'negativo' as const } : situacao === 'pendencia' ? { texto: 'Aguardando confirmação do cartão', tom: 'aviso' as const } : situacao === 'aguardando' ? { texto: 'Aguardando pagamento', tom: 'aviso' as const } : { texto: 'Pagamento aprovado', tom: 'positivo' as const }
+  const status = recusado ? { texto: estado === 'cartao-recusado' ? 'Cartão recusado pela operadora' : 'Pagamento recusado', tom: 'negativo' as const } : situacao === 'pendencia' ? { texto: 'Aguardando confirmação do cartão', tom: 'aviso' as const } : situacao === 'aguardando' ? { texto: 'Aguardando pagamento', tom: 'aviso' as const } : { texto: 'Pagamento aprovado', tom: 'positivo' as const }
   const rotuloForma = detalhe.forma === 'pix' ? 'Pix' : `cartão de crédito final ${detalhe.final ?? '1234'}`
   return <EtapaKit rotuloEsquerda="Voltar" onEsquerda={voltar}
     rodape={recusado
@@ -49,7 +54,7 @@ export default function DetalheKit() {
         <button type="button" onClick={tentarOutra} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Tentar outra forma de pagamento</button>
         <button type="button" onClick={() => setCancelando(true)} className="h-10 w-full rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F] active:bg-[#FFEBEB]">Cancelar compra</button></div>
       : podeCancelar ? <div className="bg-white px-4 py-3"><button type="button" onClick={() => setCancelando(true)} className="h-10 w-full rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Cancelar compra</button></div> : undefined}>
-    {recusado && <Alerta tipo="destructive" tamanho="md" titulo="Pagamento não aprovado">Não conseguimos aprovar o pagamento. Tente outra forma de pagamento ou use outro cartão.</Alerta>}
+    {recusado && <Alerta tipo="destructive" tamanho="md" titulo="Pagamento não aprovado">{estado === 'cartao-recusado' ? `O cartão final ${detalhe.final ?? '1234'} foi recusado pela operadora. Use outro cartão ou escolha outra forma de pagamento.` : 'Não conseguimos aprovar o pagamento. Tente outra forma de pagamento ou use outro cartão.'}</Alerta>}
     <CabecalhoPedidoKit pedido={detalhe.pedido} data={detalhe.data} situacao={situacao} responsavel={pagador ? 'André L.' : undefined} />
     <CartaoPedidoKit dependente={item.dependente} matricula={detalhe.matricula} turma={detalhe.turma} rotuloMatricula={modoMobile} titulo={item.titulo} subtotal={moeda(detalhe.subtotal)} />
     {pagador

@@ -7,7 +7,8 @@ import imagemQr from '../../design-system/ilustracoes/img/financeiro/qr-code.png
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { EtapaKit } from './etapa'
-import { cancelarCompraKit, codigoPixKit, encerrarCompraKit, formatarTempoKit, resumoCompraKit, useCompraKit, useSegundosPixKit } from './compra-estado'
+import { useEstadoPreviewKit } from './estado-preview'
+import { cancelarCompraKit, codigoPixKit, definirCompraKit, encerrarCompraKit, formatarTempoKit, resumoCompraKit, useCompraKit, useSegundosPixKit } from './compra-estado'
 import { moeda } from './dados'
 // Pix da compra de Kit Material (Figma ↳ Kit Material, desktop "KIT MATERIAIS - Compra PIX" 98911:128169 e mobile 98941:197517): os 3 passos
 // concluídos, "Agora falta pouco!" com o QR-Code, o tempo para pagar (4h, contando para trás), Copiar código e o resumo já com o desconto.
@@ -19,6 +20,8 @@ export default function PixKit() {
   const restante = useSegundosPixKit(compra.pedido)
   const [copiado, setCopiado] = useState(false)
   const [cancelando, setCancelando] = useState(false)
+  // Variações no seletor de estado: QR-Code e o aviso Cancelar compra aberto
+  useEstadoPreviewKit((s) => { definirCompraKit({ selecionados: ['marco'], forma: 'pix', pedido: 1042 }); setCancelando(s === 'cancelar-aberto') })
   const copiar = () => {
     navigator.clipboard?.writeText(codigoPixKit).catch(() => undefined)
     setCopiado(true); setTimeout(() => setCopiado(false), 1500)

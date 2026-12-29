@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useScreenStatus } from '@/hooks/use-screen-status'
 import { TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import IconCompra from '~icons/material-symbols/local-mall-rounded'
@@ -22,9 +23,12 @@ let alertaVisto = false
 const dependenteAlerta = 'Marco'
 export default function KitMaterial() {
   const navegar = useNavegarComTransicao()
-  const [alerta, setAlerta] = useState(!alertaVisto)
+  const status = useScreenStatus()
+  const [alerta, setAlerta] = useState(!alertaVisto || status === 'alerta')
   const fecharAlerta = () => { alertaVisto = true; setAlerta(false) }
-  const [aba, setAba] = useState<'pendencias' | 'compras'>('pendencias')
+  const [aba, setAba] = useState<'pendencias' | 'compras'>(status === 'compras' ? 'compras' : 'pendencias')
+  // Seletor de estado da casca: aba Suas compras ou o alerta de disponibilidade aberto
+  useEffect(() => { setAba(status === 'compras' ? 'compras' : 'pendencias'); if (status === 'alerta') setAlerta(true) }, [status])
   const { pendencias, compras } = useItensKit()
   const abas = [{ id: 'pendencias', rotulo: `Pendências (${pendencias.length})` }, { id: 'compras', rotulo: `Compras (${compras.length})` }]
   const lista = aba === 'pendencias' ? pendencias : compras

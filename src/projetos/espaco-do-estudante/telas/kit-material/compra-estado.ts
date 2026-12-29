@@ -47,6 +47,9 @@ export function iniciarCompraKit(id?: string) {
 }
 /** Tentar outra forma de pagamento: recomeça a compra no passo de pagamento só com o material do pedido recusado. */
 export function retomarCompraKit(id: string) { compra = { selecionados: [id] }; avisar() }
+/** Variações de tela (seletor de estado da casca): define o andamento da compra para a tela mostrar a variação escolhida. */
+export function definirCompraKit(c: CompraKit) { compra = c; avisar() }
+export const compraKitVazia = () => compra.selecionados.length === 0
 export function atualizarCompraKit(parte: Partial<CompraKit>) { compra = { ...compra, ...parte }; avisar() }
 export function marcarMaterialKit(id: string, marcado: boolean) {
   const selecionados = marcado ? [...compra.selecionados, id] : compra.selecionados.filter((s) => s !== id)

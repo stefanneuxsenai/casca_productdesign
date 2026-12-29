@@ -8,7 +8,8 @@ import { salvarCartoes, useCartoes } from '../financeiro/cartoes'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { EtapaKit } from './etapa'
-import { atualizarCompraKit, confirmarCompraKit, resumoCompraKit, useCompraKit } from './compra-estado'
+import { useEstadoPreviewKit } from './estado-preview'
+import { atualizarCompraKit, confirmarCompraKit, definirCompraKit, resumoCompraKit, useCompraKit } from './compra-estado'
 import { moeda } from './dados'
 // Passo 2 da compra de Kit Material: "Forma de pagamento" (Figma ↳ Kit Material, desktop "KIT MATERIAIS - Compra 2" 98911:128133 e mobile
 // "MOBILE - KIT MATERIAIS - Compra 2" 98941:197267). Pix (5% de desconto) escolhe direto; Cartão de Crédito Recorrente, Crédito em 1 vez
@@ -23,6 +24,16 @@ export default function PagamentoKit() {
   const [novo, setNovo] = useState(false)
   const [vez, setVez] = useState(0)
   const r = resumoCompraKit(compra)
+  // Variações no seletor de estado: Pix escolhido, crédito em 1 vez (lista de cartões aberta e com cartão) e crédito parcelado (aberto e com parcelas)
+  useEstadoPreviewKit((s) => {
+    const cartaoId = cartoes.sesi[0]?.id
+    const base = { selecionados: ['marco'] }
+    if (s === 'pix') definirCompraKit({ ...base, forma: 'pix' })
+    else if (s === 'credito-1-vez-cartao') definirCompraKit({ ...base, forma: 'avista', cartaoId })
+    else if (s === 'parcelado-parcelas') definirCompraKit({ ...base, forma: 'parcelado', cartaoId, parcelas: 3 })
+    else definirCompraKit(base)
+    setAberta(s === 'credito-1-vez' || s === 'credito-1-vez-cartao' ? 'avista' : s === 'parcelado' || s === 'parcelado-parcelas' ? 'parcelado' : undefined)
+  })
   const voltar = () => navegar(rotasEstudante.kitMaterialCompra, 'sair')
   const proximo = () => { confirmarCompraKit(cartoes.sesi.find((c) => c.id === compra.cartaoId)?.final); navegar(compra.forma === 'pix' ? rotasEstudante.kitMaterialPix : rotasEstudante.kitMaterialConcluida, 'entrar') }
   return <>
