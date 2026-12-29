@@ -9,12 +9,12 @@ import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { EtapaKit } from './etapa'
 import { useEstadoPreviewKit } from './estado-preview'
-import { atualizarCompraKit, confirmarCompraKit, definirCompraKit, resumoCompraKit, useCompraKit } from './compra-estado'
+import { atualizarCompraKit, confirmarCompraKit, definirCompraKit, parcelasMaximasKit, resumoCompraKit, useCompraKit } from './compra-estado'
 import { moeda } from './dados'
 // Passo 2 da compra de Kit Material: "Forma de pagamento" (Figma ↳ Kit Material, desktop "KIT MATERIAIS - Compra 2" 98911:128133 e mobile
 // "MOBILE - KIT MATERIAIS - Compra 2" 98941:197267). Pix (5% de desconto) escolhe direto; Cartão de Crédito Recorrente, Crédito em 1 vez
 // (5% de desconto) e Crédito Parcelado expandem "Meus cartões" do SESI (os mesmos do Financeiro; "Novo cartão" abre a folha e o cartão novo
-// também aparece lá). Recorrente e Parcelado pedem as Parcelas (01 a 06, 01 se não escolher). O resumo mostra o "Desconto à vista" e o Total
+// também aparece lá). Recorrente e Parcelado pedem as Parcelas (01 até 12x, com parcela de no mínimo R$ 50,00; 01 se não escolher). O resumo mostra o "Desconto à vista" e o Total
 // novo. Finalizar só libera com a forma escolhida: Pix segue para o QR-Code e os cartões para o pedido concluído. Voltar guarda a escolha.
 export default function PagamentoKit() {
   const navegar = useNavegarComTransicao()
@@ -44,7 +44,7 @@ export default function PagamentoKit() {
           proximoRotulo="Finalizar" onProximo={proximo} rotuloProgresso="Progresso da compra" />
       </>}>
       <h2 className="text-[22px] leading-7 !font-bold !text-[#15161F]">Forma de pagamento</h2>
-      <FormasPagamentoKit cartoes={cartoes.sesi} aberta={aberta} onAbrir={setAberta} forma={compra.forma} cartaoId={compra.cartaoId} parcelas={compra.parcelas} onParcelas={(n) => atualizarCompraKit({ parcelas: n })}
+      <FormasPagamentoKit cartoes={cartoes.sesi} aberta={aberta} onAbrir={setAberta} forma={compra.forma} cartaoId={compra.cartaoId} parcelas={compra.parcelas} onParcelas={(n) => atualizarCompraKit({ parcelas: n })} maximoParcelas={parcelasMaximasKit(r.total)}
         onPix={() => { atualizarCompraKit({ forma: 'pix', cartaoId: undefined, parcelas: undefined }); setAberta(undefined) }}
         onCartao={(f, c) => atualizarCompraKit({ forma: f, cartaoId: c.id, parcelas: f === compra.forma ? compra.parcelas : undefined })}
         onNovoCartao={() => { setVez((v) => v + 1); setNovo(true) }} />

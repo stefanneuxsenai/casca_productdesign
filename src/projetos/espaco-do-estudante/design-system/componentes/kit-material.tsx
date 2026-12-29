@@ -112,12 +112,14 @@ export type FormaPagamentoKit = 'pix' | 'recorrente' | 'avista' | 'parcelado'
 const formasKit: { id: FormaPagamentoKit; rotulo: string; detalhe?: string; metodo: 'pix' | 'cartao' }[] = [
   { id: 'pix', rotulo: 'Pix', detalhe: '5% de desconto sobre o total', metodo: 'pix' },
   { id: 'avista', rotulo: 'Crédito em 1 vez', detalhe: '5% de desconto sobre o total', metodo: 'cartao' },
-  { id: 'parcelado', rotulo: 'Crédito Parcelado', detalhe: 'até 6x sobre o total, sem desconto', metodo: 'cartao' },
+  { id: 'parcelado', rotulo: 'Crédito Parcelado', detalhe: 'até 12x sobre o total, sem desconto', metodo: 'cartao' },
 ]
-export function FormasPagamentoKit({ cartoes, aberta, onAbrir, forma, cartaoId, parcelas, onParcelas, onPix, onCartao, onNovoCartao }: {
+export function FormasPagamentoKit({ cartoes, aberta, onAbrir, forma, cartaoId, parcelas, onParcelas, maximoParcelas, onPix, onCartao, onNovoCartao }: {
   cartoes: CartaoSalvo[]; aberta?: FormaPagamentoKit; onAbrir: (f?: FormaPagamentoKit) => void; forma?: FormaPagamentoKit; cartaoId?: string
   /** Parcelas escolhidas (cartão recorrente e crédito parcelado, depois de escolher o cartão). */
   parcelas?: number; onParcelas?: (n: number) => void
+  /** Máximo de parcelas liberado para o total (até 12x, parcela de no mínimo R$ 50,00). */
+  maximoParcelas?: number
   onPix: () => void; onCartao: (f: FormaPagamentoKit, cartao: CartaoSalvo) => void; onNovoCartao: () => void
 }) {
   return <ul className="overflow-hidden rounded-xl border border-[#E1E7F8] bg-white [&>li:not(:last-child)]:border-b [&>li:not(:last-child)]:border-[#E1E7F8]">
@@ -147,7 +149,7 @@ export function FormasPagamentoKit({ cartoes, aberta, onAbrir, forma, cartaoId, 
                 <Radio marcado={forma === f.id && cartaoId === c.id} rotulo={`${c.apelido} final ${c.final}`} onChange={() => onCartao(f.id, c)} className="-mr-2" /></label></li>)}</ul>
             : <p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum cartão salvo</p>}
           <button type="button" onClick={onNovoCartao} className="mx-auto flex items-center gap-1 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)]"><IconMais className="size-[18px]" aria-hidden />Novo cartão</button>
-          {(f.id === 'recorrente' || f.id === 'parcelado') && forma === f.id && cartaoId && onParcelas && <CampoParcelasKit valor={parcelas} onChange={onParcelas} />}
+          {(f.id === 'recorrente' || f.id === 'parcelado') && forma === f.id && cartaoId && onParcelas && <CampoParcelasKit valor={parcelas} onChange={onParcelas} maximo={maximoParcelas} />}
         </div>}
       </li>
     })}
@@ -197,8 +199,8 @@ export function CardMetadataKit({ dependente, titulo, valor, ate, situacao, resp
   </div>
 }
 
-/** "Parcelas" (Figma Dropdown Parcelas 98911:128226): campo cinza com o rótulo (que sobe pequeno depois da escolha) e menu branco com 01 a 06. */
-export function CampoParcelasKit({ valor, onChange, maximo = 6 }: { valor?: number; onChange: (n: number) => void; maximo?: number }) {
+/** "Parcelas" (Figma Dropdown Parcelas 98911:128226): campo cinza com o rótulo (que sobe pequeno depois da escolha) e menu branco com 01 até o máximo (até 12, com parcela mínima de R$ 50,00). */
+export function CampoParcelasKit({ valor, onChange, maximo = 12 }: { valor?: number; onChange: (n: number) => void; maximo?: number }) {
   const [aberto, setAberto] = useState(false)
   const caixa = useRef<HTMLDivElement>(null)
   const menu = useRef<HTMLUListElement>(null)

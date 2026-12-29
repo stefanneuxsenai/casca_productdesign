@@ -30,7 +30,7 @@ Rótulos coloridos (Início, Pix…) e conectores são anotações, não impleme
 ## 4. Decisões
 1. Fases na ordem acima, cada uma aprovada antes de seguir.
 2. A forma de cartão recorrente se chama "Cartão de Crédito Recorrente" em todas as telas (alguns quadros do Figma ainda dizem "Cartão de Débito").
-3. Desconto de 5% no Pix e no Crédito em 1 vez; o Parcelado e o Recorrente não têm desconto. Parcelas de 01 a 06 (01 se não escolher).
+3. Desconto de 5% no Pix e no Crédito em 1 vez; o Parcelado e o Recorrente não têm desconto. Parcelas de 01 até 12, com parcela mínima de R$ 50,00 (01 se não escolher).
 4. Situação depois da compra: Pix → Aguardando pagamento; 1 vez e recorrente → Pago, aguarde contato (aviso verde); parcelado → Pendência de pagamento (aviso laranja). O quadro do Figma de 1 vez mostra o aviso laranja com a situação Pago; o protótipo usa o verde.
 5. Cancelar compra vale para o pedido inteiro (todos os dependentes) e devolve os materiais para "Disponível para compra". Compra de outro responsável e material entregue não cancelam.
 6. Textos de modelo ({titulo}, {valor}, {Responsável}, xx/xx/2026) trocados por dados plausíveis; "esta compra" no lugar de "está compra".

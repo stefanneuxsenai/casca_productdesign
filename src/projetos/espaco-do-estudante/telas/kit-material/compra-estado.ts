@@ -16,7 +16,10 @@ export const turmaKit: Record<string, { matricula: string; turma: string }> = {
 }
 export const descontoAvista = 0.05
 export const formasComDesconto: FormaKit[] = ['pix', 'avista']
-export const maximoParcelasKit = 6
+/** Parcelamento: até 12x, desde que cada parcela fique com no mínimo R$ 50,00. */
+export const maximoParcelasKit = 12
+export const parcelaMinimaKit = 50
+export const parcelasMaximasKit = (total: number) => Math.max(1, Math.min(maximoParcelasKit, Math.floor(total / parcelaMinimaKit)))
 let compra: CompraKit = { selecionados: [] }
 /** Pedido de cada material comprado nesta sessão, por id do item. */
 export type PedidoKit = { pedido: number; data: string; situacao: SituacaoKit; forma: FormaKit; parcelas: number; cartaoFinal?: string }
