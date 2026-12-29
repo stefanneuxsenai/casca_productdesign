@@ -201,8 +201,11 @@ export function CardMetadataKit({ dependente, titulo, valor, ate, situacao, resp
 export function CampoParcelasKit({ valor, onChange, maximo = 6 }: { valor?: number; onChange: (n: number) => void; maximo?: number }) {
   const [aberto, setAberto] = useState(false)
   const caixa = useRef<HTMLDivElement>(null)
+  const menu = useRef<HTMLUListElement>(null)
   useEffect(() => {
     if (!aberto) return
+    // O menu entra no fluxo (não flutua) e rola até aparecer inteiro: a barra do resumo fixa na base não o esconde
+    menu.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     const fora = (e: PointerEvent) => { if (!caixa.current?.contains(e.target as Node)) setAberto(false) }
     document.addEventListener('pointerdown', fora)
     return () => document.removeEventListener('pointerdown', fora)
@@ -216,7 +219,7 @@ export function CampoParcelasKit({ valor, onChange, maximo = 6 }: { valor?: numb
       </span>
       <IconBaixo className={cn('size-6 shrink-0 text-[#444655] transition-transform', aberto && 'rotate-180')} aria-hidden />
     </button>
-    {aberto && <ul role="listbox" aria-label="Parcelas" className="absolute inset-x-0 top-full z-10 mt-1 flex flex-col rounded-lg bg-white px-4 py-2 shadow-(--edu-elevacao-1)">
+    {aberto && <ul ref={menu} role="listbox" aria-label="Parcelas" className="mt-1 flex scroll-mb-4 flex-col rounded-lg bg-white px-4 py-2 shadow-(--edu-elevacao-1)">
       {Array.from({ length: maximo }, (_, i) => i + 1).map((n) => <li key={n}><button type="button" role="option" aria-selected={n === valor} onClick={() => { onChange(n); setAberto(false) }} className="flex h-10 w-full items-center text-left text-sm leading-5 tracking-[0.25px] text-[#15161F]">{dois(n)}</button></li>)}
     </ul>}
   </div>
