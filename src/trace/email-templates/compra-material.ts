@@ -1,4 +1,4 @@
-// E-mails da compra de material didático (Comprar Material), do Figma "Compra de Material" (node 99100:10855).
+﻿// E-mails da compra de material didático (Comprar Material), do Figma "Compra de Material" (node 99100:10855).
 // Quatro modelos: {estudante, responsável} × {disponível para compra, compra confirmada}.
 // Usa as mesmas peças de comum.ts (cabeçalho SESI SENAI, rodapé com os apps).
 import { AZUL, EMAIL_ASSETS_ROOT, FONT, LINK, PASTA_COMUM, TINTA, htmlDocumento, img } from './comum'
@@ -65,7 +65,7 @@ function build(perfil: Perfil, momento: Momento, assetsRoot: string) {
 
   const corpo = `
       <!-- Faixa azul com a marca -->
-      <tr><td style="font-size:0;line-height:0;border-radius:12px 12px 0 0;">${img(`${ph}/faixa-azul.png`, 608, 77, 'Espaço do estudante', 'width:100%;max-width:608px;height:auto;border-radius:12px 12px 0 0;')}</td></tr>
+      <tr><td style="font-size:0;line-height:0;border-radius:12px 12px 0 0;">${img(`${ph}/faixa-azul.png`, 608, 69, 'Espaço do estudante', 'width:100%;max-width:608px;height:auto;border-radius:12px 12px 0 0;')}</td></tr>
       <tr><td class="px" align="center" style="padding:24px 32px 0 32px;font-family:${FONT};font-size:22px;line-height:28px;font-weight:700;color:${TINTA};text-align:center;">${c.titulo}</td></tr>
       <tr><td class="px" style="padding:24px 32px 0 32px;${TEXTO}">${c.intro}</td></tr>
       <!-- Destaque -->
