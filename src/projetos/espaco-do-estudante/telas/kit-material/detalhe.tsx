@@ -49,7 +49,7 @@ export default function DetalheKit() {
   const status = recusado ? { texto: 'Cartão recusado pela operadora', tom: 'negativo' as const } : situacao === 'pendencia' ? { texto: 'Aguardando confirmação do cartão', tom: 'aviso' as const } : situacao === 'aguardando' ? { texto: 'Aguardando pagamento', tom: 'aviso' as const } : { texto: 'Pagamento aprovado', tom: 'positivo' as const }
   const trocar = <button type="button" onClick={tentarOutra} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Trocar forma de pagamento</button>
   const rotuloForma = detalhe.forma === 'pix' ? 'Pix' : `cartão de crédito final ${detalhe.final ?? '1234'}`
-  return <EtapaKit comPassos={recusado} rotuloEsquerda="Voltar" onEsquerda={voltar}
+  return <EtapaKit rotuloEsquerda="Voltar" onEsquerda={voltar}
     rodape={podeCancelar ? <div className="bg-white px-4 py-3"><button type="button" onClick={() => setCancelando(true)} className="h-10 w-full rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Cancelar compra</button></div> : undefined}>
     {recusado && <Alerta tipo="destructive" tamanho="md" titulo="Pagamento não aprovado">{`O cartão final ${detalhe.final ?? '1234'} foi recusado pela operadora. Use outro cartão ou escolha outra forma de pagamento.`}</Alerta>}
     <CabecalhoPedidoKit etiquetaPequena={recusado} pedido={detalhe.pedido} data={detalhe.data} situacao={situacao} responsavel={pagador ? 'André L.' : undefined} />
