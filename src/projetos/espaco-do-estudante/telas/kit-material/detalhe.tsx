@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
+import { Alerta } from '@/components/ui/alert'
 import { modoMobile } from '@/hooks/use-mobile'
 import { CabecalhoPedidoKit, CartaoPedidoKit, DialogoCancelarCompraKit, FormaPagamentoPedidoKit, PagamentoOutroKit, ResumoCompraKit } from '../../design-system/componentes/kit-material'
 import imagemQr from '../../design-system/ilustracoes/img/financeiro/qr-code.png'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { EtapaKit } from './etapa'
-import { cancelarPedidoKit, codigoPixKit, formatarTempoKit, useDetalheKit, useItensKit, useSegundosPixKit } from './compra-estado'
-import { moeda } from './dados'
+import { cancelarPedidoKit, codigoPixKit, retomarCompraKit, formatarTempoKit, useDetalheKit, useItensKit, useSegundosPixKit } from './compra-estado'
+import { moeda, ocultosKit } from './dados'
 // Visualizar compra de Kit Material (Figma ↳ Kit Material, desktop "KIT MATERIAIS - Visualizar Compra" 98911:128426 e 98941:192429; mobile
 // "MOBILE - KIT MATERIAIS - Visualizar Compra" 98941:196931 e 98941:197034): "Pedido {nº}" com a data e a situação, o material do dependente e
 // o pagamento. Comprado por você: "Forma de pagamento" (cartão com parcelas, titular e "Pagamento aprovado", ou Pix aguardando) e o resumo
@@ -20,7 +21,7 @@ export default function DetalheKit() {
   const id = params.get('id')
   const detalhe = useDetalheKit(id)
   const { pendencias, compras } = useItensKit()
-  const item = [...pendencias, ...compras].find((i) => i.id === id)
+  const item = [...pendencias, ...compras, ...ocultosKit].find((i) => i.id === id)
   const [cancelando, setCancelando] = useState(false)
   const [copiado, setCopiado] = useState(false)
   const restante = useSegundosPixKit(detalhe?.forma === 'pix' && !detalhe.pagador ? detalhe.pedido : undefined)
@@ -28,8 +29,11 @@ export default function DetalheKit() {
   if (!detalhe || !item) return <EtapaKit rotuloEsquerda="Voltar" onEsquerda={voltar}><p className="py-8 text-center text-sm leading-5 text-[#8B8B97]">Compra não encontrada.</p></EtapaKit>
   const situacao = item.situacao
   const pagador = detalhe.pagador
-  const podeCancelar = !pagador && (situacao === 'aguardando' || situacao === 'pago' || situacao === 'pendencia')
+  const recusado = situacao === 'recusado'
+  const podeCancelar = !pagador && (situacao === 'aguardando' || situacao === 'pago' || situacao === 'pendencia' || recusado)
   const cancelar = () => { cancelarPedidoKit(detalhe.pedido); setCancelando(false); navegar(rotasEstudante.kitMaterial, 'sair'); toast.success('Compra cancelada', { description: 'Os materiais voltaram para "Disponível para compra".' }) }
+  // Pagamento não aprovado: recomeça a compra no passo de pagamento, só com este material
+  const tentarOutra = () => { retomarCompraKit(item.id); navegar(rotasEstudante.kitMaterialPagamento, 'entrar') }
   const copiar = () => {
     navigator.clipboard?.writeText(codigoPixKit).catch(() => undefined)
     setCopiado(true); setTimeout(() => setCopiado(false), 1500)
@@ -37,10 +41,15 @@ export default function DetalheKit() {
   }
   const linhas = [{ id: 'subtotal', texto: 'Subtotal', valor: moeda(detalhe.subtotal) }]
   const resumo = <ResumoCompraKit contorno linhas={linhas} desconto={detalhe.desconto ? moeda(detalhe.desconto) : undefined} rotuloDesconto="Desconto à vista (5% sobre o total)" total={moeda(detalhe.total)} />
-  const status = situacao === 'pendencia' ? { texto: 'Aguardando confirmação do cartão', tom: 'aviso' as const } : situacao === 'aguardando' ? { texto: 'Aguardando pagamento', tom: 'aviso' as const } : { texto: 'Pagamento aprovado', tom: 'positivo' as const }
+  const status = recusado ? { texto: 'Pagamento recusado', tom: 'negativo' as const } : situacao === 'pendencia' ? { texto: 'Aguardando confirmação do cartão', tom: 'aviso' as const } : situacao === 'aguardando' ? { texto: 'Aguardando pagamento', tom: 'aviso' as const } : { texto: 'Pagamento aprovado', tom: 'positivo' as const }
   const rotuloForma = detalhe.forma === 'pix' ? 'Pix' : `cartão de crédito final ${detalhe.final ?? '1234'}`
   return <EtapaKit rotuloEsquerda="Voltar" onEsquerda={voltar}
-    rodape={podeCancelar ? <div className="bg-white px-4 py-3"><button type="button" onClick={() => setCancelando(true)} className="h-10 w-full rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Cancelar compra</button></div> : undefined}>
+    rodape={recusado
+      ? <div className="flex flex-col gap-2 bg-white px-4 py-3">
+        <button type="button" onClick={tentarOutra} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Tentar outra forma de pagamento</button>
+        <button type="button" onClick={() => setCancelando(true)} className="h-10 w-full rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F] active:bg-[#FFEBEB]">Cancelar compra</button></div>
+      : podeCancelar ? <div className="bg-white px-4 py-3"><button type="button" onClick={() => setCancelando(true)} className="h-10 w-full rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Cancelar compra</button></div> : undefined}>
+    {recusado && <Alerta tipo="destructive" tamanho="md" titulo="Pagamento não aprovado">Não conseguimos aprovar o pagamento. Tente outra forma de pagamento ou use outro cartão.</Alerta>}
     <CabecalhoPedidoKit pedido={detalhe.pedido} data={detalhe.data} situacao={situacao} responsavel={pagador ? 'André L.' : undefined} />
     <CartaoPedidoKit dependente={item.dependente} matricula={detalhe.matricula} turma={detalhe.turma} rotuloMatricula={modoMobile} titulo={item.titulo} subtotal={moeda(detalhe.subtotal)} />
     {pagador

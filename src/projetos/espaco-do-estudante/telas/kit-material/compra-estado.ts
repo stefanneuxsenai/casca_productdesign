@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import type { SituacaoKit } from '../../design-system/componentes/kit-material'
-import { comprasKit, pedidosFixosKit, pendenciasKit, type ItemKit } from './dados'
+import { comprasKit, ocultosKit, pedidosFixosKit, pendenciasKit, type ItemKit } from './dados'
 // Andamento da compra de Kit Material (Figma ↳ Kit Material): materiais marcados no passo 1, forma de pagamento e parcelas do passo 2 e o
 // pedido gerado ao confirmar. Guardado no módulo enquanto o protótipo está aberto, para o passo a passo (cada passo é uma rota) manter o que
 // foi escolhido e para a lista mostrar a nova situação dos materiais comprados.
@@ -12,6 +12,7 @@ const baseDisponiveisKit: ItemKit[] = pendenciasKit.filter((i) => i.situacao ===
 export const turmaKit: Record<string, { matricula: string; turma: string }> = {
   marco: { matricula: '102914', turma: 'EI CPSI 2025/1 INT2 (SESI/SC - Brusque II)' },
   'matheus-artes': { matricula: '117025', turma: 'EI CPSI 2025/1 INT2 (SESI/SC - Brusque II)' },
+  'matheus-recusado': { matricula: '117025', turma: 'EM EMIN 2026/1 M1 (SESI/SC - Joinville Moinho)' },
 }
 export const descontoAvista = 0.05
 export const formasComDesconto: FormaKit[] = ['pix', 'avista']
@@ -44,6 +45,8 @@ export function iniciarCompraKit(id?: string) {
   compra = { selecionados: [id ?? primeiro].filter(Boolean) as string[] }
   avisar()
 }
+/** Tentar outra forma de pagamento: recomeça a compra no passo de pagamento só com o material do pedido recusado. */
+export function retomarCompraKit(id: string) { compra = { selecionados: [id] }; avisar() }
 export function atualizarCompraKit(parte: Partial<CompraKit>) { compra = { ...compra, ...parte }; avisar() }
 export function marcarMaterialKit(id: string, marcado: boolean) {
   const selecionados = marcado ? [...compra.selecionados, id] : compra.selecionados.filter((s) => s !== id)
@@ -53,7 +56,7 @@ export function marcarMaterialKit(id: string, marcado: boolean) {
 }
 export type LinhaResumo = { id: string; texto: string; valor: number }
 export function resumoCompraKit(c: CompraKit) {
-  const itens = baseDisponiveisKit.filter((i) => c.selecionados.includes(i.id))
+  const itens = [...baseDisponiveisKit, ...ocultosKit].filter((i) => c.selecionados.includes(i.id))
   const linhas: LinhaResumo[] = itens.map((i) => ({ id: i.id, texto: `${i.dependente}: ${i.titulo} x1`, valor: i.valor }))
   const subtotal = itens.reduce((t, i) => t + i.valor, 0)
   const desconto = c.forma && formasComDesconto.includes(c.forma) ? Math.round(subtotal * descontoAvista * 100) / 100 : 0
@@ -106,12 +109,12 @@ export type DetalheKit = {
 /** Dados da tela "Visualizar compra" de um material: pedido da sessão ou pedido fixo do Figma. */
 export function useDetalheKit(id: string | null): DetalheKit | undefined {
   const feitas = useCompradas()
-  const item = [...pendenciasKit, ...comprasKit].find((i) => i.id === id)
+  const item = [...pendenciasKit, ...comprasKit, ...ocultosKit].find((i) => i.id === id)
   if (!item) return undefined
   const calc = (i: ItemKit, forma?: FormaKit) => { const desconto = forma && formasComDesconto.includes(forma) ? Math.round(i.valor * descontoAvista * 100) / 100 : 0; return { subtotal: i.valor, desconto, total: i.valor - desconto } }
   const feito = feitas[item.id]
   if (feito) {
-    const irmaos = Object.entries(feitas).filter(([, p]) => p.pedido === feito.pedido).map(([k]) => [...pendenciasKit, ...comprasKit].find((i) => i.id === k)).filter(Boolean) as ItemKit[]
+    const irmaos = Object.entries(feitas).filter(([, p]) => p.pedido === feito.pedido).map(([k]) => [...pendenciasKit, ...comprasKit, ...ocultosKit].find((i) => i.id === k)).filter(Boolean) as ItemKit[]
     const t = turmaKit[item.id]
     return { item, pedido: feito.pedido, data: feito.data, matricula: t?.matricula ?? '', turma: t?.turma ?? '', forma: feito.forma, parcelas: feito.parcelas, final: feito.cartaoFinal,
       ...calc(item, feito.forma), totalPedido: irmaos.reduce((s, i) => s + calc(i, feito.forma).total, 0) }

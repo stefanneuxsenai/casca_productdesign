@@ -3,6 +3,7 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import IconCopiar from '~icons/material-symbols/content-copy-rounded'
 import IconFechar from '~icons/material-symbols/close-rounded'
 import { Ilustracao } from '../ilustracoes/ilustracao'
+import simboloApp from '../marca/svg/simbolo-espaco-estudante.svg'
 import { cn } from '@/lib/utils'
 import IconSetaDireita from '~icons/material-symbols/arrow-forward-ios-rounded'
 import IconOlho from '~icons/material-symbols/visibility-rounded'
@@ -31,12 +32,13 @@ import fotoDependente3 from '../ilustracoes/img/responsavel/dependente-3.png'
 //   CaixaDescricaoKit  = caixa cinza "Descrição" com 2 linhas e o link "Ver mais" na ponta da segunda linha.
 //   CardMetadataKit    = Card_Metadata_Student_Details Type=KIT (Dispositivo=Desktop e Mobile): avatar do material, nome do dependente,
 //                        título e "R$ valor até data", e a caixa de descrição.
-export type SituacaoKit = 'disponivel' | 'aguardando' | 'pago' | 'pendencia' | 'entregue' | 'aguardando-outro'
+export type SituacaoKit = 'disponivel' | 'aguardando' | 'pago' | 'pendencia' | 'entregue' | 'aguardando-outro' | 'recusado'
 export const situacaoKit: Record<SituacaoKit, { rotulo: (responsavel?: string) => string; esquema: EsquemaEtiqueta; abre: 'compra' | 'detalhe' }> = {
   disponivel: { rotulo: () => 'Disponível para compra', esquema: 'aviso', abre: 'compra' },
   aguardando: { rotulo: () => 'Aguardando pagamento', esquema: 'secundaria', abre: 'detalhe' },
   pago: { rotulo: () => 'Pago, aguardando retirada', esquema: 'info', abre: 'detalhe' },
   pendencia: { rotulo: () => 'Aguardando pagamento', esquema: 'secundaria', abre: 'detalhe' },
+  recusado: { rotulo: () => 'Pagamento não aprovado', esquema: 'perigo', abre: 'detalhe' },
   entregue: { rotulo: () => 'Entregue', esquema: 'positivo', abre: 'detalhe' },
   'aguardando-outro': { rotulo: (responsavel) => `Compra feita por ${responsavel ?? '{Responsável}'}`, esquema: 'positivo', abre: 'detalhe' },
 }
@@ -237,7 +239,7 @@ export function CartaoPedidoKit({ dependente, matricula, turma, titulo, subtotal
 }
 /** Pix ainda por pagar dentro do pedido (Figma "Visualizar Compra Aguardando pagamento" 98968:14483): QR-Code, "Expira em" com o tempo e Copiar código. */
 export type CobrancaPedidoKit = { imagem: string; tempo: string; onCopiar: () => void; copiado?: boolean }
-export function FormaPagamentoPedidoKit({ valorParcelas, titular, final, pix, status, cobranca, empilhado, children }: { valorParcelas?: string; titular?: string; final?: string; /** Pagamento por Pix: ícone do Pix e o nome, sem cartão. */ pix?: boolean; /** Situação do pagamento embaixo (ex.: "Pagamento aprovado"). */ status?: { texto: string; tom: 'positivo' | 'aviso' }; /** Pix aguardando pagamento: QR-Code com o tempo ou o aviso de código expirado. */ cobranca?: CobrancaPedidoKit; /** Mobile: o QR-Code fica acima das informações. */ empilhado?: boolean; children: ReactNode }) {
+export function FormaPagamentoPedidoKit({ valorParcelas, titular, final, pix, status, cobranca, empilhado, children }: { valorParcelas?: string; titular?: string; final?: string; /** Pagamento por Pix: ícone do Pix e o nome, sem cartão. */ pix?: boolean; /** Situação do pagamento embaixo (ex.: "Pagamento aprovado"). */ status?: { texto: string; tom: 'positivo' | 'aviso' | 'negativo' }; /** Pix aguardando pagamento: QR-Code com o tempo ou o aviso de código expirado. */ cobranca?: CobrancaPedidoKit; /** Mobile: o QR-Code fica acima das informações. */ empilhado?: boolean; children: ReactNode }) {
   const aguardando = cobranca
   return <section aria-label="Forma de pagamento" className="flex flex-col gap-3 rounded-xl border border-[#E1E7F8] bg-white p-3">
     <h3 className="text-base leading-6 !font-bold !text-[#15161F]">Forma de pagamento</h3>
@@ -253,7 +255,7 @@ export function FormaPagamentoPedidoKit({ valorParcelas, titular, final, pix, st
     {!cobranca && <div className="flex items-start gap-3">{pix ? <IconeMetodo metodo="pix" /> : <BandeiraMastercard />}
       <div className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">
         {pix ? <p className="py-2.5">Pix</p> : <><p>{valorParcelas}</p><p>{titular} <span aria-hidden>•</span> **** **** {final}</p></>}
-        {status && <p className={cn('text-xs leading-4 tracking-[0.4px]', status.tom === 'positivo' ? 'text-[#27862C]' : 'text-[#773F00]')}>{status.texto}</p>}
+        {status && <p className={cn('text-xs leading-4 tracking-[0.4px]', status.tom === 'positivo' ? 'text-[#27862C]' : status.tom === 'negativo' ? 'text-[#D41F1F]' : 'text-[#773F00]')}>{status.texto}</p>}
       </div></div>}
     {children}
   </section>
@@ -310,4 +312,16 @@ export function AlertaDisponibilidadeKit({ aberto, dependente, onFechar, empilha
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
   </DialogPrimitive.Root>
+}
+
+/** Notificação push do app na tela bloqueada (modelo de notificações da compra de material): ícone do app, "Espaço do Estudante" com o horário, título e texto curto, sem valores. */
+export function PushNotificacaoKit({ titulo, texto, quando = 'agora' }: { titulo: string; texto: string; quando?: string }) {
+  return <div role="group" aria-label="Notificação push" className="flex w-[360px] max-w-full items-start gap-3 rounded-2xl bg-white/95 p-3 shadow-[0_1px_3px_1px_rgba(0,0,0,0.15),0_1px_2px_0_rgba(0,0,0,0.3)]">
+    <img src={simboloApp} alt="" className="size-10 shrink-0 rounded-xl border border-[#E1E7F8] bg-white p-1.5" />
+    <div className="min-w-0 flex-1">
+      <p className="flex items-center justify-between text-xs leading-4 tracking-[0.4px] text-[#8B8B97]"><span>Espaço do Estudante</span><span>{quando}</span></p>
+      <p className="text-sm leading-5 font-bold tracking-[0.25px] text-[#15161F]">{titulo}</p>
+      <p className="text-sm leading-5 tracking-[0.25px] text-[#444655]">{texto}</p>
+    </div>
+  </div>
 }

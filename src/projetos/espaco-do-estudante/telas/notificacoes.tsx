@@ -11,6 +11,7 @@ import IconDocumento from '~icons/material-symbols/assignment-add'
 import IconContrato from '~icons/material-symbols/contract-rounded'
 import IconEscola from '~icons/material-symbols/school-rounded'
 import IconSino from '~icons/material-symbols/notifications-rounded'
+import IconAlerta from '~icons/material-symbols/error-rounded'
 import { useProfile } from '@/journey/profile'
 import { Skeleton } from '@/components/ui/skeleton'
 import imagemAviso from '../design-system/ilustracoes/img/home/aviso-notificacao.png'
@@ -40,6 +41,8 @@ const pendencias = [
   { id: 'p1', texto: 'Seu boleto está próximo do vencimento. Faça o pagamento para evitar encargos.', quando: 'Há 3 horas', destino: rotasEstudante.financeiro, documento: false },
   { id: 'p2', texto: 'Rematrícula online disponível para a Matrícula: 123.321', quando: '1 dia', destino: rotasEstudante.rematriculaEdital, documento: true, rematricula: true },
 ]
+// Responsável: pagamento do Kit Material não aprovado (abre o Visualizar compra com o aviso e Tentar outra forma de pagamento)
+const pendenciaKitRecusado = { id: 'kit-recusado', texto: 'Não conseguimos aprovar o pagamento do pedido 1041 de Matheus A. Revise a forma de pagamento.', quando: 'Há 2 minutos', destino: `${rotasEstudante.kitMaterialDetalhe}?id=matheus-recusado`, documento: false, kit: true as const }
 // Como no app (PendingNotificationWidget._formatTitle): tira os pontos do número da matrícula.
 const formatarTitulo = (texto: string) => texto.replace(/(Matrícula:\s*)([\d.]+)/g, (_, p: string, n: string) => p + n.replace(/\./g, ''))
 const avisosIniciais: AvisoNotificacao[] = [
@@ -85,7 +88,8 @@ export function ConteudoNotificacoes({ onAbrirAviso, onAbrirNoticia, onConfigura
   const eMonitor = useProfile() === 'Monitor'
   const [aba, setAba] = useState<Aba>(abaInicial)
   const [avisos, setAvisos] = useState(eMonitor ? avisosMonitor : avisosIniciais)
-  const listaPendencias = semDados ? [] : eMonitor ? pendenciasMonitor : pendencias
+  const eResponsavel = useProfile() === 'Responsável'
+  const listaPendencias = semDados ? [] : eMonitor ? pendenciasMonitor : eResponsavel ? [pendenciaKitRecusado, ...pendencias] : pendencias
   const listaAvisos = semDados ? [] : avisos
   const listaNoticias = semDados ? [] : noticias
   const abrirAviso = (a: AvisoNotificacao) => {
@@ -108,7 +112,7 @@ export function ConteudoNotificacoes({ onAbrirAviso, onAbrirNoticia, onConfigura
     {vazia && <EmptyState semBorda ilustracao={<Ilustracao nome={vazio[aba].ilustracao} tamanho={96} />} title={vazio[aba].texto} />}
 
     {!emCarga && aba === 'pendencias' && <ul className="space-y-2 px-4">{listaPendencias.map((p) => <li key={p.id}><button type="button" onClick={() => navegar(p.destino, 'entrar')} className="flex w-full gap-4 rounded-xl bg-[#F2F4F6] p-3 text-left transition-colors active:bg-[#E1E7F8]">
-      {'escola' in p ? <IconEscola className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : 'rematricula' in p ? <IconContrato className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : p.documento ? <IconDocumento className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : <IconReceipt className="mt-1 size-6 shrink-0 text-primary" aria-hidden />}
+      {'kit' in p ? <IconAlerta className="mt-1 size-6 shrink-0 text-[#D41F1F]" aria-hidden /> : 'escola' in p ? <IconEscola className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : 'rematricula' in p ? <IconContrato className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : p.documento ? <IconDocumento className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : <IconReceipt className="mt-1 size-6 shrink-0 text-primary" aria-hidden />}
       <span><span className="block text-sm leading-5 text-[#15161F]">{formatarTitulo(p.texto)}</span><span className="mt-1 block text-xs leading-4 text-[#8B8B97]">{p.quando}</span></span>
     </button></li>)}</ul>}
 

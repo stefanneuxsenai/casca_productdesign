@@ -3,10 +3,10 @@ import { Button } from '@/components/ui/button'
 import { Bloco } from '@/pages/vitrine-ui'
 import { useCartoes } from '../../telas/financeiro/cartoes'
 import imagemQr from '../ilustracoes/img/financeiro/qr-code.png'
-import { CabecalhoPedidoKit, CaixaDescricaoKit, CampoParcelasKit, CardMetadataKit, CartaoMaterialSelecionavel, CartaoPedidoKit, CobrancaPixKit, DialogoCancelarCompraKit, EtiquetaSituacaoKit, FormaPagamentoPedidoKit, FormasPagamentoKit, PagamentoOutroKit, PassosKit, ResumoCompraKit, SecaoComprarMaterial, type FormaPagamentoKit, type SituacaoKit } from './kit-material'
+import { CabecalhoPedidoKit, CaixaDescricaoKit, CampoParcelasKit, CardMetadataKit, CartaoMaterialSelecionavel, CartaoPedidoKit, CobrancaPixKit, DialogoCancelarCompraKit, PushNotificacaoKit, EtiquetaSituacaoKit, FormaPagamentoPedidoKit, FormasPagamentoKit, PagamentoOutroKit, PassosKit, ResumoCompraKit, SecaoComprarMaterial, type FormaPagamentoKit, type SituacaoKit } from './kit-material'
 import { BarraRematricula } from './rematricula'
 // Seção da vitrine: Kit Material / Comprar Material do Responsável, mobile e desktop (registrada em src/projetos/vitrines.ts).
-const situacoes: SituacaoKit[] = ['disponivel', 'aguardando', 'pago', 'pendencia', 'entregue', 'aguardando-outro']
+const situacoes: SituacaoKit[] = ['disponivel', 'aguardando', 'pago', 'pendencia', 'entregue', 'aguardando-outro', 'recusado']
 const descricao = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque at pulvinar justo. Nulla facilisi. Integer varius massa a tincidunt vehila. Duis tristique, nunc ut interdum suscipit.'
 const fundo = 'flex flex-col gap-3 rounded-xl bg-[#F2F4F6] p-4'
 const linhas = [{ id: 'm', texto: 'Marco A.: Kit Educação Infantil 2026 x1', valor: 'R$ 1.000,00' }]
@@ -71,6 +71,9 @@ export function VitrineKitMaterial() {
           <div className="flex gap-2"><Button variant="outline" onClick={() => setAviso('desktop')}>Cancelar compra (desktop)</Button><Button variant="outline" onClick={() => setAviso('mobile')}>Cancelar compra (mobile)</Button></div>
         </div>
       </div>
+    </Bloco>
+    <Bloco titulo="Notificação: pagamento não aprovado" nota="PushNotificacaoKit (tela bloqueada, sem valores) e a mesma notificação em Notificações > Pendências do Responsável, que abre o Visualizar compra com o aviso, Tentar outra forma de pagamento e Cancelar compra">
+      <div className={`${fundo} w-[420px] max-w-full`}><PushNotificacaoKit titulo="Pagamento não aprovado" texto="Não conseguimos aprovar o pedido 1041. Toque para revisar." /></div>
     </Bloco>
     <DialogoCancelarCompraKit aberto={!!aviso} onFechar={() => setAviso(undefined)} onConfirmar={() => setAviso(undefined)} valor="R$ 427,50" forma="cartão de crédito final 1234" empilhado={aviso === 'mobile'} />
   </div>
