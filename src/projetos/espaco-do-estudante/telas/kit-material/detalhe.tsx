@@ -6,6 +6,7 @@ import { Alerta } from '@/components/ui/alert'
 import { modoMobile } from '@/hooks/use-mobile'
 import { CabecalhoPedidoKit, CartaoPedidoKit, DialogoCancelarCompraKit, FormaPagamentoPedidoKit, PagamentoOutroKit, ResumoCompraKit } from '../../design-system/componentes/kit-material'
 import imagemQr from '../../design-system/ilustracoes/img/financeiro/qr-code.png'
+import { BarraRematricula } from '../../design-system/componentes/rematricula'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { EtapaKit } from './etapa'
@@ -47,12 +48,11 @@ export default function DetalheKit() {
   const linhas = [{ id: 'subtotal', texto: 'Subtotal', valor: moeda(detalhe.subtotal) }]
   const resumo = <ResumoCompraKit contorno linhas={linhas} desconto={detalhe.desconto ? moeda(detalhe.desconto) : undefined} rotuloDesconto="Desconto à vista (5% sobre o total)" total={moeda(detalhe.total)} />
   const status = recusado ? { texto: estado === 'cartao-recusado' ? 'Cartão recusado pela operadora' : 'Pagamento recusado', tom: 'negativo' as const } : situacao === 'pendencia' ? { texto: 'Aguardando confirmação do cartão', tom: 'aviso' as const } : situacao === 'aguardando' ? { texto: 'Aguardando pagamento', tom: 'aviso' as const } : { texto: 'Pagamento aprovado', tom: 'positivo' as const }
+  const trocar = <button type="button" onClick={tentarOutra} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Trocar forma de pagamento</button>
   const rotuloForma = detalhe.forma === 'pix' ? 'Pix' : `cartão de crédito final ${detalhe.final ?? '1234'}`
   return <EtapaKit rotuloEsquerda="Voltar" onEsquerda={voltar}
     rodape={recusado
-      ? <div className="flex flex-col gap-2 bg-white px-4 py-3">
-        <button type="button" onClick={tentarOutra} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Tentar outra forma de pagamento</button>
-        <button type="button" onClick={() => setCancelando(true)} className="h-10 w-full rounded-full border border-[#E1E7F8] bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F] active:bg-[#FFEBEB]">Cancelar compra</button></div>
+      ? <BarraRematricula plana={!modoMobile} rotuloEsquerda="Cancelar compra" esquerdaPerigo onEsquerda={() => setCancelando(true)} progresso={1} proximoRotulo="Sair" onProximo={voltar} rotuloProgresso="Progresso da compra" />
       : podeCancelar ? <div className="bg-white px-4 py-3"><button type="button" onClick={() => setCancelando(true)} className="h-10 w-full rounded-full bg-[#D41F1F] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Cancelar compra</button></div> : undefined}>
     {recusado && <Alerta tipo="destructive" tamanho="md" titulo="Pagamento não aprovado">{estado === 'cartao-recusado' ? `O cartão final ${detalhe.final ?? '1234'} foi recusado pela operadora. Use outro cartão ou escolha outra forma de pagamento.` : 'Não conseguimos aprovar o pagamento. Tente outra forma de pagamento ou use outro cartão.'}</Alerta>}
     <CabecalhoPedidoKit pedido={detalhe.pedido} data={detalhe.data} situacao={situacao} responsavel={pagador ? 'André L.' : undefined} />
@@ -61,7 +61,7 @@ export default function DetalheKit() {
       ? <PagamentoOutroKit nome={pagador.nome} cpf={pagador.cpf}>{resumo}</PagamentoOutroKit>
       : detalhe.forma === 'pix'
         ? <FormaPagamentoPedidoKit pix empilhado={modoMobile} status={status} cobranca={situacao === 'aguardando' ? { imagem: imagemQr, tempo: formatarTempoKit(restante), onCopiar: copiar, copiado } : undefined}>{resumo}</FormaPagamentoPedidoKit>
-        : <FormaPagamentoPedidoKit valorParcelas={`${detalhe.parcelas}x ${moeda(detalhe.total / detalhe.parcelas)}`} titular="Thays Medeiros" final={detalhe.final ?? '1234'} status={status}>{resumo}</FormaPagamentoPedidoKit>}
+        : <FormaPagamentoPedidoKit valorParcelas={`${detalhe.parcelas}x ${moeda(detalhe.total / detalhe.parcelas)}`} titular="Thays Medeiros" final={detalhe.final ?? '1234'} status={status}>{recusado ? <>{resumo}{trocar}</> : resumo}</FormaPagamentoPedidoKit>}
     <DialogoCancelarCompraKit aberto={cancelando} onFechar={() => setCancelando(false)} onConfirmar={cancelar} valor={moeda(detalhe.totalPedido)} forma={rotuloForma} empilhado={modoMobile} />
   </EtapaKit>
 }
