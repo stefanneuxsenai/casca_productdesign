@@ -25,7 +25,8 @@ export default function ConcluidaKit() {
   // Variações no seletor de estado: crédito em 1 vez (aviso verde), crédito parcelado (aviso laranja) e o aviso Cancelar compra aberto
   useEstadoPreviewKit((s) => {
     const parcelado = s === 'credito-parcelado'
-    definirCompraKit({ selecionados: ['marco'], forma: parcelado ? 'parcelado' : 'avista', cartaoId: cartoes.sesi[0]?.id, parcelas: parcelado ? 3 : undefined, pedido: 1042 })
+    // Vindo do fluxo, com a compra já feita nessa forma, mantém o andamento real (o ?status= só espelha a forma no seletor)
+    if (!(compra.pedido && compra.forma === (parcelado ? 'parcelado' : 'avista'))) definirCompraKit({ selecionados: ['marco'], forma: parcelado ? 'parcelado' : 'avista', cartaoId: cartoes.sesi[0]?.id, parcelas: parcelado ? 3 : undefined, pedido: 1042 })
     setAviso(true); setCancelando(s === 'cancelar-aberto')
   })
   const forma = compra.forma ?? 'avista'

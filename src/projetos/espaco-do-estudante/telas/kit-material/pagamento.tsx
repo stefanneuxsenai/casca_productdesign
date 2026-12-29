@@ -35,7 +35,7 @@ export default function PagamentoKit() {
     setAberta(s === 'credito-1-vez' || s === 'credito-1-vez-cartao' ? 'avista' : s === 'parcelado' || s === 'parcelado-parcelas' ? 'parcelado' : undefined)
   })
   const voltar = () => navegar(rotasEstudante.kitMaterialCompra, 'sair')
-  const proximo = () => { confirmarCompraKit(cartoes.sesi.find((c) => c.id === compra.cartaoId)?.final); navegar(compra.forma === 'pix' ? rotasEstudante.kitMaterialPix : rotasEstudante.kitMaterialConcluida, 'entrar') }
+  const proximo = () => { confirmarCompraKit(cartoes.sesi.find((c) => c.id === compra.cartaoId)?.final); navegar(compra.forma === 'pix' ? rotasEstudante.kitMaterialPix : `${rotasEstudante.kitMaterialConcluida}?status=${compra.forma === 'parcelado' ? 'credito-parcelado' : 'credito-1-vez'}`, 'entrar') }
   return <>
     <EtapaKit passo={2} rotuloEsquerda="Voltar" onEsquerda={voltar}
       rodape={<>
