@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 // Abas do EducaUI (Figma Nav/Tabs).
-//   AbasM3        = Tabs M3: `tipo="primaria"` (indicador de 3px com topo arredondado, só sob o rótulo; com ícone o ícone fica em cima e a aba tem 64px)
+//   AbasM3        = Tabs M3: `tipo="primaria"` (indicador de 3px com topo arredondado, com a largura exata do conteúdo da aba: rótulo + contador/ícone; com ícone o ícone fica em cima e a aba tem 64px)
 //                   e `tipo="secundaria"` (indicador de 2px na largura da aba, ícone ao lado do rótulo). Fundo #F8FAFC e linha #E1E7F8 embaixo.
 //                   `rolavel` = Scrollable: abas com largura do conteúdo e rolagem horizontal; sem isso (Fixed) as abas dividem a largura.
 //   AbasNeutras   = tab-item-container: abas de texto sem fundo (14 Medium), ativa e indicador na cor principal, centralizadas.
@@ -15,12 +15,15 @@ export function AbasM3({ abas, valor, onChange, tipo = 'primaria', rolavel, rotu
       const ativa = a.id === valor
       return <button key={a.id} type="button" role="tab" aria-selected={ativa} onClick={() => onChange(a.id)}
         className={cn('relative flex items-center justify-center text-sm leading-5 font-medium transition-colors outline-none hover:bg-[var(--edu-p-600)]/[0.08] focus-visible:bg-[var(--edu-p-600)]/[0.12] [&_svg]:size-6',
-          rolavel ? (iconeAoLado ? 'shrink-0 px-3' : 'shrink-0 px-4') : 'flex-1', primaria && comIcone && a.icone ? (iconeAoLado ? 'h-16 gap-0.5' : 'h-16 flex-col gap-0.5') : 'h-12 gap-2',
+          rolavel ? (iconeAoLado ? 'shrink-0 px-3' : 'shrink-0 px-4') : 'flex-1', primaria && comIcone && a.icone ? 'h-16' : 'h-12',
           ativa ? (primaria ? 'text-[var(--edu-p-600)]' : 'text-[#15161F]') : 'text-[#444655]')}>
+        <span className={cn('relative flex h-full items-center justify-center', primaria && comIcone && a.icone ? (iconeAoLado ? 'gap-0.5' : 'flex-col gap-0.5') : 'gap-2')}>
         {a.icone}
         <span className="relative">{a.rotulo}{a.aviso && <span aria-label="Novidades" className="absolute -top-0.5 -right-2 size-1.5 rounded-full bg-[#D41F1F]" />}</span>
         {!!a.contador && <span aria-label={`${a.contador} itens`} className="grid h-4 min-w-4 place-items-center rounded-full bg-[var(--edu-p-600)] px-1 text-[11px] leading-4 font-medium text-white">{a.contador}</span>}
-        {ativa && (primaria ? (iconeAoLado ? <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-[var(--edu-p-600)]" /> : <span className="absolute bottom-0 h-[3px] w-10 rounded-t-full bg-[var(--edu-p-600)]" style={{ width: 'max(2rem, 60%)', maxWidth: 'calc(100% - 16px)' }} />) : <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--edu-p-600)]" />)}
+        {ativa && primaria && <span className="absolute inset-x-0 bottom-0 h-[3px] rounded-t-full bg-[var(--edu-p-600)]" />}
+        </span>
+        {ativa && !primaria && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--edu-p-600)]" />}
       </button>
     })}
   </div>
@@ -31,7 +34,7 @@ export function AbasNeutras({ abas, valor, onChange, rotulo = 'Abas', className 
       const ativa = a.id === valor
       return <button key={a.id} type="button" role="tab" aria-selected={ativa} onClick={() => onChange(a.id)} className={cn('relative shrink-0 pb-2 text-sm leading-5 font-medium', ativa ? 'text-[var(--edu-p-600)]' : 'text-[#444655]')}>
         {a.rotulo}{a.aviso && <span aria-label="Novidades" className="ml-1 inline-block size-1.5 rounded-full bg-[#D41F1F] align-middle" />}
-        {ativa && <span className="absolute inset-x-0 bottom-0 mx-auto h-1 w-8 rounded-t-full bg-[var(--edu-p-600)]" />}
+        {ativa && <span className="absolute inset-x-0 bottom-0 h-1 rounded-t-full bg-[var(--edu-p-600)]" />}
       </button>
     })}
   </div>
