@@ -710,6 +710,8 @@ export function JourneyShell() {
             </DropdownMenuContent>
           </DropdownMenu>}
           <div className="ml-auto flex items-center gap-2">
+            {/* Variações da tela atual (estados de preview): o cliente também escolhe qual variação ver */}
+            <ScreenStateSelect path={shownPath} profile={profile} onSelect={abrirTela} contentClassName="dark" />
             {/* Dispositivo: o cliente escolhe como ver o protótipo (o link já abre no dispositivo definido na casca) */}
             <div role="radiogroup" aria-label="Dispositivo" className="flex h-8 shrink-0 items-center rounded-md border border-white/15 bg-white/5 p-0.5">
               {([{ id: 'desktop', rotulo: 'Desktop', Icone: Monitor }, { id: 'tablet', rotulo: 'Tablet', Icone: Tablet }, { id: 'mobile', rotulo: 'Mobile', Icone: Smartphone }] as const).map(({ id, rotulo, Icone }) => (
