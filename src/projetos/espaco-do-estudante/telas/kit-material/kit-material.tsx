@@ -18,9 +18,9 @@ import { moeda, type ItemKit } from './dados'
 //   Mobile : "MOBILE - KIT MATERIAIS - Pendências" 98941:201389 e "Compras" 98941:201733 (Voltar + título, cabeçalho branco
 //            com subtítulo e abas, cartões sobre cinza e botão Comprar material fixo na base).
 // Cartão "Disponível para compra" abre o passo a passo da compra; os demais abrem o detalhe da compra.
-// O alerta de disponibilidade aparece na primeira vez que se entra em Comprar Material (Figma 99048:174240 / 99048:120612); o dependente é fictício.
+// O alerta de disponibilidade aparece na primeira vez que se entra em Comprar Material (Figma 99048:174240 / 99048:120612); o dependente (nome completo) é fictício.
 let alertaVisto = false
-const dependenteAlerta = 'Marco'
+const dependenteAlerta = 'Marco Almeida Medeiros'
 export default function KitMaterial() {
   const navegar = useNavegarComTransicao()
   const status = useScreenStatus()
